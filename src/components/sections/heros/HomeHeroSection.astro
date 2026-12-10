@@ -21,6 +21,9 @@ const heroProductPillars = h.pillars;
             <span class="hero-title__brand">TEVSYS</span>{h.line2After}
           </span>
         </h1>
+        <p class="hero-claim" data-hero-claim aria-label={h.claimHookAria}>
+          {h.claimHook}
+        </p>
         <div class="hero-pillar-fade" aria-label={h.pillarsAria}>
           <div class="hero-pillar-fade__stage" data-hero-pillar-stage>
             <div class="hero-pillar-fade__mark" data-hero-pillar-mark aria-hidden="true">
@@ -323,6 +326,17 @@ const heroProductPillars = h.pillars;
       return;
     }
 
+    if (theater && phrases.length === 3) {
+      /* Tras claim fijo: 1+2 → beat → 3. */
+      const pairBeat = getHeroTiming('batchPhrasePairBeatMsFirst');
+      beginPhraseFadeIn(phrases[0], phraseFadeMs);
+      beginPhraseFadeIn(phrases[1], phraseFadeMs);
+      await sleep(phraseFadeMs + pairBeat);
+      beginPhraseFadeIn(phrases[2], phraseFadeMs);
+      await sleep(phraseFadeMs);
+      return;
+    }
+
     for (let i = 0; i < phrases.length; i += 1) {
       const el = phrases[i];
       beginPhraseFadeIn(el, phraseFadeMs);
@@ -579,8 +593,33 @@ const heroProductPillars = h.pillars;
     );
   }
 
+  /** Opción B suave: claim entra tras nacer el chevron; capas después (batch). */
+  function armHeroClaimReveal() {
+    const claim = document.querySelector('[data-hero-claim]');
+    if (!claim || claim.dataset.heroClaimInit === '1') return;
+    claim.dataset.heroClaimInit = '1';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      claim.classList.remove('hero-claim--gated');
+      claim.classList.add('is-visible');
+      return;
+    }
+    claim.classList.add('hero-claim--gated');
+    claim.classList.remove('is-visible');
+    /* ~1,1 s: chevron ya en escena; claim pega; pilares siguen su timing. */
+    window.setTimeout(() => {
+      claim.classList.add('is-visible');
+    }, 1100);
+  }
+
   function initHeroPillarFade() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const claim = document.querySelector('[data-hero-claim]');
+      if (claim) {
+        claim.classList.remove('hero-claim--gated');
+        claim.classList.add('is-visible');
+      }
+      return;
+    }
 
     const stage = document.querySelector('[data-hero-pillar-stage]');
     if (!stage || stage.dataset.heroPillarInit === '1') return;
@@ -607,6 +646,7 @@ const heroProductPillars = h.pillars;
     stage.dataset.heroPillarInit = '1';
     stage.classList.add('hero-pillar-fade__stage--js');
     measureAndLockStageHeight(stage, phrases);
+    armHeroClaimReveal();
 
     (async () => {
       let firstCycle = true;
@@ -714,7 +754,7 @@ const heroProductPillars = h.pillars;
     font-size: clamp(2rem, calc(5.4vw + 0.5rem), 4.35rem);
     line-height: 1.06;
     letter-spacing: var(--tevsys-display-title-tracking, -0.03em);
-    margin: 0 0 clamp(1rem, 2.5vh, 1.65rem);
+    margin: 0 0 clamp(0.65rem, 1.6vh, 1rem);
     width: 100%;
     max-width: min(42rem, 100%);
     margin-inline: auto;
@@ -725,6 +765,44 @@ const heroProductPillars = h.pillars;
     align-items: center;
     gap: 0.28em;
     text-wrap: balance;
+  }
+
+  /* Claim duro bajo H1 (10 dic 2026) — punch ≠ pilares mono. */
+  .hero-claim {
+    margin: 0 auto clamp(1rem, 2.4vh, 1.55rem);
+    max-width: min(34rem, 100%);
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+    box-sizing: border-box;
+    text-align: center;
+    font-family: var(--tevsys-display-title-font, 'DM Sans', 'Inter', system-ui, sans-serif);
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.15vw, 1.45rem);
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: #f0f3f8;
+    text-wrap: balance;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ritmo B: JS oculta al arrancar → entra tras chevron, antes del batch de capas. */
+  .hero-claim.hero-claim--gated {
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition: opacity 1.15s cubic-bezier(0.33, 0, 0.18, 1), transform 1.15s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  .hero-claim.hero-claim--gated.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-claim.hero-claim--gated {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 
   .hero-title__line {

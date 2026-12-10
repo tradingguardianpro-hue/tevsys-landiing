@@ -9,9 +9,11 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
+			/* Claim duro bajo H1 (10 dic 2026) — no es pilar mono. */
+			claimHook: 'Automatizamos la disciplina en tiempo real.',
+			claimHookAria: 'Claim tevsys — disciplina en tiempo real',
 			pillars: [
 				'Precisión de cierre verificable',
-				'Automatizamos la disciplina en tiempo real',
 				'Trazabilidad contrastable con MT5',
 				'Protección activa en toda la cuenta',
 			],
@@ -209,9 +211,11 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
+			/* Hard claim under H1 (10 Dec 2026) — not a mono pillar. */
+			claimHook: 'We automate discipline in real time.',
+			claimHookAria: 'tevsys claim — real-time discipline',
 			pillars: [
 				'Verifiable closing precision',
-				'We automate discipline in real time',
 				'Traceability you can check against MT5',
 				'Account-wide active protection',
 			],

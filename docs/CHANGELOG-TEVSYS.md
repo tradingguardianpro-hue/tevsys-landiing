@@ -4,12 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — claim duro bajo H1 + 3 capas · ritmo B (10 dic 2026 noche)
+
+- **Qué:** H1 intacto. Bajo H1: *Automatizamos la disciplina en tiempo real.* (subcabeza DM Sans, más punch). Pilares mono = **3** (Precisión · Trazabilidad · Protección) — sin repetir disciplina. Claim entra ~1,1 s tras arranque hero (tras chevron); capas después.
+- **Archivos:** `home.js` · `HomeHeroSection.astro` · CONTENIDO · V12 **(hookDiscRealTimePunch)**.
+- **Commit sugerido:** `web(tevsys): elevate real-time discipline claim under hero h1`
+
 ## Home — pilar 2 frase dura tiempo real · opción A (10 dic 2026)
 
-- **Qué:** pilar fade #2 ES *Automatizamos la disciplina en tiempo real* · EN *We automate discipline in real time*. H1 intacto. Resto de pilares intactos.
-- **No hecho (opción B guardada):** chevron → frase sola → luego las cuatro — V12 **(hookDiscRealTimeB)**.
-- **Archivos:** `src/i18n/home.js` · CONTENIDO_WEB (web + espejo TGP).
-- **Commit sugerido:** `web(tevsys): harden hero pillar 2 with real-time discipline claim`
+- **Histórico:** frase en pilar #2 del batch. **Superseded** por claim bajo H1 (entrada noche).
 
 ## Intro — scrollbar-gutter solo con intro (15 nov 2026)
 
