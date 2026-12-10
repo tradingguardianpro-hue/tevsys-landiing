@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — pilar 2 frase dura tiempo real · opción A (10 dic 2026)
+
+- **Qué:** pilar fade #2 ES *Automatizamos la disciplina en tiempo real* · EN *We automate discipline in real time*. H1 intacto. Resto de pilares intactos.
+- **No hecho (opción B guardada):** chevron → frase sola → luego las cuatro — V12 **(hookDiscRealTimeB)**.
+- **Archivos:** `src/i18n/home.js` · CONTENIDO_WEB (web + espejo TGP).
+- **Commit sugerido:** `web(tevsys): harden hero pillar 2 with real-time discipline claim`
+
 ## Intro — scrollbar-gutter solo con intro (15 nov 2026)
 
 - **Qué:** quita `scrollbar-gutter: stable` global. Solo con intro (lock + `tevsys-had-intro-gutter` tras Entrar). Sin intro = sin salto de reconfiguración.

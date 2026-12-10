@@ -11,7 +11,7 @@ export const homeCopy = {
 			line2After: ' los blinda.',
 			pillars: [
 				'Precisión de cierre verificable',
-				'Disciplina automatizada',
+				'Automatizamos la disciplina en tiempo real',
 				'Trazabilidad contrastable con MT5',
 				'Protección activa en toda la cuenta',
 			],
@@ -211,7 +211,7 @@ export const homeCopy = {
 			line2After: ' locks them in.',
 			pillars: [
 				'Verifiable closing precision',
-				'Automated discipline',
+				'We automate discipline in real time',
 				'Traceability you can check against MT5',
 				'Account-wide active protection',
 			],

@@ -91,11 +91,12 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ## Hero
 - **H1 (actual, jun 2026):** `Tú pones los límites.` / `TEVSYS los blinda.` — `TEVSYS` en ámbar (`hero-title__brand`).
-- **Pilares fade (`hero-pillar-fade`, bajo H1 — jul 2026):** animación 2m-E-column; orden batch:
+- **Pilares fade (`hero-pillar-fade`, bajo H1 — jul 2026 · pilar 2 duro 10 dic 2026):** animación 2m-E-column; orden batch:
   1. Precisión de cierre verificable
-  2. Disciplina automatizada
+  2. Automatizamos la disciplina en tiempo real
   3. Trazabilidad contrastable con MT5
   4. Protección activa en toda la cuenta
+  - **Opción B aparcada:** frase sola tras chevron → luego las cuatro — V12 **(hookDiscRealTimeB)** · sin OK no implementar.
 - **Marca hero (jul 2026):** **en prueba** — `hero-tevsys-chevrons.png` (solo chevrones, transparente); intro lenta → oculto en lista → tenue en solo. Validar tono/tamaño.
 - **Microfrase de desmarque (`hero-disclaimer`):** `No damos señales ni promesas de beneficio.`
 - **Tipografía (19 abr 2026):** **DM Sans** solo en `.hero-title` (H1); resto del bloque hero y header en **Inter**. Carga de fuentes en `BaseHead.astro` (Inter + DM Sans).
