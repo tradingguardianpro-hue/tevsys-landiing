@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — ciclo 2+2 encima de Demo/Nasdaq (11 dic 2026 noche)
+
+- **Qué:** fuera laterales “plan susto”. Chevron compañero arriba · 4 capas en columna **2+2 L→R** encima de CTAs · loop vivo (hold largo, pausa corta) · repeticiones soft sin re-susto del chevron. Marco Traders·… · sin disclaimer.  
+- **Commit:** `web(tevsys): cycle hero layers 2-plus-2 above demo nasdaq ctas`
+
 ## Home — joya disciplina equilibrada (no “gorda”) (11 dic 2026 noche)
 
-- **Qué:** *Automatizamos…* mismo tamaño que las otras 3 capas; un peldaño de peso/color solo. Slots simétricos · menos aire amontonado H1→marco→stage→CTAs. Sin motion nuevo.  
+- **Qué (histórico laterales):** tipografía equilibrada. **Superseded** por ciclo 2+2 encima CTAs.  
 - **Commit:** `web(tevsys): balance hero side layer typography and spacing`
 
 ## Home — restaura marco Traders·academias·brokers (11 dic 2026 noche)
