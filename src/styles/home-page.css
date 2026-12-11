@@ -236,6 +236,62 @@
 		}
 	}
 
+	/* Bajo hero — puerta academias (11 dic 2026). Sin motion; no CTA en fila demo. */
+	.tevsys-home-academy {
+		position: relative;
+		z-index: 20;
+		max-width: min(40rem, 100%);
+		margin: 0 auto;
+		padding: clamp(1.1rem, 2.8vw, 1.75rem) clamp(0.65rem, 2.5vw, 1.25rem)
+			clamp(0.35rem, 1.2vw, 0.75rem);
+		text-align: center;
+		box-sizing: border-box;
+	}
+
+	.tevsys-home-academy__kicker {
+		margin: 0 0 0.55rem;
+		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(244, 246, 248, 0.72);
+	}
+
+	.tevsys-home-academy__line {
+		margin: 0 auto 0.45rem;
+		max-width: 38rem;
+		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+		line-height: 1.5;
+		text-wrap: balance;
+	}
+
+	.tevsys-home-academy__cta {
+		margin: 0.65rem 0 0;
+	}
+
+	.tevsys-home-academy__link {
+		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: 0.98rem;
+		font-weight: 600;
+		color: #f5b041;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.tevsys-home-academy__link:hover {
+		color: #f7c050;
+	}
+
+	html[data-theme='light'] .tevsys-home-academy__kicker {
+		color: rgba(55, 65, 80, 0.72);
+	}
+
+	html[data-theme='light'] .tevsys-home-academy__link {
+		color: #c47a12;
+	}
+
 	/* Qué es tevsys — bloque definicional sobre el negro de la home (sin caja: ver nota abajo). */
 	.tevsys-home-definition {
 		position: relative;

@@ -32,6 +32,14 @@ const L = (href) => localizeHref(href, locale);
 		</div>
 	</div>
 	<Container>
+		<section class="tevsys-home-academy" aria-label={t.academyBlockAria}>
+			<p class="tevsys-home-academy__kicker">{t.academyBlockTitle}</p>
+			<p class="tevsys-home-academy__line tevsys-copy-muted">{t.academyBlockLine1}</p>
+			<p class="tevsys-home-academy__line tevsys-copy-muted">{t.academyBlockLine2}</p>
+			<p class="tevsys-home-academy__cta">
+				<a class="tevsys-home-academy__link" href={L(t.academyBlockHref)}>{t.academyBlockLink}</a>
+			</p>
+		</section>
 		<section class="tevsys-home-definition" aria-label={t.definitionAria}>
 			<div class="tevsys-home-definition__panel">
 				<p class="tevsys-home-definition__lead">

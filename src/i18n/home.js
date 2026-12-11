@@ -9,29 +9,39 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
-			/* 11 dic 2026 — claim suave (no “plan susto”). Backup: docs/_backup_hero_2026-12-11/ */
-			claimHook: 'Tus reglas, cumplidas en tiempo real.',
-			claimHookAria: 'Claim tevsys — reglas en tiempo real',
-			/* Marco anti-encasillamiento (traders · academias · brokers). */
-			audienceFrame:
-				'Para traders, academias y brokers — reglas que se cumplen y se pueden demostrar.',
+			/* Sin claim-principal bajo H1 (feedback 11 dic: no como titular). Frase canónica = capa del chevron. */
+			claimHook: '',
+			claimHookAria: '',
+			audienceFrame: 'Traders · academias · brokers',
 			audienceFrameAria: 'Para quién es tevsys',
 			pillars: [
 				'Precisión de cierre verificable',
+				'Automatizamos la disciplina en tiempo real',
 				'Trazabilidad contrastable con MT5',
 				'Protección activa en toda la cuenta',
 			],
+			/* Joya visual = disciplina tiempo real (en el batch, no bajo H1). */
 			pillarJewelIndex: 1,
 			pillarsAria: 'Capas del producto tevsys',
 			disclaimer: 'No damos señales ni promesas de beneficio.',
 			ctaDemo: 'Descargar demo →',
 			ctaNasdaq: 'Nasdaq 100 — sesión real (~3:47)',
-			ctaAcademia: 'Formáis bien?',
+			/* Pastilla Formáis bien? retirada del hero (11 dic — pegote). Puerta academia = otra zona. */
+			ctaAcademia: '',
 			platform: '· Disponible en MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
+		/* Bloque bajo hero — academias (11 dic 2026). Sin motion; no CTA en fila demo. */
+		academyBlockAria: 'tevsys para academias',
+		academyBlockTitle: 'Para academias',
+		academyBlockLine1:
+			'¿Formáis bien? Que el alumno lo demuestre con límites pactados y evidencia — no con relato.',
+		academyBlockLine2:
+			'No juzgamos la estrategia: vemos qué hacen bajo vuestras reglas.',
+		academyBlockLink: 'Empresas →',
+		academyBlockHref: '/company/empresas',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
 		stanceAria: 'Posicionamiento tevsys',
 		stanceHook: 'No vendemos el sueño de enriquecerse en un clic.',
@@ -218,14 +228,14 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
-			/* 11 Dec 2026 — softer claim. Backup: docs/_backup_hero_2026-12-11/ */
-			claimHook: 'Your rules, enforced in real time.',
-			claimHookAria: 'tevsys claim — rules in real time',
-			audienceFrame:
-				'For traders, academies and brokers — rules that are enforced and can be proven.',
+			/* No principal claim under H1 — canonical line lives in pillar batch. */
+			claimHook: '',
+			claimHookAria: '',
+			audienceFrame: 'Traders · academies · brokers',
 			audienceFrameAria: 'Who tevsys is for',
 			pillars: [
 				'Verifiable closing precision',
+				'We automate discipline in real time',
 				'Traceability you can check against MT5',
 				'Account-wide active protection',
 			],
@@ -234,12 +244,21 @@ export const homeCopy = {
 			disclaimer: 'We do not give signals or profit promises.',
 			ctaDemo: 'Download demo →',
 			ctaNasdaq: 'Nasdaq 100 — live session (~3:47)',
-			ctaAcademia: 'Do you train well?',
+			ctaAcademia: '',
 			platform: '· Available on MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/en/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
+		/* Block under hero — academies (11 Dec 2026). No motion; not in demo CTA row. */
+		academyBlockAria: 'tevsys for academies',
+		academyBlockTitle: 'For academies',
+		academyBlockLine1:
+			'Do you train well? Let the student prove it with agreed limits and evidence — not a story.',
+		academyBlockLine2:
+			'We don’t judge the strategy: we see what they do under your rules.',
+		academyBlockLink: 'Companies →',
+		academyBlockHref: '/company/empresas',
 		/* Home stance (14 Nov 2026): anti-dopamine hook + filter — under hero. */
 		stanceAria: 'tevsys positioning',
 		stanceHook: 'We don’t sell the dream of getting rich in one click.',
