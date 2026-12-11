@@ -4,9 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — chevron estático + 1.ª frase con el surge (11 dic 2026 noche)
+
+- **Qué:** chevron **no sube** (mismo sitio al surgir). Frases más chicas, blancas, bajo el chevron. La 1.ª frase **empieza mientras** el chevron sale del blur.  
+- **Canon:** no desplazar el mark para “hacer sitio”.  
+- **Commit:** `web(tevsys): keep chevron static and overlap first layer with mark intro`
+
 ## Home — franja L→R entre chevron y CTAs (11 dic 2026 noche)
 
-- **Qué:** chevron arriba del stage; frases cruzan **entre** chevron y Demo/Nasdaq (no a media altura del chevron). Ritmo más lento.  
+- **Qué:** frases entre chevron y CTAs. Ajuste posterior: chevron estático + overlap intro.  
 - **Commit:** `web(tevsys): place hero layer travel band between chevron and ctas`
 
 ## Home — cruce L→R a lo ancho hasta halo ámbar (11 dic 2026 noche)

@@ -136,19 +136,22 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Cruce L→R: más lento; franja entre chevron y CTAs. */
-    ltrEmergeMs: 2200,
-    ltrEmergeMsMobile: 1900,
-    ltrCrossMs: 3800,
-    ltrCrossMsMobile: 3200,
-    ltrHoldMs: 1600,
-    ltrHoldMsMobile: 1400,
-    ltrHoldMsSoft: 1400,
-    ltrHoldMsSoftMobile: 1200,
-    ltrExitMs: 2800,
-    ltrExitMsMobile: 2400,
-    ltrPhraseGapMs: 520,
-    ltrPhraseGapMsMobile: 440,
+    /* Cruce L→R: franja bajo chevron (estático). 1.ª frase solapa el surge del chevron. */
+    ltrEmergeMs: 1800,
+    ltrEmergeMsMobile: 1600,
+    ltrCrossMs: 3200,
+    ltrCrossMsMobile: 2800,
+    ltrHoldMs: 1400,
+    ltrHoldMsMobile: 1200,
+    ltrHoldMsSoft: 1200,
+    ltrHoldMsSoftMobile: 1050,
+    ltrExitMs: 2400,
+    ltrExitMsMobile: 2100,
+    ltrPhraseGapMs: 400,
+    ltrPhraseGapMsMobile: 340,
+    /* Tras empezar el blur del chevron, cuánto esperar antes de la 1.ª frase. */
+    ltrFirstPhraseLeadMs: 2100,
+    ltrFirstPhraseLeadMsMobile: 1900,
     /* legacy keys (por si algo aún las llama) */
     ltrFadeInMs: 2200,
     ltrFadeInMsMobile: 2000,
@@ -531,13 +534,16 @@ const heroProductPillars = h.pillars;
   }
 
   function placePhraseLtrBand(el) {
-    /* Franja ENTRE chevron (arriba) y botones Demo/Nasdaq (abajo). */
+    /*
+      Franja bajo el chevron (que se queda en su sitio / centro).
+      No subir el chevron: la frase vive en la banda inferior → CTAs.
+    */
     el.style.position = 'absolute';
-    el.style.top = isMobileHero() ? '78%' : '82%';
+    el.style.top = isMobileHero() ? '84%' : '88%';
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
-    el.style.maxWidth = isMobileHero() ? 'min(18rem, 72vw)' : 'min(28rem, 42vw)';
+    el.style.maxWidth = isMobileHero() ? 'min(17rem, 70vw)' : 'min(26rem, 40vw)';
     el.style.textAlign = 'left';
     el.style.margin = '0';
     el.style.padding = '0';
@@ -600,6 +606,27 @@ const heroProductPillars = h.pillars;
     const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
 
     for (let i = 0; i < phrases.length; i += 1) {
+      const el = phrases[i];
+      phrases.forEach((other) => {
+        if (other !== el) setPhraseHiddenInstant(other);
+      });
+      await travelPhraseAcross(el, { soft });
+      if (i < phrases.length - 1) await sleep(gapMs);
+    }
+  }
+
+  /** 1.ª frase en paralelo al surge del chevron (no esperar a que termine). */
+  function startFirstPhraseTravel(phrases, { soft = false } = {}) {
+    if (!phrases.length) return Promise.resolve();
+    phrases.forEach((other, index) => {
+      if (index !== 0) setPhraseHiddenInstant(other);
+    });
+    return travelPhraseAcross(phrases[0], { soft });
+  }
+
+  async function runLtrPhraseSequenceFrom(phrases, startIndex, { soft = false } = {}) {
+    const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
+    for (let i = startIndex; i < phrases.length; i += 1) {
       const el = phrases[i];
       phrases.forEach((other) => {
         if (other !== el) setPhraseHiddenInstant(other);
@@ -771,20 +798,30 @@ const heroProductPillars = h.pillars;
 
     if (!soft && mark) {
       setHomeMarkFocus(true);
-      stage.classList.add('hero-pillar-fade__stage--intro');
+      stage.classList.add('hero-pillar-fade__stage--intro', 'hero-pillar-fade__stage--ltr-read');
+      const wrap = stage.parentElement;
+      if (wrap?.classList.contains('hero-pillar-fade')) {
+        wrap.classList.add('hero-pillar-fade--ltr-bleed');
+      }
       await sleep(getHeroTiming('introMarkDelayMs', { soft: false }));
-      await animateMarkSurface(mark, true, getHeroTiming('introMarkFadeInMs', { soft: false }));
-      await sleep(Math.max(getHeroTiming('introMarkHoldMs', { soft: false }), 1100));
-      /* Chevron se queda en tamaño intro — no encoger a “compañero”. */
+
+      const markFadeMs = getHeroTiming('introMarkFadeInMs', { soft: false });
+      const markIn = animateMarkSurface(mark, true, markFadeMs);
+      /* Mientras el chevron surge del blur: ya se puede leer la 1.ª frase. */
+      await sleep(Math.min(getHeroTiming('ltrFirstPhraseLeadMs'), markFadeMs));
+      keepMarkIntroAlive(mark, stage);
+      const firstPhrase = startFirstPhraseTravel(phrases, { soft: false });
+      await markIn;
       keepMarkIntroAlive(mark, stage);
       setHomeMarkFocus(false);
-      await sleep(320);
-    } else if (mark) {
-      keepMarkIntroAlive(mark, stage);
+      await firstPhrase;
+      await sleep(getHeroTiming('ltrPhraseGapMs', { soft: false }));
+      await runLtrPhraseSequenceFrom(phrases, 1, { soft: false });
+    } else {
+      if (mark) keepMarkIntroAlive(mark, stage);
+      stage.classList.add('hero-pillar-fade__stage--ltr-read');
+      await runLtrPhraseSequence(phrases, { soft: true });
     }
-
-    stage.classList.add('hero-pillar-fade__stage--ltr-read');
-    await runLtrPhraseSequence(phrases, { soft });
     await sleep(getHeroTiming('loopPauseMs', { soft }));
   }
 
@@ -1109,7 +1146,10 @@ const heroProductPillars = h.pillars;
     overflow: visible;
   }
 
-  /* Chevron arriba del stage; franja de lectura abajo (antes de CTAs). */
+  /*
+    Chevron ESTÁTICO en su sitio (centro, como al surgir).
+    Frases más pequeñas, blancas, en banda inferior → CTAs. No subir el mark.
+  */
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
     min-height: clamp(15.5rem, 38vh, 19rem);
     overflow: visible;
@@ -1117,7 +1157,8 @@ const heroProductPillars = h.pillars;
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
     z-index: 1;
-    top: 30%;
+    /* Mismo ancla que intro: no “subir” el chevron. */
+    top: 50%;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
@@ -1127,13 +1168,13 @@ const heroProductPillars = h.pillars;
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-    font-size: clamp(0.95rem, 1.55vw, 1.2rem);
-    font-weight: 500;
-    color: rgba(236, 240, 246, 0.96);
-    letter-spacing: 0.018em;
+    font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+    font-weight: 450;
+    color: rgba(236, 240, 246, 0.92);
+    letter-spacing: 0.02em;
     line-height: 1.32;
     text-wrap: balance;
-    text-shadow: 0 0 28px rgba(0, 0, 0, 0.55);
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.45);
   }
 
   /*
@@ -1654,7 +1695,7 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
-      top: 28%;
+      top: 50%;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
@@ -1663,7 +1704,7 @@ const heroProductPillars = h.pillars;
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-      font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+      font-size: clamp(0.72rem, 2.15vw, 0.82rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers {
