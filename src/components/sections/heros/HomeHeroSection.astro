@@ -136,17 +136,24 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Lectura L→R: una frase, lenta y elegante. */
+    /* Cruce L→R a lo ancho: oscuridad → lectura → halo ámbar (derecha). */
+    ltrEmergeMs: 1600,
+    ltrEmergeMsMobile: 1400,
+    ltrCrossMs: 2800,
+    ltrCrossMsMobile: 2400,
+    ltrHoldMs: 1100,
+    ltrHoldMsMobile: 950,
+    ltrHoldMsSoft: 900,
+    ltrHoldMsSoftMobile: 800,
+    ltrExitMs: 2000,
+    ltrExitMsMobile: 1700,
+    ltrPhraseGapMs: 420,
+    ltrPhraseGapMsMobile: 360,
+    /* legacy keys (por si algo aún las llama) */
     ltrFadeInMs: 2200,
     ltrFadeInMsMobile: 2000,
-    ltrHoldMs: 3400,
-    ltrHoldMsMobile: 3000,
-    ltrHoldMsSoft: 3000,
-    ltrHoldMsSoftMobile: 2700,
     ltrFadeOutMs: 1600,
     ltrFadeOutMsMobile: 1450,
-    ltrPhraseGapMs: 480,
-    ltrPhraseGapMsMobile: 420,
     soloHoldMs: 4000,
     soloStartGapMs: 780,
     soloRepositionFadeOutMs: 920,
@@ -190,9 +197,10 @@ const heroProductPillars = h.pillars;
   const HERO_BATCH_ENTER_Y = '0.3rem';
   const HERO_MARK_ENTER_Y = '0.85rem';
   const HERO_MARK_INTRO_BLUR = '14px';
-  /* Desplazamiento lectura L→R (elegante, no feria). */
-  const HERO_LTR_ENTER_X = '2.4rem';
-  const HERO_LTR_EXIT_X = '2.1rem';
+  /* Posiciones del cruce (% del stage a lo ancho → halo ámbar ~90%). */
+  const HERO_LTR_START_LEFT = '-8%';
+  const HERO_LTR_READ_LEFT = '42%';
+  const HERO_LTR_EXIT_LEFT = '86%';
 
   /* Solo histórico (perímetro aleatorio) — backup / revert. */
   const HERO_PILLAR_SOLO_SLOTS = [
@@ -271,7 +279,11 @@ const heroProductPillars = h.pillars;
     if (stage.dataset.heroPillarHeightLocked === '1') return;
 
     const mark = stage.querySelector('[data-hero-pillar-mark]');
+    const wrap = stage.parentElement;
     stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    if (wrap?.classList.contains('hero-pillar-fade')) {
+      wrap.classList.add('hero-pillar-fade--ltr-bleed');
+    }
     prepareAbsolutePhrases(phrases);
     if (mark) {
       setMarkMode(mark, 'intro');
@@ -284,16 +296,16 @@ const heroProductPillars = h.pillars;
     const sample = phrases[0];
     if (sample) {
       placePhraseLtrBand(sample);
+      sample.style.left = HERO_LTR_READ_LEFT;
       sample.style.transition = 'none';
       sample.style.visibility = 'visible';
       sample.style.opacity = '1';
-      sample.style.transform = 'none';
+      sample.style.transform = 'translate(-50%, -50%)';
     }
 
-    const height = Math.max(Math.ceil(stage.getBoundingClientRect().height), 200);
+    const height = Math.max(Math.ceil(stage.getBoundingClientRect().height), 220);
     const lockedHeight = `${height}px`;
     stage.style.setProperty('--hero-pillar-stage-min', lockedHeight);
-    const wrap = stage.parentElement;
     if (wrap?.classList.contains('hero-pillar-fade')) {
       wrap.style.setProperty('--hero-pillar-stage-min', lockedHeight);
     }
@@ -302,7 +314,7 @@ const heroProductPillars = h.pillars;
 
     phrases.forEach((el) => setPhraseHiddenInstant(el));
     if (mark) setMarkHiddenInstant(mark);
-    stage.classList.remove('hero-pillar-fade__stage--ltr-read');
+    /* Deja bleed + ltr-read listos; el ciclo los reutiliza. */
   }
 
   function prepareAbsolutePhrases(phrases) {
@@ -502,7 +514,11 @@ const heroProductPillars = h.pillars;
   function keepMarkIntroAlive(mark, stage) {
     if (!mark) return;
     const img = mark.querySelector('.hero-pillar-fade__mark-icon');
+    const wrap = stage.parentElement;
     stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    if (wrap?.classList.contains('hero-pillar-fade')) {
+      wrap.classList.add('hero-pillar-fade--ltr-bleed');
+    }
     stage.classList.remove('hero-pillar-fade__stage--cta-layers', 'hero-pillar-fade__stage--batch', 'hero-pillar-fade__stage--solo');
     setMarkMode(mark, 'intro');
     mark.style.setProperty('visibility', 'visible', 'important');
@@ -515,46 +531,72 @@ const heroProductPillars = h.pillars;
   }
 
   function placePhraseLtrBand(el) {
+    /* Franja a lo ancho: viaja left % (oscuridad → lectura → halo ámbar der.). */
     el.style.position = 'absolute';
-    el.style.left = '0';
-    el.style.right = '0';
-    el.style.top = 'auto';
-    el.style.bottom = 'clamp(0.35rem, 1.8vh, 0.85rem)';
-    el.style.width = '100%';
-    el.style.maxWidth = '100%';
-    el.style.textAlign = 'center';
+    el.style.top = '52%';
+    el.style.bottom = 'auto';
+    el.style.right = 'auto';
+    el.style.width = 'max-content';
+    el.style.maxWidth = isMobileHero() ? 'min(18rem, 72vw)' : 'min(28rem, 42vw)';
+    el.style.textAlign = 'left';
     el.style.margin = '0';
-    el.style.paddingInline = 'clamp(0.5rem, 3vw, 1.25rem)';
+    el.style.padding = '0';
     el.style.boxSizing = 'border-box';
     el.style.zIndex = '3';
+    el.style.whiteSpace = isMobileHero() ? 'normal' : 'nowrap';
+    el.style.pointerEvents = 'none';
   }
 
-  async function fadePhraseLTR(el, visible, ms) {
-    if (visible) {
-      el.style.transition = 'none';
-      el.style.visibility = 'visible';
-      el.style.opacity = '0';
-      el.style.transform = `translateX(-${HERO_LTR_ENTER_X})`;
-      await sleep(40);
-      el.style.transition = `opacity ${ms}ms ${HERO_GLOW_IN_EASE}, transform ${ms}ms ${HERO_GLOW_IN_EASE}, visibility 0s linear`;
-      el.style.opacity = '1';
-      el.style.transform = 'translateX(0)';
-    } else {
-      el.style.transition = `opacity ${ms}ms ${HERO_FADE_OUT_EASE}, transform ${ms}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
-      el.style.opacity = '0';
-      el.style.transform = `translateX(${HERO_LTR_EXIT_X})`;
-    }
-    await sleep(ms);
-    if (!visible) {
-      el.style.visibility = 'hidden';
-      el.style.transform = 'none';
-    }
+  async function travelPhraseAcross(el, { soft = false } = {}) {
+    const emergeMs = getHeroTiming('ltrEmergeMs', { soft });
+    const crossMs = getHeroTiming('ltrCrossMs', { soft });
+    const holdMs = getHeroTiming('ltrHoldMs', { soft });
+    const exitMs = getHeroTiming('ltrExitMs', { soft });
+    const easeTravel = 'cubic-bezier(0.33, 0.02, 0.2, 1)';
+
+    placePhraseLtrBand(el);
+    el.style.transition = 'none';
+    el.style.visibility = 'visible';
+    el.style.opacity = '0';
+    el.style.left = HERO_LTR_START_LEFT;
+    el.style.transform = 'translate(-12%, -50%)';
+    el.style.filter = 'blur(6px)';
+    await sleep(40);
+
+    /* Sale de la oscuridad izquierda → zona de lectura (cruce visible). */
+    el.style.transition = [
+      `opacity ${emergeMs}ms ${HERO_GLOW_IN_EASE}`,
+      `left ${crossMs}ms ${easeTravel}`,
+      `transform ${crossMs}ms ${easeTravel}`,
+      `filter ${emergeMs}ms ${HERO_GLOW_IN_EASE}`,
+      'visibility 0s linear',
+    ].join(', ');
+    el.style.opacity = '1';
+    el.style.filter = 'blur(0)';
+    el.style.left = HERO_LTR_READ_LEFT;
+    el.style.transform = 'translate(-50%, -50%)';
+    await sleep(crossMs);
+    await sleep(holdMs);
+
+    /* Sigue hacia el halo ámbar (derecha del hero) y se disuelve. */
+    el.style.transition = [
+      `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`,
+      `left ${exitMs}ms ${easeTravel}`,
+      `transform ${exitMs}ms ${easeTravel}`,
+      `filter ${exitMs}ms ${HERO_FADE_OUT_EASE}`,
+      'visibility 0s linear',
+    ].join(', ');
+    el.style.left = HERO_LTR_EXIT_LEFT;
+    el.style.transform = 'translate(-20%, -50%)';
+    el.style.opacity = '0';
+    el.style.filter = 'blur(5px)';
+    await sleep(exitMs);
+    setPhraseHiddenInstant(el);
+    el.style.filter = '';
+    el.style.left = '';
   }
 
   async function runLtrPhraseSequence(phrases, { soft = false } = {}) {
-    const fadeInMs = getHeroTiming('ltrFadeInMs', { soft });
-    const holdMs = getHeroTiming('ltrHoldMs', { soft });
-    const fadeOutMs = getHeroTiming('ltrFadeOutMs', { soft });
     const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
 
     for (let i = 0; i < phrases.length; i += 1) {
@@ -562,10 +604,7 @@ const heroProductPillars = h.pillars;
       phrases.forEach((other) => {
         if (other !== el) setPhraseHiddenInstant(other);
       });
-      placePhraseLtrBand(el);
-      await fadePhraseLTR(el, true, fadeInMs);
-      await sleep(holdMs);
-      await fadePhraseLTR(el, false, fadeOutMs);
+      await travelPhraseAcross(el, { soft });
       if (i < phrases.length - 1) await sleep(gapMs);
     }
   }
@@ -1059,9 +1098,21 @@ const heroProductPillars = h.pillars;
     min-height: clamp(11.5rem, 28vh, 14.5rem);
   }
 
-  /* Lectura L→R: chevron intro al centro; UNA frase bajo él (no columna). */
+  /* Bleed: la franja usa casi todo el ancho del hero (no la columna de texto). */
+  .hero-pillar-fade.hero-pillar-fade--ltr-bleed {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+  }
+
+  /* Lectura L→R a lo ancho: chevron centro; frase cruza oscuridad → ámbar. */
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-    min-height: clamp(12.5rem, 32vh, 16rem);
+    min-height: clamp(13.5rem, 34vh, 17rem);
+    overflow: visible;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
@@ -1075,14 +1126,13 @@ const heroProductPillars = h.pillars;
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-    font-size: clamp(0.9rem, 1.35vw, 1.05rem);
+    font-size: clamp(0.95rem, 1.55vw, 1.2rem);
     font-weight: 500;
-    color: rgba(232, 236, 244, 0.94);
-    letter-spacing: 0.02em;
-    line-height: 1.35;
+    color: rgba(236, 240, 246, 0.96);
+    letter-spacing: 0.018em;
+    line-height: 1.32;
     text-wrap: balance;
-    white-space: normal;
-    text-shadow: none;
+    text-shadow: 0 0 28px rgba(0, 0, 0, 0.55);
   }
 
   /*
@@ -1599,7 +1649,7 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-      min-height: clamp(11.5rem, 48vw, 15rem);
+      min-height: clamp(12rem, 50vw, 15.5rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
@@ -1608,7 +1658,7 @@ const heroProductPillars = h.pillars;
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-      font-size: clamp(0.78rem, 2.35vw, 0.9rem);
+      font-size: clamp(0.82rem, 2.5vw, 0.95rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers {

@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — cruce L→R a lo ancho hasta halo ámbar (11 dic 2026 noche)
+
+- **Qué:** franja a casi todo el ancho del hero. Cada frase sale de la oscuridad izq. → cruza zona de lectura → se disuelve hacia el halo ámbar der. Orden venta: *Automatizamos…* primero. Chevron se queda.  
+- **Commit:** `web(tevsys): widen hero layer travel from dark left to amber halo`
+
 ## Home — lectura L→R una frase (no columna) (11 dic 2026 noche)
 
-- **Qué:** fuera columna/2+2. Chevron se queda en tamaño intro. Frases **una a una**, entran de izquierda → salen a derecha, lento. Loop.  
+- **Qué (histórico):** un frase centrada, poco recorrido. **Superseded** por cruce a lo ancho.  
 - **Commit:** `web(tevsys): hero layers one-by-one left-to-right under chevron`
 
 ## Home — fix chevron compañero + 2+2 legible (11 dic 2026 noche)
