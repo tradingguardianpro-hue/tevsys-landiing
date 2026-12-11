@@ -4,9 +4,19 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — joya disciplina equilibrada (no “gorda”) (11 dic 2026 noche)
+
+- **Qué:** *Automatizamos…* mismo tamaño que las otras 3 capas; un peldaño de peso/color solo. Slots simétricos · menos aire amontonado H1→marco→stage→CTAs. Sin motion nuevo.  
+- **Commit:** `web(tevsys): balance hero side layer typography and spacing`
+
+## Home — restaura marco Traders·academias·brokers (11 dic 2026 noche)
+
+- **Qué:** vuelve la línea *Traders · academias · brokers* bajo el H1. Resto del rediseño laterales intacto (chevron limpio · 4 capas a los lados · sin disclaimer · Demo+Nasdaq).  
+- **Commit:** `web(tevsys): restore traders academies brokers line under home hero h1`
+
 ## Home — hero laterales + chevron limpio (11 dic 2026 noche)
 
-- **Qué:** H1 solo arriba. Sin marco *Traders · academias · brokers* · sin disclaimer · sin frases encima del chevron. Chevron surge limpio; las **4 capas a los lados**; *Automatizamos la disciplina en tiempo real* = **protagonista** (joya). CTAs Demo + Nasdaq.  
+- **Qué:** chevron surge limpio; **4 capas a los lados**; *Automatizamos…* = joya. Sin disclaimer · sin frases encima del chevron. Marco audience = restaurado en pasada siguiente.  
 - **Backup intacto:** `docs/_backup_hero_2026-12-11/` (no sobrescrito).  
 - **Commit:** `web(tevsys): place hero layers beside clean chevron with discipline jewel`
 

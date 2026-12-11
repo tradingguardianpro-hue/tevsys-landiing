@@ -9,11 +9,11 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
-			/* 11 dic noche — chevron limpio; 4 capas a los lados; sin marco/disclaimer. */
+			/* 11 dic noche — chevron limpio + laterales; marco audience restaurado (feedback). Sin disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: '',
-			audienceFrameAria: '',
+			audienceFrame: 'Traders · academias · brokers',
+			audienceFrameAria: 'Para quién es tevsys',
 			pillars: [
 				'Precisión de cierre verificable',
 				'Automatizamos la disciplina en tiempo real',
@@ -228,11 +228,11 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
-			/* 11 Dec night — clean chevron; 4 layers on sides; no frame/disclaimer. */
+			/* 11 Dec night — clean chevron + side layers; audience frame restored. No disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: '',
-			audienceFrameAria: '',
+			audienceFrame: 'Traders · academies · brokers',
+			audienceFrameAria: 'Who tevsys is for',
 			pillars: [
 				'Verifiable closing precision',
 				'We automate discipline in real time',
