@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — hero laterales + chevron limpio (11 dic 2026 noche)
+
+- **Qué:** H1 solo arriba. Sin marco *Traders · academias · brokers* · sin disclaimer · sin frases encima del chevron. Chevron surge limpio; las **4 capas a los lados**; *Automatizamos la disciplina en tiempo real* = **protagonista** (joya). CTAs Demo + Nasdaq.  
+- **Backup intacto:** `docs/_backup_hero_2026-12-11/` (no sobrescrito).  
+- **Commit:** `web(tevsys): place hero layers beside clean chevron with discipline jewel`
+
 ## Home — bloque Para academias bajo hero (11 dic 2026)
 
 - **Qué:** sección corta tras el hero: *Para academias* · 2 líneas · *Empresas →*. Sin motion ni badge en CTAs.  
@@ -11,7 +17,7 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 ## Home — disciplina tiempo real en capas (no titular) + pastilla (11 dic 2026)
 
-- **Qué:** *Automatizamos la disciplina en tiempo real* vuelve al **batch del chevron** (joya), **no** como claim grande bajo H1. Marco *Traders · academias · brokers* · *Formáis bien?* · capas quietas.  
+- **Qué (histórico):** frase en batch del chevron + marco. **Superseded** por hero laterales (misma noche).  
 - **Backup:** `docs/_backup_hero_2026-12-11/`.  
 - **Commit:** `web(tevsys): put real-time discipline back in hero pillars not as title`
 

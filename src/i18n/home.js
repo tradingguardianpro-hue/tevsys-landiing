@@ -9,21 +9,21 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
-			/* Sin claim-principal bajo H1 (feedback 11 dic: no como titular). Frase canónica = capa del chevron. */
+			/* 11 dic noche — chevron limpio; 4 capas a los lados; sin marco/disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: 'Traders · academias · brokers',
-			audienceFrameAria: 'Para quién es tevsys',
+			audienceFrame: '',
+			audienceFrameAria: '',
 			pillars: [
 				'Precisión de cierre verificable',
 				'Automatizamos la disciplina en tiempo real',
 				'Trazabilidad contrastable con MT5',
 				'Protección activa en toda la cuenta',
 			],
-			/* Joya visual = disciplina tiempo real (en el batch, no bajo H1). */
+			/* Protagonista en composición lateral (no columna sobre el chevron). */
 			pillarJewelIndex: 1,
 			pillarsAria: 'Capas del producto tevsys',
-			disclaimer: 'No damos señales ni promesas de beneficio.',
+			disclaimer: '',
 			ctaDemo: 'Descargar demo →',
 			ctaNasdaq: 'Nasdaq 100 — sesión real (~3:47)',
 			/* Pastilla Formáis bien? retirada del hero (11 dic — pegote). Puerta academia = otra zona. */
@@ -228,11 +228,11 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
-			/* No principal claim under H1 — canonical line lives in pillar batch. */
+			/* 11 Dec night — clean chevron; 4 layers on sides; no frame/disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: 'Traders · academies · brokers',
-			audienceFrameAria: 'Who tevsys is for',
+			audienceFrame: '',
+			audienceFrameAria: '',
 			pillars: [
 				'Verifiable closing precision',
 				'We automate discipline in real time',
@@ -241,7 +241,7 @@ export const homeCopy = {
 			],
 			pillarJewelIndex: 1,
 			pillarsAria: 'tevsys product layers',
-			disclaimer: 'We do not give signals or profit promises.',
+			disclaimer: '',
 			ctaDemo: 'Download demo →',
 			ctaNasdaq: 'Nasdaq 100 — live session (~3:47)',
 			ctaAcademia: '',
