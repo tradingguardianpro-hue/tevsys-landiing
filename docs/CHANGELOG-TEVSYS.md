@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — lectura L→R una frase (no columna) (11 dic 2026 noche)
+
+- **Qué:** fuera columna/2+2. Chevron se queda en tamaño intro. Frases **una a una**, entran de izquierda → salen a derecha, lento. Loop.  
+- **Commit:** `web(tevsys): hero layers one-by-one left-to-right under chevron`
+
 ## Home — fix chevron compañero + 2+2 legible (11 dic 2026 noche)
 
-- **Qué:** bug CSS batch ocultaba el chevron tras el intro. Fix: cta-layers gana al hide. 2+2 más claro (fade corto, stagger L→R en el par, beat largo con solo el 1.er par). Joya = mismo peso tipográfico.  
+- **Qué (histórico):** intento 2+2 columna. **Superseded** por lectura L→R una a una.  
 - **Commit:** `web(tevsys): fix hero companion chevron and readable 2-plus-2 layer cycle`
 
 ## Home — ciclo 2+2 encima de Demo/Nasdaq (11 dic 2026 noche)

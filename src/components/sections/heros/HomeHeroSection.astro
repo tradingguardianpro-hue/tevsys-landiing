@@ -131,19 +131,30 @@ const heroProductPillars = h.pillars;
     batchPhraseFadeOutMsMobile: 1950,
     batchPhraseOutGapMs: 340,
     batchPhraseOutGapMsMobile: 400,
-    /* 11 dic noche: 2+2 encima CTAs — hold largo (mensaje vivo); pausa corta entre ciclos. */
+    /* Histórico batch / 2+2 — LTR one-by-one manda ahora. */
     batchHoldMs: 5600,
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
+    /* Lectura L→R: una frase, lenta y elegante. */
+    ltrFadeInMs: 2200,
+    ltrFadeInMsMobile: 2000,
+    ltrHoldMs: 3400,
+    ltrHoldMsMobile: 3000,
+    ltrHoldMsSoft: 3000,
+    ltrHoldMsSoftMobile: 2700,
+    ltrFadeOutMs: 1600,
+    ltrFadeOutMsMobile: 1450,
+    ltrPhraseGapMs: 480,
+    ltrPhraseGapMsMobile: 420,
     soloHoldMs: 4000,
     soloStartGapMs: 780,
     soloRepositionFadeOutMs: 920,
     soloFadeInMs: 2600,
     soloFadeInMsMobile: 2400,
     soloFadeOutMs: 1400,
-    loopPauseMs: 1100,
-    loopPauseMsMobile: 950,
+    loopPauseMs: 1200,
+    loopPauseMsMobile: 1000,
     loopPauseMsSoft: 900,
     loopPauseMsSoftMobile: 800,
     introMarkDelayMs: 0,
@@ -179,6 +190,9 @@ const heroProductPillars = h.pillars;
   const HERO_BATCH_ENTER_Y = '0.3rem';
   const HERO_MARK_ENTER_Y = '0.85rem';
   const HERO_MARK_INTRO_BLUR = '14px';
+  /* Desplazamiento lectura L→R (elegante, no feria). */
+  const HERO_LTR_ENTER_X = '2.4rem';
+  const HERO_LTR_EXIT_X = '2.1rem';
 
   /* Solo histórico (perímetro aleatorio) — backup / revert. */
   const HERO_PILLAR_SOLO_SLOTS = [
@@ -257,25 +271,26 @@ const heroProductPillars = h.pillars;
     if (stage.dataset.heroPillarHeightLocked === '1') return;
 
     const mark = stage.querySelector('[data-hero-pillar-mark]');
-    stage.classList.add('hero-pillar-fade__stage--cta-layers');
-    setBatchLayout(stage, true);
+    stage.classList.add('hero-pillar-fade__stage--ltr-read');
     prepareAbsolutePhrases(phrases);
     if (mark) {
-      setMarkMode(mark, 'solo');
+      setMarkMode(mark, 'intro');
       mark.style.transition = 'none';
       mark.style.visibility = 'visible';
       mark.style.opacity = '1';
-      mark.style.transform = 'none';
+      mark.style.transform = 'translate(-50%, -50%) scale(1)';
     }
 
-    phrases.forEach((el) => {
-      el.style.transition = 'none';
-      el.style.visibility = 'visible';
-      el.style.opacity = '1';
-      el.style.transform = 'none';
-    });
+    const sample = phrases[0];
+    if (sample) {
+      placePhraseLtrBand(sample);
+      sample.style.transition = 'none';
+      sample.style.visibility = 'visible';
+      sample.style.opacity = '1';
+      sample.style.transform = 'none';
+    }
 
-    const height = Math.ceil(stage.getBoundingClientRect().height);
+    const height = Math.max(Math.ceil(stage.getBoundingClientRect().height), 200);
     const lockedHeight = `${height}px`;
     stage.style.setProperty('--hero-pillar-stage-min', lockedHeight);
     const wrap = stage.parentElement;
@@ -287,8 +302,7 @@ const heroProductPillars = h.pillars;
 
     phrases.forEach((el) => setPhraseHiddenInstant(el));
     if (mark) setMarkHiddenInstant(mark);
-    stage.classList.remove('hero-pillar-fade__stage--cta-layers');
-    setBatchLayout(stage, false);
+    stage.classList.remove('hero-pillar-fade__stage--ltr-read');
   }
 
   function prepareAbsolutePhrases(phrases) {
@@ -476,18 +490,83 @@ const heroProductPillars = h.pillars;
   }
 
   function settleMarkAsCompanion(mark, stage) {
+    /* Histórico cta-layers/batch — LTR read ya no encoge el chevron. */
     if (!mark) return;
-    const img = mark.querySelector('.hero-pillar-fade__mark-icon');
     stage.classList.add('hero-pillar-fade__stage--cta-layers');
     setMarkMode(mark, 'solo');
-    /* Gana al CSS batch que ocultaba el mark (spec. posterior). */
     mark.style.setProperty('visibility', 'visible', 'important');
     mark.style.setProperty('opacity', '1', 'important');
     mark.style.setProperty('transform', 'none', 'important');
-    mark.style.transition = `opacity 700ms ${HERO_FADE_OUT_EASE}`;
+  }
+
+  function keepMarkIntroAlive(mark, stage) {
+    if (!mark) return;
+    const img = mark.querySelector('.hero-pillar-fade__mark-icon');
+    stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    stage.classList.remove('hero-pillar-fade__stage--cta-layers', 'hero-pillar-fade__stage--batch', 'hero-pillar-fade__stage--solo');
+    setMarkMode(mark, 'intro');
+    mark.style.setProperty('visibility', 'visible', 'important');
+    mark.style.setProperty('opacity', '1', 'important');
+    mark.style.setProperty('transform', 'translate(-50%, -50%) scale(1)', 'important');
     if (img) {
-      img.style.filter = '';
+      img.style.filter = 'blur(0)';
       img.style.transition = '';
+    }
+  }
+
+  function placePhraseLtrBand(el) {
+    el.style.position = 'absolute';
+    el.style.left = '0';
+    el.style.right = '0';
+    el.style.top = 'auto';
+    el.style.bottom = 'clamp(0.35rem, 1.8vh, 0.85rem)';
+    el.style.width = '100%';
+    el.style.maxWidth = '100%';
+    el.style.textAlign = 'center';
+    el.style.margin = '0';
+    el.style.paddingInline = 'clamp(0.5rem, 3vw, 1.25rem)';
+    el.style.boxSizing = 'border-box';
+    el.style.zIndex = '3';
+  }
+
+  async function fadePhraseLTR(el, visible, ms) {
+    if (visible) {
+      el.style.transition = 'none';
+      el.style.visibility = 'visible';
+      el.style.opacity = '0';
+      el.style.transform = `translateX(-${HERO_LTR_ENTER_X})`;
+      await sleep(40);
+      el.style.transition = `opacity ${ms}ms ${HERO_GLOW_IN_EASE}, transform ${ms}ms ${HERO_GLOW_IN_EASE}, visibility 0s linear`;
+      el.style.opacity = '1';
+      el.style.transform = 'translateX(0)';
+    } else {
+      el.style.transition = `opacity ${ms}ms ${HERO_FADE_OUT_EASE}, transform ${ms}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
+      el.style.opacity = '0';
+      el.style.transform = `translateX(${HERO_LTR_EXIT_X})`;
+    }
+    await sleep(ms);
+    if (!visible) {
+      el.style.visibility = 'hidden';
+      el.style.transform = 'none';
+    }
+  }
+
+  async function runLtrPhraseSequence(phrases, { soft = false } = {}) {
+    const fadeInMs = getHeroTiming('ltrFadeInMs', { soft });
+    const holdMs = getHeroTiming('ltrHoldMs', { soft });
+    const fadeOutMs = getHeroTiming('ltrFadeOutMs', { soft });
+    const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
+
+    for (let i = 0; i < phrases.length; i += 1) {
+      const el = phrases[i];
+      phrases.forEach((other) => {
+        if (other !== el) setPhraseHiddenInstant(other);
+      });
+      placePhraseLtrBand(el);
+      await fadePhraseLTR(el, true, fadeInMs);
+      await sleep(holdMs);
+      await fadePhraseLTR(el, false, fadeOutMs);
+      if (i < phrases.length - 1) await sleep(gapMs);
     }
   }
 
@@ -609,35 +688,40 @@ const heroProductPillars = h.pillars;
   async function runHeroPillarCycle(phrases, stage, { intro = false, soft = false } = {}) {
     const mark = stage.querySelector('[data-hero-pillar-mark]');
     /*
-      11 dic noche — chevron arriba; 4 capas 2+2 encima de Demo/Nasdaq; loop vivo.
-      Soft = repetición (sin plan susto del chevron). Backup: docs/_backup_hero_2026-12-11/
+      11 dic noche — chevron se queda (intro); UNA frase a la vez, lectura L→R lenta.
+      NO columna de cuatro. Soft = sin re-susto del chevron. Backup: _backup_hero_2026-12-11/
     */
-    const CTA_LAYERS_CYCLE = true;
+    const LTR_READ_CYCLE = true;
 
     setSoloLayout(stage, false);
+    setBatchLayout(stage, false);
+
     if (!soft) {
-      setBatchLayout(stage, false);
       stage.classList.remove(
         'hero-pillar-fade__stage--batch',
         'hero-pillar-fade__stage--intro',
         'hero-pillar-fade__stage--mark-handoff',
         'hero-pillar-fade__stage--sides',
         'hero-pillar-fade__stage--cta-layers',
+        'hero-pillar-fade__stage--ltr-read',
       );
       prepareAbsolutePhrases(phrases);
       phrases.forEach((el) => setPhraseHiddenInstant(el));
       setMarkHiddenInstant(mark);
       setHomeMarkFocus(false);
       await sleep(32);
-      await sleep(getHeroTiming('emptyMs', { soft }));
+      await sleep(getHeroTiming('emptyMs', { soft: false }));
     } else {
-      /* Soft: no apagar chevron; solo resetear frases. */
-      stage.classList.remove('hero-pillar-fade__stage--sides', 'hero-pillar-fade__stage--intro');
+      stage.classList.remove(
+        'hero-pillar-fade__stage--batch',
+        'hero-pillar-fade__stage--sides',
+        'hero-pillar-fade__stage--cta-layers',
+      );
       phrases.forEach((el) => setPhraseHiddenInstant(el));
       await sleep(48);
     }
 
-    if (!CTA_LAYERS_CYCLE) {
+    if (!LTR_READ_CYCLE) {
       setBatchLayout(stage, true);
       await fadeBatchInTogether(phrases, { theater: true });
       await sleep(getHeroTiming('batchHoldMs', { soft }));
@@ -651,25 +735,17 @@ const heroProductPillars = h.pillars;
       stage.classList.add('hero-pillar-fade__stage--intro');
       await sleep(getHeroTiming('introMarkDelayMs', { soft: false }));
       await animateMarkSurface(mark, true, getHeroTiming('introMarkFadeInMs', { soft: false }));
-      await sleep(Math.max(getHeroTiming('introMarkHoldMs', { soft: false }), 900));
-      stage.classList.remove('hero-pillar-fade__stage--intro');
-      settleMarkAsCompanion(mark, stage);
+      await sleep(Math.max(getHeroTiming('introMarkHoldMs', { soft: false }), 1100));
+      /* Chevron se queda en tamaño intro — no encoger a “compañero”. */
+      keepMarkIntroAlive(mark, stage);
       setHomeMarkFocus(false);
-      await sleep(280);
-    } else if (soft && mark) {
-      settleMarkAsCompanion(mark, stage);
-      if (mark.style.opacity === '0' || mark.style.visibility === 'hidden') {
-        mark.style.visibility = 'visible';
-        mark.style.opacity = '1';
-      }
+      await sleep(320);
+    } else if (mark) {
+      keepMarkIntroAlive(mark, stage);
     }
 
-    stage.classList.add('hero-pillar-fade__stage--cta-layers');
-    setBatchLayout(stage, true);
-    /* 2+2 L→R siempre (primera y repeticiones). Soft = fades un peldaño más cortos vía timing Soft. */
-    await fadeBatchInTogether(phrases, { theater: true });
-    await sleep(getHeroTiming('batchHoldMs', { soft }));
-    await fadeOutBatchPairs(phrases, { soft });
+    stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    await runLtrPhraseSequence(phrases, { soft });
     await sleep(getHeroTiming('loopPauseMs', { soft }));
   }
 
@@ -983,8 +1059,34 @@ const heroProductPillars = h.pillars;
     min-height: clamp(11.5rem, 28vh, 14.5rem);
   }
 
+  /* Lectura L→R: chevron intro al centro; UNA frase bajo él (no columna). */
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
+    min-height: clamp(12.5rem, 32vh, 16rem);
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
+    z-index: 1;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+    width: clamp(5.5rem, 17vw, 7.15rem);
+    opacity: 0.78;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
+    font-size: clamp(0.9rem, 1.35vw, 1.05rem);
+    font-weight: 500;
+    color: rgba(232, 236, 244, 0.94);
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    text-wrap: balance;
+    white-space: normal;
+    text-shadow: none;
+  }
+
   /*
-    11 dic noche — chevron compañero arriba + 4 capas 2+2 encima de Demo/Nasdaq.
+    Histórico cta-layers / 2+2 columna — no usar en pasada LTR.
   */
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers {
     display: flex;
@@ -1496,18 +1598,22 @@ const heroProductPillars = h.pillars;
       gap: clamp(0.36rem, 2vw, 0.52rem);
     }
 
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
+      min-height: clamp(11.5rem, 48vw, 15rem);
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+      width: clamp(4.85rem, 21vw, 6.15rem);
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
+      font-size: clamp(0.78rem, 2.35vw, 0.9rem);
+    }
+
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers {
       min-height: clamp(10.5rem, 44vw, 13.5rem);
       gap: clamp(0.32rem, 1.8vw, 0.48rem);
-    }
-
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers .hero-pillar-fade__mark-icon {
-      width: clamp(3.1rem, 14vw, 4rem);
-    }
-
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase,
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
-      font-size: clamp(0.72rem, 2.2vw, 0.84rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase {
