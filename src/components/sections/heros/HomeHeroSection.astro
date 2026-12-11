@@ -118,13 +118,15 @@ const heroProductPillars = h.pillars;
     batchPhraseFadeInMsMobile: 2200,
     batchPhraseInGapMs: 340,
     batchPhraseInGapMsMobile: 400,
-    /* Frases 1.ª vez (A): 1+2 juntas → beat → 3+4 juntas. */
+    /* 2+2: fade corto + beat largo (par 1 solo en pantalla) — que se note. */
     introMarkPhraseLeadMs: 4000,
     introMarkPhraseLeadMsMobile: 3700,
-    batchPhraseFadeInMsFirst: 2400,
-    batchPhraseFadeInMsFirstMobile: 2200,
-    batchPhrasePairBeatMsFirst: 900,
-    batchPhrasePairBeatMsFirstMobile: 820,
+    batchPhraseFadeInMsFirst: 1100,
+    batchPhraseFadeInMsFirstMobile: 1000,
+    batchPhrasePairBeatMsFirst: 1700,
+    batchPhrasePairBeatMsFirstMobile: 1500,
+    batchPhrasePairStaggerMs: 140,
+    batchPhrasePairStaggerMsMobile: 120,
     batchPhraseFadeOutMs: 2100,
     batchPhraseFadeOutMsMobile: 1950,
     batchPhraseOutGapMs: 340,
@@ -365,18 +367,24 @@ const heroProductPillars = h.pillars;
       : getHeroTiming('batchPhraseFadeInMs');
     const gapMs = getHeroTiming('batchPhraseInGapMs');
     const { batchFadeInDelayMs } = HERO_PILLAR_TIMING;
+    const stagger = getHeroTiming('batchPhrasePairStaggerMs');
 
     phrases.forEach((el) => setPhraseHiddenInstant(el));
     await sleep(32);
     await sleep(batchFadeInDelayMs);
 
     if (theater && phrases.length >= 4) {
-      /* A: 1+2 juntas → beat → 3+4 juntas (mismo peso). */
+      /*
+        2+2 legible: dentro del par, micro L→R; luego beat con solo el 1.er par;
+        después el 2.º par. No “las cuatro de golpe”.
+      */
       const pairBeat = getHeroTiming('batchPhrasePairBeatMsFirst');
       beginPhraseFadeIn(phrases[0], phraseFadeMs);
+      await sleep(stagger);
       beginPhraseFadeIn(phrases[1], phraseFadeMs);
       await sleep(phraseFadeMs + pairBeat);
       beginPhraseFadeIn(phrases[2], phraseFadeMs);
+      await sleep(stagger);
       beginPhraseFadeIn(phrases[3], phraseFadeMs);
       await sleep(phraseFadeMs);
       return;
@@ -385,6 +393,7 @@ const heroProductPillars = h.pillars;
     if (theater && phrases.length === 3) {
       const pairBeat = getHeroTiming('batchPhrasePairBeatMsFirst');
       beginPhraseFadeIn(phrases[0], phraseFadeMs);
+      await sleep(stagger);
       beginPhraseFadeIn(phrases[1], phraseFadeMs);
       await sleep(phraseFadeMs + pairBeat);
       beginPhraseFadeIn(phrases[2], phraseFadeMs);
@@ -468,12 +477,18 @@ const heroProductPillars = h.pillars;
 
   function settleMarkAsCompanion(mark, stage) {
     if (!mark) return;
+    const img = mark.querySelector('.hero-pillar-fade__mark-icon');
     stage.classList.add('hero-pillar-fade__stage--cta-layers');
     setMarkMode(mark, 'solo');
-    mark.style.transition = `opacity 900ms ${HERO_FADE_OUT_EASE}, transform 900ms ${HERO_FADE_OUT_EASE}`;
-    mark.style.visibility = 'visible';
-    mark.style.opacity = '1';
-    mark.style.transform = 'none';
+    /* Gana al CSS batch que ocultaba el mark (spec. posterior). */
+    mark.style.setProperty('visibility', 'visible', 'important');
+    mark.style.setProperty('opacity', '1', 'important');
+    mark.style.setProperty('transform', 'none', 'important');
+    mark.style.transition = `opacity 700ms ${HERO_FADE_OUT_EASE}`;
+    if (img) {
+      img.style.filter = '';
+      img.style.transition = '';
+    }
   }
 
   async function movePhraseToSlot(el, slot, { fadeOutMs = 0 } = {}) {
@@ -991,32 +1006,22 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
   }
 
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__mark {
-    visibility: visible !important;
-    opacity: 1;
-  }
-
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers .hero-pillar-fade__mark--solo .hero-pillar-fade__mark-icon,
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers .hero-pillar-fade__mark-icon {
-    width: clamp(3.6rem, 10vw, 4.6rem);
-    opacity: 0.52;
+    width: clamp(3.85rem, 11vw, 4.85rem);
+    opacity: 0.62;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch::before {
     display: none;
   }
 
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase {
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
     font-size: clamp(0.88rem, 1.25vw, 1rem);
     font-weight: 500;
     color: rgba(230, 234, 242, 0.92);
-  }
-
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
-    font-weight: 500;
-    font-size: clamp(0.88rem, 1.25vw, 1rem);
-    color: rgba(242, 245, 250, 0.96);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.022em;
     text-shadow: none;
   }
 
@@ -1024,9 +1029,16 @@ const heroProductPillars = h.pillars;
     z-index: 1;
   }
 
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch:not(.hero-pillar-fade__stage--mark-handoff) .hero-pillar-fade__mark {
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch:not(.hero-pillar-fade__stage--mark-handoff):not(.hero-pillar-fade__stage--cta-layers) .hero-pillar-fade__mark {
     visibility: hidden !important;
     opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  /* DESPUÉS del hide batch — chevron compañero gana siempre en cta-layers. */
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__mark {
+    visibility: visible !important;
+    opacity: 1 !important;
     pointer-events: none;
   }
 
@@ -1123,12 +1135,20 @@ const heroProductPillars = h.pillars;
     letter-spacing: 0.022em;
   }
 
-  /* Joya — trazabilidad un peldaño más visible. */
+  /* Joya — histórico batch; en cta-layers se anula (mismo peso las 4). */
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
     font-weight: 600;
     font-size: clamp(0.95rem, 1.45vw, 1.08rem);
     color: rgba(248, 250, 252, 0.98);
     letter-spacing: 0.018em;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
+    font-weight: 500;
+    font-size: clamp(0.88rem, 1.25vw, 1rem);
+    color: rgba(230, 234, 242, 0.92);
+    letter-spacing: 0.022em;
+    text-shadow: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
