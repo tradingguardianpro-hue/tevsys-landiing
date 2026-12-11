@@ -136,19 +136,19 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Cruce L→R a lo ancho: oscuridad → lectura → halo ámbar (derecha). */
-    ltrEmergeMs: 1600,
-    ltrEmergeMsMobile: 1400,
-    ltrCrossMs: 2800,
-    ltrCrossMsMobile: 2400,
-    ltrHoldMs: 1100,
-    ltrHoldMsMobile: 950,
-    ltrHoldMsSoft: 900,
-    ltrHoldMsSoftMobile: 800,
-    ltrExitMs: 2000,
-    ltrExitMsMobile: 1700,
-    ltrPhraseGapMs: 420,
-    ltrPhraseGapMsMobile: 360,
+    /* Cruce L→R: más lento; franja entre chevron y CTAs. */
+    ltrEmergeMs: 2200,
+    ltrEmergeMsMobile: 1900,
+    ltrCrossMs: 3800,
+    ltrCrossMsMobile: 3200,
+    ltrHoldMs: 1600,
+    ltrHoldMsMobile: 1400,
+    ltrHoldMsSoft: 1400,
+    ltrHoldMsSoftMobile: 1200,
+    ltrExitMs: 2800,
+    ltrExitMsMobile: 2400,
+    ltrPhraseGapMs: 520,
+    ltrPhraseGapMsMobile: 440,
     /* legacy keys (por si algo aún las llama) */
     ltrFadeInMs: 2200,
     ltrFadeInMsMobile: 2000,
@@ -531,9 +531,9 @@ const heroProductPillars = h.pillars;
   }
 
   function placePhraseLtrBand(el) {
-    /* Franja a lo ancho: viaja left % (oscuridad → lectura → halo ámbar der.). */
+    /* Franja ENTRE chevron (arriba) y botones Demo/Nasdaq (abajo). */
     el.style.position = 'absolute';
-    el.style.top = '52%';
+    el.style.top = isMobileHero() ? '78%' : '82%';
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
@@ -1109,14 +1109,15 @@ const heroProductPillars = h.pillars;
     overflow: visible;
   }
 
-  /* Lectura L→R a lo ancho: chevron centro; frase cruza oscuridad → ámbar. */
+  /* Chevron arriba del stage; franja de lectura abajo (antes de CTAs). */
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-    min-height: clamp(13.5rem, 34vh, 17rem);
+    min-height: clamp(15.5rem, 38vh, 19rem);
     overflow: visible;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
     z-index: 1;
+    top: 30%;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
@@ -1649,7 +1650,11 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-      min-height: clamp(12rem, 50vw, 15.5rem);
+      min-height: clamp(14rem, 56vw, 17.5rem);
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
+      top: 28%;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
