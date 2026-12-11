@@ -1,0 +1,1464 @@
+---
+import { Container } from '@components/odyssey-theme';
+import settings from '../../../config/settings.js';
+import {ThemeSwitcher} from '../../theme-switcher/theme-switcher';
+import { getHomeCopy } from '../../../i18n/home.js';
+import { localizeHref } from '../../../i18n/locales.js';
+
+const { locale = 'es' } = Astro.props;
+const h = getHomeCopy(locale).hero;
+const heroProductPillars = h.pillars;
+---
+
+<Container>
+  <section class="hero-section__section" data-hero-layout="scheme-2m-e-column">
+    <div class="hero-section__glow" aria-hidden="true"></div>
+    <div class="hero-section__inner">
+      <div class="hero-section__text">
+        <h1 class="hero-title">
+          <span class="hero-title__line">{h.line1}</span>
+          <span class="hero-title__line hero-title__line--accent">
+            <span class="hero-title__brand">TEVSYS</span>{h.line2After}
+          </span>
+        </h1>
+        <p class="hero-claim" data-hero-claim aria-label={h.claimHookAria}>
+          {h.claimHook}
+        </p>
+        <div class="hero-pillar-fade" aria-label={h.pillarsAria}>
+          <div class="hero-pillar-fade__stage" data-hero-pillar-stage>
+            <div class="hero-pillar-fade__mark" data-hero-pillar-mark aria-hidden="true">
+              <img
+                class="hero-pillar-fade__mark-icon"
+                src="/hero-tevsys-chevrons.png"
+                alt=""
+                width="346"
+                height="348"
+                decoding="async"
+                fetchpriority="low"
+              />
+            </div>
+            {heroProductPillars.map((phrase, index) => (
+              <p class="hero-pillar-fade__phrase" data-hero-pillar-index={index}>
+                {phrase}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div class="hero-action-block">
+          <p class="hero-disclaimer">
+            {h.disclaimer}
+          </p>
+          <div class="hero-cta-row">
+            <a href={localizeHref(h.hrefDemo, locale)} class="hero-download-btn">
+              {h.ctaDemo}
+            </a>
+            <a href={localizeHref(h.hrefNasdaq, locale)} class="hero-audit-btn hero-audit-btn--secondary">
+              {h.ctaNasdaq}
+            </a>
+          </div>
+        </div>
+        {settings.enableThemeSwitcher && <ThemeSwitcher client:only/>}
+      </div>
+      <div class="hero-section__image">
+        <div class="hero-image__wrapper">
+          <div class="hero-image__media">
+            <picture class="hero-image__picture">
+              <img
+                class="hero-image__img"
+                src="/mano%20robotica%20central%20web.png?v=2"
+                alt="tevsys"
+                id="home-hero-image"
+                width="1200"
+                height="800"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <span class="hero-image__brand" lang="en" translate="no">Trading Edge Verification System</span>
+        </div>
+        <p class="hero-platform-note">{h.platform}</p>
+      </div>
+    </div>
+  </section>
+</Container>
+
+<script define:vars={{ heroProductPillars }}>
+  const HERO_PILLAR_TIMING = {
+    /*
+      Prueba (26 jul): chevron al cargar — protagonista al expandirse.
+      Si no cuadra → revertir a ~0,5 s (emptyMs 420 + delay 80).
+    */
+    emptyMs: 0,
+    emptyMsMobile: 40,
+    emptyMsSoft: 220,
+    emptyMsSoftMobile: 260,
+    batchFadeInDelayMs: 0,
+    batchPhraseFadeInMs: 2400,
+    batchPhraseFadeInMsMobile: 2200,
+    batchPhraseInGapMs: 340,
+    batchPhraseInGapMsMobile: 400,
+    /* Frases 1.ª vez (A): 1+2 juntas → beat → 3+4 juntas. */
+    introMarkPhraseLeadMs: 4000,
+    introMarkPhraseLeadMsMobile: 3700,
+    batchPhraseFadeInMsFirst: 2400,
+    batchPhraseFadeInMsFirstMobile: 2200,
+    batchPhrasePairBeatMsFirst: 900,
+    batchPhrasePairBeatMsFirstMobile: 820,
+    batchPhraseFadeOutMs: 2100,
+    batchPhraseFadeOutMsMobile: 1950,
+    batchPhraseOutGapMs: 340,
+    batchPhraseOutGapMsMobile: 400,
+    batchHoldMs: 420,
+    batchHoldMsMobile: 520,
+    soloHoldMs: 4000,
+    soloStartGapMs: 780,
+    soloRepositionFadeOutMs: 920,
+    soloFadeInMs: 2600,
+    soloFadeInMsMobile: 2400,
+    soloFadeOutMs: 1400,
+    loopPauseMs: 2400,
+    loopPauseMsMobile: 2100,
+    introMarkDelayMs: 0,
+    introMarkDelayMsMobile: 0,
+    introMarkDelayMsSoft: 120,
+    introMarkDelayMsSoftMobile: 100,
+    /* Misma alma blur; arranca antes en el timeline de página. */
+    introMarkFadeInMs: 5200,
+    introMarkFadeInMsMobile: 4800,
+    introMarkFadeInMsSoft: 3400,
+    introMarkFadeInMsSoftMobile: 3100,
+    /* Hold corto → blur salida un poco antes (blur intacto). */
+    introMarkHoldMs: 600,
+    introMarkHoldMsMobile: 550,
+    introMarkHoldMsSoft: 1500,
+    introMarkHoldMsSoftMobile: 1400,
+    introMarkFadeOutMs: 3000,
+    introMarkFadeOutMsMobile: 2700,
+    introMarkFadeOutMsSoft: 2400,
+    introMarkFadeOutMsSoftMobile: 2200,
+    introMarkGapBeforeBatchMs: 0,
+  };
+
+  const HERO_GLOW_IN_EASE = 'cubic-bezier(0.22, 0, 0.08, 1)';
+  const HERO_FADE_OUT_EASE = 'cubic-bezier(0.42, 0, 0.18, 1)';
+  /* Intro marca: mucho tiempo casi invisible → emerge sin golpe (no “susto”). */
+  const HERO_MARK_SURFACE_IN_EASE = 'cubic-bezier(0.45, 0.02, 0.22, 1)';
+  /* Misma curva que la aparición — el blur de salida se siente igual de “alma”. */
+  const HERO_MARK_SURFACE_OUT_EASE = 'cubic-bezier(0.45, 0.02, 0.22, 1)';
+
+  const HERO_MOBILE_MQ = '(max-width: 768px)';
+
+  const HERO_BATCH_ENTER_Y = '0.3rem';
+  const HERO_MARK_ENTER_Y = '0.85rem';
+  const HERO_MARK_INTRO_BLUR = '14px';
+
+  /* Solo: perímetro; maxW hasta el borde del chevron; una sola línea. */
+  const HERO_PILLAR_SOLO_SLOTS = [
+    { top: '6%', left: '1%', right: 'auto', align: 'left', maxW: 'calc(50% - 3.75rem)' },
+    { top: '8%', left: 'auto', right: '1%', align: 'right', maxW: 'calc(50% - 3.75rem)' },
+    { top: '28%', left: '1%', right: 'auto', align: 'left', maxW: 'calc(50% - 3.75rem)' },
+    { top: '30%', left: 'auto', right: '1%', align: 'right', maxW: 'calc(50% - 3.75rem)' },
+    { top: '52%', left: '1%', right: 'auto', align: 'left', maxW: 'calc(50% - 3.75rem)' },
+    { top: '54%', left: 'auto', right: '1%', align: 'right', maxW: 'calc(50% - 3.75rem)' },
+    { top: '74%', left: '1%', right: 'auto', align: 'left', maxW: 'calc(50% - 3.75rem)' },
+    { top: '72%', left: 'auto', right: '1%', align: 'right', maxW: 'calc(50% - 3.75rem)' },
+  ];
+
+  const HERO_PILLAR_SOLO_SLOTS_MOBILE = [
+    { top: '2%', left: '2%', right: 'auto', align: 'left', maxW: 'calc(50% - 2.5rem)' },
+    { top: '4%', left: 'auto', right: '2%', align: 'right', maxW: 'calc(50% - 2.5rem)' },
+    { top: '58%', left: '2%', right: 'auto', align: 'left', maxW: 'calc(50% - 2.5rem)' },
+    { top: '74%', left: 'auto', right: '2%', align: 'right', maxW: 'calc(50% - 2.5rem)' },
+  ];
+
+  function isMobileHero() {
+    return window.matchMedia(HERO_MOBILE_MQ).matches;
+  }
+
+  function getHeroTiming(key, { soft = false } = {}) {
+    const mobile = isMobileHero();
+    if (soft) {
+      const softKey = `${key}Soft`;
+      if (mobile && `${softKey}Mobile` in HERO_PILLAR_TIMING) {
+        return HERO_PILLAR_TIMING[`${softKey}Mobile`];
+      }
+      if (softKey in HERO_PILLAR_TIMING) {
+        return HERO_PILLAR_TIMING[softKey];
+      }
+    }
+    if (mobile && `${key}Mobile` in HERO_PILLAR_TIMING) {
+      return HERO_PILLAR_TIMING[`${key}Mobile`];
+    }
+    return HERO_PILLAR_TIMING[key];
+  }
+
+  function isPhraseVisible(el) {
+    return el.style.visibility !== 'hidden' && parseFloat(el.style.opacity || '0') > 0.02;
+  }
+
+  function setBatchLayout(stage, active) {
+    stage.classList.toggle('hero-pillar-fade__stage--batch', active);
+    if (active) stage.classList.remove('hero-pillar-fade__stage--solo');
+  }
+
+  function setSoloLayout(stage, active) {
+    stage.classList.toggle('hero-pillar-fade__stage--solo', active);
+    if (active) stage.classList.remove('hero-pillar-fade__stage--batch');
+  }
+
+  function measureAndLockStageHeight(stage, phrases) {
+    if (stage.dataset.heroPillarHeightLocked === '1') return;
+
+    setBatchLayout(stage, true);
+    prepareAbsolutePhrases(phrases);
+
+    phrases.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+
+    const height = Math.ceil(stage.getBoundingClientRect().height);
+    const lockedHeight = `${height}px`;
+    stage.style.setProperty('--hero-pillar-stage-min', lockedHeight);
+    const wrap = stage.parentElement;
+    if (wrap?.classList.contains('hero-pillar-fade')) {
+      wrap.style.setProperty('--hero-pillar-stage-min', lockedHeight);
+    }
+    stage.classList.add('hero-pillar-fade__stage--height-locked');
+    stage.dataset.heroPillarHeightLocked = '1';
+
+    phrases.forEach((el) => setPhraseHiddenInstant(el));
+  }
+
+  function prepareAbsolutePhrases(phrases) {
+    phrases.forEach((el) => {
+      el.style.position = '';
+      el.style.top = '';
+      el.style.left = '';
+      el.style.right = '';
+      el.style.maxWidth = '';
+      el.style.textAlign = '';
+      el.style.width = '';
+    });
+  }
+
+  function getSoloSlotPool() {
+    return isMobileHero() ? HERO_PILLAR_SOLO_SLOTS_MOBILE : HERO_PILLAR_SOLO_SLOTS;
+  }
+
+  function shuffle(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  function applyPillarSlot(el, slot) {
+    el.style.top = slot.top;
+    el.style.left = slot.left;
+    el.style.right = slot.right;
+    el.style.maxWidth = slot.maxW;
+    el.style.textAlign = slot.align;
+  }
+
+  function setPhraseHiddenInstant(el) {
+    el.style.transition = 'none';
+    el.style.opacity = '0';
+    el.style.visibility = 'hidden';
+    el.style.transform = 'none';
+    el.style.filter = 'none';
+  }
+
+  async function glowPhrase(el, visible, ms, easing = HERO_GLOW_IN_EASE) {
+    el.style.transition = `opacity ${ms}ms ${easing}, visibility 0s linear`;
+    if (visible) {
+      el.style.visibility = 'visible';
+      el.style.opacity = '0';
+      await sleep(20);
+      el.style.opacity = '1';
+    } else {
+      el.style.opacity = '0';
+    }
+    await sleep(ms);
+    if (!visible) el.style.visibility = 'hidden';
+  }
+
+  function beginPhraseFadeIn(el, phraseFadeMs) {
+    el.style.transition = `opacity ${phraseFadeMs}ms ${HERO_GLOW_IN_EASE}, transform ${phraseFadeMs}ms ${HERO_GLOW_IN_EASE}, visibility 0s linear`;
+    el.style.visibility = 'visible';
+    el.style.opacity = '0';
+    el.style.transform = `translateY(${HERO_BATCH_ENTER_Y})`;
+    requestAnimationFrame(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    });
+  }
+
+  async function fadeBatchInTogether(phrases, { theater = false } = {}) {
+    const phraseFadeMs = theater
+      ? getHeroTiming('batchPhraseFadeInMsFirst')
+      : getHeroTiming('batchPhraseFadeInMs');
+    const gapMs = getHeroTiming('batchPhraseInGapMs');
+    const { batchFadeInDelayMs } = HERO_PILLAR_TIMING;
+
+    phrases.forEach((el) => setPhraseHiddenInstant(el));
+    await sleep(32);
+    await sleep(batchFadeInDelayMs);
+
+    if (theater && phrases.length >= 4) {
+      /* A: 1+2 juntas → beat → 3+4 juntas (mismo peso). */
+      const pairBeat = getHeroTiming('batchPhrasePairBeatMsFirst');
+      beginPhraseFadeIn(phrases[0], phraseFadeMs);
+      beginPhraseFadeIn(phrases[1], phraseFadeMs);
+      await sleep(phraseFadeMs + pairBeat);
+      beginPhraseFadeIn(phrases[2], phraseFadeMs);
+      beginPhraseFadeIn(phrases[3], phraseFadeMs);
+      await sleep(phraseFadeMs);
+      return;
+    }
+
+    if (theater && phrases.length === 3) {
+      /* Tras claim fijo: 1+2 → beat → 3. */
+      const pairBeat = getHeroTiming('batchPhrasePairBeatMsFirst');
+      beginPhraseFadeIn(phrases[0], phraseFadeMs);
+      beginPhraseFadeIn(phrases[1], phraseFadeMs);
+      await sleep(phraseFadeMs + pairBeat);
+      beginPhraseFadeIn(phrases[2], phraseFadeMs);
+      await sleep(phraseFadeMs);
+      return;
+    }
+
+    for (let i = 0; i < phrases.length; i += 1) {
+      const el = phrases[i];
+      beginPhraseFadeIn(el, phraseFadeMs);
+      await sleep(28);
+      if (i < phrases.length - 1) {
+        await sleep(phraseFadeMs + gapMs);
+      } else {
+        await sleep(phraseFadeMs);
+      }
+    }
+  }
+
+  async function fadeOutBatchColumn(phrases, stage) {
+    const fadeMs = getHeroTiming('batchPhraseFadeOutMs');
+    const gapMs = getHeroTiming('batchPhraseOutGapMs');
+
+    for (let i = 0; i < phrases.length; i += 1) {
+      const el = phrases[i];
+      if (!isPhraseVisible(el)) continue;
+
+      el.style.transition = `opacity ${fadeMs}ms ${HERO_FADE_OUT_EASE}, transform ${fadeMs}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
+      el.style.opacity = '0';
+      el.style.transform = `translateY(-${HERO_BATCH_ENTER_Y})`;
+      await sleep(fadeMs + (i < phrases.length - 1 ? gapMs : 0));
+    }
+
+    phrases.forEach((el) => {
+      el.style.visibility = 'hidden';
+      el.style.transform = 'none';
+    });
+
+    setSoloLayout(stage, true);
+    prepareAbsolutePhrases(phrases);
+
+    return shuffle(phrases.map((_, index) => index));
+  }
+
+  async function movePhraseToSlot(el, slot, { fadeOutMs = 0 } = {}) {
+    if (fadeOutMs > 0 && isPhraseVisible(el)) {
+      await glowPhrase(el, false, fadeOutMs, HERO_FADE_OUT_EASE);
+    } else {
+      setPhraseHiddenInstant(el);
+    }
+    applyPillarSlot(el, slot);
+    await sleep(36);
+  }
+
+  function setMarkMode(el, mode) {
+    if (!el) return;
+    el.classList.remove('hero-pillar-fade__mark--intro', 'hero-pillar-fade__mark--solo');
+    if (mode === 'intro') el.classList.add('hero-pillar-fade__mark--intro');
+    if (mode === 'solo') el.classList.add('hero-pillar-fade__mark--solo');
+  }
+
+  function setMarkHiddenInstant(el) {
+    if (!el) return;
+    const img = el.querySelector('.hero-pillar-fade__mark-icon');
+    el.style.transition = 'none';
+    el.style.opacity = '0';
+    el.style.visibility = 'hidden';
+    el.style.transform = 'translate(-50%, -50%) scale(1)';
+    if (img) {
+      img.style.transition = 'none';
+      img.style.filter = '';
+    }
+    setMarkMode(el, null);
+  }
+
+  /** Solo intro: surge / se va con el mismo blur (aparición = desaparición). */
+  async function animateMarkSurface(el, visible, ms) {
+    if (!el) return;
+    const img = el.querySelector('.hero-pillar-fade__mark-icon');
+    const ease = visible ? HERO_MARK_SURFACE_IN_EASE : HERO_MARK_SURFACE_OUT_EASE;
+    const base = 'translate(-50%, -50%) scale(1)';
+    const enterFrom = `translate(-50%, calc(-50% + ${HERO_MARK_ENTER_Y})) scale(0.9)`;
+    const exitTo = `translate(-50%, calc(-50% - ${HERO_MARK_ENTER_Y})) scale(0.9)`;
+
+    setMarkMode(el, 'intro');
+
+    if (visible) {
+      el.style.transition = 'none';
+      if (img) img.style.transition = 'none';
+      el.style.visibility = 'visible';
+      el.style.opacity = '0';
+      el.style.transform = enterFrom;
+      if (img) img.style.filter = `blur(${HERO_MARK_INTRO_BLUR})`;
+      await sleep(48);
+      el.style.transition = `opacity ${ms}ms ${ease}, transform ${ms}ms ${ease}, visibility 0s linear`;
+      if (img) img.style.transition = `filter ${ms}ms ${ease}`;
+      el.style.opacity = '1';
+      el.style.transform = base;
+      if (img) img.style.filter = 'blur(0)';
+    } else {
+      /* Partir nítido → mismo blur de la aparición (espejo). */
+      el.style.transition = 'none';
+      if (img) img.style.transition = 'none';
+      el.style.opacity = '1';
+      el.style.transform = base;
+      if (img) img.style.filter = 'blur(0)';
+      await sleep(48);
+      el.style.transition = `opacity ${ms}ms ${ease}, transform ${ms}ms ${ease}, visibility 0s linear`;
+      if (img) img.style.transition = `filter ${ms}ms ${ease}`;
+      el.style.opacity = '0';
+      el.style.transform = exitTo;
+      if (img) img.style.filter = `blur(${HERO_MARK_INTRO_BLUR})`;
+    }
+
+    await sleep(ms);
+
+    if (!visible) {
+      el.style.visibility = 'hidden';
+      el.style.transform = base;
+      if (img) {
+        img.style.transition = '';
+        img.style.filter = '';
+      }
+      setMarkMode(el, null);
+    }
+  }
+
+  /** Fase solo: fade corto, sin blur de intro. */
+  async function animateMark(el, visible, ms, { mode = null } = {}) {
+    if (!el) return;
+    if (mode) setMarkMode(el, mode);
+    const ease = visible ? HERO_GLOW_IN_EASE : HERO_FADE_OUT_EASE;
+    const base = 'translate(-50%, -50%) scale(1)';
+    const enterFrom = `translate(-50%, calc(-50% + ${HERO_BATCH_ENTER_Y})) scale(1)`;
+    const exitTo = `translate(-50%, calc(-50% - ${HERO_BATCH_ENTER_Y})) scale(1)`;
+
+    el.style.transition = `opacity ${ms}ms ${ease}, transform ${ms}ms ${ease}, visibility 0s linear`;
+    if (visible) {
+      el.style.visibility = 'visible';
+      el.style.opacity = '0';
+      el.style.transform = enterFrom;
+      await sleep(36);
+      el.style.opacity = '1';
+      el.style.transform = base;
+    } else {
+      el.style.opacity = '0';
+      el.style.transform = exitTo;
+    }
+    await sleep(ms);
+    if (!visible) {
+      el.style.visibility = 'hidden';
+      el.style.transform = base;
+    }
+  }
+
+  function setHomeMarkFocus(on) {
+    document.body.classList.toggle('tevsys-home-mark-focus', Boolean(on));
+  }
+
+  async function runHeroPillarCycle(phrases, stage, { intro = false, soft = false } = {}) {
+    const soloFadeInMs = getHeroTiming('soloFadeInMs');
+    const mark = stage.querySelector('[data-hero-pillar-mark]');
+
+    setSoloLayout(stage, false);
+    stage.classList.remove(
+      'hero-pillar-fade__stage--batch',
+      'hero-pillar-fade__stage--intro',
+      'hero-pillar-fade__stage--mark-handoff',
+    );
+    prepareAbsolutePhrases(phrases);
+    phrases.forEach((el) => setPhraseHiddenInstant(el));
+    setMarkHiddenInstant(mark);
+    setHomeMarkFocus(false);
+    await sleep(32);
+
+    await sleep(getHeroTiming('emptyMs', { soft }));
+
+    if (intro && mark) {
+      setHomeMarkFocus(true);
+      stage.classList.add('hero-pillar-fade__stage--intro');
+      await sleep(getHeroTiming('introMarkDelayMs', { soft }));
+
+      const fadeInMs = getHeroTiming('introMarkFadeInMs', { soft });
+      const markIn = animateMarkSurface(mark, true, fadeInMs);
+
+      if (!soft) {
+        /*
+          Teatro 1.ª vez: chevron va primero; a ~mitad de aparición
+          entran las frases (más lentas que el “susto” del paso 1).
+        */
+        const phraseLeadMs = Math.min(getHeroTiming('introMarkPhraseLeadMs'), fadeInMs);
+        await sleep(phraseLeadMs);
+        stage.classList.remove('hero-pillar-fade__stage--intro');
+        stage.classList.add('hero-pillar-fade__stage--mark-handoff');
+        setBatchLayout(stage, true);
+        const batchIn = fadeBatchInTogether(phrases, { theater: true });
+        await markIn;
+        await sleep(getHeroTiming('introMarkHoldMs', { soft }));
+        const markOut = animateMarkSurface(mark, false, getHeroTiming('introMarkFadeOutMs', { soft }));
+        await markOut;
+        stage.classList.remove('hero-pillar-fade__stage--mark-handoff');
+        setMarkHiddenInstant(mark);
+        setHomeMarkFocus(false);
+        await batchIn;
+      } else {
+        await markIn;
+        await sleep(getHeroTiming('introMarkHoldMs', { soft }));
+        stage.classList.remove('hero-pillar-fade__stage--intro');
+        stage.classList.add('hero-pillar-fade__stage--mark-handoff');
+        setBatchLayout(stage, true);
+        const markOut = animateMarkSurface(mark, false, getHeroTiming('introMarkFadeOutMs', { soft }));
+        const batchIn = fadeBatchInTogether(phrases);
+        await markOut;
+        stage.classList.remove('hero-pillar-fade__stage--mark-handoff');
+        setMarkHiddenInstant(mark);
+        setHomeMarkFocus(false);
+        await batchIn;
+      }
+    } else {
+      setBatchLayout(stage, true);
+      setMarkHiddenInstant(mark);
+      await fadeBatchInTogether(phrases);
+    }
+
+    await sleep(getHeroTiming('batchHoldMs'));
+
+    const remainingSoloIndices = await fadeOutBatchColumn(phrases, stage);
+
+    await sleep(280);
+
+    if (mark) {
+      setHomeMarkFocus(true);
+      await animateMark(mark, true, soloFadeInMs, { mode: 'solo' });
+    }
+
+    const slots = shuffle(getSoloSlotPool()).slice(0, remainingSoloIndices.length);
+
+    for (let i = 0; i < remainingSoloIndices.length; i += 1) {
+      const el = phrases[remainingSoloIndices[i]];
+      const slot = slots[i];
+      await movePhraseToSlot(el, slot, { fadeOutMs: HERO_PILLAR_TIMING.soloRepositionFadeOutMs });
+      await glowPhrase(el, true, soloFadeInMs, HERO_GLOW_IN_EASE);
+      await sleep(HERO_PILLAR_TIMING.soloHoldMs);
+      await glowPhrase(el, false, HERO_PILLAR_TIMING.soloFadeOutMs, HERO_FADE_OUT_EASE);
+      await sleep(HERO_PILLAR_TIMING.soloStartGapMs);
+    }
+
+    if (mark) {
+      await animateMark(mark, false, getHeroTiming('batchPhraseFadeOutMs'), { mode: 'solo' });
+      setMarkMode(mark, null);
+      setHomeMarkFocus(false);
+    }
+
+    await sleep(getHeroTiming('loopPauseMs'));
+  }
+
+  function landingIntroStillActive() {
+    return (
+      document.documentElement.classList.contains('tevsys-landing-intro-lock') ||
+      Boolean(document.querySelector('[data-tevsys-landing-intro]'))
+    );
+  }
+
+  /** Opción B suave: claim entra tras nacer el chevron; capas después (batch). */
+  function armHeroClaimReveal() {
+    const claim = document.querySelector('[data-hero-claim]');
+    if (!claim || claim.dataset.heroClaimInit === '1') return;
+    claim.dataset.heroClaimInit = '1';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      claim.classList.remove('hero-claim--gated');
+      claim.classList.add('is-visible');
+      return;
+    }
+    claim.classList.add('hero-claim--gated');
+    claim.classList.remove('is-visible');
+    /* ~1,1 s: chevron ya en escena; claim pega; pilares siguen su timing. */
+    window.setTimeout(() => {
+      claim.classList.add('is-visible');
+    }, 1100);
+  }
+
+  function initHeroPillarFade() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const claim = document.querySelector('[data-hero-claim]');
+      if (claim) {
+        claim.classList.remove('hero-claim--gated');
+        claim.classList.add('is-visible');
+      }
+      return;
+    }
+
+    const stage = document.querySelector('[data-hero-pillar-stage]');
+    if (!stage || stage.dataset.heroPillarInit === '1') return;
+
+    /* No mezclar con intro aterrizaje: esas frases (precisión/disciplina…) son del hero */
+    if (landingIntroStillActive()) {
+      if (stage.dataset.heroPillarWaitIntro === '1') return;
+      stage.dataset.heroPillarWaitIntro = '1';
+      const startWhenReady = () => {
+        document.removeEventListener('tevsys-landing-intro-done', startWhenReady);
+        delete stage.dataset.heroPillarWaitIntro;
+        initHeroPillarFade();
+      };
+      document.addEventListener('tevsys-landing-intro-done', startWhenReady);
+      return;
+    }
+
+    const phrases = [...stage.querySelectorAll('.hero-pillar-fade__phrase')];
+    if (phrases.length === 0) return;
+
+    const mark = stage.querySelector('[data-hero-pillar-mark]');
+    if (mark) setMarkHiddenInstant(mark);
+
+    stage.dataset.heroPillarInit = '1';
+    stage.classList.add('hero-pillar-fade__stage--js');
+    measureAndLockStageHeight(stage, phrases);
+    armHeroClaimReveal();
+
+    (async () => {
+      let firstCycle = true;
+      while (stage.isConnected) {
+        /* 1.ª vez: intro completo. Bucles: soft (misma alma, más corto). */
+        await runHeroPillarCycle(phrases, stage, { intro: true, soft: !firstCycle });
+        firstCycle = false;
+      }
+    })();
+  }
+
+  function initHomeAmbientSettle() {
+    const isHome = Boolean(document.querySelector('.tevsys-home-band--cards'));
+    if (!isHome) {
+      document.body.classList.remove('tevsys-home-ambient-settle');
+      delete document.body.dataset.tevsysAmbientSettleInit;
+      return;
+    }
+    if (document.body.dataset.tevsysAmbientSettleInit === '1') return;
+    document.body.dataset.tevsysAmbientSettleInit = '1';
+    /* ~26 s: bienvenida ya vista; ambiente baja un poco (revertible). */
+    window.setTimeout(() => {
+      if (!document.querySelector('.tevsys-home-band--cards')) return;
+      document.body.classList.add('tevsys-home-ambient-settle');
+    }, 26000);
+  }
+
+  /* Sin intro activa: arma KITT. Con intro: lo arma HomeLandingIntro al cerrar. */
+  function ensureHomeKittArmed() {
+    if (!document.querySelector('.tevsys-home-band--cards')) return;
+    if (document.documentElement.classList.contains('tevsys-home-kitt-live')) return;
+    if (landingIntroStillActive()) return;
+    document.documentElement.classList.add('tevsys-home-kitt-live');
+  }
+
+  initHeroPillarFade();
+  initHomeAmbientSettle();
+  ensureHomeKittArmed();
+  document.addEventListener('astro:page-load', () => {
+    initHeroPillarFade();
+    initHomeAmbientSettle();
+  });
+</script>
+
+<style>
+  .hero-section__section {
+    --hero-tech-font: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+    margin: var(--section-margin) auto;
+    min-height: clamp(88vh, 92vw, calc(100vh - var(--navbar-height)));
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-section__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 88% 78% at 90% 30%, rgba(245, 176, 65, 0.14) 0%, transparent 58%),
+      radial-gradient(ellipse 60% 55% at 96% 68%, rgba(255, 210, 120, 0.08) 0%, transparent 52%),
+      radial-gradient(ellipse 50% 45% at 78% 45%, rgba(247, 192, 80, 0.05) 0%, transparent 46%);
+  }
+
+  .hero-section__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(1.25rem, 4vw, 2.5rem) 1rem clamp(1.35rem, 3.5vh, 2.35rem);
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .hero-section__text {
+    --hero-disclaimer-font-size: clamp(0.9375rem, 1.05vw + 0.28rem, 1.0625rem);
+    max-width: min(52rem, 100%);
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: clamp(0.5rem, 2vw, 1rem);
+    box-sizing: border-box;
+  }
+
+  /* Esquema 2 — H1 dos líneas, escala tipo landing quant (sin forzar una sola línea). */
+  .hero-title {
+    font-family: var(--tevsys-display-title-font, 'DM Sans', 'Inter', system-ui, sans-serif);
+    font-weight: var(--tevsys-display-title-weight, 600);
+    font-size: clamp(2rem, calc(5.4vw + 0.5rem), 4.35rem);
+    line-height: 1.06;
+    letter-spacing: var(--tevsys-display-title-tracking, -0.03em);
+    margin: 0 0 clamp(0.65rem, 1.6vh, 1rem);
+    width: 100%;
+    max-width: min(42rem, 100%);
+    margin-inline: auto;
+    color: #e8ebf0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28em;
+    text-wrap: balance;
+  }
+
+  /* Claim duro bajo H1 (10 dic 2026) — punch ≠ pilares mono. */
+  .hero-claim {
+    margin: 0 auto clamp(1rem, 2.4vh, 1.55rem);
+    max-width: min(34rem, 100%);
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+    box-sizing: border-box;
+    text-align: center;
+    font-family: var(--tevsys-display-title-font, 'DM Sans', 'Inter', system-ui, sans-serif);
+    font-weight: 600;
+    font-size: clamp(1.05rem, 2.15vw, 1.45rem);
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    color: #f0f3f8;
+    text-wrap: balance;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ritmo B: JS oculta al arrancar → entra tras chevron, antes del batch de capas. */
+  .hero-claim.hero-claim--gated {
+    opacity: 0;
+    transform: translateY(0.45rem);
+    transition: opacity 1.15s cubic-bezier(0.33, 0, 0.18, 1), transform 1.15s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  .hero-claim.hero-claim--gated.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-claim.hero-claim--gated {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .hero-title__line {
+    display: block;
+  }
+
+  .hero-title__brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #f5b041;
+    text-decoration: none;
+  }
+
+  .hero-pillar-fade {
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 clamp(1.15rem, 2.8vh, 1.85rem);
+    padding: 0;
+    box-sizing: border-box;
+    min-height: var(--hero-pillar-stage-min, clamp(10rem, 24vh, 12.5rem));
+  }
+
+  .hero-pillar-fade__stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(10rem, 24vh, 12.5rem);
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-pillar-fade__mark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .hero-pillar-fade__mark-icon {
+    display: block;
+    width: clamp(4.25rem, 12vw, 5.75rem);
+    height: auto;
+    background: transparent;
+    opacity: 0.55;
+  }
+
+  /* 20 ago: intro un poco más contenido (salía demasiado grande con las 4 frases). */
+  .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+    width: clamp(5.5rem, 17vw, 7.15rem);
+    opacity: 0.78;
+  }
+
+  .hero-pillar-fade__mark--solo .hero-pillar-fade__mark-icon {
+    /* Un poco más contenido: deja aire a frases en una línea. */
+    width: clamp(3.35rem, 9.5vw, 4.35rem);
+    opacity: 0.32;
+  }
+
+  .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {
+    z-index: 1;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch:not(.hero-pillar-fade__stage--mark-handoff) .hero-pillar-fade__mark {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+
+  /* Handoff: marca puede seguir su blur mientras nace la 1.ª frase. */
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--mark-handoff .hero-pillar-fade__mark {
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--height-locked,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--solo {
+    min-height: var(--hero-pillar-stage-min, clamp(10rem, 24vh, 12.5rem));
+  }
+
+  /* Solo desktop: una línea; no partir por el hueco del centro. */
+  @media (min-width: 769px) {
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--solo .hero-pillar-fade__phrase {
+      white-space: nowrap;
+      text-wrap: nowrap;
+    }
+  }
+
+  .hero-pillar-fade__phrase {
+    position: absolute;
+    top: var(--fade-top, 0);
+    left: var(--fade-left, 0);
+    right: var(--fade-right, auto);
+    width: auto;
+    max-width: var(--fade-max-w, 100%);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--hero-tech-font);
+    font-size: clamp(0.8125rem, 1.15vw, 0.875rem);
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: 0.028em;
+    font-variant-numeric: tabular-nums;
+    color: #e4e8f0;
+    text-align: var(--fade-align, left);
+    text-wrap: balance;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: none;
+    transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {
+    animation: none;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.42rem, 1.25vh, 0.68rem);
+    min-height: var(--hero-pillar-stage-min, clamp(10rem, 24vh, 12.5rem));
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    bottom: 8%;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(245, 176, 65, 0.08) 18%,
+      rgba(245, 176, 65, 0.18) 50%,
+      rgba(245, 176, 65, 0.08) 82%,
+      transparent 100%
+    );
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    max-width: min(26rem, 100%);
+    text-align: center;
+    padding-inline: clamp(0.35rem, 2vw, 0.75rem);
+    color: rgba(228, 232, 240, 0.9);
+    letter-spacing: 0.028em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-pillar-fade__stage {
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .hero-pillar-fade__phrase {
+      position: static;
+      opacity: 0.82;
+      visibility: visible;
+      animation: none;
+      transition: none;
+    }
+
+    .hero-pillar-fade__mark {
+      display: none;
+    }
+  }
+
+  .hero-action-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    width: 100%;
+    max-width: min(36rem, 100%);
+    margin-top: 0;
+    gap: 0;
+  }
+
+  .hero-disclaimer {
+    margin: 0 0 clamp(1.65rem, 4vw, 2.25rem);
+    max-width: min(32rem, 100%);
+    width: 100%;
+    padding: 0 0.35rem;
+    box-sizing: border-box;
+    font-family: var(--tevsys-display-title-font, 'DM Sans', 'Inter', system-ui, sans-serif);
+    font-size: var(--hero-disclaimer-font-size);
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: 0.018em;
+    color: rgba(244, 246, 248, 0.9);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero-cta-row {
+    margin-top: 0;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    /* Misma fila: Descargar demo | Nasdaq (~3:47). No bajar el secundario al alargar el reloj. */
+    flex-wrap: nowrap;
+  }
+
+  .hero-download-btn {
+    gap: 0.5rem;
+  }
+
+  .hero-cta-row .hero-download-btn {
+    margin-top: 0;
+    font-size: 1.12rem;
+    padding: 0.75rem 1.7rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 5px 26px rgba(245, 176, 65, 0.45);
+  }
+
+  .hero-audit-btn {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 0.75rem 1.7rem;
+    border-radius: 2rem;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(244, 246, 248, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+
+  /* Mismo tamaño que demo; jerarquía solo por tono (más suave / “difuminado”). */
+  .hero-audit-btn--secondary {
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 0.75rem 1.35rem;
+    white-space: nowrap;
+    opacity: 0.52;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(220, 226, 236, 0.72);
+  }
+
+  .hero-audit-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.36);
+    color: #f4f6f8;
+  }
+
+  .hero-audit-btn--secondary:hover {
+    opacity: 0.86;
+  }
+
+  .hero-platform-note {
+    margin: auto 0 0;
+    padding-top: clamp(1.35rem, 3.5vh, 2.75rem);
+    padding-bottom: clamp(0.55rem, 1.4vh, 0.95rem);
+    font-family: var(--hero-tech-font);
+    font-size: clamp(0.75rem, 1vw, 0.8125rem);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: rgba(244, 246, 248, 0.58);
+    text-align: center;
+    max-width: 18rem;
+    line-height: 1.45;
+    width: 100%;
+  }
+
+  .hero-section__image {
+    --hero-image-radius: clamp(1.2rem, 3.2vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: clamp(1.25rem, 3.2vw, 1.75rem);
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 41rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-image__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: clamp(0.72rem, 2vw, 0.95rem) clamp(0.95rem, 2.5vw, 1.15rem)
+      clamp(0.52rem, 1.35vw, 0.72rem);
+    position: relative;
+    border-radius: var(--hero-image-radius);
+    overflow: visible;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 26px -10px rgba(245, 176, 65, 0.07),
+      0 22px 56px -28px rgba(0, 0, 0, 0.5);
+  }
+
+  @keyframes tevsys-hero-hand-outer-frame {
+    from {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 26px -10px rgba(245, 176, 65, 0.07),
+        0 22px 56px -28px rgba(0, 0, 0, 0.5);
+    }
+    to {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 30px -6px rgba(245, 176, 65, 0.14),
+        0 22px 56px -28px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-image__wrapper {
+      animation: tevsys-hero-hand-outer-frame 21s ease-in-out infinite alternate;
+    }
+  }
+
+  .hero-image__wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 34px 18px rgba(0, 0, 0, 0.14),
+      inset 0 0 78px 34px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero-image__media {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    line-height: 0;
+  }
+
+  .hero-image__picture {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero-image__brand {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin: clamp(0.58rem, 1.35vw, 0.78rem) 0 0;
+    padding: 0 0.35rem;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(0.5625rem, 0.92vw, 0.625rem);
+    font-weight: 400;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-image__img,
+  .hero-image__wrapper img,
+  .hero-section__image img {
+    display: block;
+    width: auto;
+    max-width: min(100%, 410px);
+    height: auto;
+    max-height: min(43vh, 392px);
+    margin-left: auto;
+    margin-right: auto;
+    object-fit: contain;
+    object-position: center center;
+    border-radius: var(--hero-image-radius);
+    transition: none;
+    transform: scale(1.1);
+    transform-origin: center center;
+    filter: brightness(0.99) saturate(1.02) contrast(1.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-image__img,
+    .hero-image__wrapper img,
+    .hero-section__image img {
+      transition: none;
+      transform: scale(1.1);
+    }
+
+    .hero-image__wrapper {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-section__section {
+      min-height: auto;
+      overflow-x: clip;
+      overflow-y: hidden;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Halo centrado suave: se lee, no pegote (punto medio entre negro plano y 0.28). */
+    .hero-section__glow {
+      background:
+        radial-gradient(ellipse 100% 70% at 50% 34%, rgba(245, 176, 65, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 78% 56% at 50% 50%, rgba(255, 200, 100, 0.09) 0%, transparent 56%),
+        radial-gradient(ellipse 62% 46% at 50% 64%, rgba(247, 192, 80, 0.05) 0%, transparent 52%);
+    }
+
+    .hero-section__inner {
+      padding-bottom: 1.25rem;
+      /* Mismo aire izq/der que el header móvil */
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, calc(5.5vw + 0.35rem), 3rem);
+      line-height: 1.08;
+      gap: 0.2em;
+      padding-inline: 0.15rem;
+      margin-bottom: clamp(0.85rem, 2.5vh, 1.35rem);
+      color: #e8ebf0;
+    }
+
+    .hero-section__text {
+      --hero-disclaimer-font-size: clamp(0.74rem, 2.28vw, 0.8rem);
+      width: 100%;
+      max-width: 100%;
+      margin-inline: auto;
+      align-items: center;
+      padding-inline: 0;
+      box-sizing: border-box;
+    }
+
+    .hero-pillar-fade {
+      margin-bottom: clamp(0.95rem, 2.5vh, 1.45rem);
+      padding-inline: 0.15rem;
+      min-height: var(--hero-pillar-stage-min, clamp(11.5rem, 46vw, 14.5rem));
+    }
+
+    .hero-pillar-fade__stage {
+      min-height: clamp(11.5rem, 46vw, 14.5rem);
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--height-locked,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--solo {
+      min-height: var(--hero-pillar-stage-min, clamp(11.5rem, 46vw, 14.5rem));
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch {
+      min-height: var(--hero-pillar-stage-min, clamp(11.5rem, 46vw, 14.5rem));
+      gap: clamp(0.36rem, 2vw, 0.52rem);
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase {
+      max-width: min(22rem, 100%);
+      font-size: clamp(0.6875rem, 2.15vw, 0.75rem);
+    }
+
+    .hero-pillar-fade__mark-icon {
+      width: clamp(3.75rem, 18vw, 5rem);
+    }
+
+    .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+      width: clamp(4.85rem, 21vw, 6.15rem);
+      opacity: 0.72;
+    }
+
+    .hero-pillar-fade__mark--solo .hero-pillar-fade__mark-icon {
+      width: clamp(3rem, 14vw, 4rem);
+      opacity: 0.28;
+    }
+
+    .hero-pillar-fade__phrase {
+      font-family: var(--hero-tech-font);
+      font-size: clamp(0.6875rem, 2.15vw, 0.75rem);
+      letter-spacing: 0.022em;
+      line-height: 1.34;
+      hyphens: auto;
+    }
+
+    .hero-disclaimer {
+      margin-bottom: clamp(1.35rem, 4.2vw, 1.75rem);
+      color: rgba(244, 246, 248, 0.88);
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.008em;
+      max-width: 100%;
+      padding-inline: 0.1rem;
+    }
+
+    .hero-action-block {
+      gap: 0;
+    }
+
+    .hero-section__inner {
+      padding-bottom: clamp(1.1rem, 3vh, 1.65rem);
+    }
+
+    .hero-section__image {
+      flex: 1 1 auto;
+      margin-top: clamp(1rem, 3.5vw, 1.65rem);
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      --hero-image-radius: clamp(1.35rem, 4.5vw, 1.95rem);
+    }
+
+    .hero-platform-note {
+      padding-top: clamp(1.1rem, 3.5vh, 2rem);
+    }
+
+    /* Móvil: demo arriba · Nasdaq debajo (no caben en una fila). Desktop sigue nowrap. */
+    .hero-cta-row {
+      margin-top: 0;
+      gap: 0.62rem;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .hero-audit-btn {
+      width: auto;
+      max-width: 100%;
+      font-size: 1.05rem;
+      padding: 0.68rem 1.45rem;
+    }
+
+    .hero-audit-btn--secondary {
+      font-size: 0.95rem;
+      padding: 0.62rem 1.15rem;
+      white-space: normal;
+      text-align: center;
+    }
+
+    /* Móvil: demo menos “cartelón” (mismo CTA, menos protagonismo que evidencia). */
+    .hero-cta-row .hero-download-btn {
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.48rem 1rem;
+      width: auto;
+      max-width: max-content;
+      box-shadow: 0 3px 12px rgba(245, 176, 65, 0.28);
+    }
+
+    .hero-image__brand {
+      margin-top: clamp(0.5rem, 1.85vw, 0.68rem);
+      font-size: clamp(0.5rem, 1.85vw, 0.5625rem);
+      letter-spacing: 0.045em;
+      color: rgba(255, 255, 255, 0.18);
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    .hero-image__wrapper {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin-inline: auto;
+      padding: clamp(0.85rem, 2.5vw, 1.05rem) clamp(0.95rem, 3.5vw, 1.35rem)
+        clamp(0.62rem, 1.8vw, 0.85rem);
+      border-radius: var(--hero-image-radius);
+      animation: none;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.11),
+        0 0 18px -10px rgba(245, 176, 65, 0.09),
+        0 14px 36px -22px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-image__media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-image__picture {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-image__wrapper::after {
+      box-shadow:
+        inset 0 0 26px 14px rgba(0, 0, 0, 0.11),
+        inset 0 0 64px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero-image__img,
+    .hero-image__wrapper img,
+    .hero-section__image img {
+      display: block;
+      width: auto;
+      max-width: min(100%, 300px);
+      height: auto;
+      max-height: min(38vh, 300px);
+      margin-left: auto;
+      margin-right: auto;
+      object-fit: contain;
+      object-position: center center;
+      transform: none;
+      border-radius: calc(var(--hero-image-radius) - 0.15rem);
+    }
+  }
+</style>

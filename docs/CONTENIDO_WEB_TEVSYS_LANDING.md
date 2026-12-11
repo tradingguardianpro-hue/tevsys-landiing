@@ -91,8 +91,7 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ## Hero
 - **H1 (actual, jun 2026):** `Tú pones los límites.` / `TEVSYS los blinda.` — `TEVSYS` en ámbar (`hero-title__brand`).
-- **Claim bajo H1 (10 dic 2026 noche):** *Automatizamos la disciplina en tiempo real.* (subcabeza punch).
-- **Pilares fade (3 capas bajo el claim):** Precisión · Trazabilidad · Protección. Ritmo chevron → claim → batch. V12 **(hookDiscRealTimePunch)**.
+- **Hero 11 dic (prueba):** claim *Tus reglas, cumplidas en tiempo real.* · marco traders/academias/brokers · 3 capas quietas (trazabilidad joya) · CTA *Formáis bien?* → Empresas. V12 **(homeHeroMarcoPastilla)**. Backup: `docs/_backup_hero_2026-12-11/`.
 - **Marca hero (jul 2026):** **en prueba** — `hero-tevsys-chevrons.png` (solo chevrones, transparente); intro lenta → oculto en lista → tenue en solo. Validar tono/tamaño.
 - **Microfrase de desmarque (`hero-disclaimer`):** `No damos señales ni promesas de beneficio.`
 - **Tipografía (19 abr 2026):** **DM Sans** solo en `.hero-title` (H1); resto del bloque hero y header en **Inter**. Carga de fuentes en `BaseHead.astro` (Inter + DM Sans).

@@ -9,21 +9,28 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
-			/* Claim duro bajo H1 (10 dic 2026) — no es pilar mono. */
-			claimHook: 'Automatizamos la disciplina en tiempo real.',
-			claimHookAria: 'Claim tevsys — disciplina en tiempo real',
+			/* 11 dic 2026 — claim suave (no “plan susto”). Backup: docs/_backup_hero_2026-12-11/ */
+			claimHook: 'Tus reglas, cumplidas en tiempo real.',
+			claimHookAria: 'Claim tevsys — reglas en tiempo real',
+			/* Marco anti-encasillamiento (traders · academias · brokers). */
+			audienceFrame:
+				'Para traders, academias y brokers — reglas que se cumplen y se pueden demostrar.',
+			audienceFrameAria: 'Para quién es tevsys',
 			pillars: [
 				'Precisión de cierre verificable',
 				'Trazabilidad contrastable con MT5',
 				'Protección activa en toda la cuenta',
 			],
+			pillarJewelIndex: 1,
 			pillarsAria: 'Capas del producto tevsys',
 			disclaimer: 'No damos señales ni promesas de beneficio.',
 			ctaDemo: 'Descargar demo →',
 			ctaNasdaq: 'Nasdaq 100 — sesión real (~3:47)',
+			ctaAcademia: 'Formáis bien?',
 			platform: '· Disponible en MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/como-funciona?play=1#evidencia-nasdaq-100',
+			hrefAcademia: '/company/empresas',
 		},
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
 		stanceAria: 'Posicionamiento tevsys',
@@ -211,21 +218,27 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
-			/* Hard claim under H1 (10 Dec 2026) — not a mono pillar. */
-			claimHook: 'We automate discipline in real time.',
-			claimHookAria: 'tevsys claim — real-time discipline',
+			/* 11 Dec 2026 — softer claim. Backup: docs/_backup_hero_2026-12-11/ */
+			claimHook: 'Your rules, enforced in real time.',
+			claimHookAria: 'tevsys claim — rules in real time',
+			audienceFrame:
+				'For traders, academies and brokers — rules that are enforced and can be proven.',
+			audienceFrameAria: 'Who tevsys is for',
 			pillars: [
 				'Verifiable closing precision',
 				'Traceability you can check against MT5',
 				'Account-wide active protection',
 			],
+			pillarJewelIndex: 1,
 			pillarsAria: 'tevsys product layers',
 			disclaimer: 'We do not give signals or profit promises.',
 			ctaDemo: 'Download demo →',
 			ctaNasdaq: 'Nasdaq 100 — live session (~3:47)',
+			ctaAcademia: 'Do you train well?',
 			platform: '· Available on MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/en/como-funciona?play=1#evidencia-nasdaq-100',
+			hrefAcademia: '/company/empresas',
 		},
 		/* Home stance (14 Nov 2026): anti-dopamine hook + filter — under hero. */
 		stanceAria: 'tevsys positioning',

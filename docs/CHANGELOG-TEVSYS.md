@@ -4,11 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — claim suave + marco + pastilla Formáis bien? (11 dic 2026)
+
+- **Qué:** claim *Tus reglas, cumplidas en tiempo real.* · marco traders/academias/brokers · capas más legibles (trazabilidad joya) · sin fase solo perimetral · CTA *Formáis bien?* → Empresas.  
+- **Backup:** `docs/_backup_hero_2026-12-11/`.  
+- **Commit:** `web(tevsys): soften hero claim add audience frame and academy pill`
+
 ## Home — claim duro bajo H1 + 3 capas · ritmo B (10 dic 2026 noche)
 
 - **Qué:** H1 intacto. Bajo H1: *Automatizamos la disciplina en tiempo real.* (subcabeza DM Sans, más punch). Pilares mono = **3** (Precisión · Trazabilidad · Protección) — sin repetir disciplina. Claim entra ~1,1 s tras arranque hero (tras chevron); capas después.
-- **Archivos:** `home.js` · `HomeHeroSection.astro` · CONTENIDO · V12 **(hookDiscRealTimePunch)**.
-- **Commit sugerido:** `web(tevsys): elevate real-time discipline claim under hero h1`
+- **Feedback fundador (misma noche):** claim bien de mensaje; visual **demasiado “plan susto”** — afinar. Dar **más peso** a las 3 frases de abajo. Retomar en sprint bata: *«afinar claim hero»* · V12 **(hookDiscRealTimePunch)**.
+- **Archivos:** `home.js` · `HomeHeroSection.astro` · CONTENIDO · V12.
+- **Commit:** `web(tevsys): elevate real-time discipline claim under hero h1`
 
 ## Home — pilar 2 frase dura tiempo real · opción A (10 dic 2026)
 

@@ -24,6 +24,9 @@ const heroProductPillars = h.pillars;
         <p class="hero-claim" data-hero-claim aria-label={h.claimHookAria}>
           {h.claimHook}
         </p>
+        <p class="hero-audience-frame tevsys-copy-muted" aria-label={h.audienceFrameAria}>
+          {h.audienceFrame}
+        </p>
         <div class="hero-pillar-fade" aria-label={h.pillarsAria}>
           <div class="hero-pillar-fade__stage" data-hero-pillar-stage>
             <div class="hero-pillar-fade__mark" data-hero-pillar-mark aria-hidden="true">
@@ -38,7 +41,13 @@ const heroProductPillars = h.pillars;
               />
             </div>
             {heroProductPillars.map((phrase, index) => (
-              <p class="hero-pillar-fade__phrase" data-hero-pillar-index={index}>
+              <p
+                class:list={[
+                  'hero-pillar-fade__phrase',
+                  index === h.pillarJewelIndex && 'hero-pillar-fade__phrase--jewel',
+                ]}
+                data-hero-pillar-index={index}
+              >
                 {phrase}
               </p>
             ))}
@@ -54,6 +63,13 @@ const heroProductPillars = h.pillars;
             </a>
             <a href={localizeHref(h.hrefNasdaq, locale)} class="hero-audit-btn hero-audit-btn--secondary">
               {h.ctaNasdaq}
+            </a>
+            <a
+              href={localizeHref(h.hrefAcademia, locale)}
+              class="hero-audit-btn hero-audit-btn--academia"
+              title="Academias — que el alumno lo demuestre con límites pactados y evidencia"
+            >
+              {h.ctaAcademia}
             </a>
           </div>
         </div>
@@ -109,8 +125,9 @@ const heroProductPillars = h.pillars;
     batchPhraseFadeOutMsMobile: 1950,
     batchPhraseOutGapMs: 340,
     batchPhraseOutGapMsMobile: 400,
-    batchHoldMs: 420,
-    batchHoldMsMobile: 520,
+    /* 11 dic: capas legibles — hold más largo; fase solo apagada (QUIET_HERO_LAYERS). */
+    batchHoldMs: 4200,
+    batchHoldMsMobile: 3800,
     soloHoldMs: 4000,
     soloStartGapMs: 780,
     soloRepositionFadeOutMs: 920,
@@ -556,6 +573,29 @@ const heroProductPillars = h.pillars;
 
     await sleep(getHeroTiming('batchHoldMs'));
 
+    /*
+      11 dic 2026 — capas quietas: se leen en columna; sin baile perimetral.
+      Revertir: docs/_backup_hero_2026-12-11/HomeHeroSection.astro
+    */
+    const QUIET_HERO_LAYERS = true;
+    if (QUIET_HERO_LAYERS) {
+      const fadeMs = getHeroTiming('batchPhraseFadeOutMs');
+      for (let i = 0; i < phrases.length; i += 1) {
+        const el = phrases[i];
+        if (!isPhraseVisible(el)) continue;
+        el.style.transition = `opacity ${fadeMs}ms ${HERO_FADE_OUT_EASE}, transform ${fadeMs}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
+        el.style.opacity = '0';
+        el.style.transform = `translateY(-${HERO_BATCH_ENTER_Y})`;
+        await sleep(fadeMs + (i < phrases.length - 1 ? getHeroTiming('batchPhraseOutGapMs') : 0));
+      }
+      phrases.forEach((el) => {
+        el.style.visibility = 'hidden';
+        el.style.transform = 'none';
+      });
+      await sleep(getHeroTiming('loopPauseMs'));
+      return;
+    }
+
     const remainingSoloIndices = await fadeOutBatchColumn(phrases, stage);
 
     await sleep(280);
@@ -605,10 +645,10 @@ const heroProductPillars = h.pillars;
     }
     claim.classList.add('hero-claim--gated');
     claim.classList.remove('is-visible');
-    /* ~1,1 s: chevron ya en escena; claim pega; pilares siguen su timing. */
+    /* Claim suave: entra pronto (menos “susto”), capas después. */
     window.setTimeout(() => {
       claim.classList.add('is-visible');
-    }, 1100);
+    }, 520);
   }
 
   function initHeroPillarFade() {
@@ -769,20 +809,34 @@ const heroProductPillars = h.pillars;
 
   /* Claim duro bajo H1 (10 dic 2026) — punch ≠ pilares mono. */
   .hero-claim {
-    margin: 0 auto clamp(1rem, 2.4vh, 1.55rem);
+    margin: 0 auto clamp(0.45rem, 1.2vh, 0.75rem);
     max-width: min(34rem, 100%);
     padding: 0 clamp(0.5rem, 2vw, 1rem);
     box-sizing: border-box;
     text-align: center;
     font-family: var(--tevsys-display-title-font, 'DM Sans', 'Inter', system-ui, sans-serif);
     font-weight: 600;
-    font-size: clamp(1.05rem, 2.15vw, 1.45rem);
+    font-size: clamp(1.02rem, 2vw, 1.32rem);
     line-height: 1.28;
-    letter-spacing: -0.018em;
-    color: #f0f3f8;
+    letter-spacing: -0.016em;
+    color: rgba(236, 240, 246, 0.94);
     text-wrap: balance;
     opacity: 1;
     transform: none;
+  }
+
+  .hero-audience-frame {
+    margin: 0 auto clamp(0.85rem, 2vh, 1.25rem);
+    max-width: min(38rem, 100%);
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: clamp(0.88rem, 1.35vw, 1.02rem);
+    font-weight: 450;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
   }
 
   /* Ritmo B: JS oculta al arrancar → entra tras chevron, antes del batch de capas. */
@@ -968,11 +1022,21 @@ const heroProductPillars = h.pillars;
     left: auto;
     right: auto;
     width: auto;
-    max-width: min(26rem, 100%);
+    max-width: min(30rem, 100%);
     text-align: center;
     padding-inline: clamp(0.35rem, 2vw, 0.75rem);
-    color: rgba(228, 232, 240, 0.9);
-    letter-spacing: 0.028em;
+    font-size: clamp(0.9rem, 1.35vw, 1.02rem);
+    font-weight: 500;
+    color: rgba(232, 236, 244, 0.92);
+    letter-spacing: 0.022em;
+  }
+
+  /* Joya — trazabilidad un peldaño más visible. */
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--batch .hero-pillar-fade__phrase--jewel {
+    font-weight: 600;
+    font-size: clamp(0.95rem, 1.45vw, 1.08rem);
+    color: rgba(248, 250, 252, 0.98);
+    letter-spacing: 0.018em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1029,9 +1093,9 @@ const heroProductPillars = h.pillars;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.7rem;
-    /* Misma fila: Descargar demo | Nasdaq (~3:47). No bajar el secundario al alargar el reloj. */
-    flex-wrap: nowrap;
+    gap: 0.65rem;
+    /* Demo | Nasdaq | Formáis bien? — wrap si no caben. */
+    flex-wrap: wrap;
   }
 
   .hero-download-btn {
@@ -1085,6 +1149,25 @@ const heroProductPillars = h.pillars;
 
   .hero-audit-btn--secondary:hover {
     opacity: 0.86;
+  }
+
+  /* Pastilla academia — fija, llama sin orbitar la página. */
+  .hero-audit-btn--academia {
+    font-size: 1.02rem;
+    font-weight: 600;
+    padding: 0.72rem 1.25rem;
+    white-space: nowrap;
+    opacity: 0.92;
+    color: rgba(245, 176, 65, 0.95);
+    border-color: rgba(245, 176, 65, 0.42);
+    background: rgba(245, 176, 65, 0.06);
+  }
+
+  .hero-audit-btn--academia:hover {
+    opacity: 1;
+    color: #f5b041;
+    border-color: rgba(245, 176, 65, 0.7);
+    background: rgba(245, 176, 65, 0.12);
   }
 
   .hero-platform-note {
