@@ -9,6 +9,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 - **Qué:** más aire bajo el H1 en *Traders · academias · brokers* · centrado. Arriba: *Trazabilidad* a la izq · *Automatizamos…* arriba-der (ojo primero).  
 - **Commit:** `web(tevsys): more air on audience frame and swap top hero layers`
 
+## Home — mano robótica más contenida (12 dic 2026)
+
+- **Qué:** ~15 % menos (scale 1.1→0.95 + techos de tamaño). No compite con el hero de capas.  
+- **Commit:** `web(tevsys): shrink home hero robot hand about fifteen percent`
+
 ## Home — swap abajo + arena ↑ última + micro-salto (12 dic 2026)
 
 - **Qué:** *Precisión* abajo-izq · *Protección* abajo-der (arena hacia arriba, no pisa Nasdaq). Handoff con `visibility:hidden` + 3 frames.  

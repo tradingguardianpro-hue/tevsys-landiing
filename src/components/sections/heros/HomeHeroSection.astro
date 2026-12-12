@@ -1792,16 +1792,17 @@ const heroProductPillars = h.pillars;
   .hero-section__image img {
     display: block;
     width: auto;
-    max-width: min(100%, 410px);
+    max-width: min(100%, 352px);
     height: auto;
-    max-height: min(43vh, 392px);
+    max-height: min(38vh, 340px);
     margin-left: auto;
     margin-right: auto;
     object-fit: contain;
     object-position: center center;
     border-radius: var(--hero-image-radius);
     transition: none;
-    transform: scale(1.1);
+    /* ~15 % menos que el scale 1.1 anterior — no compite con el hero. */
+    transform: scale(0.95);
     transform-origin: center center;
     filter: brightness(0.99) saturate(1.02) contrast(1.1);
   }
@@ -1811,7 +1812,7 @@ const heroProductPillars = h.pillars;
     .hero-image__wrapper img,
     .hero-section__image img {
       transition: none;
-      transform: scale(1.1);
+      transform: scale(0.95);
     }
 
     .hero-image__wrapper {
@@ -2064,9 +2065,9 @@ const heroProductPillars = h.pillars;
     .hero-section__image img {
       display: block;
       width: auto;
-      max-width: min(100%, 300px);
+      max-width: min(100%, 260px);
       height: auto;
-      max-height: min(38vh, 300px);
+      max-height: min(34vh, 260px);
       margin-left: auto;
       margin-right: auto;
       object-fit: contain;
