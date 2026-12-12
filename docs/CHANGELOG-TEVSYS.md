@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — fluorescente cocina (gris pausa → pum-pum lento → blanco) (12 dic 2026)
+
+- **Qué:** tras aterrizar en gris **paramos**; luego 3 destellos lentos irregulares; encendido final a blanco (~700 ms). Menos “error”, más tubo de cocina.  
+- **Commit:** `web(tevsys): slow kitchen fluorescent settle for hero x layers`
+
 ## Home — X horizontal junta + gris/destellos→blanco (12 dic 2026)
 
-- **Qué:** puestos ~38/62 (no cortar bordes). Aterrizan en gris → 2 destellos irregulares → blanco estable · hold lectura.  
+- **Qué:** puestos ~38/62. Aterrizan en gris → destellos → blanco. Fluorescente afinado en pasada siguiente.  
 - **Commit:** `web(tevsys): tighten hero x rows and add gray flicker to white settle`
 
 ## Home — cierre en X horizontal (filas, no columna) (12 dic 2026)

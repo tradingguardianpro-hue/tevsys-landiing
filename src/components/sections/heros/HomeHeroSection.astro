@@ -592,43 +592,60 @@ const heroProductPillars = h.pillars;
     }
   }
 
-  /** Gris estable → 2 destellos irregulares (fluo/error) → blanco de lectura. */
+  /**
+    Fluorescente cocina (no “error”):
+    1) Paramos en gris · 2) pum-pum irregular más lento · 3) nos quedamos en blanco.
+  */
   async function flickerPhrasesToWhite(phrases) {
+    const setDim = (opacity = 1) => {
+      phrases.forEach((el) => {
+        el.style.color = HERO_X_COLOR_DIM;
+        el.style.opacity = String(opacity);
+      });
+    };
+    const setLit = (opacity = 1) => {
+      phrases.forEach((el) => {
+        el.style.color = HERO_X_COLOR_LIT;
+        el.style.opacity = String(opacity);
+      });
+    };
+
     phrases.forEach((el) => {
-      el.style.transition = 'color 70ms linear, opacity 70ms linear';
-      el.style.color = HERO_X_COLOR_DIM;
-      el.style.opacity = '1';
+      el.style.transition = 'color 220ms ease, opacity 220ms ease';
     });
+    setDim(1);
+    /* Pausa en gris: se lee el “tubo aún frío”. */
+    await sleep(900);
+
+    phrases.forEach((el) => {
+      el.style.transition = 'color 160ms ease, opacity 160ms ease';
+    });
+
+    /* Destello 1 — lento */
+    setLit(1);
+    await sleep(220);
+    setDim(0.55);
+    await sleep(380);
+
+    /* Destello 2 — irregular */
+    setLit(1);
     await sleep(160);
+    setDim(0.4);
+    await sleep(280);
 
+    /* Destello 3 — casi se queda */
+    setLit(0.92);
+    await sleep(200);
+    setDim(0.7);
+    await sleep(320);
+
+    /* Encendido final a blanco de lectura */
     phrases.forEach((el) => {
+      el.style.transition = 'color 700ms ease, opacity 700ms ease';
       el.style.color = HERO_X_COLOR_LIT;
       el.style.opacity = '1';
     });
-    await sleep(85);
-    phrases.forEach((el) => {
-      el.style.color = HERO_X_COLOR_DIM;
-      el.style.opacity = '0.45';
-    });
-    await sleep(130);
-
-    phrases.forEach((el) => {
-      el.style.color = HERO_X_COLOR_LIT;
-      el.style.opacity = '1';
-    });
-    await sleep(70);
-    phrases.forEach((el) => {
-      el.style.color = HERO_X_COLOR_DIM;
-      el.style.opacity = '0.62';
-    });
-    await sleep(150);
-
-    phrases.forEach((el) => {
-      el.style.transition = 'color 320ms ease, opacity 320ms ease';
-      el.style.color = HERO_X_COLOR_LIT;
-      el.style.opacity = '1';
-    });
-    await sleep(340);
+    await sleep(720);
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
