@@ -620,10 +620,9 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Cortina de polvo SIN tocar el DOM de las frases.
-    Clona cada glifo en una capa encima (Range → rect) → la frase
-    original solo se apaga. Así no hay wrap/pin ni salto a la derecha.
-    Sin filter:blur (Chrome ensancha capas y empuja el layout).
+    Hundirse en el mar: cada FRASE entera baja y se desvanece.
+    Sin partir letras / overlay Range (eso juntaba todo en una línea).
+    Se conserva translate(-50%, -50%) → sin salto lateral.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -639,83 +638,26 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    const stage = phrases[0]?.parentElement;
-    if (!stage) {
-      phrases.forEach((el) => {
-        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
-        el.style.opacity = '0';
-      });
-      await sleep(exitMs);
-      return;
-    }
-
-    const layer = document.createElement('div');
-    layer.className = 'hero-pillar-fade__sand-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    stage.appendChild(layer);
-
-    const stageRect = stage.getBoundingClientRect();
-    const dustNodes = [];
-
-    phrases.forEach((el) => {
-      const textNode = el.firstChild;
-      const text = el.textContent || '';
-      if (!textNode || textNode.nodeType !== Node.TEXT_NODE || !text.length) {
-        return;
-      }
-
-      const cs = window.getComputedStyle(el);
-      for (let i = 0; i < text.length; i += 1) {
-        const ch = text[i];
-        const range = document.createRange();
-        range.setStart(textNode, i);
-        range.setEnd(textNode, i + 1);
-        const r = range.getBoundingClientRect();
-        range.detach?.();
-        if (r.width < 0.5 && ch === ' ') continue;
-
-        const dust = document.createElement('span');
-        dust.className = 'hero-pillar-fade__sand-char';
-        dust.textContent = ch === ' ' ? '\u00A0' : ch;
-        dust.style.left = `${(r.left - stageRect.left).toFixed(2)}px`;
-        dust.style.top = `${(r.top - stageRect.top).toFixed(2)}px`;
-        dust.style.fontFamily = cs.fontFamily;
-        dust.style.fontSize = cs.fontSize;
-        dust.style.fontWeight = cs.fontWeight;
-        dust.style.letterSpacing = cs.letterSpacing;
-        dust.style.lineHeight = cs.lineHeight;
-        dust.style.color = cs.color;
-        layer.appendChild(dust);
-        dustNodes.push(dust);
-      }
-
-      /* Original fuera: sin reflow (sigue absolute). */
-      el.style.transition = 'none';
-      el.style.opacity = '0';
-    });
-
-    await sleep(20);
-
     let maxEnd = exitMs;
-    dustNodes.forEach((span) => {
-      const delay = Math.round(Math.random() * 240);
-      const fall = 120 + Math.random() * 140;
-      const drift = (Math.random() - 0.5) * 7;
-      const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
-      span.style.transition = [
+    phrases.forEach((el, index) => {
+      const delay = Math.round(index * 70 + Math.random() * 160);
+      const sink = 56 + Math.random() * 48;
+      const drift = (Math.random() - 0.5) * 10;
+      const dur = Math.round(exitMs * (0.82 + Math.random() * 0.14));
+      el.style.transition = [
         `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
-        `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+        `transform ${dur}ms cubic-bezier(0.28, 0.04, 0.4, 1)`,
       ].join(', ');
-      span.style.transitionDelay = `${delay}ms`;
+      el.style.transitionDelay = `${delay}ms`;
       maxEnd = Math.max(maxEnd, delay + dur);
       requestAnimationFrame(() => {
-        span.style.opacity = '0';
-        span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+        el.style.opacity = '0';
+        /* Misma ancla X; solo se hunde (y un drift mínimo). */
+        el.style.transform = `translate(calc(-50% + ${drift.toFixed(1)}px), calc(-50% + ${sink.toFixed(1)}px))`;
       });
     });
 
     await sleep(maxEnd + 40);
-    layer.remove();
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -1423,26 +1365,6 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
     transform: none;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
-  }
-
-  /* Capa de polvo: no muta las frases (anti-salto). */
-  .hero-pillar-fade__sand-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 6;
-    overflow: visible;
-  }
-
-  .hero-pillar-fade__sand-char {
-    position: absolute;
-    display: block;
-    margin: 0;
-    padding: 0;
-    white-space: pre;
-    pointer-events: none;
-    will-change: transform, opacity;
-    backface-visibility: hidden;
   }
 
   .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {

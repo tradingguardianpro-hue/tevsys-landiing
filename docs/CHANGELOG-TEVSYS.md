@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Home — arena en capa overlay (anti-salto real) (12 dic 2026)
+## Home — salida “hundirse en el mar” (frase entera) (12 dic 2026)
 
-- **Qué:** la cortina ya **no parte** el DOM de las frases. Clona glifos en capa encima (Range) · original solo opacity 0 · sin blur/filter (Chrome empujaba el layout).  
+- **Qué:** el overlay letra-a-letra juntaba las 4 en una línea. Ahora cada frase **baja entera** y se desvanece (sin partir DOM). Sin salto lateral.  
+- **Commit:** `web(tevsys): sink whole hero phrases instead of broken glyph overlay`
+
+## Home — arena en capa overlay (histórico) (12 dic 2026)
+
+- **Qué (superseded):** Range overlay — bug visual línea arriba.  
 - **Commit:** `web(tevsys): sand curtain via overlay layer to stop layout jump`
 
 ## Home — anti-salto arena (histórico pin/wrap) (12 dic 2026)
