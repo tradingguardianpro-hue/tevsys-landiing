@@ -619,69 +619,11 @@ const heroProductPillars = h.pillars;
     await sleep(surgeMs + 40);
   }
 
-  function wrapPhraseCharsForSand(el) {
-    if (el.dataset.sandReady === '1') return;
-    const text = el.textContent || '';
-    el.dataset.sandText = text;
-    el.textContent = '';
-    const frag = document.createDocumentFragment();
-    for (const ch of text) {
-      const span = document.createElement('span');
-      span.className = 'hero-pillar-fade__sand-char';
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      frag.appendChild(span);
-    }
-    el.appendChild(frag);
-    el.dataset.sandReady = '1';
-  }
-
-  function restorePhraseAfterSand(el) {
-    const text = el.dataset.sandText;
-    if (typeof text === 'string') {
-      el.textContent = text;
-    }
-    delete el.dataset.sandReady;
-    delete el.dataset.sandText;
-    el.style.width = '';
-    el.style.minWidth = '';
-    el.style.top = '';
-  }
-
   /**
-    Fija left/top en px y quita translate(-50%).
-    Así partir letras no mueve la caja (el salto a la derecha).
-  */
-  function pinPhraseBoxInPlace(el) {
-    const parent = el.offsetParent;
-    if (!parent) return;
-    const pRect = parent.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    el.style.transition = 'none';
-    el.style.transitionDelay = '';
-    el.style.left = `${(r.left - pRect.left).toFixed(2)}px`;
-    el.style.top = `${(r.top - pRect.top).toFixed(2)}px`;
-    el.style.width = `${Math.ceil(r.width)}px`;
-    el.style.minWidth = `${Math.ceil(r.width)}px`;
-    el.style.right = 'auto';
-    el.style.bottom = 'auto';
-    el.style.transform = 'none';
-  }
-
-  /**
-    Prepara la cortina DURANTE el hold (no al empezar a caer):
-    pin + wrap ya hechos → al disolver solo animamos.
-  */
-  function preparePhrasesForSandCurtain(phrases) {
-    phrases.forEach((el) => {
-      pinPhraseBoxInPlace(el);
-      wrapPhraseCharsForSand(el);
-      el.style.zIndex = '1';
-    });
-  }
-
-  /**
-    Cortina de polvo: casi a la vez, cae hacia abajo.
-    Sin tocar overflow de la sección (eso empujaba el layout).
+    Cortina de polvo SIN tocar el DOM de las frases.
+    Clona cada glifo en una capa encima (Range → rect) → la frase
+    original solo se apaga. Así no hay wrap/pin ni salto a la derecha.
+    Sin filter:blur (Chrome ensancha capas y empuja el layout).
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -690,46 +632,90 @@ const heroProductPillars = h.pillars;
 
     if (reduceMotion) {
       phrases.forEach((el) => {
-        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}, filter ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
+        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
         el.style.opacity = '0';
-        el.style.filter = 'blur(3px)';
       });
       await sleep(exitMs);
       return;
     }
 
-    /* Si alguien llama sin prepare, pin+wrap aquí (ya sin -50%). */
+    const stage = phrases[0]?.parentElement;
+    if (!stage) {
+      phrases.forEach((el) => {
+        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
+        el.style.opacity = '0';
+      });
+      await sleep(exitMs);
+      return;
+    }
+
+    const layer = document.createElement('div');
+    layer.className = 'hero-pillar-fade__sand-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    stage.appendChild(layer);
+
+    const stageRect = stage.getBoundingClientRect();
+    const dustNodes = [];
+
     phrases.forEach((el) => {
-      if (el.dataset.sandReady !== '1') {
-        pinPhraseBoxInPlace(el);
-        wrapPhraseCharsForSand(el);
+      const textNode = el.firstChild;
+      const text = el.textContent || '';
+      if (!textNode || textNode.nodeType !== Node.TEXT_NODE || !text.length) {
+        return;
       }
+
+      const cs = window.getComputedStyle(el);
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        const range = document.createRange();
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        const r = range.getBoundingClientRect();
+        range.detach?.();
+        if (r.width < 0.5 && ch === ' ') continue;
+
+        const dust = document.createElement('span');
+        dust.className = 'hero-pillar-fade__sand-char';
+        dust.textContent = ch === ' ' ? '\u00A0' : ch;
+        dust.style.left = `${(r.left - stageRect.left).toFixed(2)}px`;
+        dust.style.top = `${(r.top - stageRect.top).toFixed(2)}px`;
+        dust.style.fontFamily = cs.fontFamily;
+        dust.style.fontSize = cs.fontSize;
+        dust.style.fontWeight = cs.fontWeight;
+        dust.style.letterSpacing = cs.letterSpacing;
+        dust.style.lineHeight = cs.lineHeight;
+        dust.style.color = cs.color;
+        layer.appendChild(dust);
+        dustNodes.push(dust);
+      }
+
+      /* Original fuera: sin reflow (sigue absolute). */
+      el.style.transition = 'none';
+      el.style.opacity = '0';
     });
 
+    await sleep(20);
+
     let maxEnd = exitMs;
-    phrases.forEach((el) => {
-      const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
-      chars.forEach((span) => {
-        const delay = Math.round(Math.random() * 260);
-        const fall = 110 + Math.random() * 130;
-        const drift = (Math.random() - 0.5) * 8;
-        const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
-        span.style.transition = [
-          `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
-          `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
-          `filter ${dur}ms ease-in`,
-        ].join(', ');
-        span.style.transitionDelay = `${delay}ms`;
-        maxEnd = Math.max(maxEnd, delay + dur);
-        requestAnimationFrame(() => {
-          span.style.opacity = '0';
-          span.style.filter = 'blur(1.4px)';
-          span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
-        });
+    dustNodes.forEach((span) => {
+      const delay = Math.round(Math.random() * 240);
+      const fall = 120 + Math.random() * 140;
+      const drift = (Math.random() - 0.5) * 7;
+      const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
+      span.style.transition = [
+        `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
+        `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+      ].join(', ');
+      span.style.transitionDelay = `${delay}ms`;
+      maxEnd = Math.max(maxEnd, delay + dur);
+      requestAnimationFrame(() => {
+        span.style.opacity = '0';
+        span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
       });
     });
 
     await sleep(maxEnd + 40);
+    layer.remove();
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -769,15 +755,10 @@ const heroProductPillars = h.pillars;
     await sleep(convergeMs + (phrases.length - 1) * landStagger);
 
     await surgePhrasesToWhite(phrases, { soft });
-
-    /* Hold: primero anclar caja + partir letras (invisible al ojo si pin OK). */
-    preparePhrasesForSandCurtain(phrases);
-    await sleep(32);
     await sleep(holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
     phrases.forEach((el) => {
-      restorePhraseAfterSand(el);
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
@@ -786,6 +767,8 @@ const heroProductPillars = h.pillars;
       el.style.transitionDelay = '';
       el.style.zIndex = '';
       el.style.transform = '';
+      el.style.width = '';
+      el.style.minWidth = '';
     });
   }
 
@@ -1442,10 +1425,23 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Arena / cortina: cada glifo cae hacia abajo. */
+  /* Capa de polvo: no muta las frases (anti-salto). */
+  .hero-pillar-fade__sand-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+    overflow: visible;
+  }
+
   .hero-pillar-fade__sand-char {
-    display: inline-block;
-    will-change: transform, opacity, filter;
+    position: absolute;
+    display: block;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    pointer-events: none;
+    will-change: transform, opacity;
     backface-visibility: hidden;
   }
 
