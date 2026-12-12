@@ -149,8 +149,8 @@ const heroProductPillars = h.pillars;
     xHoldMsMobile: 3000,
     xHoldMsSoft: 3000,
     xHoldMsSoftMobile: 2700,
-    xExitMs: 3200,
-    xExitMsMobile: 2800,
+    xExitMs: 4200,
+    xExitMsMobile: 3600,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -624,9 +624,10 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Arena en clones fixed (frases vivas intocadas).
-    Estilos INLINE + :global — Astro scope no aplica a nodos en document.body;
-    sin inline-block las letras no caen y solo se apagan juntas.
+    Arena progresiva (como la buena):
+    - Cada glifo = fixed en su rect exacto (Range) → sin salto al relevar.
+    - Originales se apagan SOLO cuando el polvo ya está pintado encima.
+    - Cortina: delays largos, caída suave, fade un poco después del movimiento.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -642,13 +643,6 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    const shots = phrases.map((el) => ({
-      el,
-      rect: el.getBoundingClientRect(),
-      cs: window.getComputedStyle(el),
-      text: el.textContent || '',
-    }));
-
     const layer = document.createElement('div');
     layer.className = 'hero-pillar-fade__sand-layer';
     layer.setAttribute('aria-hidden', 'true');
@@ -657,76 +651,90 @@ const heroProductPillars = h.pillars;
     document.body.appendChild(layer);
 
     const dustNodes = [];
-    shots.forEach(({ el, rect, cs, text }) => {
-      if (!text) return;
-      const clone = document.createElement('p');
-      clone.className = 'hero-pillar-fade__sand-clone';
-      clone.style.cssText = [
-        'position:absolute',
-        `left:${rect.left.toFixed(2)}px`,
-        `top:${rect.top.toFixed(2)}px`,
-        `width:${Math.ceil(rect.width)}px`,
-        'margin:0',
-        'padding:0',
-        'transform:none',
-        'white-space:nowrap',
-        'text-align:center',
-        'box-sizing:border-box',
-        'pointer-events:none',
-        `font-family:${cs.fontFamily}`,
-        `font-size:${cs.fontSize}`,
-        `font-weight:${cs.fontWeight}`,
-        `letter-spacing:${cs.letterSpacing}`,
-        `line-height:${cs.lineHeight}`,
-        `color:${cs.color}`,
-        `text-shadow:${cs.textShadow}`,
-        'opacity:1',
-        'visibility:visible',
-      ].join(';');
 
-      for (const ch of text) {
+    /* 1) Polvo encima, originales aún visibles (mismo sitio). */
+    phrases.forEach((el) => {
+      const text = el.textContent || '';
+      const textNode = el.firstChild;
+      if (!text || !textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+      const cs = window.getComputedStyle(el);
+
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        const range = document.createRange();
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        const r = range.getBoundingClientRect();
+        if (typeof range.detach === 'function') range.detach();
+        if ((r.width < 0.2 && ch === ' ') || (r.width === 0 && r.height === 0)) continue;
+
         const span = document.createElement('span');
         span.className = 'hero-pillar-fade__sand-char';
         span.textContent = ch === ' ' ? '\u00A0' : ch;
-        span.style.cssText =
-          'display:inline-block;vertical-align:baseline;opacity:1;transform:translate(0,0);will-change:transform,opacity;';
-        clone.appendChild(span);
+        span.style.cssText = [
+          'position:fixed',
+          `left:${r.left.toFixed(2)}px`,
+          `top:${r.top.toFixed(2)}px`,
+          'display:block',
+          'margin:0',
+          'padding:0',
+          `font-family:${cs.fontFamily}`,
+          `font-size:${cs.fontSize}`,
+          `font-weight:${cs.fontWeight}`,
+          `letter-spacing:0`,
+          `line-height:${cs.lineHeight}`,
+          `color:${cs.color}`,
+          `text-shadow:${cs.textShadow}`,
+          'opacity:1',
+          'transform:translate(0px,0px)',
+          'will-change:transform,opacity',
+          'pointer-events:none',
+          'white-space:pre',
+        ].join(';');
+        layer.appendChild(span);
         dustNodes.push(span);
       }
-      layer.appendChild(clone);
+    });
 
+    await nextFrame();
+    await nextFrame();
+
+    /* 2) Quitar originales solo con el polvo ya encima → sin “clic” lateral. */
+    phrases.forEach((el) => {
       el.style.transition = 'none';
       el.style.transitionDelay = '0ms';
       el.style.opacity = '0';
     });
-
-    /* 2 frames: que el browser registre transition antes del destino. */
-    await nextFrame();
     await nextFrame();
 
+    /* 3) Cortina progresiva (no derrumbe). */
     let maxEnd = exitMs;
-    dustNodes.forEach((span) => {
-      const delay = Math.round(Math.random() * 280);
-      const fall = 110 + Math.random() * 140;
-      const drift = (Math.random() - 0.5) * 10;
-      const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
+    const plans = dustNodes.map((span) => {
+      const delay = Math.round(Math.random() * 900);
+      const fall = 55 + Math.random() * 75;
+      const drift = (Math.random() - 0.5) * 5;
+      const moveDur = Math.round(exitMs * (0.88 + Math.random() * 0.18));
+      const fadeDur = Math.round(moveDur * 1.05);
+      const fadeLag = Math.round(moveDur * 0.22);
+      maxEnd = Math.max(maxEnd, delay + Math.max(moveDur, fadeLag + fadeDur));
+      return { span, delay, fall, drift, moveDur, fadeDur, fadeLag };
+    });
+
+    plans.forEach(({ span, delay, moveDur, fadeDur, fadeLag }) => {
       span.style.transition = [
-        `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
-        `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+        `transform ${moveDur}ms cubic-bezier(0.25, 0.04, 0.35, 1)`,
+        `opacity ${fadeDur}ms cubic-bezier(0.4, 0, 1, 1)`,
       ].join(', ');
-      span.style.transitionDelay = `${delay}ms`;
-      maxEnd = Math.max(maxEnd, delay + dur);
+      span.style.transitionDelay = `${delay}ms, ${delay + fadeLag}ms`;
     });
 
     await nextFrame();
-    dustNodes.forEach((span) => {
-      const fall = 110 + Math.random() * 140;
-      const drift = (Math.random() - 0.5) * 10;
-      span.style.opacity = '0';
+    plans.forEach(({ span, fall, drift }) => {
       span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+      span.style.opacity = '0';
     });
 
-    await sleep(maxEnd + 60);
+    await sleep(maxEnd + 80);
     layer.remove();
   }
 
