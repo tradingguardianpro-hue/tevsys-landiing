@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Home — salida “hundirse en el mar” (frase entera) (12 dic 2026)
+## Home — arena recuperada (pin stage + cortina) (12 dic 2026)
 
-- **Qué:** el overlay letra-a-letra juntaba las 4 en una línea. Ahora cada frase **baja entera** y se desvanece (sin partir DOM). Sin salto lateral.  
+- **Qué:** vuelve la cortina letra a letra (cae + se apaga). Anti-salto: pin en px al stage → 2 frames → wrap → animar.  
+- **Commit:** `web(tevsys): restore letter sand curtain with stage pin`
+
+## Home — salida “hundirse en el mar” (histórico) (12 dic 2026)
+
+- **Qué (superseded):** frase entera. Arena letra a letra recuperada.  
 - **Commit:** `web(tevsys): sink whole hero phrases instead of broken glyph overlay`
 
 ## Home — arena en capa overlay (histórico) (12 dic 2026)

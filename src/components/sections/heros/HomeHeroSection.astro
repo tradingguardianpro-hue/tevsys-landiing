@@ -619,10 +619,57 @@ const heroProductPillars = h.pillars;
     await sleep(surgeMs + 40);
   }
 
+  function wrapPhraseCharsForSand(el) {
+    if (el.dataset.sandReady === '1') return;
+    const text = el.textContent || '';
+    el.dataset.sandText = text;
+    el.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (const ch of text) {
+      const span = document.createElement('span');
+      span.className = 'hero-pillar-fade__sand-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      frag.appendChild(span);
+    }
+    el.appendChild(frag);
+    el.dataset.sandReady = '1';
+  }
+
+  function restorePhraseAfterSand(el) {
+    const text = el.dataset.sandText;
+    if (typeof text === 'string') el.textContent = text;
+    delete el.dataset.sandReady;
+    delete el.dataset.sandText;
+  }
+
   /**
-    Hundirse en el mar: cada FRASE entera baja y se desvanece.
-    Sin partir letras / overlay Range (eso juntaba todo en una línea).
-    Se conserva translate(-50%, -50%) → sin salto lateral.
+    Ancla la caja visual en px (sin -50%).
+    Usa el stage real, no offsetParent raro.
+  */
+  function pinPhraseBoxInPlace(el, stage) {
+    const pRect = stage.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    el.style.transition = 'none';
+    el.style.transitionDelay = '0ms';
+    void el.offsetWidth;
+    el.style.left = `${(r.left - pRect.left).toFixed(2)}px`;
+    el.style.top = `${(r.top - pRect.top).toFixed(2)}px`;
+    el.style.width = `${Math.ceil(r.width)}px`;
+    el.style.minWidth = `${Math.ceil(r.width)}px`;
+    el.style.maxWidth = 'none';
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+    el.style.transform = 'none';
+    void el.offsetWidth;
+  }
+
+  function nextFrame() {
+    return new Promise((resolve) => requestAnimationFrame(() => resolve()));
+  }
+
+  /**
+    Arena recuperada: letras caen + se apagan (cortina).
+    Orden anti-salto: pin px → 2 frames → wrap → animar.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -638,22 +685,42 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    let maxEnd = exitMs;
-    phrases.forEach((el, index) => {
-      const delay = Math.round(index * 70 + Math.random() * 160);
-      const sink = 56 + Math.random() * 48;
-      const drift = (Math.random() - 0.5) * 10;
-      const dur = Math.round(exitMs * (0.82 + Math.random() * 0.14));
-      el.style.transition = [
-        `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
-        `transform ${dur}ms cubic-bezier(0.28, 0.04, 0.4, 1)`,
-      ].join(', ');
-      el.style.transitionDelay = `${delay}ms`;
-      maxEnd = Math.max(maxEnd, delay + dur);
-      requestAnimationFrame(() => {
+    const stage =
+      phrases[0]?.closest?.('[data-hero-pillar-stage]') || phrases[0]?.parentElement;
+    if (!stage) {
+      phrases.forEach((el) => {
+        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
         el.style.opacity = '0';
-        /* Misma ancla X; solo se hunde (y un drift mínimo). */
-        el.style.transform = `translate(calc(-50% + ${drift.toFixed(1)}px), calc(-50% + ${sink.toFixed(1)}px))`;
+      });
+      await sleep(exitMs);
+      return;
+    }
+
+    phrases.forEach((el) => pinPhraseBoxInPlace(el, stage));
+    await nextFrame();
+    await nextFrame();
+
+    phrases.forEach((el) => wrapPhraseCharsForSand(el));
+    await nextFrame();
+
+    let maxEnd = exitMs;
+    phrases.forEach((el) => {
+      const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
+      chars.forEach((span) => {
+        const delay = Math.round(Math.random() * 240);
+        const fall = 100 + Math.random() * 120;
+        const drift = (Math.random() - 0.5) * 8;
+        const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
+        span.style.transition = [
+          `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
+          `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+        ].join(', ');
+        span.style.transitionDelay = `${delay}ms`;
+        maxEnd = Math.max(maxEnd, delay + dur);
+        requestAnimationFrame(() => {
+          span.style.opacity = '0';
+          span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+        });
       });
     });
 
@@ -701,6 +768,7 @@ const heroProductPillars = h.pillars;
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
     phrases.forEach((el) => {
+      restorePhraseAfterSand(el);
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
@@ -711,6 +779,7 @@ const heroProductPillars = h.pillars;
       el.style.transform = '';
       el.style.width = '';
       el.style.minWidth = '';
+      el.style.maxWidth = '';
     });
   }
 
@@ -1365,6 +1434,12 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
     transform: none;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  /* Arena: glifo cae (tras pin de la frase). */
+  .hero-pillar-fade__sand-char {
+    display: inline-block;
+    will-change: transform, opacity;
   }
 
   .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {
