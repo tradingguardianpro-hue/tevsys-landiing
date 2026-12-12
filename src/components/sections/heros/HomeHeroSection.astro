@@ -136,27 +136,28 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Cruce L→R: franja bajo chevron (estático). 1.ª frase solapa el surge del chevron. */
+    /* Cierre en X: 2 izq arriba + 2 der abajo → centro; hold largo de lectura. */
+    xConvergeMs: 2600,
+    xConvergeMsMobile: 2300,
+    xConvergeMsSoft: 2200,
+    xConvergeMsSoftMobile: 2000,
+    xHoldMs: 5600,
+    xHoldMsMobile: 5000,
+    xHoldMsSoft: 5000,
+    xHoldMsSoftMobile: 4500,
+    xExitMs: 1800,
+    xExitMsMobile: 1600,
+    xPhraseLeadMs: 1800,
+    xPhraseLeadMsMobile: 1600,
+    /* legacy LTR (por si algo aún las llama) */
     ltrEmergeMs: 1800,
-    ltrEmergeMsMobile: 1600,
     ltrCrossMs: 3200,
-    ltrCrossMsMobile: 2800,
     ltrHoldMs: 1400,
-    ltrHoldMsMobile: 1200,
-    ltrHoldMsSoft: 1200,
-    ltrHoldMsSoftMobile: 1050,
     ltrExitMs: 2400,
-    ltrExitMsMobile: 2100,
     ltrPhraseGapMs: 400,
-    ltrPhraseGapMsMobile: 340,
-    /* Tras empezar el blur del chevron, cuánto esperar antes de la 1.ª frase. */
     ltrFirstPhraseLeadMs: 2100,
-    ltrFirstPhraseLeadMsMobile: 1900,
-    /* legacy keys (por si algo aún las llama) */
     ltrFadeInMs: 2200,
-    ltrFadeInMsMobile: 2000,
     ltrFadeOutMs: 1600,
-    ltrFadeOutMsMobile: 1450,
     soloHoldMs: 4000,
     soloStartGapMs: 780,
     soloRepositionFadeOutMs: 920,
@@ -200,10 +201,30 @@ const heroProductPillars = h.pillars;
   const HERO_BATCH_ENTER_Y = '0.3rem';
   const HERO_MARK_ENTER_Y = '0.85rem';
   const HERO_MARK_INTRO_BLUR = '14px';
-  /* Posiciones del cruce (% del stage a lo ancho → halo ámbar ~90%). */
+  /* Posiciones legacy LTR. */
   const HERO_LTR_START_LEFT = '-8%';
   const HERO_LTR_READ_LEFT = '42%';
   const HERO_LTR_EXIT_LEFT = '86%';
+
+  /*
+    Cierre en X (12 dic):
+    0–1 desde oscuridad izq (arriba del chevron);
+    2–3 desde halo der (abajo del chevron);
+    se juntan en el centro.
+  */
+  const HERO_X_SLOTS = [
+    { top: '12%', from: 'left' },
+    { top: '24%', from: 'left' },
+    { top: '76%', from: 'right' },
+    { top: '88%', from: 'right' },
+  ];
+
+  const HERO_X_SLOTS_MOBILE = [
+    { top: '8%', from: 'left' },
+    { top: '20%', from: 'left' },
+    { top: '78%', from: 'right' },
+    { top: '90%', from: 'right' },
+  ];
 
   /* Solo histórico (perímetro aleatorio) — backup / revert. */
   const HERO_PILLAR_SOLO_SLOTS = [
@@ -283,7 +304,8 @@ const heroProductPillars = h.pillars;
 
     const mark = stage.querySelector('[data-hero-pillar-mark]');
     const wrap = stage.parentElement;
-    stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    const slots = getXSlots();
+    stage.classList.add('hero-pillar-fade__stage--ltr-read', 'hero-pillar-fade__stage--x-converge');
     if (wrap?.classList.contains('hero-pillar-fade')) {
       wrap.classList.add('hero-pillar-fade--ltr-bleed');
     }
@@ -296,17 +318,17 @@ const heroProductPillars = h.pillars;
       mark.style.transform = 'translate(-50%, -50%) scale(1)';
     }
 
-    const sample = phrases[0];
-    if (sample) {
-      placePhraseLtrBand(sample);
-      sample.style.left = HERO_LTR_READ_LEFT;
-      sample.style.transition = 'none';
-      sample.style.visibility = 'visible';
-      sample.style.opacity = '1';
-      sample.style.transform = 'translate(-50%, -50%)';
-    }
+    phrases.forEach((el, index) => {
+      const slot = slots[index] || slots[slots.length - 1];
+      placePhraseXSlot(el, slot);
+      el.style.left = '50%';
+      el.style.transition = 'none';
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+      el.style.transform = 'translate(-50%, -50%)';
+    });
 
-    const height = Math.max(Math.ceil(stage.getBoundingClientRect().height), 220);
+    const height = Math.max(Math.ceil(stage.getBoundingClientRect().height), 240);
     const lockedHeight = `${height}px`;
     stage.style.setProperty('--hero-pillar-stage-min', lockedHeight);
     if (wrap?.classList.contains('hero-pillar-fade')) {
@@ -317,7 +339,6 @@ const heroProductPillars = h.pillars;
 
     phrases.forEach((el) => setPhraseHiddenInstant(el));
     if (mark) setMarkHiddenInstant(mark);
-    /* Deja bleed + ltr-read listos; el ciclo los reutiliza. */
   }
 
   function prepareAbsolutePhrases(phrases) {
@@ -518,7 +539,7 @@ const heroProductPillars = h.pillars;
     if (!mark) return;
     const img = mark.querySelector('.hero-pillar-fade__mark-icon');
     const wrap = stage.parentElement;
-    stage.classList.add('hero-pillar-fade__stage--ltr-read');
+    stage.classList.add('hero-pillar-fade__stage--x-converge', 'hero-pillar-fade__stage--ltr-read');
     if (wrap?.classList.contains('hero-pillar-fade')) {
       wrap.classList.add('hero-pillar-fade--ltr-bleed');
     }
@@ -533,18 +554,18 @@ const heroProductPillars = h.pillars;
     }
   }
 
-  function placePhraseLtrBand(el) {
-    /*
-      Franja bajo el chevron (que se queda en su sitio / centro).
-      No subir el chevron: la frase vive en la banda inferior → CTAs.
-    */
+  function getXSlots() {
+    return isMobileHero() ? HERO_X_SLOTS_MOBILE : HERO_X_SLOTS;
+  }
+
+  function placePhraseXSlot(el, slot) {
     el.style.position = 'absolute';
-    el.style.top = isMobileHero() ? '84%' : '88%';
+    el.style.top = slot.top;
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
-    el.style.maxWidth = isMobileHero() ? 'min(17rem, 70vw)' : 'min(26rem, 40vw)';
-    el.style.textAlign = 'left';
+    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 68vw)' : 'min(24rem, 38vw)';
+    el.style.textAlign = 'center';
     el.style.margin = '0';
     el.style.padding = '0';
     el.style.boxSizing = 'border-box';
@@ -553,87 +574,63 @@ const heroProductPillars = h.pillars;
     el.style.pointerEvents = 'none';
   }
 
-  async function travelPhraseAcross(el, { soft = false } = {}) {
-    const emergeMs = getHeroTiming('ltrEmergeMs', { soft });
-    const crossMs = getHeroTiming('ltrCrossMs', { soft });
-    const holdMs = getHeroTiming('ltrHoldMs', { soft });
-    const exitMs = getHeroTiming('ltrExitMs', { soft });
-    const easeTravel = 'cubic-bezier(0.33, 0.02, 0.2, 1)';
-
-    placePhraseLtrBand(el);
+  function armPhraseXStart(el, slot) {
+    placePhraseXSlot(el, slot);
     el.style.transition = 'none';
     el.style.visibility = 'visible';
     el.style.opacity = '0';
-    el.style.left = HERO_LTR_START_LEFT;
-    el.style.transform = 'translate(-12%, -50%)';
-    el.style.filter = 'blur(6px)';
+    el.style.filter = 'blur(5px)';
+    if (slot.from === 'left') {
+      el.style.left = '-6%';
+      el.style.transform = 'translate(-10%, -50%)';
+    } else {
+      el.style.left = '106%';
+      el.style.transform = 'translate(-90%, -50%)';
+    }
+  }
+
+  async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
+    const slots = getXSlots();
+    const convergeMs = getHeroTiming('xConvergeMs', { soft });
+    const holdMs = getHeroTiming('xHoldMs', { soft });
+    const exitMs = getHeroTiming('xExitMs', { soft });
+    const easeTravel = 'cubic-bezier(0.33, 0.02, 0.18, 1)';
+
+    phrases.forEach((el, index) => {
+      const slot = slots[index] || slots[slots.length - 1];
+      armPhraseXStart(el, slot);
+    });
     await sleep(40);
 
-    /* Sale de la oscuridad izquierda → zona de lectura (cruce visible). */
-    el.style.transition = [
-      `opacity ${emergeMs}ms ${HERO_GLOW_IN_EASE}`,
-      `left ${crossMs}ms ${easeTravel}`,
-      `transform ${crossMs}ms ${easeTravel}`,
-      `filter ${emergeMs}ms ${HERO_GLOW_IN_EASE}`,
-      'visibility 0s linear',
-    ].join(', ');
-    el.style.opacity = '1';
-    el.style.filter = 'blur(0)';
-    el.style.left = HERO_LTR_READ_LEFT;
-    el.style.transform = 'translate(-50%, -50%)';
-    await sleep(crossMs);
+    phrases.forEach((el) => {
+      el.style.transition = [
+        `opacity ${Math.min(convergeMs, 1800)}ms ${HERO_GLOW_IN_EASE}`,
+        `left ${convergeMs}ms ${easeTravel}`,
+        `transform ${convergeMs}ms ${easeTravel}`,
+        `filter ${Math.min(convergeMs, 1600)}ms ${HERO_GLOW_IN_EASE}`,
+        'visibility 0s linear',
+      ].join(', ');
+      el.style.opacity = '1';
+      el.style.filter = 'blur(0)';
+      el.style.left = '50%';
+      el.style.transform = 'translate(-50%, -50%)';
+    });
+    await sleep(convergeMs);
+
+    /* Hold de lectura — las cuatro quietas en el centro. */
     await sleep(holdMs);
 
-    /* Sigue hacia el halo ámbar (derecha del hero) y se disuelve. */
-    el.style.transition = [
-      `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`,
-      `left ${exitMs}ms ${easeTravel}`,
-      `transform ${exitMs}ms ${easeTravel}`,
-      `filter ${exitMs}ms ${HERO_FADE_OUT_EASE}`,
-      'visibility 0s linear',
-    ].join(', ');
-    el.style.left = HERO_LTR_EXIT_LEFT;
-    el.style.transform = 'translate(-20%, -50%)';
-    el.style.opacity = '0';
-    el.style.filter = 'blur(5px)';
-    await sleep(exitMs);
-    setPhraseHiddenInstant(el);
-    el.style.filter = '';
-    el.style.left = '';
-  }
-
-  async function runLtrPhraseSequence(phrases, { soft = false } = {}) {
-    const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
-
-    for (let i = 0; i < phrases.length; i += 1) {
-      const el = phrases[i];
-      phrases.forEach((other) => {
-        if (other !== el) setPhraseHiddenInstant(other);
-      });
-      await travelPhraseAcross(el, { soft });
-      if (i < phrases.length - 1) await sleep(gapMs);
-    }
-  }
-
-  /** 1.ª frase en paralelo al surge del chevron (no esperar a que termine). */
-  function startFirstPhraseTravel(phrases, { soft = false } = {}) {
-    if (!phrases.length) return Promise.resolve();
-    phrases.forEach((other, index) => {
-      if (index !== 0) setPhraseHiddenInstant(other);
+    phrases.forEach((el) => {
+      el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}, filter ${exitMs}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
+      el.style.opacity = '0';
+      el.style.filter = 'blur(4px)';
     });
-    return travelPhraseAcross(phrases[0], { soft });
-  }
-
-  async function runLtrPhraseSequenceFrom(phrases, startIndex, { soft = false } = {}) {
-    const gapMs = getHeroTiming('ltrPhraseGapMs', { soft });
-    for (let i = startIndex; i < phrases.length; i += 1) {
-      const el = phrases[i];
-      phrases.forEach((other) => {
-        if (other !== el) setPhraseHiddenInstant(other);
-      });
-      await travelPhraseAcross(el, { soft });
-      if (i < phrases.length - 1) await sleep(gapMs);
-    }
+    await sleep(exitMs);
+    phrases.forEach((el) => {
+      setPhraseHiddenInstant(el);
+      el.style.filter = '';
+      el.style.left = '';
+    });
   }
 
   async function movePhraseToSlot(el, slot, { fadeOutMs = 0 } = {}) {
@@ -754,10 +751,10 @@ const heroProductPillars = h.pillars;
   async function runHeroPillarCycle(phrases, stage, { intro = false, soft = false } = {}) {
     const mark = stage.querySelector('[data-hero-pillar-mark]');
     /*
-      11 dic noche — chevron se queda (intro); UNA frase a la vez, lectura L→R lenta.
-      NO columna de cuatro. Soft = sin re-susto del chevron. Backup: _backup_hero_2026-12-11/
+      12 dic — cierre en X: 2 desde izq (arriba) + 2 desde halo (abajo) → centro.
+      Chevron estático. Hold largo. Soft = sin re-susto. Backup: _backup_hero_2026-12-11/
     */
-    const LTR_READ_CYCLE = true;
+    const X_CONVERGE = true;
 
     setSoloLayout(stage, false);
     setBatchLayout(stage, false);
@@ -770,6 +767,7 @@ const heroProductPillars = h.pillars;
         'hero-pillar-fade__stage--sides',
         'hero-pillar-fade__stage--cta-layers',
         'hero-pillar-fade__stage--ltr-read',
+        'hero-pillar-fade__stage--x-converge',
       );
       prepareAbsolutePhrases(phrases);
       phrases.forEach((el) => setPhraseHiddenInstant(el));
@@ -787,7 +785,7 @@ const heroProductPillars = h.pillars;
       await sleep(48);
     }
 
-    if (!LTR_READ_CYCLE) {
+    if (!X_CONVERGE) {
       setBatchLayout(stage, true);
       await fadeBatchInTogether(phrases, { theater: true });
       await sleep(getHeroTiming('batchHoldMs', { soft }));
@@ -798,7 +796,11 @@ const heroProductPillars = h.pillars;
 
     if (!soft && mark) {
       setHomeMarkFocus(true);
-      stage.classList.add('hero-pillar-fade__stage--intro', 'hero-pillar-fade__stage--ltr-read');
+      stage.classList.add(
+        'hero-pillar-fade__stage--intro',
+        'hero-pillar-fade__stage--ltr-read',
+        'hero-pillar-fade__stage--x-converge',
+      );
       const wrap = stage.parentElement;
       if (wrap?.classList.contains('hero-pillar-fade')) {
         wrap.classList.add('hero-pillar-fade--ltr-bleed');
@@ -807,20 +809,18 @@ const heroProductPillars = h.pillars;
 
       const markFadeMs = getHeroTiming('introMarkFadeInMs', { soft: false });
       const markIn = animateMarkSurface(mark, true, markFadeMs);
-      /* Mientras el chevron surge del blur: ya se puede leer la 1.ª frase. */
-      await sleep(Math.min(getHeroTiming('ltrFirstPhraseLeadMs'), markFadeMs));
+      /* Mientras el chevron surge: las cuatro ya se acercan al centro. */
+      await sleep(Math.min(getHeroTiming('xPhraseLeadMs'), markFadeMs));
       keepMarkIntroAlive(mark, stage);
-      const firstPhrase = startFirstPhraseTravel(phrases, { soft: false });
+      const converge = convergePhrasesToCenter(phrases, { soft: false });
       await markIn;
       keepMarkIntroAlive(mark, stage);
       setHomeMarkFocus(false);
-      await firstPhrase;
-      await sleep(getHeroTiming('ltrPhraseGapMs', { soft: false }));
-      await runLtrPhraseSequenceFrom(phrases, 1, { soft: false });
+      await converge;
     } else {
       if (mark) keepMarkIntroAlive(mark, stage);
-      stage.classList.add('hero-pillar-fade__stage--ltr-read');
-      await runLtrPhraseSequence(phrases, { soft: true });
+      stage.classList.add('hero-pillar-fade__stage--ltr-read', 'hero-pillar-fade__stage--x-converge');
+      await convergePhrasesToCenter(phrases, { soft: true });
     }
     await sleep(getHeroTiming('loopPauseMs', { soft }));
   }
@@ -1147,34 +1147,38 @@ const heroProductPillars = h.pillars;
   }
 
   /*
-    Chevron ESTÁTICO en su sitio (centro, como al surgir).
-    Frases más pequeñas, blancas, en banda inferior → CTAs. No subir el mark.
+    Chevron ESTÁTICO (centro). Cierre en X: 2 arriba + 2 abajo.
+    Tipografía contenida (no estridente).
   */
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-    min-height: clamp(15.5rem, 38vh, 19rem);
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge {
+    min-height: clamp(16.5rem, 40vh, 20rem);
     overflow: visible;
   }
 
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__mark {
     z-index: 1;
-    /* Mismo ancla que intro: no “subir” el chevron. */
     top: 50%;
   }
 
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
     width: clamp(5.5rem, 17vw, 7.15rem);
     opacity: 0.78;
   }
 
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
-  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-    font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase,
+  .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase--jewel {
+    font-size: clamp(0.76rem, 1.05vw, 0.875rem);
     font-weight: 450;
     color: rgba(236, 240, 246, 0.92);
     letter-spacing: 0.02em;
-    line-height: 1.32;
+    line-height: 1.3;
     text-wrap: balance;
-    text-shadow: 0 0 20px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
   }
 
   /*
@@ -1690,21 +1694,26 @@ const heroProductPillars = h.pillars;
       gap: clamp(0.36rem, 2vw, 0.52rem);
     }
 
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read {
-      min-height: clamp(14rem, 56vw, 17.5rem);
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge {
+      min-height: clamp(15rem, 58vw, 18.5rem);
     }
 
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark {
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__mark {
       top: 50%;
     }
 
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__mark--intro .hero-pillar-fade__mark-icon {
       width: clamp(4.85rem, 21vw, 6.15rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase,
-    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel {
-      font-size: clamp(0.72rem, 2.15vw, 0.82rem);
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase--jewel,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase--jewel {
+      font-size: clamp(0.7rem, 2.05vw, 0.8rem);
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--cta-layers {
