@@ -9,9 +9,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 - **Qué:** más aire bajo el H1 en *Traders · academias · brokers* · centrado. Arriba: *Trazabilidad* a la izq · *Automatizamos…* arriba-der (ojo primero).  
 - **Commit:** `web(tevsys): more air on audience frame and swap top hero layers`
 
-## Home — arena en clones fixed (anti-salto definitivo) (12 dic 2026)
+## Home — arena clones + estilos globales (cae de verdad) (12 dic 2026)
 
-- **Qué:** frases vivas **intocadas** (solo opacity 0). Arena = clones `position:fixed` en el rect visual + letras. El wrap sobre el nodo vivo era el micro-salto.  
+- **Qué:** el scope Astro dejaba los spans en `inline` → no caían, solo fade juntos. Ahora `:global` + estilos inline + 2 frames antes de animar.  
+- **Commit:** `web(tevsys): fix sand clone styles so letters actually fall`
+
+## Home — arena en clones fixed (anti-salto) (12 dic 2026)
+
+- **Qué:** clones fixed · frases vivas solo opacity 0. Afinado caída: pasada siguiente.  
 - **Commit:** `web(tevsys): sand via fixed clones so live phrases never reflow`
 
 ## Home — arena sin pin (ancho fijo) (histórico) (12 dic 2026)

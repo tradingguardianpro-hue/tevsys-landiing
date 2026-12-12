@@ -624,11 +624,9 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Arena sin tocar geometría viva.
-    1) Foto getBoundingClientRect de cada frase.
-    2) Clones fixed en viewport + letras dentro.
-    3) Original solo opacity 0 (left/%/−50% intactos).
-    Así no hay wrap/pin sobre el nodo que manda el layout.
+    Arena en clones fixed (frases vivas intocadas).
+    Estilos INLINE + :global — Astro scope no aplica a nodos en document.body;
+    sin inline-block las letras no caen y solo se apagan juntas.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -654,6 +652,8 @@ const heroProductPillars = h.pillars;
     const layer = document.createElement('div');
     layer.className = 'hero-pillar-fade__sand-layer';
     layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText =
+      'position:fixed;inset:0;pointer-events:none;z-index:120;overflow:visible;margin:0;padding:0;';
     document.body.appendChild(layer);
 
     const dustNodes = [];
@@ -661,21 +661,35 @@ const heroProductPillars = h.pillars;
       if (!text) return;
       const clone = document.createElement('p');
       clone.className = 'hero-pillar-fade__sand-clone';
-      clone.style.left = `${rect.left.toFixed(2)}px`;
-      clone.style.top = `${rect.top.toFixed(2)}px`;
-      clone.style.width = `${Math.ceil(rect.width)}px`;
-      clone.style.fontFamily = cs.fontFamily;
-      clone.style.fontSize = cs.fontSize;
-      clone.style.fontWeight = cs.fontWeight;
-      clone.style.letterSpacing = cs.letterSpacing;
-      clone.style.lineHeight = cs.lineHeight;
-      clone.style.color = cs.color;
-      clone.style.textShadow = cs.textShadow;
+      clone.style.cssText = [
+        'position:absolute',
+        `left:${rect.left.toFixed(2)}px`,
+        `top:${rect.top.toFixed(2)}px`,
+        `width:${Math.ceil(rect.width)}px`,
+        'margin:0',
+        'padding:0',
+        'transform:none',
+        'white-space:nowrap',
+        'text-align:center',
+        'box-sizing:border-box',
+        'pointer-events:none',
+        `font-family:${cs.fontFamily}`,
+        `font-size:${cs.fontSize}`,
+        `font-weight:${cs.fontWeight}`,
+        `letter-spacing:${cs.letterSpacing}`,
+        `line-height:${cs.lineHeight}`,
+        `color:${cs.color}`,
+        `text-shadow:${cs.textShadow}`,
+        'opacity:1',
+        'visibility:visible',
+      ].join(';');
 
       for (const ch of text) {
         const span = document.createElement('span');
         span.className = 'hero-pillar-fade__sand-char';
         span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.cssText =
+          'display:inline-block;vertical-align:baseline;opacity:1;transform:translate(0,0);will-change:transform,opacity;';
         clone.appendChild(span);
         dustNodes.push(span);
       }
@@ -686,13 +700,15 @@ const heroProductPillars = h.pillars;
       el.style.opacity = '0';
     });
 
+    /* 2 frames: que el browser registre transition antes del destino. */
+    await nextFrame();
     await nextFrame();
 
     let maxEnd = exitMs;
     dustNodes.forEach((span) => {
-      const delay = Math.round(Math.random() * 240);
-      const fall = 100 + Math.random() * 120;
-      const drift = (Math.random() - 0.5) * 8;
+      const delay = Math.round(Math.random() * 280);
+      const fall = 110 + Math.random() * 140;
+      const drift = (Math.random() - 0.5) * 10;
       const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
       span.style.transition = [
         `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
@@ -700,13 +716,17 @@ const heroProductPillars = h.pillars;
       ].join(', ');
       span.style.transitionDelay = `${delay}ms`;
       maxEnd = Math.max(maxEnd, delay + dur);
-      requestAnimationFrame(() => {
-        span.style.opacity = '0';
-        span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
-      });
     });
 
-    await sleep(maxEnd + 40);
+    await nextFrame();
+    dustNodes.forEach((span) => {
+      const fall = 110 + Math.random() * 140;
+      const drift = (Math.random() - 0.5) * 10;
+      span.style.opacity = '0';
+      span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+    });
+
+    await sleep(maxEnd + 60);
     layer.remove();
   }
 
@@ -1418,16 +1438,16 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Arena en capa fixed (no muta frases vivas). */
-  .hero-pillar-fade__sand-layer {
+  /* Arena: :global porque los nodos viven en document.body (fuera del scope Astro). */
+  :global(.hero-pillar-fade__sand-layer) {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 80;
+    z-index: 120;
     overflow: visible;
   }
 
-  .hero-pillar-fade__sand-clone {
+  :global(.hero-pillar-fade__sand-clone) {
     position: absolute;
     margin: 0;
     padding: 0;
@@ -1438,7 +1458,7 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
   }
 
-  .hero-pillar-fade__sand-char {
+  :global(.hero-pillar-fade__sand-char) {
     display: inline-block;
     vertical-align: baseline;
     will-change: transform, opacity;
