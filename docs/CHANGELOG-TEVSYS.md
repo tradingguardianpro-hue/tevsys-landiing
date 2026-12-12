@@ -4,6 +4,39 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home hero — ACTA cierre 12 dic 2026 (estado vigente)
+
+**Archivos:** `HomeHeroSection.astro` · `src/i18n/home.js` · backup intacto `docs/_backup_hero_2026-12-11/`.  
+**Hub:** V12 **(homeHeroActa12dic)** · espejo copy: `CONTENIDO_WEB_TEVSYS_LANDING.md` § Hero.
+
+### Estado visual / copy
+- **H1:** *Tú pones los límites.* / *TEVSYS los blinda.* (ámbar en TEVSYS).
+- **Audience:** *Traders · academias · brokers* — más aire bajo el H1, centrado, mono uppercase.
+- **Disclaimer / claim pegote:** fuera (marco limpio).
+- **Capas (orden vigente):**  
+  1. Trazabilidad contrastable con MT5 (arriba-izq)  
+  2. Automatizamos la disciplina en tiempo real (arriba-der · ojo primero · joya)  
+  3. Precisión de cierre verificable (abajo-izq)  
+  4. Protección activa en toda la cuenta (abajo-der)  
+- **CTAs:** Descargar demo · Nasdaq 100 — sesión real. Pastilla academia fuera del hero.
+- **Chevron:** estático en el cierre en X (no se levanta con las capas).
+- **Mano robótica:** ~15 % más contenida (scale 0,95 · techos de tamaño ↓).
+
+### Motion (canon 12 dic)
+1. Capas entran hacia puestos **asimétricos** (no listón horizontal).  
+2. Aterrizan en **gris** → **un** encendido suave a blanco (sin pum-pum fluorescente).  
+3. Hold de lectura.  
+4. **Arena progresiva:** cada glifo en `position:fixed` (Range) · originales `visibility:hidden` tras pintar polvo · cortina escalonada.  
+5. Frases 0–2 caen ↓ · frase 3 (*Protección*) **sube** ↑ (no invade Demo/Nasdaq).  
+6. Micro-salto residual al handoff: aceptado (no exquisitez infinita).
+
+### Histórico del día (superseded → ver entradas debajo)
+Fluorescente cocina · X horizontal/junta · pin/wrap · overlay Range (línea arriba) · sink frase entera · clones sin :global · width-lock — iteraciones del mismo frente; **manda esta acta**.
+
+**Commits del día (lista):** ver viñetas siguientes + V12 **(homeHeroActa12dic)**.
+
+---
+
 ## Home — aire audience + swap capas arriba (12 dic 2026)
 
 - **Qué:** más aire bajo el H1 en *Traders · academias · brokers* · centrado. Arriba: *Trazabilidad* a la izq · *Automatizamos…* arriba-der (ojo primero).  
