@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Home — fluorescente cocina (gris pausa → pum-pum lento → blanco) (12 dic 2026)
+## Home — surge suave + salida arena (12 dic 2026)
 
-- **Qué:** tras aterrizar en gris **paramos**; luego 3 destellos lentos irregulares; encendido final a blanco (~700 ms). Menos “error”, más tubo de cocina.  
+- **Qué:** aterrizaje gris (un poco más lento + stagger leve) → **un** encendido gris→blanco suave (sin pum-pum) → hold corto → letras se deshacen como arena. Anti-feria: sin partículas ni brillos.  
+- **Commit:** `web(tevsys): soft gray-to-white surge and sand dissolve for hero x`
+
+## Home — fluorescente cocina (histórico) (12 dic 2026)
+
+- **Qué (superseded):** pausa gris + 3 pum-pum → blanco. Sustituido por surge + arena.  
 - **Commit:** `web(tevsys): slow kitchen fluorescent settle for hero x layers`
 
 ## Home — X horizontal junta + gris/destellos→blanco (12 dic 2026)

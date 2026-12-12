@@ -136,17 +136,21 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Cierre en X horizontal: 2 arriba en fila + 2 abajo en fila; hold lectura. */
-    xConvergeMs: 3000,
-    xConvergeMsMobile: 2600,
-    xConvergeMsSoft: 2600,
-    xConvergeMsSoftMobile: 2300,
-    xHoldMs: 6200,
-    xHoldMsMobile: 5500,
-    xHoldMsSoft: 5600,
-    xHoldMsSoftMobile: 5000,
-    xExitMs: 2000,
-    xExitMsMobile: 1700,
+    /* Cierre en X: aterrizaje gris → surge suave a blanco → arena (sin pum-pum). */
+    xConvergeMs: 3400,
+    xConvergeMsMobile: 3000,
+    xConvergeMsSoft: 3000,
+    xConvergeMsSoftMobile: 2700,
+    xGraySettleMs: 750,
+    xGraySettleMsMobile: 650,
+    xSurgeMs: 1800,
+    xSurgeMsMobile: 1600,
+    xHoldMs: 3400,
+    xHoldMsMobile: 3000,
+    xHoldMsSoft: 3000,
+    xHoldMsSoftMobile: 2700,
+    xExitMs: 2600,
+    xExitMsMobile: 2300,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -208,8 +212,7 @@ const heroProductPillars = h.pillars;
 
   /*
     Cierre en X horizontal (12 dic):
-    Filas más juntas (~38/62) para no cortar texto en los bordes.
-    Color: gris al aterrizar → destellos → blanco estable.
+    Filas ~38/62. Gris → surge suave a blanco → arena (sin pum-pum).
   */
   const HERO_X_SLOTS = [
     { top: '16%', from: 'left', endLeft: '38%' },
@@ -593,59 +596,108 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Fluorescente cocina (no “error”):
-    1) Paramos en gris · 2) pum-pum irregular más lento · 3) nos quedamos en blanco.
+    Surge del mar (no fluorescente):
+    Paramos en gris → un solo encendido suave a blanco (sin pum-pum).
   */
-  async function flickerPhrasesToWhite(phrases) {
-    const setDim = (opacity = 1) => {
-      phrases.forEach((el) => {
-        el.style.color = HERO_X_COLOR_DIM;
-        el.style.opacity = String(opacity);
-      });
-    };
-    const setLit = (opacity = 1) => {
-      phrases.forEach((el) => {
-        el.style.color = HERO_X_COLOR_LIT;
-        el.style.opacity = String(opacity);
-      });
-    };
+  async function surgePhrasesToWhite(phrases, { soft = false } = {}) {
+    const grayMs = getHeroTiming('xGraySettleMs', { soft });
+    const surgeMs = getHeroTiming('xSurgeMs', { soft });
+    const easeSurge = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
 
     phrases.forEach((el) => {
-      el.style.transition = 'color 220ms ease, opacity 220ms ease';
+      el.style.transition = 'none';
+      el.style.color = HERO_X_COLOR_DIM;
+      el.style.opacity = '1';
     });
-    setDim(1);
-    /* Pausa en gris: se lee el “tubo aún frío”. */
-    await sleep(900);
+    await sleep(grayMs);
 
     phrases.forEach((el) => {
-      el.style.transition = 'color 160ms ease, opacity 160ms ease';
-    });
-
-    /* Destello 1 — lento */
-    setLit(1);
-    await sleep(220);
-    setDim(0.55);
-    await sleep(380);
-
-    /* Destello 2 — irregular */
-    setLit(1);
-    await sleep(160);
-    setDim(0.4);
-    await sleep(280);
-
-    /* Destello 3 — casi se queda */
-    setLit(0.92);
-    await sleep(200);
-    setDim(0.7);
-    await sleep(320);
-
-    /* Encendido final a blanco de lectura */
-    phrases.forEach((el) => {
-      el.style.transition = 'color 700ms ease, opacity 700ms ease';
+      el.style.transition = `color ${surgeMs}ms ${easeSurge}, opacity ${surgeMs}ms ease-out`;
       el.style.color = HERO_X_COLOR_LIT;
       el.style.opacity = '1';
     });
-    await sleep(720);
+    await sleep(surgeMs + 40);
+  }
+
+  function wrapPhraseCharsForSand(el) {
+    if (el.dataset.sandReady === '1') return;
+    const text = el.textContent || '';
+    el.dataset.sandText = text;
+    el.textContent = '';
+    const frag = document.createDocumentFragment();
+    for (const ch of text) {
+      const span = document.createElement('span');
+      span.className = 'hero-pillar-fade__sand-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      frag.appendChild(span);
+    }
+    el.appendChild(frag);
+    el.dataset.sandReady = '1';
+  }
+
+  function restorePhraseAfterSand(el) {
+    const text = el.dataset.sandText;
+    if (typeof text === 'string') {
+      el.textContent = text;
+    }
+    delete el.dataset.sandReady;
+    delete el.dataset.sandText;
+  }
+
+  /**
+    Arena entre dedos: letras se aflojan, caen poco y se van.
+    Sin partículas ni brillos (anti-feria).
+  */
+  async function dissolvePhrasesLikeSand(phrases, exitMs) {
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) {
+      phrases.forEach((el) => {
+        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}, filter ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
+        el.style.opacity = '0';
+        el.style.filter = 'blur(3px)';
+      });
+      await sleep(exitMs);
+      return;
+    }
+
+    phrases.forEach((el) => wrapPhraseCharsForSand(el));
+    await sleep(32);
+
+    let maxEnd = exitMs;
+    phrases.forEach((el) => {
+      const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
+      const n = Math.max(chars.length, 1);
+      chars.forEach((span, i) => {
+        /* Cadencia irregular: no es un reloj de metronomo. */
+        const wave = (i / n) * exitMs * 0.42;
+        const jitter = Math.random() * exitMs * 0.28;
+        const delay = Math.round(wave + jitter);
+        const fall = 8 + Math.random() * 26;
+        const drift = (Math.random() - 0.5) * 16;
+        const dur = Math.round(exitMs * (0.48 + Math.random() * 0.22));
+        span.style.transition = [
+          `opacity ${dur}ms ease-in`,
+          `transform ${dur}ms cubic-bezier(0.33, 0.02, 0.55, 1)`,
+        ].join(', ');
+        span.style.transitionDelay = `${delay}ms`;
+        maxEnd = Math.max(maxEnd, delay + dur);
+        requestAnimationFrame(() => {
+          span.style.opacity = '0';
+          span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+        });
+      });
+      /* El contenedor se apaga al final para no dejar “fantasma”. */
+      el.style.transition = `opacity ${Math.round(exitMs * 0.35)}ms ${HERO_FADE_OUT_EASE}`;
+      el.style.transitionDelay = `${Math.round(exitMs * 0.55)}ms`;
+      requestAnimationFrame(() => {
+        el.style.opacity = '0';
+      });
+    });
+
+    await sleep(maxEnd + 60);
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -654,6 +706,8 @@ const heroProductPillars = h.pillars;
     const holdMs = getHeroTiming('xHoldMs', { soft });
     const exitMs = getHeroTiming('xExitMs', { soft });
     const easeTravel = 'cubic-bezier(0.33, 0.02, 0.18, 1)';
+    /* Stagger leve al aterrizar: menos “bloque mecánico”. */
+    const landStagger = soft ? 90 : 130;
 
     phrases.forEach((el, index) => {
       const slot = slots[index] || slots[slots.length - 1];
@@ -661,16 +715,17 @@ const heroProductPillars = h.pillars;
     });
     await sleep(40);
 
-    /* Aterrizaje en FILA (juntas) · color gris de carga. */
+    /* Aterrizaje en FILA · gris de carga (del mar). */
     phrases.forEach((el, index) => {
       const slot = slots[index] || slots[slots.length - 1];
       const endLeft = slot.endLeft || '50%';
+      const delay = index * landStagger;
       el.style.transition = [
-        `opacity ${Math.min(convergeMs, 2000)}ms ${HERO_GLOW_IN_EASE}`,
-        `left ${convergeMs}ms ${easeTravel}`,
-        `transform ${convergeMs}ms ${easeTravel}`,
-        `filter ${Math.min(convergeMs, 1700)}ms ${HERO_GLOW_IN_EASE}`,
-        `color ${Math.min(convergeMs, 1200)}ms linear`,
+        `opacity ${Math.min(convergeMs, 2200)}ms ${HERO_GLOW_IN_EASE} ${delay}ms`,
+        `left ${convergeMs}ms ${easeTravel} ${delay}ms`,
+        `transform ${convergeMs}ms ${easeTravel} ${delay}ms`,
+        `filter ${Math.min(convergeMs, 1800)}ms ${HERO_GLOW_IN_EASE} ${delay}ms`,
+        `color ${Math.min(convergeMs, 1400)}ms linear ${delay}ms`,
         'visibility 0s linear',
       ].join(', ');
       el.style.opacity = '1';
@@ -679,22 +734,19 @@ const heroProductPillars = h.pillars;
       el.style.left = endLeft;
       el.style.transform = 'translate(-50%, -50%)';
     });
-    await sleep(convergeMs);
+    await sleep(convergeMs + (phrases.length - 1) * landStagger);
 
-    await flickerPhrasesToWhite(phrases);
+    await surgePhrasesToWhite(phrases, { soft });
     await sleep(holdMs);
 
+    await dissolvePhrasesLikeSand(phrases, exitMs);
     phrases.forEach((el) => {
-      el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}, filter ${exitMs}ms ${HERO_FADE_OUT_EASE}, visibility 0s linear`;
-      el.style.opacity = '0';
-      el.style.filter = 'blur(4px)';
-    });
-    await sleep(exitMs);
-    phrases.forEach((el) => {
+      restorePhraseAfterSand(el);
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
       el.style.color = '';
+      el.style.transitionDelay = '';
     });
   }
 
@@ -1349,6 +1401,12 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
     transform: none;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  /* Arena: letra a letra (salida). */
+  .hero-pillar-fade__sand-char {
+    display: inline-block;
+    will-change: transform, opacity;
   }
 
   .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {
