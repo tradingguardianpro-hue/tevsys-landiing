@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — salida limpia (sin arena letra a letra) (12 dic 2026 noche)
+
+- **Qué:** la arena tipográfica se retiró (cutre vs elegancia). Salida = frase **entera** fade + gesto suave (última ↑ / resto ↓). Sin handoff Range. Siguiente posible: acento en plenitud (punto) — solo con feedback.  
+- **Commit:** `web(tevsys): replace letter sand exit with clean whole-phrase fade`
+
 ## Home hero — ACTA cierre 12 dic 2026 (estado vigente)
 
 **Archivos:** `HomeHeroSection.astro` · `src/i18n/home.js` · backup intacto `docs/_backup_hero_2026-12-11/`.  

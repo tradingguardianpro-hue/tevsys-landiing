@@ -149,8 +149,8 @@ const heroProductPillars = h.pillars;
     xHoldMsMobile: 3000,
     xHoldMsSoft: 3000,
     xHoldMsSoftMobile: 2700,
-    xExitMs: 4200,
-    xExitMsMobile: 3600,
+    xExitMs: 2600,
+    xExitMsMobile: 2300,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -624,15 +624,16 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Arena progresiva:
-    - Glifo fixed en rect exacto (Range).
-    - Handoff: polvo pinta → visibility:hidden en originales (sin opacity pop).
-    - Última frase (cerca Nasdaq) sube; el resto baja.
+    Salida limpia (sin arena letra a letra):
+    cada frase entera se desvanece con un gesto suave.
+    Última (Protección) sube; el resto baja un poco.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lastPhraseIndex = phrases.length - 1;
+    const easeOut = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
 
     if (reduceMotion) {
       phrases.forEach((el) => {
@@ -643,105 +644,26 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    const layer = document.createElement('div');
-    layer.className = 'hero-pillar-fade__sand-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.style.cssText =
-      'position:fixed;inset:0;pointer-events:none;z-index:120;overflow:visible;margin:0;padding:0;';
-    document.body.appendChild(layer);
-
-    const dustNodes = [];
-    const lastPhraseIndex = phrases.length - 1;
-
-    /* 1) Polvo encima; originales siguen visibles debajo. */
-    phrases.forEach((el, phraseIndex) => {
-      const text = el.textContent || '';
-      const textNode = el.firstChild;
-      if (!text || !textNode || textNode.nodeType !== Node.TEXT_NODE) return;
-      const cs = window.getComputedStyle(el);
-
-      for (let i = 0; i < text.length; i += 1) {
-        const ch = text[i];
-        const range = document.createRange();
-        range.setStart(textNode, i);
-        range.setEnd(textNode, i + 1);
-        const r = range.getBoundingClientRect();
-        if (typeof range.detach === 'function') range.detach();
-        if ((r.width < 0.2 && ch === ' ') || (r.width === 0 && r.height === 0)) continue;
-
-        const span = document.createElement('span');
-        span.className = 'hero-pillar-fade__sand-char';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        span.style.cssText = [
-          'position:fixed',
-          `left:${r.left.toFixed(2)}px`,
-          `top:${r.top.toFixed(2)}px`,
-          'display:block',
-          'margin:0',
-          'padding:0',
-          `font-family:${cs.fontFamily}`,
-          `font-size:${cs.fontSize}`,
-          `font-weight:${cs.fontWeight}`,
-          `font-style:${cs.fontStyle}`,
-          `letter-spacing:${cs.letterSpacing}`,
-          `line-height:${cs.lineHeight}`,
-          `color:${cs.color}`,
-          `text-shadow:${cs.textShadow}`,
-          'opacity:1',
-          'transform:translate3d(0,0,0)',
-          'pointer-events:none',
-          'white-space:pre',
-          'backface-visibility:hidden',
-        ].join(';');
-        layer.appendChild(span);
-        dustNodes.push({ span, phraseIndex });
-      }
-    });
-
-    await nextFrame();
-    await nextFrame();
-    await nextFrame();
-
-    /* 2) Quitar originales sin opacity pop (visibility mantiene caja). */
-    phrases.forEach((el) => {
-      el.style.transition = 'none';
-      el.style.transitionDelay = '0ms';
-      el.style.visibility = 'hidden';
-    });
-    await nextFrame();
-
-    /* 3) Cortina: última frase ↑ (no pisa Nasdaq); resto ↓. */
     let maxEnd = exitMs;
-    const plans = dustNodes.map(({ span, phraseIndex }) => {
-      const rise = phraseIndex === lastPhraseIndex;
-      const delay = Math.round(Math.random() * 900);
-      const dist = 55 + Math.random() * 75;
-      const fall = rise ? -dist : dist;
-      const drift = (Math.random() - 0.5) * 5;
-      const moveDur = Math.round(exitMs * (0.88 + Math.random() * 0.18));
-      const fadeDur = Math.round(moveDur * 1.05);
-      const fadeLag = Math.round(moveDur * 0.22);
-      maxEnd = Math.max(maxEnd, delay + Math.max(moveDur, fadeLag + fadeDur));
-      return { span, delay, fall, drift, moveDur, fadeDur, fadeLag };
-    });
-
-    plans.forEach(({ span, delay, moveDur, fadeDur, fadeLag }) => {
-      span.style.willChange = 'transform, opacity';
-      span.style.transition = [
-        `transform ${moveDur}ms cubic-bezier(0.25, 0.04, 0.35, 1)`,
-        `opacity ${fadeDur}ms cubic-bezier(0.4, 0, 1, 1)`,
+    phrases.forEach((el, index) => {
+      const rise = index === lastPhraseIndex;
+      const delay = Math.round(index * 90 + Math.random() * 80);
+      const dist = 14 + Math.random() * 10;
+      const y = rise ? -dist : dist;
+      const dur = Math.round(exitMs * (0.9 + Math.random() * 0.08));
+      maxEnd = Math.max(maxEnd, delay + dur);
+      el.style.transition = [
+        `opacity ${dur}ms ${easeOut}`,
+        `transform ${dur}ms ${easeOut}`,
       ].join(', ');
-      span.style.transitionDelay = `${delay}ms, ${delay + fadeLag}ms`;
+      el.style.transitionDelay = `${delay}ms`;
+      requestAnimationFrame(() => {
+        el.style.opacity = '0';
+        el.style.transform = `translate(-50%, calc(-50% + ${y.toFixed(1)}px))`;
+      });
     });
 
-    await nextFrame();
-    plans.forEach(({ span, fall, drift }) => {
-      span.style.transform = `translate3d(${drift.toFixed(1)}px, ${fall.toFixed(1)}px, 0)`;
-      span.style.opacity = '0';
-    });
-
-    await sleep(maxEnd + 80);
-    layer.remove();
+    await sleep(maxEnd + 40);
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
