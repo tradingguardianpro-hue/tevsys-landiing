@@ -619,37 +619,16 @@ const heroProductPillars = h.pillars;
     await sleep(surgeMs + 40);
   }
 
-  function wrapPhraseCharsForSand(el) {
-    if (el.dataset.sandReady === '1') return;
-    const text = el.textContent || '';
-    el.dataset.sandText = text;
-    el.textContent = '';
-    const frag = document.createDocumentFragment();
-    for (const ch of text) {
-      const span = document.createElement('span');
-      span.className = 'hero-pillar-fade__sand-char';
-      span.textContent = ch === ' ' ? '\u00A0' : ch;
-      frag.appendChild(span);
-    }
-    el.appendChild(frag);
-    el.dataset.sandReady = '1';
-  }
-
-  function restorePhraseAfterSand(el) {
-    const text = el.dataset.sandText;
-    if (typeof text === 'string') el.textContent = text;
-    delete el.dataset.sandReady;
-    delete el.dataset.sandText;
-  }
-
   function nextFrame() {
     return new Promise((resolve) => requestAnimationFrame(() => resolve()));
   }
 
   /**
-    Arena: letras caen + se apagan.
-    Anti-salto: NO quitar translate(-50%). Solo congelar ANCHO → wrap.
-    (El pin a px era el empujón a la derecha.)
+    Arena sin tocar geometría viva.
+    1) Foto getBoundingClientRect de cada frase.
+    2) Clones fixed en viewport + letras dentro.
+    3) Original solo opacity 0 (left/%/−50% intactos).
+    Así no hay wrap/pin sobre el nodo que manda el layout.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -665,48 +644,70 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    phrases.forEach((el) => {
+    const shots = phrases.map((el) => ({
+      el,
+      rect: el.getBoundingClientRect(),
+      cs: window.getComputedStyle(el),
+      text: el.textContent || '',
+    }));
+
+    const layer = document.createElement('div');
+    layer.className = 'hero-pillar-fade__sand-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(layer);
+
+    const dustNodes = [];
+    shots.forEach(({ el, rect, cs, text }) => {
+      if (!text) return;
+      const clone = document.createElement('p');
+      clone.className = 'hero-pillar-fade__sand-clone';
+      clone.style.left = `${rect.left.toFixed(2)}px`;
+      clone.style.top = `${rect.top.toFixed(2)}px`;
+      clone.style.width = `${Math.ceil(rect.width)}px`;
+      clone.style.fontFamily = cs.fontFamily;
+      clone.style.fontSize = cs.fontSize;
+      clone.style.fontWeight = cs.fontWeight;
+      clone.style.letterSpacing = cs.letterSpacing;
+      clone.style.lineHeight = cs.lineHeight;
+      clone.style.color = cs.color;
+      clone.style.textShadow = cs.textShadow;
+
+      for (const ch of text) {
+        const span = document.createElement('span');
+        span.className = 'hero-pillar-fade__sand-char';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        clone.appendChild(span);
+        dustNodes.push(span);
+      }
+      layer.appendChild(clone);
+
       el.style.transition = 'none';
       el.style.transitionDelay = '0ms';
-      const w = Math.ceil(el.getBoundingClientRect().width);
-      if (w > 0) {
-        el.style.width = `${w}px`;
-        el.style.minWidth = `${w}px`;
-        el.style.maxWidth = `${w}px`;
-      }
-      el.style.whiteSpace = 'nowrap';
-      el.style.boxSizing = 'border-box';
-      /* left % + translate(-50%, -50%) se quedan. */
+      el.style.opacity = '0';
     });
-    if (phrases[0]) void phrases[0].offsetWidth;
-    await nextFrame();
-    await nextFrame();
 
-    phrases.forEach((el) => wrapPhraseCharsForSand(el));
     await nextFrame();
 
     let maxEnd = exitMs;
-    phrases.forEach((el) => {
-      const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
-      chars.forEach((span) => {
-        const delay = Math.round(Math.random() * 240);
-        const fall = 100 + Math.random() * 120;
-        const drift = (Math.random() - 0.5) * 8;
-        const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
-        span.style.transition = [
-          `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
-          `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
-        ].join(', ');
-        span.style.transitionDelay = `${delay}ms`;
-        maxEnd = Math.max(maxEnd, delay + dur);
-        requestAnimationFrame(() => {
-          span.style.opacity = '0';
-          span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
-        });
+    dustNodes.forEach((span) => {
+      const delay = Math.round(Math.random() * 240);
+      const fall = 100 + Math.random() * 120;
+      const drift = (Math.random() - 0.5) * 8;
+      const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
+      span.style.transition = [
+        `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
+        `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+      ].join(', ');
+      span.style.transitionDelay = `${delay}ms`;
+      maxEnd = Math.max(maxEnd, delay + dur);
+      requestAnimationFrame(() => {
+        span.style.opacity = '0';
+        span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
       });
     });
 
     await sleep(maxEnd + 40);
+    layer.remove();
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -750,7 +751,6 @@ const heroProductPillars = h.pillars;
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
     phrases.forEach((el) => {
-      restorePhraseAfterSand(el);
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
@@ -1418,7 +1418,26 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Arena: glifo cae; la frase sigue con -50% (ancho congelado). */
+  /* Arena en capa fixed (no muta frases vivas). */
+  .hero-pillar-fade__sand-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 80;
+    overflow: visible;
+  }
+
+  .hero-pillar-fade__sand-clone {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    white-space: nowrap;
+    text-align: center;
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
   .hero-pillar-fade__sand-char {
     display: inline-block;
     vertical-align: baseline;

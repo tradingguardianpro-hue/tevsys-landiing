@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Home — arena sin pin (ancho fijo + -50%) (12 dic 2026)
+## Home — arena en clones fixed (anti-salto definitivo) (12 dic 2026)
 
-- **Qué:** el pin a px empujaba todo a la derecha. Ahora: **congelar ancho**, mantener `translate(-50%)`, partir letras, cortina.  
+- **Qué:** frases vivas **intocadas** (solo opacity 0). Arena = clones `position:fixed` en el rect visual + letras. El wrap sobre el nodo vivo era el micro-salto.  
+- **Commit:** `web(tevsys): sand via fixed clones so live phrases never reflow`
+
+## Home — arena sin pin (ancho fijo) (histórico) (12 dic 2026)
+
+- **Qué (superseded):** width lock — el salto seguía.  
 - **Commit:** `web(tevsys): sand curtain with width lock keep centering transform`
 
 ## Home — arena recuperada (pin stage) (histórico) (12 dic 2026)
