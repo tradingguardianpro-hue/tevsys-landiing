@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — X horizontal junta + gris/destellos→blanco (12 dic 2026)
+
+- **Qué:** puestos ~38/62 (no cortar bordes). Aterrizan en gris → 2 destellos irregulares → blanco estable · hold lectura.  
+- **Commit:** `web(tevsys): tighten hero x rows and add gray flicker to white settle`
+
 ## Home — cierre en X horizontal (filas, no columna) (12 dic 2026)
 
-- **Qué:** arriba **en fila** (*Automatizamos* | *Trazabilidad*) desde izq.; abajo **en fila** (*Protección* | *Precisión*) desde halo; hold ~6 s; chevron estático. Ya no aterrizan apiladas en columna.  
+- **Qué:** filas arriba/abajo; chevron estático. Ajuste: junta + fluo.  
 - **Commit:** `web(tevsys): land hero x converge as horizontal rows not column`
 
 ## Home — cierre en X (2+2 → centro) (12 dic 2026)

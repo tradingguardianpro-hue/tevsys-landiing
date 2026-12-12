@@ -208,14 +208,14 @@ const heroProductPillars = h.pillars;
 
   /*
     Cierre en X horizontal (12 dic):
-    Arriba en FILA (no columna): 0–1 desde izq → puestos izq/der del centro.
-    Abajo en FILA: 2–3 desde halo der → puestos izq/der del centro.
+    Filas más juntas (~38/62) para no cortar texto en los bordes.
+    Color: gris al aterrizar → destellos → blanco estable.
   */
   const HERO_X_SLOTS = [
-    { top: '16%', from: 'left', endLeft: '26%' },
-    { top: '16%', from: 'left', endLeft: '74%' },
-    { top: '84%', from: 'right', endLeft: '26%' },
-    { top: '84%', from: 'right', endLeft: '74%' },
+    { top: '16%', from: 'left', endLeft: '38%' },
+    { top: '16%', from: 'left', endLeft: '62%' },
+    { top: '84%', from: 'right', endLeft: '38%' },
+    { top: '84%', from: 'right', endLeft: '62%' },
   ];
 
   const HERO_X_SLOTS_MOBILE = [
@@ -224,6 +224,9 @@ const heroProductPillars = h.pillars;
     { top: '80%', from: 'right', endLeft: '50%' },
     { top: '92%', from: 'right', endLeft: '50%' },
   ];
+
+  const HERO_X_COLOR_DIM = 'rgba(148, 156, 168, 0.78)';
+  const HERO_X_COLOR_LIT = 'rgba(240, 244, 250, 0.97)';
 
   /* Solo histórico (perímetro aleatorio) — backup / revert. */
   const HERO_PILLAR_SOLO_SLOTS = [
@@ -563,7 +566,7 @@ const heroProductPillars = h.pillars;
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
-    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 70vw)' : 'min(17.5rem, 34vw)';
+    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 70vw)' : 'min(18.5rem, 36vw)';
     el.style.textAlign = 'center';
     el.style.margin = '0';
     el.style.padding = '0';
@@ -579,6 +582,7 @@ const heroProductPillars = h.pillars;
     el.style.visibility = 'visible';
     el.style.opacity = '0';
     el.style.filter = 'blur(5px)';
+    el.style.color = HERO_X_COLOR_DIM;
     if (slot.from === 'left') {
       el.style.left = '-8%';
       el.style.transform = 'translate(-10%, -50%)';
@@ -586,6 +590,45 @@ const heroProductPillars = h.pillars;
       el.style.left = '108%';
       el.style.transform = 'translate(-90%, -50%)';
     }
+  }
+
+  /** Gris estable → 2 destellos irregulares (fluo/error) → blanco de lectura. */
+  async function flickerPhrasesToWhite(phrases) {
+    phrases.forEach((el) => {
+      el.style.transition = 'color 70ms linear, opacity 70ms linear';
+      el.style.color = HERO_X_COLOR_DIM;
+      el.style.opacity = '1';
+    });
+    await sleep(160);
+
+    phrases.forEach((el) => {
+      el.style.color = HERO_X_COLOR_LIT;
+      el.style.opacity = '1';
+    });
+    await sleep(85);
+    phrases.forEach((el) => {
+      el.style.color = HERO_X_COLOR_DIM;
+      el.style.opacity = '0.45';
+    });
+    await sleep(130);
+
+    phrases.forEach((el) => {
+      el.style.color = HERO_X_COLOR_LIT;
+      el.style.opacity = '1';
+    });
+    await sleep(70);
+    phrases.forEach((el) => {
+      el.style.color = HERO_X_COLOR_DIM;
+      el.style.opacity = '0.62';
+    });
+    await sleep(150);
+
+    phrases.forEach((el) => {
+      el.style.transition = 'color 320ms ease, opacity 320ms ease';
+      el.style.color = HERO_X_COLOR_LIT;
+      el.style.opacity = '1';
+    });
+    await sleep(340);
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -601,7 +644,7 @@ const heroProductPillars = h.pillars;
     });
     await sleep(40);
 
-    /* Aterrizaje en FILA: cada una a su endLeft (no apilar en 50%). */
+    /* Aterrizaje en FILA (juntas) · color gris de carga. */
     phrases.forEach((el, index) => {
       const slot = slots[index] || slots[slots.length - 1];
       const endLeft = slot.endLeft || '50%';
@@ -610,15 +653,18 @@ const heroProductPillars = h.pillars;
         `left ${convergeMs}ms ${easeTravel}`,
         `transform ${convergeMs}ms ${easeTravel}`,
         `filter ${Math.min(convergeMs, 1700)}ms ${HERO_GLOW_IN_EASE}`,
+        `color ${Math.min(convergeMs, 1200)}ms linear`,
         'visibility 0s linear',
       ].join(', ');
       el.style.opacity = '1';
       el.style.filter = 'blur(0)';
+      el.style.color = HERO_X_COLOR_DIM;
       el.style.left = endLeft;
       el.style.transform = 'translate(-50%, -50%)';
     });
     await sleep(convergeMs);
 
+    await flickerPhrasesToWhite(phrases);
     await sleep(holdMs);
 
     phrases.forEach((el) => {
@@ -631,6 +677,7 @@ const heroProductPillars = h.pillars;
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
+      el.style.color = '';
     });
   }
 
@@ -1175,7 +1222,8 @@ const heroProductPillars = h.pillars;
   .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase--jewel {
     font-size: clamp(0.76rem, 1.05vw, 0.875rem);
     font-weight: 450;
-    color: rgba(236, 240, 246, 0.92);
+    /* Base gris; el JS pasa a blanco tras destellos. */
+    color: rgba(148, 156, 168, 0.78);
     letter-spacing: 0.02em;
     line-height: 1.3;
     text-wrap: balance;
