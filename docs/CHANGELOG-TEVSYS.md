@@ -9,9 +9,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 - **Qué:** más aire bajo el H1 en *Traders · academias · brokers* · centrado. Arriba: *Trazabilidad* a la izq · *Automatizamos…* arriba-der (ojo primero).  
 - **Commit:** `web(tevsys): more air on audience frame and swap top hero layers`
 
-## Home — arena progresiva por glifo (anti-salto + no derrumbe) (12 dic 2026)
+## Home — swap abajo + arena ↑ última + micro-salto (12 dic 2026)
 
-- **Qué:** cada letra fixed en su rect (Range) · originales se apagan con el polvo ya encima · delays largos + fade tras la caída (cortina, no hundirse de golpe).  
+- **Qué:** *Precisión* abajo-izq · *Protección* abajo-der (arena hacia arriba, no pisa Nasdaq). Handoff con `visibility:hidden` + 3 frames.  
+- **Commit:** `web(tevsys): swap bottom layers and rise last phrase sand away from nasdaq`
+
+## Home — arena progresiva por glifo (12 dic 2026)
+
+- **Qué:** Range→fixed · cortina. Afinado: swap abajo + ↑ última.  
 - **Commit:** `web(tevsys): progressive per-glyph sand with seamless handoff`
 
 ## Home — arena clones + estilos globales (histórico) (12 dic 2026)

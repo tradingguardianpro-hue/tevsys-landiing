@@ -624,10 +624,10 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Arena progresiva (como la buena):
-    - Cada glifo = fixed en su rect exacto (Range) → sin salto al relevar.
-    - Originales se apagan SOLO cuando el polvo ya está pintado encima.
-    - Cortina: delays largos, caída suave, fade un poco después del movimiento.
+    Arena progresiva:
+    - Glifo fixed en rect exacto (Range).
+    - Handoff: polvo pinta → visibility:hidden en originales (sin opacity pop).
+    - Última frase (cerca Nasdaq) sube; el resto baja.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -651,9 +651,10 @@ const heroProductPillars = h.pillars;
     document.body.appendChild(layer);
 
     const dustNodes = [];
+    const lastPhraseIndex = phrases.length - 1;
 
-    /* 1) Polvo encima, originales aún visibles (mismo sitio). */
-    phrases.forEach((el) => {
+    /* 1) Polvo encima; originales siguen visibles debajo. */
+    phrases.forEach((el, phraseIndex) => {
       const text = el.textContent || '';
       const textNode = el.firstChild;
       if (!text || !textNode || textNode.nodeType !== Node.TEXT_NODE) return;
@@ -681,37 +682,41 @@ const heroProductPillars = h.pillars;
           `font-family:${cs.fontFamily}`,
           `font-size:${cs.fontSize}`,
           `font-weight:${cs.fontWeight}`,
-          `letter-spacing:0`,
+          `font-style:${cs.fontStyle}`,
+          `letter-spacing:${cs.letterSpacing}`,
           `line-height:${cs.lineHeight}`,
           `color:${cs.color}`,
           `text-shadow:${cs.textShadow}`,
           'opacity:1',
-          'transform:translate(0px,0px)',
-          'will-change:transform,opacity',
+          'transform:translate3d(0,0,0)',
           'pointer-events:none',
           'white-space:pre',
+          'backface-visibility:hidden',
         ].join(';');
         layer.appendChild(span);
-        dustNodes.push(span);
+        dustNodes.push({ span, phraseIndex });
       }
     });
 
     await nextFrame();
     await nextFrame();
+    await nextFrame();
 
-    /* 2) Quitar originales solo con el polvo ya encima → sin “clic” lateral. */
+    /* 2) Quitar originales sin opacity pop (visibility mantiene caja). */
     phrases.forEach((el) => {
       el.style.transition = 'none';
       el.style.transitionDelay = '0ms';
-      el.style.opacity = '0';
+      el.style.visibility = 'hidden';
     });
     await nextFrame();
 
-    /* 3) Cortina progresiva (no derrumbe). */
+    /* 3) Cortina: última frase ↑ (no pisa Nasdaq); resto ↓. */
     let maxEnd = exitMs;
-    const plans = dustNodes.map((span) => {
+    const plans = dustNodes.map(({ span, phraseIndex }) => {
+      const rise = phraseIndex === lastPhraseIndex;
       const delay = Math.round(Math.random() * 900);
-      const fall = 55 + Math.random() * 75;
+      const dist = 55 + Math.random() * 75;
+      const fall = rise ? -dist : dist;
       const drift = (Math.random() - 0.5) * 5;
       const moveDur = Math.round(exitMs * (0.88 + Math.random() * 0.18));
       const fadeDur = Math.round(moveDur * 1.05);
@@ -721,6 +726,7 @@ const heroProductPillars = h.pillars;
     });
 
     plans.forEach(({ span, delay, moveDur, fadeDur, fadeLag }) => {
+      span.style.willChange = 'transform, opacity';
       span.style.transition = [
         `transform ${moveDur}ms cubic-bezier(0.25, 0.04, 0.35, 1)`,
         `opacity ${fadeDur}ms cubic-bezier(0.4, 0, 1, 1)`,
@@ -730,7 +736,7 @@ const heroProductPillars = h.pillars;
 
     await nextFrame();
     plans.forEach(({ span, fall, drift }) => {
-      span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
+      span.style.transform = `translate3d(${drift.toFixed(1)}px, ${fall.toFixed(1)}px, 0)`;
       span.style.opacity = '0';
     });
 
