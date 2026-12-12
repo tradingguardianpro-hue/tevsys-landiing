@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — aire audience + swap capas arriba (12 dic 2026)
+
+- **Qué:** más aire bajo el H1 en *Traders · academias · brokers* · centrado. Arriba: *Trazabilidad* a la izq · *Automatizamos…* arriba-der (ojo primero).  
+- **Commit:** `web(tevsys): more air on audience frame and swap top hero layers`
+
 ## Home — arena en clones fixed (anti-salto definitivo) (12 dic 2026)
 
 - **Qué:** frases vivas **intocadas** (solo opacity 0). Arena = clones `position:fixed` en el rect visual + letras. El wrap sobre el nodo vivo era el micro-salto.  

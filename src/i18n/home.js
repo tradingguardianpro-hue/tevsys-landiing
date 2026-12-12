@@ -14,14 +14,14 @@ export const homeCopy = {
 			claimHookAria: '',
 			audienceFrame: 'Traders · academias · brokers',
 			audienceFrameAria: 'Para quién es tevsys',
-			/* Cierre en X: arriba izq → centro (0–1); abajo der → centro (2–3). */
+			/* Cierre en X: 0 izq · 1 arriba-der (ojo primero) · 2–3 abajo. */
 			pillars: [
-				'Automatizamos la disciplina en tiempo real',
 				'Trazabilidad contrastable con MT5',
+				'Automatizamos la disciplina en tiempo real',
 				'Protección activa en toda la cuenta',
 				'Precisión de cierre verificable',
 			],
-			pillarJewelIndex: 0,
+			pillarJewelIndex: 1,
 			pillarsAria: 'Capas del producto tevsys',
 			disclaimer: '',
 			ctaDemo: 'Descargar demo →',
@@ -234,12 +234,12 @@ export const homeCopy = {
 			audienceFrame: 'Traders · academies · brokers',
 			audienceFrameAria: 'Who tevsys is for',
 			pillars: [
-				'We automate discipline in real time',
 				'Traceability you can check against MT5',
+				'We automate discipline in real time',
 				'Account-wide active protection',
 				'Verifiable closing precision',
 			],
-			pillarJewelIndex: 0,
+			pillarJewelIndex: 1,
 			pillarsAria: 'tevsys product layers',
 			disclaimer: '',
 			ctaDemo: 'Download demo →',
