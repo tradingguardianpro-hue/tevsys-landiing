@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — cierre en X horizontal (filas, no columna) (12 dic 2026)
+
+- **Qué:** arriba **en fila** (*Automatizamos* | *Trazabilidad*) desde izq.; abajo **en fila** (*Protección* | *Precisión*) desde halo; hold ~6 s; chevron estático. Ya no aterrizan apiladas en columna.  
+- **Commit:** `web(tevsys): land hero x converge as horizontal rows not column`
+
 ## Home — cierre en X (2+2 → centro) (12 dic 2026)
 
-- **Qué:** arriba desde oscuridad izq. (*Automatizamos…* · *Trazabilidad…*); abajo desde halo der. (*Protección…* · *Precisión…*); se juntan en el centro · **hold largo de lectura** (~5–6 s) · chevron estático · tipografía contenida. Surge del chevron solapa el converge.  
+- **Qué (histórico):** converge a columna centrada. **Superseded** por filas horizontales.  
 - **Commit:** `web(tevsys): converge four hero layers in x from left and amber right`
 
 ## Home — chevron estático + 1.ª frase con el surge (11 dic 2026 noche)

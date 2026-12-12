@@ -136,17 +136,17 @@ const heroProductPillars = h.pillars;
     batchHoldMsMobile: 5000,
     batchHoldMsSoft: 4800,
     batchHoldMsSoftMobile: 4400,
-    /* Cierre en X: 2 izq arriba + 2 der abajo → centro; hold largo de lectura. */
-    xConvergeMs: 2600,
-    xConvergeMsMobile: 2300,
-    xConvergeMsSoft: 2200,
-    xConvergeMsSoftMobile: 2000,
-    xHoldMs: 5600,
-    xHoldMsMobile: 5000,
-    xHoldMsSoft: 5000,
-    xHoldMsSoftMobile: 4500,
-    xExitMs: 1800,
-    xExitMsMobile: 1600,
+    /* Cierre en X horizontal: 2 arriba en fila + 2 abajo en fila; hold lectura. */
+    xConvergeMs: 3000,
+    xConvergeMsMobile: 2600,
+    xConvergeMsSoft: 2600,
+    xConvergeMsSoftMobile: 2300,
+    xHoldMs: 6200,
+    xHoldMsMobile: 5500,
+    xHoldMsSoft: 5600,
+    xHoldMsSoftMobile: 5000,
+    xExitMs: 2000,
+    xExitMsMobile: 1700,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -207,23 +207,22 @@ const heroProductPillars = h.pillars;
   const HERO_LTR_EXIT_LEFT = '86%';
 
   /*
-    Cierre en X (12 dic):
-    0–1 desde oscuridad izq (arriba del chevron);
-    2–3 desde halo der (abajo del chevron);
-    se juntan en el centro.
+    Cierre en X horizontal (12 dic):
+    Arriba en FILA (no columna): 0–1 desde izq → puestos izq/der del centro.
+    Abajo en FILA: 2–3 desde halo der → puestos izq/der del centro.
   */
   const HERO_X_SLOTS = [
-    { top: '12%', from: 'left' },
-    { top: '24%', from: 'left' },
-    { top: '76%', from: 'right' },
-    { top: '88%', from: 'right' },
+    { top: '16%', from: 'left', endLeft: '26%' },
+    { top: '16%', from: 'left', endLeft: '74%' },
+    { top: '84%', from: 'right', endLeft: '26%' },
+    { top: '84%', from: 'right', endLeft: '74%' },
   ];
 
   const HERO_X_SLOTS_MOBILE = [
-    { top: '8%', from: 'left' },
-    { top: '20%', from: 'left' },
-    { top: '78%', from: 'right' },
-    { top: '90%', from: 'right' },
+    { top: '10%', from: 'left', endLeft: '50%' },
+    { top: '22%', from: 'left', endLeft: '50%' },
+    { top: '80%', from: 'right', endLeft: '50%' },
+    { top: '92%', from: 'right', endLeft: '50%' },
   ];
 
   /* Solo histórico (perímetro aleatorio) — backup / revert. */
@@ -321,7 +320,7 @@ const heroProductPillars = h.pillars;
     phrases.forEach((el, index) => {
       const slot = slots[index] || slots[slots.length - 1];
       placePhraseXSlot(el, slot);
-      el.style.left = '50%';
+      el.style.left = slot.endLeft || '50%';
       el.style.transition = 'none';
       el.style.visibility = 'visible';
       el.style.opacity = '1';
@@ -564,7 +563,7 @@ const heroProductPillars = h.pillars;
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
-    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 68vw)' : 'min(24rem, 38vw)';
+    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 70vw)' : 'min(17.5rem, 34vw)';
     el.style.textAlign = 'center';
     el.style.margin = '0';
     el.style.padding = '0';
@@ -581,10 +580,10 @@ const heroProductPillars = h.pillars;
     el.style.opacity = '0';
     el.style.filter = 'blur(5px)';
     if (slot.from === 'left') {
-      el.style.left = '-6%';
+      el.style.left = '-8%';
       el.style.transform = 'translate(-10%, -50%)';
     } else {
-      el.style.left = '106%';
+      el.style.left = '108%';
       el.style.transform = 'translate(-90%, -50%)';
     }
   }
@@ -602,22 +601,24 @@ const heroProductPillars = h.pillars;
     });
     await sleep(40);
 
-    phrases.forEach((el) => {
+    /* Aterrizaje en FILA: cada una a su endLeft (no apilar en 50%). */
+    phrases.forEach((el, index) => {
+      const slot = slots[index] || slots[slots.length - 1];
+      const endLeft = slot.endLeft || '50%';
       el.style.transition = [
-        `opacity ${Math.min(convergeMs, 1800)}ms ${HERO_GLOW_IN_EASE}`,
+        `opacity ${Math.min(convergeMs, 2000)}ms ${HERO_GLOW_IN_EASE}`,
         `left ${convergeMs}ms ${easeTravel}`,
         `transform ${convergeMs}ms ${easeTravel}`,
-        `filter ${Math.min(convergeMs, 1600)}ms ${HERO_GLOW_IN_EASE}`,
+        `filter ${Math.min(convergeMs, 1700)}ms ${HERO_GLOW_IN_EASE}`,
         'visibility 0s linear',
       ].join(', ');
       el.style.opacity = '1';
       el.style.filter = 'blur(0)';
-      el.style.left = '50%';
+      el.style.left = endLeft;
       el.style.transform = 'translate(-50%, -50%)';
     });
     await sleep(convergeMs);
 
-    /* Hold de lectura — las cuatro quietas en el centro. */
     await sleep(holdMs);
 
     phrases.forEach((el) => {
