@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Home — arena recuperada (pin stage + cortina) (12 dic 2026)
+## Home — arena sin pin (ancho fijo + -50%) (12 dic 2026)
 
-- **Qué:** vuelve la cortina letra a letra (cae + se apaga). Anti-salto: pin en px al stage → 2 frames → wrap → animar.  
+- **Qué:** el pin a px empujaba todo a la derecha. Ahora: **congelar ancho**, mantener `translate(-50%)`, partir letras, cortina.  
+- **Commit:** `web(tevsys): sand curtain with width lock keep centering transform`
+
+## Home — arena recuperada (pin stage) (histórico) (12 dic 2026)
+
+- **Qué (superseded):** pin px causaba el salto.  
 - **Commit:** `web(tevsys): restore letter sand curtain with stage pin`
 
 ## Home — salida “hundirse en el mar” (histórico) (12 dic 2026)

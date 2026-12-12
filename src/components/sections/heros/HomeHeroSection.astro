@@ -642,34 +642,14 @@ const heroProductPillars = h.pillars;
     delete el.dataset.sandText;
   }
 
-  /**
-    Ancla la caja visual en px (sin -50%).
-    Usa el stage real, no offsetParent raro.
-  */
-  function pinPhraseBoxInPlace(el, stage) {
-    const pRect = stage.getBoundingClientRect();
-    const r = el.getBoundingClientRect();
-    el.style.transition = 'none';
-    el.style.transitionDelay = '0ms';
-    void el.offsetWidth;
-    el.style.left = `${(r.left - pRect.left).toFixed(2)}px`;
-    el.style.top = `${(r.top - pRect.top).toFixed(2)}px`;
-    el.style.width = `${Math.ceil(r.width)}px`;
-    el.style.minWidth = `${Math.ceil(r.width)}px`;
-    el.style.maxWidth = 'none';
-    el.style.right = 'auto';
-    el.style.bottom = 'auto';
-    el.style.transform = 'none';
-    void el.offsetWidth;
-  }
-
   function nextFrame() {
     return new Promise((resolve) => requestAnimationFrame(() => resolve()));
   }
 
   /**
-    Arena recuperada: letras caen + se apagan (cortina).
-    Orden anti-salto: pin px → 2 frames → wrap → animar.
+    Arena: letras caen + se apagan.
+    Anti-salto: NO quitar translate(-50%). Solo congelar ANCHO → wrap.
+    (El pin a px era el empujón a la derecha.)
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
@@ -685,18 +665,20 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    const stage =
-      phrases[0]?.closest?.('[data-hero-pillar-stage]') || phrases[0]?.parentElement;
-    if (!stage) {
-      phrases.forEach((el) => {
-        el.style.transition = `opacity ${exitMs}ms ${HERO_FADE_OUT_EASE}`;
-        el.style.opacity = '0';
-      });
-      await sleep(exitMs);
-      return;
-    }
-
-    phrases.forEach((el) => pinPhraseBoxInPlace(el, stage));
+    phrases.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.transitionDelay = '0ms';
+      const w = Math.ceil(el.getBoundingClientRect().width);
+      if (w > 0) {
+        el.style.width = `${w}px`;
+        el.style.minWidth = `${w}px`;
+        el.style.maxWidth = `${w}px`;
+      }
+      el.style.whiteSpace = 'nowrap';
+      el.style.boxSizing = 'border-box';
+      /* left % + translate(-50%, -50%) se quedan. */
+    });
+    if (phrases[0]) void phrases[0].offsetWidth;
     await nextFrame();
     await nextFrame();
 
@@ -1436,9 +1418,10 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Arena: glifo cae (tras pin de la frase). */
+  /* Arena: glifo cae; la frase sigue con -50% (ancho congelado). */
   .hero-pillar-fade__sand-char {
     display: inline-block;
+    vertical-align: baseline;
     will-change: transform, opacity;
   }
 
