@@ -149,8 +149,8 @@ const heroProductPillars = h.pillars;
     xHoldMsMobile: 3000,
     xHoldMsSoft: 3000,
     xHoldMsSoftMobile: 2700,
-    xExitMs: 2600,
-    xExitMsMobile: 2300,
+    xExitMs: 3200,
+    xExitMsMobile: 2800,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -211,21 +211,21 @@ const heroProductPillars = h.pillars;
   const HERO_LTR_EXIT_LEFT = '86%';
 
   /*
-    Cierre en X horizontal (12 dic):
-    Filas ~38/62. Gris → surge suave a blanco → arena (sin pum-pum).
+    Cierre en X (12 dic): coordenadas distintas (no listón horizontal).
+    Gris → surge → cortina de arena hacia abajo.
   */
   const HERO_X_SLOTS = [
-    { top: '16%', from: 'left', endLeft: '38%' },
-    { top: '16%', from: 'left', endLeft: '62%' },
-    { top: '84%', from: 'right', endLeft: '38%' },
-    { top: '84%', from: 'right', endLeft: '62%' },
+    { top: '26%', from: 'left', endLeft: '36%' },
+    { top: '12%', from: 'left', endLeft: '64%' },
+    { top: '70%', from: 'right', endLeft: '35%' },
+    { top: '90%', from: 'right', endLeft: '66%' },
   ];
 
   const HERO_X_SLOTS_MOBILE = [
-    { top: '10%', from: 'left', endLeft: '50%' },
-    { top: '22%', from: 'left', endLeft: '50%' },
-    { top: '80%', from: 'right', endLeft: '50%' },
-    { top: '92%', from: 'right', endLeft: '50%' },
+    { top: '8%', from: 'left', endLeft: '50%' },
+    { top: '24%', from: 'left', endLeft: '50%' },
+    { top: '76%', from: 'right', endLeft: '50%' },
+    { top: '94%', from: 'right', endLeft: '50%' },
   ];
 
   const HERO_X_COLOR_DIM = 'rgba(148, 156, 168, 0.78)';
@@ -642,16 +642,21 @@ const heroProductPillars = h.pillars;
     }
     delete el.dataset.sandReady;
     delete el.dataset.sandText;
+    el.style.width = '';
+    el.style.minWidth = '';
   }
 
   /**
-    Arena entre dedos: letras se aflojan, caen poco y se van.
-    Sin partículas ni brillos (anti-feria).
+    Cortina de polvo: casi a la vez, cae hacia abajo (no wipe L→R).
+    Ancho bloqueado ANTES del wrap → sin salto a la derecha.
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const section = phrases[0]?.closest?.('.hero-section__section');
+    if (section) section.classList.add('hero-section__section--sand-fall');
 
     if (reduceMotion) {
       phrases.forEach((el) => {
@@ -660,44 +665,50 @@ const heroProductPillars = h.pillars;
         el.style.filter = 'blur(3px)';
       });
       await sleep(exitMs);
+      if (section) section.classList.remove('hero-section__section--sand-fall');
       return;
     }
 
-    phrases.forEach((el) => wrapPhraseCharsForSand(el));
-    await sleep(32);
+    /* 1) Congelar caja → 2) partir letras (sin reflow lateral). */
+    phrases.forEach((el) => {
+      el.style.transition = 'none';
+      el.style.transitionDelay = '';
+      const w = Math.ceil(el.getBoundingClientRect().width);
+      if (w > 0) {
+        el.style.width = `${w}px`;
+        el.style.minWidth = `${w}px`;
+      }
+      wrapPhraseCharsForSand(el);
+      el.style.zIndex = '1';
+    });
+    await sleep(48);
 
     let maxEnd = exitMs;
     phrases.forEach((el) => {
       const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
-      const n = Math.max(chars.length, 1);
-      chars.forEach((span, i) => {
-        /* Cadencia irregular: no es un reloj de metronomo. */
-        const wave = (i / n) * exitMs * 0.42;
-        const jitter = Math.random() * exitMs * 0.28;
-        const delay = Math.round(wave + jitter);
-        const fall = 8 + Math.random() * 26;
-        const drift = (Math.random() - 0.5) * 16;
-        const dur = Math.round(exitMs * (0.48 + Math.random() * 0.22));
+      chars.forEach((span) => {
+        /* Cortina: arranque casi juntos + jitter fino (no ola de izquierda a derecha). */
+        const delay = Math.round(Math.random() * 260);
+        const fall = 110 + Math.random() * 130;
+        const drift = (Math.random() - 0.5) * 8;
+        const dur = Math.round(exitMs * (0.78 + Math.random() * 0.18));
         span.style.transition = [
-          `opacity ${dur}ms ease-in`,
-          `transform ${dur}ms cubic-bezier(0.33, 0.02, 0.55, 1)`,
+          `opacity ${dur}ms cubic-bezier(0.4, 0, 1, 1)`,
+          `transform ${dur}ms cubic-bezier(0.28, 0.02, 0.45, 1)`,
+          `filter ${dur}ms ease-in`,
         ].join(', ');
         span.style.transitionDelay = `${delay}ms`;
         maxEnd = Math.max(maxEnd, delay + dur);
         requestAnimationFrame(() => {
           span.style.opacity = '0';
+          span.style.filter = 'blur(1.4px)';
           span.style.transform = `translate(${drift.toFixed(1)}px, ${fall.toFixed(1)}px)`;
         });
       });
-      /* El contenedor se apaga al final para no dejar “fantasma”. */
-      el.style.transition = `opacity ${Math.round(exitMs * 0.35)}ms ${HERO_FADE_OUT_EASE}`;
-      el.style.transitionDelay = `${Math.round(exitMs * 0.55)}ms`;
-      requestAnimationFrame(() => {
-        el.style.opacity = '0';
-      });
     });
 
-    await sleep(maxEnd + 60);
+    await sleep(maxEnd + 40);
+    if (section) section.classList.remove('hero-section__section--sand-fall');
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -747,6 +758,7 @@ const heroProductPillars = h.pillars;
       el.style.left = '';
       el.style.color = '';
       el.style.transitionDelay = '';
+      el.style.zIndex = '';
     });
   }
 
@@ -1058,6 +1070,11 @@ const heroProductPillars = h.pillars;
     border-radius: 0;
     display: flex;
     flex-direction: column;
+  }
+
+  /* Durante la cortina de arena: que el polvo pueda caer sin recorte. */
+  .hero-section__section--sand-fall {
+    overflow: visible;
   }
 
   .hero-section__glow {
@@ -1403,10 +1420,11 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Arena: letra a letra (salida). */
+  /* Arena / cortina: cada glifo cae hacia abajo. */
   .hero-pillar-fade__sand-char {
     display: inline-block;
-    will-change: transform, opacity;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
   }
 
   .hero-pillar-fade__stage--js .hero-pillar-fade__phrase {

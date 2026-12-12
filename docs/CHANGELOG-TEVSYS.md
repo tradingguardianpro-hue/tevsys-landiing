@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — X asimétrica + cortina de arena (12 dic 2026)
+
+- **Qué:** frases en **coordenadas distintas** (no listón horizontal). Arena = cortina hacia abajo (polvo que cae), ancho bloqueado antes del wrap (sin salto a la derecha).  
+- **Commit:** `web(tevsys): asymmetric hero x slots and curtain sand fall`
+
 ## Home — surge suave + salida arena (12 dic 2026)
 
-- **Qué:** aterrizaje gris (un poco más lento + stagger leve) → **un** encendido gris→blanco suave (sin pum-pum) → hold corto → letras se deshacen como arena. Anti-feria: sin partículas ni brillos.  
+- **Qué:** aterrizaje gris → surge blanco → hold → arena. Afinado: **asimetría + cortina**.  
 - **Commit:** `web(tevsys): soft gray-to-white surge and sand dissolve for hero x`
 
 ## Home — fluorescente cocina (histórico) (12 dic 2026)
