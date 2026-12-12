@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — anti-salto arena (pin px + wrap en hold) (12 dic 2026)
+
+- **Qué:** al pasar a cortina ya no hay empujón a la derecha: caja anclada en px (sin `-50%`), letras partidas **durante el hold**, sin togglear overflow de la sección.  
+- **Commit:** `web(tevsys): pin hero phrases before sand curtain to kill jump`
+
 ## Home — X asimétrica + cortina de arena (12 dic 2026)
 
-- **Qué:** frases en **coordenadas distintas** (no listón horizontal). Arena = cortina hacia abajo (polvo que cae), ancho bloqueado antes del wrap (sin salto a la derecha).  
+- **Qué:** coordenadas distintas · cortina hacia abajo. Anti-salto: pasada siguiente.  
 - **Commit:** `web(tevsys): asymmetric hero x slots and curtain sand fall`
 
 ## Home — surge suave + salida arena (12 dic 2026)

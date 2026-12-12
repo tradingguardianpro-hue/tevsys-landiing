@@ -644,19 +644,49 @@ const heroProductPillars = h.pillars;
     delete el.dataset.sandText;
     el.style.width = '';
     el.style.minWidth = '';
+    el.style.top = '';
   }
 
   /**
-    Cortina de polvo: casi a la vez, cae hacia abajo (no wipe L→R).
-    Ancho bloqueado ANTES del wrap → sin salto a la derecha.
+    Fija left/top en px y quita translate(-50%).
+    Así partir letras no mueve la caja (el salto a la derecha).
+  */
+  function pinPhraseBoxInPlace(el) {
+    const parent = el.offsetParent;
+    if (!parent) return;
+    const pRect = parent.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    el.style.transition = 'none';
+    el.style.transitionDelay = '';
+    el.style.left = `${(r.left - pRect.left).toFixed(2)}px`;
+    el.style.top = `${(r.top - pRect.top).toFixed(2)}px`;
+    el.style.width = `${Math.ceil(r.width)}px`;
+    el.style.minWidth = `${Math.ceil(r.width)}px`;
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+    el.style.transform = 'none';
+  }
+
+  /**
+    Prepara la cortina DURANTE el hold (no al empezar a caer):
+    pin + wrap ya hechos → al disolver solo animamos.
+  */
+  function preparePhrasesForSandCurtain(phrases) {
+    phrases.forEach((el) => {
+      pinPhraseBoxInPlace(el);
+      wrapPhraseCharsForSand(el);
+      el.style.zIndex = '1';
+    });
+  }
+
+  /**
+    Cortina de polvo: casi a la vez, cae hacia abajo.
+    Sin tocar overflow de la sección (eso empujaba el layout).
   */
   async function dissolvePhrasesLikeSand(phrases, exitMs) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const section = phrases[0]?.closest?.('.hero-section__section');
-    if (section) section.classList.add('hero-section__section--sand-fall');
 
     if (reduceMotion) {
       phrases.forEach((el) => {
@@ -665,29 +695,21 @@ const heroProductPillars = h.pillars;
         el.style.filter = 'blur(3px)';
       });
       await sleep(exitMs);
-      if (section) section.classList.remove('hero-section__section--sand-fall');
       return;
     }
 
-    /* 1) Congelar caja → 2) partir letras (sin reflow lateral). */
+    /* Si alguien llama sin prepare, pin+wrap aquí (ya sin -50%). */
     phrases.forEach((el) => {
-      el.style.transition = 'none';
-      el.style.transitionDelay = '';
-      const w = Math.ceil(el.getBoundingClientRect().width);
-      if (w > 0) {
-        el.style.width = `${w}px`;
-        el.style.minWidth = `${w}px`;
+      if (el.dataset.sandReady !== '1') {
+        pinPhraseBoxInPlace(el);
+        wrapPhraseCharsForSand(el);
       }
-      wrapPhraseCharsForSand(el);
-      el.style.zIndex = '1';
     });
-    await sleep(48);
 
     let maxEnd = exitMs;
     phrases.forEach((el) => {
       const chars = [...el.querySelectorAll('.hero-pillar-fade__sand-char')];
       chars.forEach((span) => {
-        /* Cortina: arranque casi juntos + jitter fino (no ola de izquierda a derecha). */
         const delay = Math.round(Math.random() * 260);
         const fall = 110 + Math.random() * 130;
         const drift = (Math.random() - 0.5) * 8;
@@ -708,7 +730,6 @@ const heroProductPillars = h.pillars;
     });
 
     await sleep(maxEnd + 40);
-    if (section) section.classList.remove('hero-section__section--sand-fall');
   }
 
   async function convergePhrasesToCenter(phrases, { soft = false } = {}) {
@@ -726,7 +747,7 @@ const heroProductPillars = h.pillars;
     });
     await sleep(40);
 
-    /* Aterrizaje en FILA · gris de carga (del mar). */
+    /* Aterrizaje · gris de carga (del mar). */
     phrases.forEach((el, index) => {
       const slot = slots[index] || slots[slots.length - 1];
       const endLeft = slot.endLeft || '50%';
@@ -748,6 +769,10 @@ const heroProductPillars = h.pillars;
     await sleep(convergeMs + (phrases.length - 1) * landStagger);
 
     await surgePhrasesToWhite(phrases, { soft });
+
+    /* Hold: primero anclar caja + partir letras (invisible al ojo si pin OK). */
+    preparePhrasesForSandCurtain(phrases);
+    await sleep(32);
     await sleep(holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
@@ -756,9 +781,11 @@ const heroProductPillars = h.pillars;
       setPhraseHiddenInstant(el);
       el.style.filter = '';
       el.style.left = '';
+      el.style.top = '';
       el.style.color = '';
       el.style.transitionDelay = '';
       el.style.zIndex = '';
+      el.style.transform = '';
     });
   }
 
@@ -1070,11 +1097,6 @@ const heroProductPillars = h.pillars;
     border-radius: 0;
     display: flex;
     flex-direction: column;
-  }
-
-  /* Durante la cortina de arena: que el polvo pueda caer sin recorte. */
-  .hero-section__section--sand-fall {
-    overflow: visible;
   }
 
   .hero-section__glow {
