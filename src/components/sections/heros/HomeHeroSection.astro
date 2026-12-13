@@ -215,10 +215,10 @@ const heroProductPillars = h.pillars;
     Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
     Gris → puntos con destellos (lento, irregular) → surge blanco → hold → salida.
   */
-  /* Primero arriba-der (Automatizamos) · luego el resto. Pausas irregulares a propósito. */
+  /* Primero arriba-der (Automatizamos) · aliento smooth · luego el resto. */
   const HERO_PLENITUDE_ORDER_DESKTOP = [1, 0, 2, 3];
-  const HERO_PLENITUDE_GAPS_MS = [0, 380, 520, 440];
-  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 280;
+  const HERO_PLENITUDE_GAPS_MS = [0, 420, 560, 480];
+  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 320;
   const HERO_X_SLOTS = [
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
@@ -654,10 +654,10 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Destello suave (mismo idioma que el surge de frases):
-    parpadeo breve → asiento brillante. Sin metronomo.
+    Aliento smooth (no nervioso):
+    entra completo → “estamos aquí” → se va más lento → vuelve y se queda.
   */
-  async function flickerPlenitudeDotIn(dot) {
+  async function breathPlenitudeDotIn(dot, { lead = false } = {}) {
     const ease = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
     const set = (opacity, scale, ms) => {
       dot.style.transition = [
@@ -671,23 +671,32 @@ const heroProductPillars = h.pillars;
 
     dot.style.transition = 'none';
     dot.style.opacity = '0';
-    dot.style.transform = 'translateY(-50%) scale(0.55)';
+    dot.style.transform = 'translateY(-50%) scale(0.62)';
     await nextFrame();
 
-    set(0.55, 0.92, 160);
-    await sleep(170);
-    set(0.18, 0.72, 110);
-    await sleep(120);
-    set(0.85, 1.08, 180);
-    await sleep(190);
-    set(0.22, 0.88, 100);
-    await sleep(110);
+    /* Entra sobrado / completo */
+    set(1, 1.06, lead ? 620 : 520);
+    await sleep(lead ? 680 : 560);
+    await sleep(lead ? 280 : 160);
+
+    if (lead) {
+      /* Se va más lento — “mira lo que hacemos” */
+      set(0.08, 0.78, 780);
+      await sleep(820);
+      await sleep(140);
+      /* Vuelve y se queda */
+      set(1, 1, 640);
+      await sleep(680);
+      return;
+    }
+
+    /* Resto: un solo asiento smooth (sin segundo parpadeo) */
     set(1, 1, 420);
     await sleep(440);
   }
 
   /**
-    Sello de plenitud: círculo ámbar · destellos uno a uno · lento/irregular · en gris.
+    Plenitud: primer punto = aliento completo · luego los otros, uno a uno.
   */
   async function revealPlenitudeDots(phrases) {
     const reduceMotion =
@@ -716,7 +725,7 @@ const heroProductPillars = h.pillars;
       if (!el) continue;
       const dot = getPlenitudeDot(el);
       if (!dot) continue;
-      await flickerPlenitudeDotIn(dot);
+      await breathPlenitudeDotIn(dot, { lead: step === 0 });
     }
   }
 
