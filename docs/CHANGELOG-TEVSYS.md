@@ -6,8 +6,8 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 ## Home — puntos de plenitud (círculo ámbar) (13 dic 2026)
 
-- **Qué:** tras el surge a blanco, sello círculo ámbar a la izq. de cada capa. Micro-orden X: *Automatizamos* → *Trazabilidad* → *Precisión* → *Protección* (~100 ms). Se van con la frase. No chevron mini.  
-- **Commit:** `web(tevsys): add amber plenitude dots after hero surge hold`
+- **Qué:** sello círculo ámbar a la izq. Cascada **arriba→abajo** uno a uno (~150 ms) **en gris**; beat corto; **después** surge a blanco (desfase a propósito para invitar a leer). Se van con la frase.  
+- **Commit:** `web(tevsys): cascade plenitude dots top-down before white surge`
 
 ## Home — salida limpia (sin arena letra a letra) (12 dic 2026 noche)
 

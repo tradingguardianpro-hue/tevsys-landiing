@@ -91,7 +91,7 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ## Hero
 - **H1 (actual, jun 2026):** `Tú pones los límites.` / `TEVSYS los blinda.` — `TEVSYS` en ámbar (`hero-title__brand`).
-- **Hero vigente 13 dic 2026:** audience *Traders · academias · brokers* (aire bajo H1) · 4 capas en X asimétrica — *Trazabilidad* · *Automatizamos…* (arriba-der) · *Precisión* · *Protección* · motion: gris → surge blanco → **puntos plenitud** (círculo ámbar, micro-orden X) → **salida limpia** frase entera (*Protección* ↑) · mano ~15 % más contenida · CTAs Demo + Nasdaq. V12 **(homeHeroPlenitudeDots)** · **(homeHeroExitClean)** · **(homeHeroActa12dic)**. Backup: `docs/_backup_hero_2026-12-11/`.
+- **Hero vigente 13 dic 2026:** audience *Traders · academias · brokers* (aire bajo H1) · 4 capas en X asimétrica — *Trazabilidad* · *Automatizamos…* (arriba-der) · *Precisión* · *Protección* · motion: gris → **puntos plenitud** (círculo ámbar, arriba→abajo) → surge blanco → **salida limpia** frase entera (*Protección* ↑) · mano ~15 % más contenida · CTAs Demo + Nasdaq. V12 **(homeHeroPlenitudeDots)** · **(homeHeroExitClean)** · **(homeHeroActa12dic)**. Backup: `docs/_backup_hero_2026-12-11/`.
 - **Hero 11 dic (histórico prueba):** claim *Tus reglas…* · 3 capas quietas · pastilla academia. V12 **(homeHeroMarcoPastilla)**.
 - **Marca hero:** `hero-tevsys-chevrons.png` — chevron estático en el cierre en X (12 dic).
 - **Microfrase de desmarque (`hero-disclaimer`):** vacía en home actual (12 dic; no pegote bajo H1).

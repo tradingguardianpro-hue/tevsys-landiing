@@ -213,12 +213,12 @@ const heroProductPillars = h.pillars;
 
   /*
     Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
-    Gris → surge blanco → puntos plenitud → salida limpia.
+    Gris → puntos arriba→abajo (rápido) → surge blanco → hold → salida limpia.
   */
-  /* Orden de sellado (ojo X): Automatizamos → Trazabilidad → Precisión → Protección */
-  const HERO_PLENITUDE_ORDER = [1, 0, 2, 3];
-  const HERO_PLENITUDE_STAGGER_MS = 100;
-  const HERO_PLENITUDE_FADE_MS = 420;
+  /* Cascada “pum pum”: visible en gris; el blanco va después (desfase a propósito). */
+  const HERO_PLENITUDE_STAGGER_MS = 150;
+  const HERO_PLENITUDE_FADE_MS = 240;
+  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 140;
   const HERO_X_SLOTS = [
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
@@ -642,15 +642,24 @@ const heroProductPillars = h.pillars;
     });
   }
 
+  /** Arriba → abajo según slot (desktop y móvil). */
+  function getPlenitudeOrderTopToBottom() {
+    return getXSlots()
+      .map((slot, index) => ({ index, top: parseFloat(slot.top) || 0 }))
+      .sort((a, b) => a.top - b.top)
+      .map((row) => row.index);
+  }
+
   /**
-    Sello de plenitud: círculo ámbar a la izq. de cada frase.
-    Tras el blanco · micro-orden de la X · casi a la vez.
+    Sello de plenitud: círculo ámbar a la izq.
+    Uno a uno · arriba→abajo · rápido · en gris (antes del blanco).
   */
   async function revealPlenitudeDots(phrases) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const easeIn = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
+    const order = getPlenitudeOrderTopToBottom();
 
     resetPlenitudeDots(phrases);
     await nextFrame();
@@ -660,14 +669,14 @@ const heroProductPillars = h.pillars;
         const dot = getPlenitudeDot(el);
         if (!dot) return;
         dot.style.transition = 'none';
-        dot.style.opacity = '0.92';
+        dot.style.opacity = '1';
         dot.style.transform = 'translateY(-50%) scale(1)';
       });
       return;
     }
 
     let maxEnd = HERO_PLENITUDE_FADE_MS;
-    HERO_PLENITUDE_ORDER.forEach((phraseIndex, step) => {
+    order.forEach((phraseIndex, step) => {
       const el = phrases[phraseIndex];
       if (!el) return;
       const dot = getPlenitudeDot(el);
@@ -680,7 +689,7 @@ const heroProductPillars = h.pillars;
       ].join(', ');
       dot.style.transitionDelay = `${delay}ms`;
       requestAnimationFrame(() => {
-        dot.style.opacity = '0.92';
+        dot.style.opacity = '1';
         dot.style.transform = 'translateY(-50%) scale(1)';
       });
     });
@@ -767,8 +776,10 @@ const heroProductPillars = h.pillars;
     });
     await sleep(convergeMs + (phrases.length - 1) * landStagger);
 
-    await surgePhrasesToWhite(phrases, { soft });
+    /* Puntos primero (en gris) · luego blanco: el desfase invita a leer. */
     await revealPlenitudeDots(phrases);
+    await sleep(HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS);
+    await surgePhrasesToWhite(phrases, { soft });
     await sleep(holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
@@ -1441,16 +1452,16 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Plenitud (13 dic): sello círculo ámbar a la izq. · no compite con chevron */
+  /* Plenitud (13 dic): sello círculo ámbar · cascada arriba→abajo antes del blanco */
   .hero-pillar-fade__plenitude {
     position: absolute;
-    left: -0.72rem;
+    left: -0.78rem;
     top: 50%;
-    width: 4.5px;
-    height: 4.5px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: rgba(245, 176, 65, 0.88);
-    box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.18);
+    background: rgba(245, 176, 65, 0.95);
+    box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.22);
     opacity: 0;
     transform: translateY(-50%) scale(0.65);
     pointer-events: none;
@@ -1459,9 +1470,9 @@ const heroProductPillars = h.pillars;
 
   @media (max-width: 768px) {
     .hero-pillar-fade__plenitude {
-      left: -0.62rem;
-      width: 4px;
-      height: 4px;
+      left: -0.68rem;
+      width: 4.5px;
+      height: 4.5px;
     }
   }
 
