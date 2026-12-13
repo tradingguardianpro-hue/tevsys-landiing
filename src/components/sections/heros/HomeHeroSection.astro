@@ -212,15 +212,11 @@ const heroProductPillars = h.pillars;
   const HERO_LTR_EXIT_LEFT = '86%';
 
   /*
-    Cierre en X (13 dic): casi al aterrizar → 4 puntos fade smooth (~1 s) ·
-    en paralelo con gris→blanco. Sin aliento/parpadeo (guía de lectura).
+    Cierre en X (13 dic): casi al aterrizar → 4 puntos a la vez (fade smooth) ·
+    en paralelo con gris→blanco. Sin cascada ni aliento.
   */
-  /* Primero arriba-der (Automatizamos) · luego el resto. */
-  const HERO_PLENITUDE_ORDER_DESKTOP = [1, 0, 2, 3];
-  /* Inicios irregulares pero cortos: los 4 visibles ~1 s. */
-  const HERO_PLENITUDE_START_MS = [0, 210, 390, 560];
-  const HERO_PLENITUDE_FADE_MS = 380;
-  /* Arranca el 1.er círculo ~antes de que las frases terminen de llegar. */
+  const HERO_PLENITUDE_FADE_MS = 520;
+  /* Arranca cuando las frases casi llegan. */
   const HERO_PLENITUDE_LEAD_BEFORE_LAND_MS = 920;
   const HERO_PLENITUDE_LEAD_BEFORE_LAND_SOFT_MS = 720;
   const HERO_X_SLOTS = [
@@ -646,44 +642,14 @@ const heroProductPillars = h.pillars;
     });
   }
 
-  /** Desktop: arriba-der primero. Móvil: arriba → abajo por slot. */
-  function getPlenitudeOrder() {
-    if (isMobileHero()) {
-      return getXSlots()
-        .map((slot, index) => ({ index, top: parseFloat(slot.top) || 0 }))
-        .sort((a, b) => a.top - b.top)
-        .map((row) => row.index);
-    }
-    return HERO_PLENITUDE_ORDER_DESKTOP.slice();
-  }
-
   /**
-    Fade smooth (guía de lectura): sin parpadeo ni aliento.
-  */
-  async function softPlenitudeDotIn(dot) {
-    const ease = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
-    dot.style.transition = 'none';
-    dot.style.opacity = '0';
-    dot.style.transform = 'translateY(-50%) scale(0.72)';
-    await nextFrame();
-    dot.style.transition = [
-      `opacity ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
-      `transform ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
-    ].join(', ');
-    dot.style.transitionDelay = '0ms';
-    dot.style.opacity = '1';
-    dot.style.transform = 'translateY(-50%) scale(1)';
-    await sleep(HERO_PLENITUDE_FADE_MS + 20);
-  }
-
-  /**
-    Plenitud: 4 puntos en ~1 s · orden X · irregular leve · guían la lectura.
+    Los 4 a la vez: un solo fade smooth. Sin cascada ni aliento.
   */
   async function revealPlenitudeDots(phrases) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const order = getPlenitudeOrder();
+    const ease = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
 
     resetPlenitudeDots(phrases);
     await nextFrame();
@@ -699,16 +665,18 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    await Promise.all(
-      order.map(async (phraseIndex, step) => {
-        await sleep(HERO_PLENITUDE_START_MS[step] ?? step * 200);
-        const el = phrases[phraseIndex];
-        if (!el) return;
-        const dot = getPlenitudeDot(el);
-        if (!dot) return;
-        await softPlenitudeDotIn(dot);
-      })
-    );
+    phrases.forEach((el) => {
+      const dot = getPlenitudeDot(el);
+      if (!dot) return;
+      dot.style.transition = [
+        `opacity ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
+        `transform ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
+      ].join(', ');
+      dot.style.transitionDelay = '0ms';
+      dot.style.opacity = '1';
+      dot.style.transform = 'translateY(-50%) scale(1)';
+    });
+    await sleep(HERO_PLENITUDE_FADE_MS + 20);
   }
 
   /**
