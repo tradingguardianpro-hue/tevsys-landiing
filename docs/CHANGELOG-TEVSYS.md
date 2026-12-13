@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — copy capas hero (gobernanza + rastro) (13 dic 2026)
+
+- **Qué:** *Gobernamos tu cuenta bajo tus reglas* · *Automatizamos la disciplina…* (intacta, arriba-der) · *Todo lo que pasa, contrastable con MT5* · *Protección activa…*. Menos “solo disciplina”.  
+- **Commit:** `web(tevsys): reframe hero pillars as governance and MT5 trail`
+
 ## Home — puntos de plenitud (círculo ámbar) (13 dic 2026)
 
 - **Qué:** círculo ámbar · **los 4 a la vez** (fade ~520 ms) · casi al aterrizar · paralelo gris→blanco. Sin cascada ni aliento.  
