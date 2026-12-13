@@ -212,12 +212,14 @@ const heroProductPillars = h.pillars;
   const HERO_LTR_EXIT_LEFT = '86%';
 
   /*
-    Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
-    Casi al aterrizar → aliento 1.er punto · secuencia en paralelo con gris→blanco.
+    Cierre en X (13 dic): casi al aterrizar → 4 puntos fade smooth (~1 s) ·
+    en paralelo con gris→blanco. Sin aliento/parpadeo (guía de lectura).
   */
-  /* Primero arriba-der (Automatizamos) · aliento smooth · luego el resto. */
+  /* Primero arriba-der (Automatizamos) · luego el resto. */
   const HERO_PLENITUDE_ORDER_DESKTOP = [1, 0, 2, 3];
-  const HERO_PLENITUDE_GAPS_MS = [0, 420, 560, 480];
+  /* Inicios irregulares pero cortos: los 4 visibles ~1 s. */
+  const HERO_PLENITUDE_START_MS = [0, 210, 390, 560];
+  const HERO_PLENITUDE_FADE_MS = 380;
   /* Arranca el 1.er círculo ~antes de que las frases terminen de llegar. */
   const HERO_PLENITUDE_LEAD_BEFORE_LAND_MS = 920;
   const HERO_PLENITUDE_LEAD_BEFORE_LAND_SOFT_MS = 720;
@@ -656,49 +658,26 @@ const heroProductPillars = h.pillars;
   }
 
   /**
-    Aliento smooth (no nervioso):
-    entra completo → “estamos aquí” → se va más lento → vuelve y se queda.
+    Fade smooth (guía de lectura): sin parpadeo ni aliento.
   */
-  async function breathPlenitudeDotIn(dot, { lead = false } = {}) {
+  async function softPlenitudeDotIn(dot) {
     const ease = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
-    const set = (opacity, scale, ms) => {
-      dot.style.transition = [
-        `opacity ${ms}ms ${ease}`,
-        `transform ${ms}ms ${ease}`,
-      ].join(', ');
-      dot.style.transitionDelay = '0ms';
-      dot.style.opacity = String(opacity);
-      dot.style.transform = `translateY(-50%) scale(${scale})`;
-    };
-
     dot.style.transition = 'none';
     dot.style.opacity = '0';
-    dot.style.transform = 'translateY(-50%) scale(0.62)';
+    dot.style.transform = 'translateY(-50%) scale(0.72)';
     await nextFrame();
-
-    /* Entra sobrado / completo */
-    set(1, 1.06, lead ? 620 : 520);
-    await sleep(lead ? 680 : 560);
-    await sleep(lead ? 280 : 160);
-
-    if (lead) {
-      /* Se va más lento — “mira lo que hacemos” */
-      set(0.08, 0.78, 780);
-      await sleep(820);
-      await sleep(140);
-      /* Vuelve y se queda */
-      set(1, 1, 640);
-      await sleep(680);
-      return;
-    }
-
-    /* Resto: un solo asiento smooth (sin segundo parpadeo) */
-    set(1, 1, 420);
-    await sleep(440);
+    dot.style.transition = [
+      `opacity ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
+      `transform ${HERO_PLENITUDE_FADE_MS}ms ${ease}`,
+    ].join(', ');
+    dot.style.transitionDelay = '0ms';
+    dot.style.opacity = '1';
+    dot.style.transform = 'translateY(-50%) scale(1)';
+    await sleep(HERO_PLENITUDE_FADE_MS + 20);
   }
 
   /**
-    Plenitud: primer punto = aliento completo · luego los otros, uno a uno.
+    Plenitud: 4 puntos en ~1 s · orden X · irregular leve · guían la lectura.
   */
   async function revealPlenitudeDots(phrases) {
     const reduceMotion =
@@ -720,15 +699,16 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    for (let step = 0; step < order.length; step += 1) {
-      const gap = HERO_PLENITUDE_GAPS_MS[step] ?? 400;
-      if (gap > 0) await sleep(gap);
-      const el = phrases[order[step]];
-      if (!el) continue;
-      const dot = getPlenitudeDot(el);
-      if (!dot) continue;
-      await breathPlenitudeDotIn(dot, { lead: step === 0 });
-    }
+    await Promise.all(
+      order.map(async (phraseIndex, step) => {
+        await sleep(HERO_PLENITUDE_START_MS[step] ?? step * 200);
+        const el = phrases[phraseIndex];
+        if (!el) return;
+        const dot = getPlenitudeDot(el);
+        if (!dot) return;
+        await softPlenitudeDotIn(dot);
+      })
+    );
   }
 
   /**

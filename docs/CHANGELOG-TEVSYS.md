@@ -6,8 +6,8 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 ## Home — puntos de plenitud (círculo ámbar) (13 dic 2026)
 
-- **Qué:** círculo ámbar (~7 px) · aliento en el 1.º · resto uno a uno. **13 dic tarde:** el 1.er círculo arranca **casi al aterrizar**; la secuencia va **en paralelo** con gris→blanco.  
-- **Commit:** `web(tevsys): start plenitude dots near land overlap white surge`
+- **Qué:** círculo ámbar · **sin aliento/parpadeo** · 4 fades smooth ~1 s (inicios 0/210/390/560) · casi al aterrizar · paralelo gris→blanco. Guía de lectura.  
+- **Commit:** `web(tevsys): shorten plenitude dots to smooth read guide fades`
 
 ## Home — salida limpia (sin arena letra a letra) (12 dic 2026 noche)
 
