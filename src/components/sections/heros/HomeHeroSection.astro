@@ -213,12 +213,12 @@ const heroProductPillars = h.pillars;
 
   /*
     Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
-    Gris → puntos arriba→abajo (rápido) → surge blanco → hold → salida limpia.
+    Gris → puntos con destellos (lento, irregular) → surge blanco → hold → salida.
   */
-  /* Cascada “pum pum”: visible en gris; el blanco va después (desfase a propósito). */
-  const HERO_PLENITUDE_STAGGER_MS = 150;
-  const HERO_PLENITUDE_FADE_MS = 240;
-  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 140;
+  /* Primero arriba-der (Automatizamos) · luego el resto. Pausas irregulares a propósito. */
+  const HERO_PLENITUDE_ORDER_DESKTOP = [1, 0, 2, 3];
+  const HERO_PLENITUDE_GAPS_MS = [0, 380, 520, 440];
+  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 280;
   const HERO_X_SLOTS = [
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
@@ -642,24 +642,58 @@ const heroProductPillars = h.pillars;
     });
   }
 
-  /** Arriba → abajo según slot (desktop y móvil). */
-  function getPlenitudeOrderTopToBottom() {
-    return getXSlots()
-      .map((slot, index) => ({ index, top: parseFloat(slot.top) || 0 }))
-      .sort((a, b) => a.top - b.top)
-      .map((row) => row.index);
+  /** Desktop: arriba-der primero. Móvil: arriba → abajo por slot. */
+  function getPlenitudeOrder() {
+    if (isMobileHero()) {
+      return getXSlots()
+        .map((slot, index) => ({ index, top: parseFloat(slot.top) || 0 }))
+        .sort((a, b) => a.top - b.top)
+        .map((row) => row.index);
+    }
+    return HERO_PLENITUDE_ORDER_DESKTOP.slice();
   }
 
   /**
-    Sello de plenitud: círculo ámbar a la izq.
-    Uno a uno · arriba→abajo · rápido · en gris (antes del blanco).
+    Destello suave (mismo idioma que el surge de frases):
+    parpadeo breve → asiento brillante. Sin metronomo.
+  */
+  async function flickerPlenitudeDotIn(dot) {
+    const ease = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
+    const set = (opacity, scale, ms) => {
+      dot.style.transition = [
+        `opacity ${ms}ms ${ease}`,
+        `transform ${ms}ms ${ease}`,
+      ].join(', ');
+      dot.style.transitionDelay = '0ms';
+      dot.style.opacity = String(opacity);
+      dot.style.transform = `translateY(-50%) scale(${scale})`;
+    };
+
+    dot.style.transition = 'none';
+    dot.style.opacity = '0';
+    dot.style.transform = 'translateY(-50%) scale(0.55)';
+    await nextFrame();
+
+    set(0.55, 0.92, 160);
+    await sleep(170);
+    set(0.18, 0.72, 110);
+    await sleep(120);
+    set(0.85, 1.08, 180);
+    await sleep(190);
+    set(0.22, 0.88, 100);
+    await sleep(110);
+    set(1, 1, 420);
+    await sleep(440);
+  }
+
+  /**
+    Sello de plenitud: círculo ámbar · destellos uno a uno · lento/irregular · en gris.
   */
   async function revealPlenitudeDots(phrases) {
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const easeIn = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
-    const order = getPlenitudeOrderTopToBottom();
+    const order = getPlenitudeOrder();
 
     resetPlenitudeDots(phrases);
     await nextFrame();
@@ -675,26 +709,15 @@ const heroProductPillars = h.pillars;
       return;
     }
 
-    let maxEnd = HERO_PLENITUDE_FADE_MS;
-    order.forEach((phraseIndex, step) => {
-      const el = phrases[phraseIndex];
-      if (!el) return;
+    for (let step = 0; step < order.length; step += 1) {
+      const gap = HERO_PLENITUDE_GAPS_MS[step] ?? 400;
+      if (gap > 0) await sleep(gap);
+      const el = phrases[order[step]];
+      if (!el) continue;
       const dot = getPlenitudeDot(el);
-      if (!dot) return;
-      const delay = step * HERO_PLENITUDE_STAGGER_MS;
-      maxEnd = Math.max(maxEnd, delay + HERO_PLENITUDE_FADE_MS);
-      dot.style.transition = [
-        `opacity ${HERO_PLENITUDE_FADE_MS}ms ${easeIn}`,
-        `transform ${HERO_PLENITUDE_FADE_MS}ms ${easeIn}`,
-      ].join(', ');
-      dot.style.transitionDelay = `${delay}ms`;
-      requestAnimationFrame(() => {
-        dot.style.opacity = '1';
-        dot.style.transform = 'translateY(-50%) scale(1)';
-      });
-    });
-
-    await sleep(maxEnd + 20);
+      if (!dot) continue;
+      await flickerPlenitudeDotIn(dot);
+    }
   }
 
   /**
@@ -1452,27 +1475,32 @@ const heroProductPillars = h.pillars;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
   }
 
-  /* Plenitud (13 dic): sello círculo ámbar · cascada arriba→abajo antes del blanco */
+  /* Plenitud (13 dic): círculo ámbar un poco mayor · destellos antes del blanco */
   .hero-pillar-fade__plenitude {
     position: absolute;
-    left: -0.78rem;
+    left: -0.95rem;
     top: 50%;
-    width: 5px;
-    height: 5px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: rgba(245, 176, 65, 0.95);
-    box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.22);
+    background: rgba(245, 176, 65, 0.96);
+    box-shadow:
+      0 0 0 1px rgba(245, 176, 65, 0.28),
+      0 0 10px rgba(245, 176, 65, 0.35);
     opacity: 0;
-    transform: translateY(-50%) scale(0.65);
+    transform: translateY(-50%) scale(0.55);
     pointer-events: none;
     will-change: opacity, transform;
   }
 
   @media (max-width: 768px) {
     .hero-pillar-fade__plenitude {
-      left: -0.68rem;
-      width: 4.5px;
-      height: 4.5px;
+      left: -0.82rem;
+      width: 6px;
+      height: 6px;
+      box-shadow:
+        0 0 0 1px rgba(245, 176, 65, 0.26),
+        0 0 8px rgba(245, 176, 65, 0.3);
     }
   }
 
