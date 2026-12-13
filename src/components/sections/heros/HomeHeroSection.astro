@@ -213,12 +213,14 @@ const heroProductPillars = h.pillars;
 
   /*
     Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
-    Gris → puntos con destellos (lento, irregular) → surge blanco → hold → salida.
+    Casi al aterrizar → aliento 1.er punto · secuencia en paralelo con gris→blanco.
   */
   /* Primero arriba-der (Automatizamos) · aliento smooth · luego el resto. */
   const HERO_PLENITUDE_ORDER_DESKTOP = [1, 0, 2, 3];
   const HERO_PLENITUDE_GAPS_MS = [0, 420, 560, 480];
-  const HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS = 320;
+  /* Arranca el 1.er círculo ~antes de que las frases terminen de llegar. */
+  const HERO_PLENITUDE_LEAD_BEFORE_LAND_MS = 920;
+  const HERO_PLENITUDE_LEAD_BEFORE_LAND_SOFT_MS = 720;
   const HERO_X_SLOTS = [
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
@@ -806,12 +808,22 @@ const heroProductPillars = h.pillars;
       el.style.left = endLeft;
       el.style.transform = 'translate(-50%, -50%)';
     });
-    await sleep(convergeMs + (phrases.length - 1) * landStagger);
+    const landTotalMs = convergeMs + (phrases.length - 1) * landStagger;
+    const leadEarlyMs = soft
+      ? HERO_PLENITUDE_LEAD_BEFORE_LAND_SOFT_MS
+      : HERO_PLENITUDE_LEAD_BEFORE_LAND_MS;
+    const dotsStartAt = Math.max(0, landTotalMs - leadEarlyMs);
 
-    /* Puntos primero (en gris) · luego blanco: el desfase invita a leer. */
-    await revealPlenitudeDots(phrases);
-    await sleep(HERO_PLENITUDE_BEAT_BEFORE_WHITE_MS);
-    await surgePhrasesToWhite(phrases, { soft });
+    /* 1.er círculo casi al llegar · secuencia en paralelo con gris→blanco. */
+    const landPromise = sleep(landTotalMs);
+    const dotsPromise = (async () => {
+      await sleep(dotsStartAt);
+      await revealPlenitudeDots(phrases);
+    })();
+
+    await landPromise;
+    const whitePromise = surgePhrasesToWhite(phrases, { soft });
+    await Promise.all([dotsPromise, whitePromise]);
     await sleep(holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
