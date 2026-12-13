@@ -52,6 +52,7 @@ const heroProductPillars = h.pillars;
                 ]}
                 data-hero-pillar-index={index}
               >
+                <span class="hero-pillar-fade__plenitude" aria-hidden="true"></span>
                 {phrase}
               </p>
             ))}
@@ -211,9 +212,13 @@ const heroProductPillars = h.pillars;
   const HERO_LTR_EXIT_LEFT = '86%';
 
   /*
-    Cierre en X (12 dic): coordenadas distintas (no listón horizontal).
-    Gris → surge → cortina de arena hacia abajo.
+    Cierre en X (12–13 dic): coordenadas distintas (no listón horizontal).
+    Gris → surge blanco → puntos plenitud → salida limpia.
   */
+  /* Orden de sellado (ojo X): Automatizamos → Trazabilidad → Precisión → Protección */
+  const HERO_PLENITUDE_ORDER = [1, 0, 2, 3];
+  const HERO_PLENITUDE_STAGGER_MS = 100;
+  const HERO_PLENITUDE_FADE_MS = 420;
   const HERO_X_SLOTS = [
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
@@ -623,6 +628,66 @@ const heroProductPillars = h.pillars;
     return new Promise((resolve) => requestAnimationFrame(() => resolve()));
   }
 
+  function getPlenitudeDot(el) {
+    return el ? el.querySelector('.hero-pillar-fade__plenitude') : null;
+  }
+
+  function resetPlenitudeDots(phrases) {
+    phrases.forEach((el) => {
+      const dot = getPlenitudeDot(el);
+      if (!dot) return;
+      dot.style.transition = 'none';
+      dot.style.opacity = '0';
+      dot.style.transform = 'translateY(-50%) scale(0.65)';
+    });
+  }
+
+  /**
+    Sello de plenitud: círculo ámbar a la izq. de cada frase.
+    Tras el blanco · micro-orden de la X · casi a la vez.
+  */
+  async function revealPlenitudeDots(phrases) {
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const easeIn = 'cubic-bezier(0.22, 0.08, 0.18, 1)';
+
+    resetPlenitudeDots(phrases);
+    await nextFrame();
+
+    if (reduceMotion) {
+      phrases.forEach((el) => {
+        const dot = getPlenitudeDot(el);
+        if (!dot) return;
+        dot.style.transition = 'none';
+        dot.style.opacity = '0.92';
+        dot.style.transform = 'translateY(-50%) scale(1)';
+      });
+      return;
+    }
+
+    let maxEnd = HERO_PLENITUDE_FADE_MS;
+    HERO_PLENITUDE_ORDER.forEach((phraseIndex, step) => {
+      const el = phrases[phraseIndex];
+      if (!el) return;
+      const dot = getPlenitudeDot(el);
+      if (!dot) return;
+      const delay = step * HERO_PLENITUDE_STAGGER_MS;
+      maxEnd = Math.max(maxEnd, delay + HERO_PLENITUDE_FADE_MS);
+      dot.style.transition = [
+        `opacity ${HERO_PLENITUDE_FADE_MS}ms ${easeIn}`,
+        `transform ${HERO_PLENITUDE_FADE_MS}ms ${easeIn}`,
+      ].join(', ');
+      dot.style.transitionDelay = `${delay}ms`;
+      requestAnimationFrame(() => {
+        dot.style.opacity = '0.92';
+        dot.style.transform = 'translateY(-50%) scale(1)';
+      });
+    });
+
+    await sleep(maxEnd + 20);
+  }
+
   /**
     Salida limpia (sin arena letra a letra):
     cada frase entera se desvanece con un gesto suave.
@@ -703,9 +768,11 @@ const heroProductPillars = h.pillars;
     await sleep(convergeMs + (phrases.length - 1) * landStagger);
 
     await surgePhrasesToWhite(phrases, { soft });
+    await revealPlenitudeDots(phrases);
     await sleep(holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
+    resetPlenitudeDots(phrases);
     phrases.forEach((el) => {
       setPhraseHiddenInstant(el);
       el.style.filter = '';
@@ -1372,6 +1439,30 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
     transform: none;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  /* Plenitud (13 dic): sello círculo ámbar a la izq. · no compite con chevron */
+  .hero-pillar-fade__plenitude {
+    position: absolute;
+    left: -0.72rem;
+    top: 50%;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: rgba(245, 176, 65, 0.88);
+    box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.18);
+    opacity: 0;
+    transform: translateY(-50%) scale(0.65);
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  @media (max-width: 768px) {
+    .hero-pillar-fade__plenitude {
+      left: -0.62rem;
+      width: 4px;
+      height: 4px;
+    }
   }
 
   /* Arena: :global porque los nodos viven en document.body (fuera del scope Astro). */

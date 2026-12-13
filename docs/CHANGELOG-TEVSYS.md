@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — puntos de plenitud (círculo ámbar) (13 dic 2026)
+
+- **Qué:** tras el surge a blanco, sello círculo ámbar a la izq. de cada capa. Micro-orden X: *Automatizamos* → *Trazabilidad* → *Precisión* → *Protección* (~100 ms). Se van con la frase. No chevron mini.  
+- **Commit:** `web(tevsys): add amber plenitude dots after hero surge hold`
+
 ## Home — salida limpia (sin arena letra a letra) (12 dic 2026 noche)
 
-- **Qué:** la arena tipográfica se retiró (cutre vs elegancia). Salida = frase **entera** fade + gesto suave (última ↑ / resto ↓). Sin handoff Range. Siguiente posible: acento en plenitud (punto) — solo con feedback.  
+- **Qué:** la arena tipográfica se retiró (cutre vs elegancia). Salida = frase **entera** fade + gesto suave (última ↑ / resto ↓). Sin handoff Range. Plenitud: ver entrada 13 dic.  
 - **Commit:** `web(tevsys): replace letter sand exit with clean whole-phrase fade`
 
 ## Home hero — ACTA cierre 12 dic 2026 (estado vigente)
