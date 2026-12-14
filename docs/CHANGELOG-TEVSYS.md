@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — capas hero otra vez 1 línea (14 dic 2026 noche)
+
+- **Qué:** *Automatizamos…* (y resto X) vuelven a **una sola línea** en desktop (`nowrap` + max-width anterior). Preferimos recorte si bajan mucho el zoom a partir en 2 líneas.  
+- **Commit:** `web(tevsys): keep hero pillar phrases on one line on desktop`
+
 ## Home — academias dentro de «para quién» (14 dic 2026)
 
-- **Qué:** fuera el bloque huérfano bajo el hero. Tras el cierre de definición: ancla *No es un solo perfil.* · *Misma herramienta, distintos usos.* · chips (Trader / Fondeo / Swing / Academias) · mini-caja academias (*¿Formáis bien?*) · links *Para quién →* · *Empresas →*. Hero: frases X un poco más anchas + wrap (menos corte a 100 %).  
+- **Qué:** fuera el bloque huérfano bajo el hero. Tras el cierre de definición: ancla *No es un solo perfil.* · *Misma herramienta, distintos usos.* · chips (Trader / Fondeo / Swing / Academias) · mini-caja academias (*¿Formáis bien?*) · links *Para quién →* · *Empresas →*.  
 - **Commit:** `web(tevsys): fold academies into who-its-for bridge on home`
 
 ## Home — hold capas +500 ms (13 dic 2026)
