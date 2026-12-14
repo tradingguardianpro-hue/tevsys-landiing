@@ -33,11 +33,19 @@ export const homeCopy = {
 			hrefNasdaq: '/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
-		/* Bloque bajo hero — academias (11 dic 2026). Sin motion; no CTA en fila demo. */
+		/* Academias — integrado en puente «para quién» (14 dic 2026). */
+		audienceProfilesAria: 'Perfiles que usan tevsys',
+		audienceAnchor: 'No es un solo perfil.',
+		audienceProfiles: [
+			'Trader individual',
+			'Fondeo',
+			'Swing / overnight',
+			'Academias',
+		],
 		academyBlockAria: 'tevsys para academias',
 		academyBlockTitle: 'Para academias',
-		academyBlockLine1:
-			'¿Formáis bien? Que el alumno lo demuestre con límites pactados y evidencia — no con relato.',
+		academyBlockHookBefore: '¿Formáis bien?',
+		academyBlockHookAfter: ' Que el alumno lo demuestre — límites pactados y evidencia, no relato.',
 		academyBlockLine2:
 			'No juzgamos la estrategia: vemos qué hacen bajo vuestras reglas.',
 		academyBlockLink: 'Empresas →',
@@ -100,9 +108,8 @@ export const homeCopy = {
 		definitionClosing:
 			'No opera por ti: cumple lo que tú decides — y lo demuestra, operativa a operativa.',
 		definitionAria: 'Qué es tevsys',
-		/* 27 sep 2026 — puente polivalencia → /para-quien (sin embudos en home). */
-		audienceBridgeBefore:
-			'Misma herramienta, distintos usos — fondeo, swing/overnight, academias, capa bajo otro EA. No es un solo perfil. ',
+		/* 14 dic 2026 — puente polivalencia (etiquetas + academias) → /para-quien. */
+		audienceBridgeBefore: 'Misma herramienta, distintos usos. ',
 		audienceBridgeLink: 'Para quién →',
 		audienceBridgeHref: '/para-quien',
 		audienceBridgeAria: 'Para quién es tevsys',
@@ -250,11 +257,20 @@ export const homeCopy = {
 			hrefNasdaq: '/en/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
-		/* Block under hero — academies (11 Dec 2026). No motion; not in demo CTA row. */
+		/* Academies — inside who-it’s-for bridge (14 Dec 2026). */
+		audienceProfilesAria: 'Who uses tevsys',
+		audienceAnchor: 'Not one profile.',
+		audienceProfiles: [
+			'Individual trader',
+			'Funding',
+			'Swing / overnight',
+			'Academies',
+		],
 		academyBlockAria: 'tevsys for academies',
 		academyBlockTitle: 'For academies',
-		academyBlockLine1:
-			'Do you train well? Let the student prove it with agreed limits and evidence — not a story.',
+		academyBlockHookBefore: 'Do you train well?',
+		academyBlockHookAfter:
+			' Let the student prove it — agreed limits and evidence, not a story.',
 		academyBlockLine2:
 			'We don’t judge the strategy: we see what they do under your rules.',
 		academyBlockLink: 'Companies →',
@@ -312,9 +328,8 @@ export const homeCopy = {
 		definitionClosing:
 			'It does not trade for you: it enforces what you decide — and proves it, trade by trade.',
 		definitionAria: 'What tevsys is',
-		/* 27 sep 2026 — polivalence bridge → /en/para-quien (no home funnels). */
-		audienceBridgeBefore:
-			'Same tool, different uses — funding challenges, swing/overnight, academies, a layer under another EA. Not one profile. ',
+		/* 14 Dec 2026 — polivalence bridge (chips + academies) → /en/para-quien. */
+		audienceBridgeBefore: 'Same tool, different uses. ',
 		audienceBridgeLink: "Who it's for →",
 		audienceBridgeHref: '/para-quien',
 		audienceBridgeAria: "Who tevsys is for",

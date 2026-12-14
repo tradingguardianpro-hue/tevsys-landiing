@@ -32,14 +32,6 @@ const L = (href) => localizeHref(href, locale);
 		</div>
 	</div>
 	<Container>
-		<section class="tevsys-home-academy" aria-label={t.academyBlockAria}>
-			<p class="tevsys-home-academy__kicker">{t.academyBlockTitle}</p>
-			<p class="tevsys-home-academy__line tevsys-copy-muted">{t.academyBlockLine1}</p>
-			<p class="tevsys-home-academy__line tevsys-copy-muted">{t.academyBlockLine2}</p>
-			<p class="tevsys-home-academy__cta">
-				<a class="tevsys-home-academy__link" href={L(t.academyBlockHref)}>{t.academyBlockLink}</a>
-			</p>
-		</section>
 		<section class="tevsys-home-definition" aria-label={t.definitionAria}>
 			<div class="tevsys-home-definition__panel">
 				<p class="tevsys-home-definition__lead">
@@ -85,12 +77,38 @@ const L = (href) => localizeHref(href, locale);
 					<span class="tevsys-brand-accent-underline">{t.definitionClosingAccent}</span>
 					{t.definitionClosingAfter}
 				</p>
-				<p class="tevsys-home-definition__audience" aria-label={t.audienceBridgeAria}>
-					{t.audienceBridgeBefore}
-					<a class="tevsys-home-definition__audience-link" href={L(t.audienceBridgeHref)}
-						>{t.audienceBridgeLink}</a
+				<section class="tevsys-home-audience" aria-label={t.audienceBridgeAria}>
+					<p class="tevsys-home-audience__anchor">{t.audienceAnchor}</p>
+					<p class="tevsys-home-audience__bridge-note tevsys-copy-muted"
+						>{t.audienceBridgeBefore}</p
 					>
-				</p>
+					<ul class="tevsys-home-audience__profiles" aria-label={t.audienceProfilesAria}>
+						{t.audienceProfiles.map((label) => (
+							<li class="tevsys-home-audience__chip">{label}</li>
+						))}
+					</ul>
+					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria}>
+						<p class="tevsys-home-audience__academy-kicker">{t.academyBlockTitle}</p>
+						<p class="tevsys-home-audience__academy-hook tevsys-copy-muted">
+							<strong class="tevsys-home-audience__academy-hook-lead"
+								>{t.academyBlockHookBefore}</strong
+							>{t.academyBlockHookAfter}
+						</p>
+						<p class="tevsys-home-audience__academy-line tevsys-copy-muted"
+							>{t.academyBlockLine2}</p
+						>
+						<p class="tevsys-home-audience__links">
+							<a
+								class="tevsys-home-definition__audience-link"
+								href={L(t.audienceBridgeHref)}>{t.audienceBridgeLink}</a
+							>
+							<span class="tevsys-home-audience__sep" aria-hidden="true">·</span>
+							<a class="tevsys-home-audience__empresas" href={L(t.academyBlockHref)}
+								>{t.academyBlockLink}</a
+							>
+						</p>
+					</div>
+				</section>
 			</div>
 		</section>
 		<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--hero-cards" aria-label={t.bridgeLayersAria}>

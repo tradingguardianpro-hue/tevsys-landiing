@@ -574,13 +574,14 @@ const heroProductPillars = h.pillars;
     el.style.bottom = 'auto';
     el.style.right = 'auto';
     el.style.width = 'max-content';
-    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 70vw)' : 'min(18.5rem, 36vw)';
+    /* 14 dic: un pelín más ancho — frases largas (Gobernamos / Protección) a 100% zoom. */
+    el.style.maxWidth = isMobileHero() ? 'min(17.5rem, 78vw)' : 'min(22rem, 42vw)';
     el.style.textAlign = 'center';
     el.style.margin = '0';
     el.style.padding = '0';
     el.style.boxSizing = 'border-box';
     el.style.zIndex = '3';
-    el.style.whiteSpace = isMobileHero() ? 'normal' : 'nowrap';
+    el.style.whiteSpace = 'normal';
     el.style.pointerEvents = 'none';
   }
 
