@@ -432,7 +432,7 @@
 		grid-template-columns: minmax(0, 1.1fr) minmax(12rem, 0.95fr);
 		align-items: start;
 		gap: 1rem 1.75rem;
-		margin: 0 0 0.85rem;
+		margin: 0 0 1.15rem;
 	}
 	.tevsys-home-audience__copy {
 		min-width: 0;
@@ -525,11 +525,11 @@
 		box-shadow: 0 0 0 1px rgba(196, 127, 18, 0.2);
 	}
 	.tevsys-home-audience__map {
-		margin: 0 0 0.95rem;
+		margin: 0 0 clamp(1.55rem, 3.4vw, 2.35rem);
 	}
 	.tevsys-home-audience__academy {
 		margin: 0;
-		padding: 0.75rem 0.95rem 0.85rem;
+		padding: 0.95rem 1.05rem 1rem;
 		border-radius: 10px;
 		border: 1px solid rgba(148, 163, 184, 0.16);
 		background: linear-gradient(

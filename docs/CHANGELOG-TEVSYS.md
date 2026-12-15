@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — más aire antes de la caja Academias (15 dic 2026)
+
+- **Qué:** respiro bajo *Para quién →* (similar al ritmo del bloque definición) + un pelín más de padding interno en la caja.  
+- **Commit:** `web(tevsys): add breathing room above home academies card`
+
 ## Para quién — títulos arquetipo en pastilla ámbar (15 dic 2026)
 
 - **Qué:** *Freno y precisión* / *Intradía y swing* / *Enseñanza…* envueltos en batch ámbar flojo (borde + fondo suave). ES + EN.  
