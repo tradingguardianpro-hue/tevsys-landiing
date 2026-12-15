@@ -426,62 +426,73 @@
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
 	}
+	/* Ancla izq. + pastillas der. en rejilla 2×2 (no 3+1 colgando). */
 	.tevsys-home-audience__intro {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 0.85rem 1.35rem;
-		margin: 0 0 0.75rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(12rem, 0.95fr);
+		align-items: start;
+		gap: 1rem 1.75rem;
+		margin: 0 0 0.85rem;
 	}
 	.tevsys-home-audience__copy {
-		flex: 1 1 12rem;
-		min-width: min(100%, 14rem);
-		max-width: 22rem;
+		min-width: 0;
+		padding-top: 0.1rem;
 	}
 	.tevsys-home-audience__anchor {
-		margin: 0 0 0.35rem;
-		font-size: clamp(0.98rem, 1.1vw + 0.28rem, 1.08rem);
+		margin: 0 0 0.4rem;
+		font-size: clamp(1.05rem, 1.25vw + 0.32rem, 1.2rem);
 		font-weight: 650;
-		letter-spacing: 0.01em;
-		color: rgba(236, 242, 250, 0.96);
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		color: rgba(246, 248, 252, 0.98);
 	}
 	.tevsys-home-audience__bridge-note {
 		margin: 0;
-		font-size: 0.92em;
-		line-height: 1.4;
+		max-width: 22rem;
+		font-size: clamp(0.88rem, 0.9vw + 0.28rem, 0.98rem);
+		line-height: 1.45;
 		opacity: 0.9;
 	}
 	html[data-theme='light'] .tevsys-home-audience__anchor {
-		color: rgba(28, 34, 45, 0.94);
+		color: rgba(28, 34, 45, 0.96);
 	}
 	.tevsys-home-audience__profiles {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		align-content: flex-start;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
 		gap: 0.4rem 0.45rem;
-		flex: 1 1 16rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		max-width: 28rem;
+		width: 100%;
 	}
-	@media (max-width: 640px) {
+	.tevsys-home-audience__profiles > li {
+		margin: 0;
+		min-width: 0;
+	}
+	@media (max-width: 720px) {
+		.tevsys-home-audience__intro {
+			grid-template-columns: 1fr;
+			gap: 0.85rem;
+		}
 		.tevsys-home-audience__profiles {
-			justify-content: flex-start;
-			max-width: none;
+			max-width: 22rem;
 		}
 	}
 	.tevsys-home-audience__chip {
-		display: inline-block;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		box-sizing: border-box;
 		margin: 0;
-		padding: 0.28rem 0.72rem;
+		padding: 0.32rem 0.55rem;
 		font-family: var(--tevsys-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
-		font-size: 0.68rem;
+		font-size: 0.66rem;
 		font-weight: 500;
 		letter-spacing: 0.04em;
 		line-height: 1.3;
+		text-align: center;
+		white-space: nowrap;
 		color: rgba(190, 200, 214, 0.92);
 		text-decoration: none;
 		border: 1px solid rgba(148, 163, 184, 0.28);
