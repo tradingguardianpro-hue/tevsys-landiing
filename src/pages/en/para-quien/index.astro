@@ -259,16 +259,27 @@ const audienceArchetypes = [
 		gap: clamp(1.05rem, 2.4vw, 1.35rem);
 		max-width: 52ch;
 	}
+	/* 15 Dec 2026 — archetype titles as soft amber pills. */
 	.para-quien-archetype__title {
-		margin: 0 0 0.45rem;
-		font-size: clamp(0.78rem, 1.2vw, 0.84rem);
+		display: inline-block;
+		margin: 0 0 0.55rem;
+		padding: 0.28rem 0.72rem;
+		font-size: clamp(0.72rem, 1.1vw, 0.8rem);
 		font-weight: 650;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.05em;
 		text-transform: uppercase;
-		color: #f5b041;
+		line-height: 1.3;
+		color: rgba(255, 214, 140, 0.98);
+		border: 1px solid rgba(245, 176, 65, 0.38);
+		border-radius: 999px;
+		background: rgba(245, 176, 65, 0.12);
+		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.06);
 	}
 	html[data-theme='light'] .para-quien-archetype__title {
-		color: #c8871a;
+		color: #a86b0e;
+		border-color: rgba(196, 127, 18, 0.35);
+		background: rgba(245, 176, 65, 0.16);
+		box-shadow: none;
 	}
 	.para-quien-audience {
 		margin: 0;
