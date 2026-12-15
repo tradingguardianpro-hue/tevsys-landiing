@@ -78,17 +78,21 @@ const L = (href) => localizeHref(href, locale);
 					{t.definitionClosingAfter}
 				</p>
 				<section class="tevsys-home-audience" aria-label={t.audienceBridgeAria}>
-					<p class="tevsys-home-audience__anchor">{t.audienceAnchor}</p>
-					<p class="tevsys-home-audience__bridge-note tevsys-copy-muted"
-						>{t.audienceBridgeBefore}</p
-					>
-					<ul class="tevsys-home-audience__profiles" aria-label={t.audienceProfilesAria}>
-						{t.audienceProfiles.map((chip) => (
-							<li>
-								<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
-							</li>
-						))}
-					</ul>
+					<div class="tevsys-home-audience__intro">
+						<div class="tevsys-home-audience__copy">
+							<p class="tevsys-home-audience__anchor">{t.audienceAnchor}</p>
+							<p class="tevsys-home-audience__bridge-note tevsys-copy-muted"
+								>{t.audienceBridgeBefore}</p
+							>
+						</div>
+						<ul class="tevsys-home-audience__profiles" aria-label={t.audienceProfilesAria}>
+							{t.audienceProfiles.map((chip) => (
+								<li>
+									<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
+								</li>
+							))}
+						</ul>
+					</div>
 					<p class="tevsys-home-audience__map">
 						<a class="tevsys-home-definition__audience-link" href={L(t.audienceBridgeHref)}
 							>{t.audienceBridgeLink}</a

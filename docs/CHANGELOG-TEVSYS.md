@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — pastillas a la derecha del ancla (15 dic 2026)
+
+- **Qué:** *No es un solo perfil* + *Misma herramienta…* a la izq.; chips a la der. (fila). Móvil apila.  
+- **Commit:** `web(tevsys): place home audience chips beside profile anchor`
+
 ## Home — gancho Academias en caja (15 dic 2026)
 
 - **Qué:** kicker *PARA ACADEMIAS* → título *Academias — ¿Formáis bien?* (ámbar + pregunta). Debajo el resto del copy.  
