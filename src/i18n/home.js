@@ -33,14 +33,14 @@ export const homeCopy = {
 			hrefNasdaq: '/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
-		/* Academias — integrado en puente «para quién» (14 dic 2026). */
+		/* Academias — chips = puertas (15 dic 2026 · opción A). No fingir pestañas. */
 		audienceProfilesAria: 'Perfiles que usan tevsys',
 		audienceAnchor: 'No es un solo perfil.',
 		audienceProfiles: [
-			'Trader individual',
-			'Fondeo',
-			'Swing / overnight',
-			'Academias',
+			{ label: 'Trader individual', href: '/para-quien' },
+			{ label: 'Fondeo', href: '/para-quien' },
+			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
+			{ label: 'Academias', href: '/company/empresas' },
 		],
 		academyBlockAria: 'tevsys para academias',
 		academyBlockTitle: 'Para academias',
@@ -257,14 +257,14 @@ export const homeCopy = {
 			hrefNasdaq: '/en/como-funciona?play=1#evidencia-nasdaq-100',
 			hrefAcademia: '/company/empresas',
 		},
-		/* Academies — inside who-it’s-for bridge (14 Dec 2026). */
+		/* Academies — chips = doors (15 Dec 2026 · option A). Not fake tabs. */
 		audienceProfilesAria: 'Who uses tevsys',
 		audienceAnchor: 'Not one profile.',
 		audienceProfiles: [
-			'Individual trader',
-			'Funding',
-			'Swing / overnight',
-			'Academies',
+			{ label: 'Individual trader', href: '/para-quien' },
+			{ label: 'Funding', href: '/para-quien' },
+			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
+			{ label: 'Academies', href: '/company/empresas' },
 		],
 		academyBlockAria: 'tevsys for academies',
 		academyBlockTitle: 'For academies',

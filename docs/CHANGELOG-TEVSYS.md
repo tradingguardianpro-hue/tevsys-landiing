@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — chips «para quién» clicables (opción A) (15 dic 2026)
+
+- **Qué:** pastillas = puertas (no pestañas). Trader/Fondeo → `/para-quien` · Swing → `#overnight-laborable` · Academias → Empresas. Hover gris→ámbar. Caja academias solo *Empresas →*; *Para quién →* debajo de chips.  
+- **Commit:** `web(tevsys): make home audience chips clickable doors`
+
 ## Home — capas hero otra vez 1 línea (14 dic 2026 noche)
 
 - **Qué:** *Automatizamos…* (y resto X) vuelven a **una sola línea** en desktop (`nowrap` + max-width anterior). Preferimos recorte si bajan mucho el zoom a partir en 2 líneas.  
