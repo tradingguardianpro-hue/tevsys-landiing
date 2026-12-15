@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — definición = gobernanza (alineada home) (15 dic 2026)
+
+- **Qué:** hero def ES|EN: *un software de gobernanza para la cuenta del trader en MT5* (antes «utilidad»). Resto reglas/intradía/swing/acta intacto (SEO).  
+- **Commit:** `web(tevsys): align como-funciona definition with governance home lead`
+
 ## Home — punto ámbar en «No es un solo perfil» (15 dic 2026)
 
 - **Qué:** mismo punto ámbar que las viñetas de la definición, delante del ancla del puente polivalencia.  
