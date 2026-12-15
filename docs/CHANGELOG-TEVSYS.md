@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — definición en 2 capas (legible) (15 dic 2026)
+
+- **Qué:** ancla blanca *un software de gobernanza…* + cuerpo muted (reglas / intradía·swing / acta). Más ancho · `ejecución en MT5` sin huérfano. ES|EN.  
+- **Commit:** `web(tevsys): split como-funciona definition into anchor and body`
+
 ## Cómo funciona — definición = gobernanza (alineada home) (15 dic 2026)
 
 - **Qué:** hero def ES|EN: *un software de gobernanza para la cuenta del trader en MT5* (antes «utilidad»). Resto reglas/intradía/swing/acta intacto (SEO).  

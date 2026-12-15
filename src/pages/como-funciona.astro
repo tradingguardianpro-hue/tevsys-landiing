@@ -436,18 +436,25 @@ const microclipBranches: MicroclipBranch[] = [
 							{' '}
 							<a class="how-hero__def-jump" href="#how-presentation-title">Ver presentación →</a>
 						</p>
-						<p
+						<div
 							id="how-hero-definition-full"
-							class="tevsys-page-definition tevsys-page-definition--centered how-hero__definition">
-							tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5 que hace cumplir
-							las reglas que configuras —límites de pérdida y ganancia (día / semana), días OFF y el bloqueo
-							al alcanzar el límite— en{' '}
-							<a class="how-hero__def-world" href="#how-presentation-title"><strong>intradía</strong></a>
-							{' '}y en{' '}
-							<a class="how-hero__def-world" href="#how-presentation-title"><strong>swing</strong></a>.
-							{' '}Deja acta desde la instalación y separa en el cierre la decisión de tevsys de la ejecución
-							en MT5.
-						</p>
+							class="how-hero__definition how-hero__definition-stack">
+							<p class="how-hero__def-anchor">
+								tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5.
+							</p>
+							<p class="how-hero__def-body tevsys-copy-muted">
+								Hace cumplir las reglas que configuras —límites de pérdida y ganancia (día / semana), días
+								OFF y el bloqueo al alcanzar el límite— en{' '}
+								<a class="how-hero__def-world" href="#how-presentation-title"
+									><strong>intradía</strong></a
+								>
+								{' '}y en{' '}
+								<a class="how-hero__def-world" href="#how-presentation-title"
+									><strong>swing</strong></a
+								>. Deja acta desde la instalación y separa en el cierre la decisión de tevsys de la{' '}
+								<span class="how-hero__def-nowrap">ejecución en MT5</span>.
+							</p>
+						</div>
 						<button
 							type="button"
 							class="how-hero__leer-mas"
@@ -1831,6 +1838,38 @@ const microclipBranches: MicroclipBranch[] = [
 		margin-bottom: 0;
 	}
 
+	.how-hero__definition-stack {
+		max-width: min(48rem, 100%);
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.how-hero__def-anchor {
+		margin: 0 auto 0.7rem;
+		max-width: 40rem;
+		font-size: clamp(1.02rem, 1.15vw + 0.3rem, 1.15rem);
+		font-weight: 650;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		color: rgba(246, 248, 252, 0.97);
+	}
+
+	html[data-theme='light'] .how-hero__def-anchor {
+		color: rgba(28, 34, 45, 0.96);
+	}
+
+	.how-hero__def-body {
+		margin: 0 auto;
+		max-width: 46rem;
+		font-size: clamp(0.94rem, 1.05vw + 0.28rem, 1.05rem);
+		line-height: 1.58;
+		text-wrap: pretty;
+	}
+
+	.how-hero__def-nowrap {
+		white-space: nowrap;
+	}
+
 	.how-hero__def-block {
 		margin-top: clamp(1.55rem, 3.8vw, 2.35rem);
 		text-align: center;
@@ -1921,6 +1960,12 @@ const microclipBranches: MicroclipBranch[] = [
 	.how-intro-stage .how-block-lead {
 		color: var(--tevsys-copy-muted);
 		opacity: 1;
+	}
+	.how-intro-stage .how-hero__def-anchor {
+		color: rgba(246, 248, 252, 0.97);
+	}
+	html[data-theme='light'] .how-intro-stage .how-hero__def-anchor {
+		color: rgba(28, 34, 45, 0.96);
 	}
 
 	.how-intro-stage .how-section-sub__line2 {
