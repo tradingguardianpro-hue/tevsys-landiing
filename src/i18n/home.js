@@ -43,9 +43,10 @@ export const homeCopy = {
 			{ label: 'Academias', href: '/company/empresas' },
 		],
 		academyBlockAria: 'tevsys para academias',
-		academyBlockTitle: 'Para academias',
-		academyBlockHookBefore: '¿Formáis bien?',
-		academyBlockHookAfter: ' Que el alumno lo demuestre — límites pactados y evidencia, no relato.',
+		academyBlockTitle: 'Academias',
+		academyBlockQuestion: '¿Formáis bien?',
+		academyBlockHookAfter:
+			'Que el alumno lo demuestre — límites pactados y evidencia, no relato.',
 		academyBlockLine2:
 			'No juzgamos la estrategia: vemos qué hacen bajo vuestras reglas.',
 		academyBlockLink: 'Empresas →',
@@ -267,10 +268,10 @@ export const homeCopy = {
 			{ label: 'Academies', href: '/company/empresas' },
 		],
 		academyBlockAria: 'tevsys for academies',
-		academyBlockTitle: 'For academies',
-		academyBlockHookBefore: 'Do you train well?',
+		academyBlockTitle: 'Academies',
+		academyBlockQuestion: 'Do you train well?',
 		academyBlockHookAfter:
-			' Let the student prove it — agreed limits and evidence, not a story.',
+			'Let the student prove it — agreed limits and evidence, not a story.',
 		academyBlockLine2:
 			'We don’t judge the strategy: we see what they do under your rules.',
 		academyBlockLink: 'Companies →',

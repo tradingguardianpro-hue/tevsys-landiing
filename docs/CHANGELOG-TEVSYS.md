@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — gancho Academias en caja (15 dic 2026)
+
+- **Qué:** kicker *PARA ACADEMIAS* → título *Academias — ¿Formáis bien?* (ámbar + pregunta). Debajo el resto del copy.  
+- **Commit:** `web(tevsys): punch academies card title as direct question`
+
 ## Home — chips «para quién» clicables (opción A) (15 dic 2026)
 
 - **Qué:** pastillas = puertas (no pestañas). Trader/Fondeo → `/para-quien` · Swing → `#overnight-laborable` · Academias → Empresas. Hover gris→ámbar. Caja academias solo *Empresas →*; *Para quién →* debajo de chips.  

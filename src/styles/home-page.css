@@ -512,30 +512,36 @@
 			hsl(210 18% 94% / 0.85) 100%
 		);
 	}
-	.tevsys-home-audience__academy-kicker {
-		margin: 0 0 0.4rem;
-		font-family: var(--tevsys-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
-		font-size: 0.66rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: rgba(245, 176, 65, 0.92);
+	.tevsys-home-audience__academy-title {
+		margin: 0 0 0.55rem;
+		font-size: clamp(1.05rem, 1.2vw + 0.35rem, 1.22rem);
+		font-weight: 650;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		color: rgba(246, 248, 252, 0.98);
 	}
-	html[data-theme='light'] .tevsys-home-audience__academy-kicker {
+	.tevsys-home-audience__academy-name {
+		color: #f5b041;
+	}
+	.tevsys-home-audience__academy-dash {
+		color: rgba(190, 200, 214, 0.55);
+		font-weight: 500;
+	}
+	.tevsys-home-audience__academy-question {
+		color: rgba(246, 248, 252, 0.98);
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-title,
+	html[data-theme='light'] .tevsys-home-audience__academy-question {
+		color: rgba(28, 34, 45, 0.96);
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-name {
 		color: #c47a12;
 	}
 	.tevsys-home-audience__academy-hook,
 	.tevsys-home-audience__academy-line {
-		margin: 0 0 0.35rem;
+		margin: 0 0 0.4rem;
 		font-size: inherit;
 		line-height: 1.5;
-	}
-	.tevsys-home-audience__academy-hook-lead {
-		font-weight: 650;
-		color: rgba(220, 228, 238, 0.98);
-	}
-	html[data-theme='light'] .tevsys-home-audience__academy-hook-lead {
-		color: rgba(35, 42, 55, 0.95);
 	}
 	.tevsys-home-audience__links {
 		margin: 0.55rem 0 0.35rem;
