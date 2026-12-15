@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — lead gobernanza (un software) (15 dic 2026)
+
+- **Qué:** apertura definición: *tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5.* (EN: *governance software for the trader’s account*). Resto del lead intacto.  
+- **Commit:** `web(tevsys): open home definition as account governance software`
+
 ## Home — pastillas 2×2 + ancla más firme (15 dic 2026)
 
 - **Qué:** chips en rejilla 2×2 a la derecha (no 3+1). Ancla un pelín más grande / blanca.  

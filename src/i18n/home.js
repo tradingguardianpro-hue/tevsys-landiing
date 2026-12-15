@@ -58,8 +58,9 @@ export const homeCopy = {
 		stanceTrustRest: ' que el trading retail no tiene.',
 		stanceFilter: 'Si buscas señales y euforia, esto no es para ti.',
 		/* Lead A (18 oct): 3 frases + puertas ámbar intradía/swing. */
+		/* Lead 15 dic: gobernanza (un software), no solo «utilidad». */
 		definitionLeadBefore:
-			'tevsys es una utilidad para MetaTrader 5. Tú decides las reglas — límites de pérdida y ganancia (día y semana) y tus días OFF. Se aplican sobre toda la cuenta desde un solo gráfico, en ',
+			'tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5. Tú decides las reglas — límites de pérdida y ganancia (día y semana) y tus días OFF. Se aplican sobre toda la cuenta desde un solo gráfico, en ',
 		definitionLeadIntraday: 'intradía',
 		definitionLeadIntradayHref: '/como-funciona#rama-protegido',
 		definitionLeadMid: ' y ',
@@ -73,7 +74,7 @@ export const homeCopy = {
 			'. Deja trazabilidad desde la instalación — y de lo que pasa en tu operativa.',
 		/* Texto plano (SEO / espejos). */
 		definitionLead:
-			'tevsys es una utilidad para MetaTrader 5. Tú decides las reglas — límites de pérdida y ganancia (día y semana) y tus días OFF. Se aplican sobre toda la cuenta desde un solo gráfico, en intradía y swing. Deja trazabilidad desde la instalación — y de lo que pasa en tu operativa.',
+			'tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5. Tú decides las reglas — límites de pérdida y ganancia (día y semana) y tus días OFF. Se aplican sobre toda la cuenta desde un solo gráfico, en intradía y swing. Deja trazabilidad desde la instalación — y de lo que pasa en tu operativa.',
 		/* Tres golpes (5 sep). Beat 2: joya HyperClose (peso/claro, no naranja clicable). */
 		definitionBeat1: 'Cierra al alcanzar los límites que has configurado, con precisión documentada.',
 		definitionBeat2Before: 'Si intentas operar ya bloqueado, ',
@@ -283,7 +284,7 @@ export const homeCopy = {
 		stanceTrustRest: ' retail trading doesn’t have.',
 		stanceFilter: 'If you’re looking for signals and euphoria, this is not for you.',
 		definitionLeadBefore:
-			'tevsys is a MetaTrader 5 utility. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in ',
+			'tevsys is governance software for the trader’s account on MetaTrader 5. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in ',
 		definitionLeadIntraday: 'intraday',
 		definitionLeadIntradayHref: '/como-funciona#rama-protegido',
 		definitionLeadMid: ' and ',
@@ -295,7 +296,7 @@ export const homeCopy = {
 		definitionLeadAfter:
 			'. It leaves traceability from install — and of what happens in your trading.',
 		definitionLead:
-			'tevsys is a MetaTrader 5 utility. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in intraday and swing. It leaves traceability from install — and of what happens in your trading.',
+			'tevsys is governance software for the trader’s account on MetaTrader 5. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in intraday and swing. It leaves traceability from install — and of what happens in your trading.',
 		definitionBeat1: 'It closes when you hit the limits you configured, with documented precision.',
 		definitionBeat2Before: 'If you try to trade while already locked, ',
 		definitionBeat2Jewel: 'HyperClose',
