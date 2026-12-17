@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home hero — marco: brokers → equipos (17 dic 2026)
+
+- **Qué:** *Traders · academias · brokers* → *Traders · academias · equipos* (EN: *teams*). Alinea con nota de auditoría (*traders, academias y equipos*). Honestidad: hoy no claim “brokers” institucional / regtech estricto. Props = puerta secundaria, no claim home. Postura billones intacta.
+- **Archivos:** `i18n/home.js` ES|EN
+- **Commit:** `web(tevsys): replace brokers with teams in home hero audience frame`
+
 ## Home hero — acto 3: mono tech + frase entera (17 dic 2026)
 
 - **Qué:** vuelve **una sola aparición** (el ritmo 2 tiempos diluía el punch). Tipografía **IBM Plex Mono** (misma familia que Traders · MT5 · capas). Climax tipográfico suave en *Ganas tramos…* (más peso/claro, mismo fade). H1 intacto.

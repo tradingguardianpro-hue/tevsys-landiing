@@ -12,7 +12,8 @@ export const homeCopy = {
 			/* 11 dic noche — chevron limpio + laterales; marco audience restaurado (feedback). Sin disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: 'Traders · academias · brokers',
+			/* 17 dic 2026 — brokers → equipos (honestidad: no claim institucional/broker hoy). */
+			audienceFrame: 'Traders · academias · equipos',
 			audienceFrameAria: 'Para quién es tevsys',
 			/* Cierre en X: 0 izq · 1 arriba-der (joya) · 2 abajo-izq · 3 abajo-der. */
 			pillars: [
@@ -247,7 +248,8 @@ export const homeCopy = {
 			/* 11 Dec night — clean chevron + side layers; audience frame restored. No disclaimer. */
 			claimHook: '',
 			claimHookAria: '',
-			audienceFrame: 'Traders · academies · brokers',
+			/* 17 Dec 2026 — brokers → teams (honesty: not institutional/broker claim today). */
+			audienceFrame: 'Traders · academies · teams',
 			audienceFrameAria: 'Who tevsys is for',
 			pillars: [
 				'We govern your account under your rules',
