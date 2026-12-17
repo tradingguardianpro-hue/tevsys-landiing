@@ -23,6 +23,10 @@ export const homeCopy = {
 			],
 			pillarJewelIndex: 1,
 			pillarsAria: 'Capas del producto tevsys',
+			/* 17 dic 2026 — acto 3 tras X + chevron hundido (postura coaching). H1 intacto. */
+			postureLine:
+				'Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.',
+			postureLineAria: 'Postura tevsys — tramos con reglas',
 			disclaimer: '',
 			ctaDemo: 'Descargar demo →',
 			ctaNasdaq: 'Nasdaq 100 — sesión real (~3:47)',
@@ -250,6 +254,10 @@ export const homeCopy = {
 			],
 			pillarJewelIndex: 1,
 			pillarsAria: 'tevsys product layers',
+			/* 17 Dec 2026 — act 3 after X + sunk chevron (coaching stance). H1 unchanged. */
+			postureLine:
+				'They move billions; you don’t “win the war.” You win stretches with rules.',
+			postureLineAria: 'tevsys stance — stretches with rules',
 			disclaimer: '',
 			ctaDemo: 'Download demo →',
 			ctaNasdaq: 'Nasdaq 100 — live session (~3:47)',

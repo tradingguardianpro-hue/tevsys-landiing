@@ -56,6 +56,16 @@ const heroProductPillars = h.pillars;
                 {phrase}
               </p>
             ))}
+            {h.postureLine ? (
+              <p
+                class="hero-pillar-fade__posture tevsys-copy-muted"
+                data-hero-posture
+                aria-hidden="true"
+                aria-label={h.postureLineAria || undefined}
+              >
+                {h.postureLine}
+              </p>
+            ) : null}
           </div>
         </div>
         <div class="hero-action-block">
@@ -173,6 +183,19 @@ const heroProductPillars = h.pillars;
     loopPauseMsMobile: 1000,
     loopPauseMsSoft: 900,
     loopPauseMsSoftMobile: 800,
+    /* Acto 3 (17 dic): chevron hundido → frase gris → lectura → reinicio espaciado. */
+    postureAfterMarkGapMs: 420,
+    postureAfterMarkGapMsMobile: 380,
+    postureFadeInMs: 1700,
+    postureFadeInMsMobile: 1500,
+    postureHoldMs: 6800,
+    postureHoldMsMobile: 6200,
+    postureFadeOutMs: 1400,
+    postureFadeOutMsMobile: 1200,
+    loopPauseAfterPostureMs: 2400,
+    loopPauseAfterPostureMsMobile: 2100,
+    loopPauseAfterPostureMsSoft: 2000,
+    loopPauseAfterPostureMsSoftMobile: 1800,
     introMarkDelayMs: 0,
     introMarkDelayMsMobile: 0,
     introMarkDelayMsSoft: 120,
@@ -907,11 +930,81 @@ const heroProductPillars = h.pillars;
     document.body.classList.toggle('tevsys-home-mark-focus', Boolean(on));
   }
 
+  function isMarkVisuallyPresent(mark) {
+    if (!mark) return false;
+    if (mark.style.visibility === 'hidden') return false;
+    return parseFloat(mark.style.opacity || '0') > 0.02;
+  }
+
+  function setPostureHiddenInstant(el) {
+    if (!el) return;
+    el.style.transition = 'none';
+    el.style.opacity = '0';
+    el.style.visibility = 'hidden';
+    el.style.transform = 'translate(-50%, calc(-50% + 0.55rem))';
+    el.setAttribute('aria-hidden', 'true');
+    el.classList.remove('is-visible');
+  }
+
+  /** Acto 3: silencio → frase gris grande → lectura → sale. */
+  async function runHeroPostureAct(stage, { soft = false } = {}) {
+    const posture = stage.querySelector('[data-hero-posture]');
+    if (!posture) return;
+
+    const fadeInMs = getHeroTiming('postureFadeInMs', { soft: false });
+    const holdMs = getHeroTiming('postureHoldMs', { soft: false });
+    const fadeOutMs = getHeroTiming('postureFadeOutMs', { soft: false });
+    const easeIn = HERO_GLOW_IN_EASE;
+    const easeOut = HERO_FADE_OUT_EASE;
+
+    stage.classList.add('hero-pillar-fade__stage--posture');
+    setPostureHiddenInstant(posture);
+    await sleep(40);
+
+    posture.style.transition = [
+      `opacity ${fadeInMs}ms ${easeIn}`,
+      `transform ${fadeInMs}ms ${easeIn}`,
+      'visibility 0s linear',
+    ].join(', ');
+    posture.style.visibility = 'visible';
+    posture.setAttribute('aria-hidden', 'false');
+    posture.classList.add('is-visible');
+    await sleep(36);
+    posture.style.opacity = '1';
+    posture.style.transform = 'translate(-50%, -50%)';
+
+    await sleep(fadeInMs + holdMs);
+
+    posture.style.transition = [
+      `opacity ${fadeOutMs}ms ${easeOut}`,
+      `transform ${fadeOutMs}ms ${easeOut}`,
+      'visibility 0s linear',
+    ].join(', ');
+    posture.style.opacity = '0';
+    posture.style.transform = 'translate(-50%, calc(-50% - 0.4rem))';
+    await sleep(fadeOutMs + 40);
+    setPostureHiddenInstant(posture);
+    stage.classList.remove('hero-pillar-fade__stage--posture');
+  }
+
+  async function sinkMarkThenPosture(mark, stage, { soft = false } = {}) {
+    if (mark && isMarkVisuallyPresent(mark)) {
+      const markOutMs = getHeroTiming('introMarkFadeOutMs', { soft });
+      await animateMarkSurface(mark, false, markOutMs);
+    } else if (mark) {
+      setMarkHiddenInstant(mark);
+    }
+    setHomeMarkFocus(false);
+    await sleep(getHeroTiming('postureAfterMarkGapMs', { soft: false }));
+    await runHeroPostureAct(stage, { soft });
+  }
+
   async function runHeroPillarCycle(phrases, stage, { intro = false, soft = false } = {}) {
     const mark = stage.querySelector('[data-hero-pillar-mark]');
     /*
       12 dic — cierre en X: 2 desde izq (arriba) + 2 desde halo (abajo) → centro.
       Chevron estático. Hold largo. Soft = sin re-susto. Backup: _backup_hero_2026-12-11/
+      17 dic — tras salida: chevron se hunde → acto postura (gris) → pausa → reinicio.
     */
     const X_CONVERGE = true;
 
@@ -927,10 +1020,12 @@ const heroProductPillars = h.pillars;
         'hero-pillar-fade__stage--cta-layers',
         'hero-pillar-fade__stage--ltr-read',
         'hero-pillar-fade__stage--x-converge',
+        'hero-pillar-fade__stage--posture',
       );
       prepareAbsolutePhrases(phrases);
       phrases.forEach((el) => setPhraseHiddenInstant(el));
       setMarkHiddenInstant(mark);
+      setPostureHiddenInstant(stage.querySelector('[data-hero-posture]'));
       setHomeMarkFocus(false);
       await sleep(32);
       await sleep(getHeroTiming('emptyMs', { soft: false }));
@@ -939,8 +1034,10 @@ const heroProductPillars = h.pillars;
         'hero-pillar-fade__stage--batch',
         'hero-pillar-fade__stage--sides',
         'hero-pillar-fade__stage--cta-layers',
+        'hero-pillar-fade__stage--posture',
       );
       phrases.forEach((el) => setPhraseHiddenInstant(el));
+      setPostureHiddenInstant(stage.querySelector('[data-hero-posture]'));
       await sleep(48);
     }
 
@@ -977,11 +1074,25 @@ const heroProductPillars = h.pillars;
       setHomeMarkFocus(false);
       await converge;
     } else {
-      if (mark) keepMarkIntroAlive(mark, stage);
+      /* Soft: chevron vuelve a surgir (más corto) tras el acto postura. */
       stage.classList.add('hero-pillar-fade__stage--ltr-read', 'hero-pillar-fade__stage--x-converge');
-      await convergePhrasesToCenter(phrases, { soft: true });
+      if (mark) {
+        const markFadeMs = Math.round(getHeroTiming('introMarkFadeInMs', { soft: true }) * 0.72);
+        const leadMs = Math.round(getHeroTiming('xPhraseLeadMs') * 0.55);
+        const markIn = animateMarkSurface(mark, true, markFadeMs);
+        await sleep(Math.min(leadMs, markFadeMs));
+        keepMarkIntroAlive(mark, stage);
+        const converge = convergePhrasesToCenter(phrases, { soft: true });
+        await markIn;
+        keepMarkIntroAlive(mark, stage);
+        await converge;
+      } else {
+        await convergePhrasesToCenter(phrases, { soft: true });
+      }
     }
-    await sleep(getHeroTiming('loopPauseMs', { soft }));
+
+    await sinkMarkThenPosture(mark, stage, { soft });
+    await sleep(getHeroTiming('loopPauseAfterPostureMs', { soft }));
   }
 
   function landingIntroStillActive() {
@@ -1015,6 +1126,17 @@ const heroProductPillars = h.pillars;
       if (claim) {
         claim.classList.remove('hero-claim--gated');
         claim.classList.add('is-visible');
+      }
+      /* Sin motion: postura legible en estático (no anima el circo). */
+      const posture = document.querySelector('[data-hero-posture]');
+      if (posture) {
+        posture.style.opacity = '1';
+        posture.style.visibility = 'visible';
+        posture.style.transform = 'translate(-50%, -50%)';
+        posture.setAttribute('aria-hidden', 'false');
+        posture.classList.add('is-visible');
+        const stage = posture.closest('[data-hero-pillar-stage]');
+        if (stage) stage.classList.add('hero-pillar-fade__stage--posture');
       }
       return;
     }
@@ -1443,6 +1565,46 @@ const heroProductPillars = h.pillars;
     pointer-events: none;
     transform: none;
     transition: opacity 1.4s cubic-bezier(0.33, 0, 0.18, 1);
+  }
+
+  /*
+    Acto 3 (17 dic): postura coaching — gris grande bajo el centro del stage
+    (tras hundir chevron). Debajo del H1 en jerarquía; no pelea con TEVSYS ámbar.
+  */
+  .hero-pillar-fade__posture {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    z-index: 4;
+    width: min(38rem, 92%);
+    margin: 0;
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: clamp(1.05rem, 2.35vw, 1.48rem);
+    font-weight: 450;
+    line-height: 1.38;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-wrap: balance;
+    color: rgba(190, 200, 214, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, calc(-50% + 0.55rem));
+  }
+
+  html[data-theme='light'] .hero-pillar-fade__posture {
+    color: rgba(55, 65, 80, 0.88);
+  }
+
+  @media (max-width: 768px) {
+    .hero-pillar-fade__posture {
+      top: 52%;
+      width: min(22rem, 94%);
+      font-size: clamp(0.98rem, 4.2vw, 1.2rem);
+      line-height: 1.42;
+    }
   }
 
   /* Plenitud (13 dic): círculo ámbar un poco mayor · destellos antes del blanco */

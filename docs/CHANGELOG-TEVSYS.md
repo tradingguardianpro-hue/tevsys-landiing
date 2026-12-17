@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home hero — acto 3 postura «billones / tramos» (17 dic 2026)
+
+- **Qué:** tras el motion de las 4 capas + salida limpia, el chevron se hunde; aparece en gris grande *Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.* (~6–7 s lectura); sale; pausa larga; reinicio suave del motion de producto. **H1 intacto** (*Tú pones los límites / TEVSYS los blinda.*). ES|EN. `prefers-reduced-motion`: postura estática.
+- **Archivos:** `HomeHeroSection.astro` · `i18n/home.js`
+- **Commit:** `web(tevsys): add hero posture act after pillar exit`
+
 ## Cómo funciona — definición en 2 capas (legible) (15 dic 2026)
 
 - **Qué:** ancla blanca *un software de gobernanza…* + cuerpo muted (reglas / intradía·swing / acta). Más ancho · `ejecución en MT5` sin huérfano. ES|EN.  

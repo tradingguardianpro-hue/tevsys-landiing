@@ -92,6 +92,7 @@ Documento de contenido/copy actual para revisión de equipo.
 ## Hero
 - **H1 (actual, jun 2026):** `Tú pones los límites.` / `TEVSYS los blinda.` — `TEVSYS` en ámbar (`hero-title__brand`).
 - **Hero vigente 13 dic 2026:** audience *Traders · academias · brokers* (aire bajo H1) · 4 capas en X asimétrica — *Gobernamos tu cuenta bajo tus reglas* · *Automatizamos la disciplina…* (arriba-der) · *Todo lo que pasa, contrastable con MT5* · *Protección activa…* · motion: gris → **puntos plenitud** (ámbar ~7 px, destellos lentos irregulares, arriba-der primero) → surge blanco → **salida limpia** frase entera (*Protección* ↑) · mano ~15 % más contenida · CTAs Demo + Nasdaq. V12 **(homeHeroPlenitudeDots)** · **(homeHeroExitClean)** · **(homeHeroActa12dic)**. Backup: `docs/_backup_hero_2026-12-11/`.
+- **+ Acto 3 postura (17 dic 2026):** tras salida + chevron hundido → *Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.* (gris, grande, ~6–7 s) → pausa → reinicio suave. H1 no rota. V12 **(homeHeroPostureBillones)**.
 - **Hero 11 dic (histórico prueba):** claim *Tus reglas…* · 3 capas quietas · pastilla academia. V12 **(homeHeroMarcoPastilla)**.
 - **Marca hero:** `hero-tevsys-chevrons.png` — chevron estático en el cierre en X (12 dic).
 - **Microfrase de desmarque (`hero-disclaimer`):** vacía en home actual (12 dic; no pegote bajo H1).
