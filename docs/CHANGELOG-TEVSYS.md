@@ -4,6 +4,11 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home hero — acto 3 postura: Plex Sans + ritmo 2 golpes (17 dic 2026)
+
+- **Qué:** tipografía **IBM Plex Sans**; lead *Ellos mueven billones; tú no “ganas la guerra”.* → beat → golpe *Ganas tramos con reglas.* (un pelín más firme). H1 intacto. Si no convence → virar a DM Sans.
+- **Commit:** `web(tevsys): posture act with plex sans and two-beat rhythm`
+
 ## Home hero — acto 3 postura «billones / tramos» (17 dic 2026)
 
 - **Qué:** tras el motion de las 4 capas + salida limpia, el chevron se hunde; aparece en gris grande *Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.* (~6–7 s lectura); sale; pausa larga; reinicio suave del motion de producto. **H1 intacto** (*Tú pones los límites / TEVSYS los blinda.*). ES|EN. `prefers-reduced-motion`: postura estática.

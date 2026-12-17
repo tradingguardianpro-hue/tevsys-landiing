@@ -56,14 +56,21 @@ const heroProductPillars = h.pillars;
                 {phrase}
               </p>
             ))}
-            {h.postureLine ? (
+            {h.postureLineLead || h.postureLine ? (
               <p
                 class="hero-pillar-fade__posture tevsys-copy-muted"
                 data-hero-posture
                 aria-hidden="true"
                 aria-label={h.postureLineAria || undefined}
               >
-                {h.postureLine}
+                <span class="hero-pillar-fade__posture-lead" data-hero-posture-lead>
+                  {h.postureLineLead || h.postureLine}
+                </span>
+                {h.postureLinePunch ? (
+                  <span class="hero-pillar-fade__posture-punch" data-hero-posture-punch>
+                    {h.postureLinePunch}
+                  </span>
+                ) : null}
               </p>
             ) : null}
           </div>
@@ -186,10 +193,15 @@ const heroProductPillars = h.pillars;
     /* Acto 3 (17 dic): chevron hundido → frase gris → lectura → reinicio espaciado. */
     postureAfterMarkGapMs: 420,
     postureAfterMarkGapMsMobile: 380,
-    postureFadeInMs: 1700,
-    postureFadeInMsMobile: 1500,
-    postureHoldMs: 6800,
-    postureHoldMsMobile: 6200,
+    postureFadeInMs: 1600,
+    postureFadeInMsMobile: 1400,
+    /* Ritmo B: lead → beat → golpe. */
+    posturePunchGapMs: 780,
+    posturePunchGapMsMobile: 700,
+    posturePunchFadeInMs: 1300,
+    posturePunchFadeInMsMobile: 1150,
+    postureHoldMs: 5200,
+    postureHoldMsMobile: 4800,
     postureFadeOutMs: 1400,
     postureFadeOutMsMobile: 1200,
     loopPauseAfterPostureMs: 2400,
@@ -938,20 +950,32 @@ const heroProductPillars = h.pillars;
 
   function setPostureHiddenInstant(el) {
     if (!el) return;
+    const lead = el.querySelector('[data-hero-posture-lead]');
+    const punch = el.querySelector('[data-hero-posture-punch]');
     el.style.transition = 'none';
-    el.style.opacity = '0';
+    el.style.opacity = '1';
     el.style.visibility = 'hidden';
-    el.style.transform = 'translate(-50%, calc(-50% + 0.55rem))';
+    el.style.transform = 'translate(-50%, -50%)';
     el.setAttribute('aria-hidden', 'true');
     el.classList.remove('is-visible');
+    [lead, punch].forEach((part) => {
+      if (!part) return;
+      part.style.transition = 'none';
+      part.style.opacity = '0';
+      part.style.transform = 'translateY(0.4rem)';
+    });
   }
 
-  /** Acto 3: silencio → frase gris grande → lectura → sale. */
+  /** Acto 3: silencio → lead gris → golpe → lectura → sale. */
   async function runHeroPostureAct(stage, { soft = false } = {}) {
     const posture = stage.querySelector('[data-hero-posture]');
     if (!posture) return;
 
+    const lead = posture.querySelector('[data-hero-posture-lead]');
+    const punch = posture.querySelector('[data-hero-posture-punch]');
     const fadeInMs = getHeroTiming('postureFadeInMs', { soft: false });
+    const punchGapMs = getHeroTiming('posturePunchGapMs', { soft: false });
+    const punchFadeMs = getHeroTiming('posturePunchFadeInMs', { soft: false });
     const holdMs = getHeroTiming('postureHoldMs', { soft: false });
     const fadeOutMs = getHeroTiming('postureFadeOutMs', { soft: false });
     const easeIn = HERO_GLOW_IN_EASE;
@@ -961,27 +985,47 @@ const heroProductPillars = h.pillars;
     setPostureHiddenInstant(posture);
     await sleep(40);
 
-    posture.style.transition = [
-      `opacity ${fadeInMs}ms ${easeIn}`,
-      `transform ${fadeInMs}ms ${easeIn}`,
-      'visibility 0s linear',
-    ].join(', ');
     posture.style.visibility = 'visible';
     posture.setAttribute('aria-hidden', 'false');
     posture.classList.add('is-visible');
-    await sleep(36);
-    posture.style.opacity = '1';
-    posture.style.transform = 'translate(-50%, -50%)';
 
-    await sleep(fadeInMs + holdMs);
+    const revealPart = async (part, ms, fromY = '0.45rem') => {
+      if (!part) return;
+      part.style.transition = 'none';
+      part.style.opacity = '0';
+      part.style.transform = `translateY(${fromY})`;
+      await sleep(36);
+      part.style.transition = [
+        `opacity ${ms}ms ${easeIn}`,
+        `transform ${ms}ms ${easeIn}`,
+      ].join(', ');
+      part.style.opacity = '1';
+      part.style.transform = 'translateY(0)';
+      await sleep(ms);
+    };
 
-    posture.style.transition = [
-      `opacity ${fadeOutMs}ms ${easeOut}`,
-      `transform ${fadeOutMs}ms ${easeOut}`,
-      'visibility 0s linear',
-    ].join(', ');
-    posture.style.opacity = '0';
-    posture.style.transform = 'translate(-50%, calc(-50% - 0.4rem))';
+    await revealPart(lead || posture, fadeInMs);
+    if (punch) {
+      await sleep(punchGapMs);
+      await revealPart(punch, punchFadeMs, '0.35rem');
+    }
+
+    await sleep(holdMs);
+
+    const parts = [lead, punch].filter(Boolean);
+    if (parts.length === 0) {
+      posture.style.transition = `opacity ${fadeOutMs}ms ${easeOut}`;
+      posture.style.opacity = '0';
+    } else {
+      parts.forEach((part) => {
+        part.style.transition = [
+          `opacity ${fadeOutMs}ms ${easeOut}`,
+          `transform ${fadeOutMs}ms ${easeOut}`,
+        ].join(', ');
+        part.style.opacity = '0';
+        part.style.transform = 'translateY(-0.25rem)';
+      });
+    }
     await sleep(fadeOutMs + 40);
     setPostureHiddenInstant(posture);
     stage.classList.remove('hero-pillar-fade__stage--posture');
@@ -1135,6 +1179,12 @@ const heroProductPillars = h.pillars;
         posture.style.transform = 'translate(-50%, -50%)';
         posture.setAttribute('aria-hidden', 'false');
         posture.classList.add('is-visible');
+        posture
+          .querySelectorAll('[data-hero-posture-lead], [data-hero-posture-punch]')
+          .forEach((part) => {
+            part.style.opacity = '1';
+            part.style.transform = 'translateY(0)';
+          });
         const stage = posture.closest('[data-hero-pillar-stage]');
         if (stage) stage.classList.add('hero-pillar-fade__stage--posture');
       }
@@ -1574,39 +1624,73 @@ const heroProductPillars = h.pillars;
   .hero-pillar-fade__posture {
     position: absolute;
     left: 50%;
-    top: 54%;
+    top: 52%;
     z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.42rem;
     width: max-content;
-    max-width: min(96vw, 56rem);
+    max-width: min(94vw, 42rem);
     margin: 0;
     padding: 0 0.75rem;
     box-sizing: border-box;
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    /* Un pelín más contenido para caber en 1 línea en desktop típico. */
-    font-size: clamp(0.95rem, 1.55vw, 1.28rem);
+    font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: clamp(1.02rem, 1.7vw, 1.32rem);
     font-weight: 450;
-    line-height: 1.3;
-    letter-spacing: 0.01em;
+    line-height: 1.35;
+    letter-spacing: 0.012em;
     text-align: center;
-    white-space: nowrap;
     color: rgba(190, 200, 214, 0.92);
-    opacity: 0;
+    opacity: 1;
     visibility: hidden;
     pointer-events: none;
-    transform: translate(-50%, calc(-50% + 0.55rem));
+    transform: translate(-50%, -50%);
   }
 
-  html[data-theme='light'] .hero-pillar-fade__posture {
+  .hero-pillar-fade__posture-lead,
+  .hero-pillar-fade__posture-punch {
+    display: block;
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+
+  .hero-pillar-fade__posture-lead {
+    font-weight: 450;
+    color: rgba(190, 200, 214, 0.88);
+    white-space: nowrap;
+  }
+
+  .hero-pillar-fade__posture-punch {
+    font-weight: 550;
+    font-size: 1.06em;
+    letter-spacing: 0.018em;
+    color: rgba(210, 218, 228, 0.96);
+    white-space: nowrap;
+  }
+
+  html[data-theme='light'] .hero-pillar-fade__posture,
+  html[data-theme='light'] .hero-pillar-fade__posture-lead {
     color: rgba(55, 65, 80, 0.88);
+  }
+
+  html[data-theme='light'] .hero-pillar-fade__posture-punch {
+    color: rgba(40, 48, 62, 0.94);
   }
 
   @media (max-width: 768px) {
     .hero-pillar-fade__posture {
-      top: 52%;
-      /* Misma regla: 1 línea; escala para no romper el hero. */
-      font-size: clamp(0.68rem, 2.55vw, 0.88rem);
-      max-width: 96vw;
+      top: 50%;
+      max-width: 94vw;
+      gap: 0.32rem;
+      font-size: clamp(0.78rem, 3.1vw, 0.98rem);
       padding: 0 0.4rem;
+    }
+
+    .hero-pillar-fade__posture-lead,
+    .hero-pillar-fade__posture-punch {
+      white-space: normal;
+      text-wrap: balance;
     }
   }
 
