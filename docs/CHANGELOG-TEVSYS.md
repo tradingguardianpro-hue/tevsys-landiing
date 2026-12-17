@@ -4,9 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home hero — acto 3: mono tech + frase entera (17 dic 2026)
+
+- **Qué:** vuelve **una sola aparición** (el ritmo 2 tiempos diluía el punch). Tipografía **IBM Plex Mono** (misma familia que Traders · MT5 · capas). Climax tipográfico suave en *Ganas tramos…* (más peso/claro, mismo fade). H1 intacto.
+- **Commit:** `web(tevsys): restore single-line posture in plex mono`
+
 ## Home hero — acto 3 postura: Plex Sans + ritmo 2 golpes (17 dic 2026)
 
-- **Qué:** tipografía **IBM Plex Sans**; lead *Ellos mueven billones; tú no “ganas la guerra”.* → beat → golpe *Ganas tramos con reglas.* (un pelín más firme). H1 intacto. Si no convence → virar a DM Sans.
+- **Qué:** tipografía **IBM Plex Sans**; lead → beat → golpe. **Revertido** (cortaba el punch).
 - **Commit:** `web(tevsys): posture act with plex sans and two-beat rhythm`
 
 ## Home hero — acto 3 postura «billones / tramos» (17 dic 2026)
