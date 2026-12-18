@@ -46,17 +46,16 @@ export const homeCopy = {
 		audienceAnchor: 'No es un solo perfil.',
 		audienceProfiles: [
 			{ label: 'Trader individual', href: '/para-quien' },
-			{ label: 'Fondeo', href: '/para-quien' },
-			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Academias', href: '/company/empresas' },
+			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
+			{ label: 'Fondeo', href: '/para-quien' },
 		],
 		academyBlockAria: 'tevsys para academias',
-		academyBlockTitle: 'Academias',
-		academyBlockQuestion: '¿Formáis bien?',
+		academyBlockTitle: 'Academias. El alumno lo demuestra, vosotros también.',
 		academyBlockHookAfter:
-			'Que el alumno lo demuestre — límites pactados y evidencia, no relato.',
-		academyBlockLine2:
-			'No juzgamos la estrategia: vemos qué hacen bajo vuestras reglas.',
+			'Seguimiento individualizado de los alumnos, fácil de llevar.',
+		academyBlockLine2: 'No juzgamos tu estrategia.',
+		academyBlockClose: 'Con todo el proceso demostrable. Curva de aprendizaje real.',
 		academyBlockLink: 'Empresas →',
 		academyBlockHref: '/company/empresas',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
@@ -280,9 +279,9 @@ export const homeCopy = {
 		audienceAnchor: 'Not one profile.',
 		audienceProfiles: [
 			{ label: 'Individual trader', href: '/para-quien' },
-			{ label: 'Funding', href: '/para-quien' },
-			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Academies', href: '/company/empresas' },
+			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
+			{ label: 'Funding', href: '/para-quien' },
 		],
 		academyBlockAria: 'tevsys for academies',
 		academyBlockTitle: 'Academies',

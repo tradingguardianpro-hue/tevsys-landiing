@@ -570,10 +570,10 @@
 			display: contents;
 		}
 		.tevsys-home-bridge--audience {
-			grid-column: 1 / -1;
-			justify-self: start;
-			width: 100cqi;
-			max-width: 100cqi;
+			grid-column: 2;
+			justify-self: stretch;
+			width: 100%;
+			max-width: 100%;
 		}
 		.tevsys-home-audience__intro,
 		.tevsys-home-audience__profiles--scheme,
@@ -635,73 +635,33 @@
 		margin: 0;
 		min-width: 0;
 	}
-	/* Esquema de perfiles: cruz fina y nodos ámbar. Distinto del diagrama de atribución. */
+	/* Lista de perfiles en todas las anchuras: línea a la izquierda y puntos cuadrados. */
 	.tevsys-home-audience__profiles--scheme {
 		position: relative;
-		gap: 1.15rem 1.35rem;
-		min-height: 5.6rem;
-		max-width: 26rem;
+		grid-template-columns: 1fr;
+		gap: 0.55rem;
+		min-height: 0;
+		max-width: 22rem;
 		margin: 0 auto 1.15rem;
-		padding: 0.15rem 0.1rem;
+		padding: 0.1rem 0 0.1rem 0.95rem;
 		align-items: center;
 	}
-	.tevsys-home-audience__profiles--scheme::before,
-	.tevsys-home-audience__profiles--scheme::after {
+	.tevsys-home-audience__profiles--scheme::before {
 		content: '';
 		position: absolute;
+		left: 0.28rem;
+		top: 0.45rem;
+		bottom: 0.45rem;
+		width: 1px;
 		background: rgba(245, 176, 65, 0.42);
 		pointer-events: none;
-	}
-	.tevsys-home-audience__profiles--scheme::before {
-		left: 50%;
-		top: 0.35rem;
-		bottom: 0.35rem;
-		width: 1px;
-		transform: translateX(-50%);
-	}
-	.tevsys-home-audience__profiles--scheme::after {
-		top: 50%;
-		left: 0.2rem;
-		right: 0.2rem;
-		height: 1px;
-		transform: translateY(-50%);
 	}
 	.tevsys-home-audience__profiles--scheme > li {
 		position: relative;
 		z-index: 1;
 		display: flex;
-	}
-	.tevsys-home-audience__profiles--scheme > li:nth-child(odd) {
-		justify-content: flex-end;
-		padding-right: 0.85rem;
-	}
-	.tevsys-home-audience__profiles--scheme > li:nth-child(even) {
 		justify-content: flex-start;
-		padding-left: 0.85rem;
-	}
-	@media (max-width: 980px) {
-		.tevsys-home-audience__profiles--scheme {
-			grid-template-columns: 1fr;
-			gap: 0.55rem;
-			min-height: 0;
-			max-width: 22rem;
-			padding: 0.1rem 0 0.1rem 0.95rem;
-		}
-		.tevsys-home-audience__profiles--scheme::before {
-			left: 0.28rem;
-			top: 0.45rem;
-			bottom: 0.45rem;
-			transform: none;
-		}
-		.tevsys-home-audience__profiles--scheme::after {
-			display: none;
-		}
-		.tevsys-home-audience__profiles--scheme > li:nth-child(odd),
-		.tevsys-home-audience__profiles--scheme > li:nth-child(even) {
-			justify-content: flex-start;
-			padding-right: 0;
-			padding-left: 0.55rem;
-		}
+		padding-left: 0.55rem;
 	}
 	@media (max-width: 720px) {
 		.tevsys-home-audience__profiles {
@@ -764,8 +724,7 @@
 		background: transparent;
 		box-shadow: none;
 	}
-	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::before,
-	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::after {
+	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::before {
 		background: rgba(196, 127, 18, 0.45);
 	}
 	html[data-theme='light'] .tevsys-home-audience__chip::before {
@@ -795,28 +754,38 @@
 		letter-spacing: -0.01em;
 		color: rgba(246, 248, 252, 0.98);
 	}
-	.tevsys-home-audience__academy-name {
-		color: #f5b041;
-	}
-	.tevsys-home-audience__academy-dash {
-		color: rgba(190, 200, 214, 0.55);
-		font-weight: 500;
-	}
-	.tevsys-home-audience__academy-question {
-		color: rgba(246, 248, 252, 0.98);
-	}
-	html[data-theme='light'] .tevsys-home-audience__academy-title,
-	html[data-theme='light'] .tevsys-home-audience__academy-question {
+	html[data-theme='light'] .tevsys-home-audience__academy-title {
 		color: rgba(28, 34, 45, 0.96);
-	}
-	html[data-theme='light'] .tevsys-home-audience__academy-name {
-		color: #c47a12;
 	}
 	.tevsys-home-audience__academy-hook,
 	.tevsys-home-audience__academy-line {
 		margin: 0 0 0.4rem;
 		font-size: inherit;
 		line-height: 1.5;
+	}
+	.tevsys-home-audience__academy-line {
+		padding-left: 0.85rem;
+		position: relative;
+	}
+	.tevsys-home-audience__academy-line::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.55em;
+		width: 0.32rem;
+		height: 0.32rem;
+		border-radius: 999px;
+		background: rgba(245, 176, 65, 0.85);
+	}
+	.tevsys-home-audience__academy-close {
+		margin: 0.15rem 0 0;
+		font-size: inherit;
+		font-weight: 600;
+		line-height: 1.45;
+		color: rgba(220, 228, 238, 0.98);
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-close {
+		color: rgba(35, 42, 55, 0.95);
 	}
 	.tevsys-home-audience__links {
 		margin: 0.55rem 0 0.35rem;

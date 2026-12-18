@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — orden del esquema de perfiles (18 dic 2026)
+
+- **Qué:** en *No es un solo perfil* el esquema queda así: Trader individual, Academias, Swing / overnight, Fondeo. Los cuatro siguen siendo enlaces y el diseño de cruz no cambia. El mismo orden queda en la home en inglés. El cierre de la caja de academias se mantiene.
+- **Archivos:** `src/i18n/home.js`
+- **Commit:** `web(tevsys): reorder home profile scheme with academies second`
+
+## Home — cierre de la caja de academias (18 dic 2026)
+
+- **Qué:** en la caja *Academias — ¿Formáis bien?* se añade, antes de *Empresas →*, el cierre *Con todo el proceso demostrable. Curva de aprendizaje real.* El título y las dos líneas anteriores no cambian. La home en inglés no lleva esta frase todavía.
+- **Archivos:** `src/i18n/home.js` · `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): add the academy box closing on the Spanish home`
+
 ## Home — aire bajo el subrayado y rayas de transición alineadas (18 dic 2026)
 
 - **Qué:** entre el subrayado ámbar de *lo demuestra, operativa a operativa* y la raya de transición queda más aire. Esa raya y la de Precisión · HyperClose · SML · Evidencia, y el resto de rayas de la home, coinciden en inicio, fin, ancho, grosor y centro. La de arriba estaba 6,5 px a la derecha porque el árbol de atribución ensancha la rejilla del panel; ahora se centra en el ancho real del panel.

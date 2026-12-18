@@ -120,19 +120,18 @@ const L = (href) => localizeHref(href, locale);
 						>
 					</p>
 					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria}>
-						<p class="tevsys-home-audience__academy-title">
-							<span class="tevsys-home-audience__academy-name">{t.academyBlockTitle}</span>
-							<span class="tevsys-home-audience__academy-dash" aria-hidden="true"> — </span>
-							<span class="tevsys-home-audience__academy-question"
-								>{t.academyBlockQuestion}</span
-							>
-						</p>
+						<p class="tevsys-home-audience__academy-title">{t.academyBlockTitle}</p>
 						<p class="tevsys-home-audience__academy-hook tevsys-copy-muted"
 							>{t.academyBlockHookAfter}</p
 						>
 						<p class="tevsys-home-audience__academy-line tevsys-copy-muted"
 							>{t.academyBlockLine2}</p
 						>
+						{
+							t.academyBlockClose && (
+								<p class="tevsys-home-audience__academy-close">{t.academyBlockClose}</p>
+							)
+						}
 						<p class="tevsys-home-audience__links">
 							<a class="tevsys-home-audience__empresas" href={L(t.academyBlockHref)}
 								>{t.academyBlockLink}</a
