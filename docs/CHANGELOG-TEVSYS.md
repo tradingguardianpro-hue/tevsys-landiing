@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — atribución en batch carbón (18 dic 2026)
+
+- **Qué:** el párrafo de atribución bajo el puente ID pasa a bloque carbón contenido (`hsl(222, 16%, 12%)`), columna estrecha alineada a la izquierda. Sin barra ámbar ni halo. Negritas intactas (*decisión de tevsys* / *ejecución en MT5*). Enlace del ID sin tocar.
+- **Archivo:** `src/styles/home-page.css`
+- **Commit:** `web(tevsys): put home attribution in a contained charcoal batch`
+
 ## Home hero — marco: brokers → equipos (17 dic 2026)
 
 - **Qué:** *Traders · academias · brokers* → *Traders · academias · equipos* (EN: *teams*). Alinea con nota de auditoría (*traders, academias y equipos*). Honestidad: hoy no claim “brokers” institucional / regtech estricto. Props = puerta secundaria, no claim home. Postura billones intacta.

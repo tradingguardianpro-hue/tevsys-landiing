@@ -391,11 +391,28 @@
 		color: #a86b0e;
 		border-bottom-color: rgba(168, 107, 14, 0.65);
 	}
-	/* Atribución: segundo acto tras ID — aire para que el ojo “empiece otra lectura”. */
+	/*
+	  Atribución: segundo acto tras ID. Batch carbón contenido (18 dic) —
+	  sin barra ámbar ni halo de card. Columna estrecha, mismo eje izquierdo.
+	  Negritas = las de siempre (decisión de tevsys / ejecución en MT5).
+	*/
 	.tevsys-home-definition__attribution {
-		margin: clamp(2.35rem, 5.5vw, 3.75rem) auto clamp(0.45rem, 1.1vw, 0.65rem);
+		margin: clamp(1.85rem, 4.2vw, 2.75rem) 0 clamp(0.85rem, 1.8vw, 1.15rem);
+		/* Mismo eje izquierdo que lead / ID: columna 52rem + gutter 1.4rem. */
+		margin-left: calc(max(0rem, (100% - 52rem) / 2) + 1.4rem);
+		margin-right: auto;
+		max-width: min(36rem, calc(100% - 1.4rem));
+		padding: 0.95rem 1.1rem 1.05rem;
+		background: hsl(222, 16%, 12%);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		border-radius: 0.75rem;
+		box-shadow: none;
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
+	}
+	html[data-theme='light'] .tevsys-home-definition__attribution {
+		background: hsl(220, 18%, 96%);
+		border-color: rgba(40, 48, 62, 0.12);
 	}
 	/* Conclusión gancho: blanco (excepción 9–10 sep — no muted). Aire propio tras atribución. */
 	.tevsys-home-definition__closing {
@@ -633,12 +650,18 @@
 		.tevsys-home-definition__lead,
 		.tevsys-home-definition__beats,
 		.tevsys-home-definition__id-bridge,
-		.tevsys-home-definition__attribution,
 		.tevsys-home-definition__closing,
 		.tevsys-home-audience {
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
 			line-height: 1.58;
 			padding-inline-start: 1.15rem;
+		}
+		.tevsys-home-definition__attribution {
+			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
+			line-height: 1.58;
+			margin-left: 1.15rem;
+			max-width: min(36rem, calc(100% - 1.15rem));
+			padding: 0.85rem 0.95rem 0.95rem;
 		}
 		.tevsys-home-definition__beats li::before {
 			left: -1.05rem;
