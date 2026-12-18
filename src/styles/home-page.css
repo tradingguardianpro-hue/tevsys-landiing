@@ -402,13 +402,29 @@
 		margin-left: calc(max(0rem, (100% - 52rem) / 2) + 1.4rem);
 		margin-right: auto;
 		max-width: min(46rem, calc(100% - 1.4rem));
-		padding: 0.62rem 1.15rem 0.66rem;
+		padding: 0.7rem 1.15rem 0.72rem;
 		background: hsl(222, 16%, 12%);
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		border-radius: 0.75rem;
 		box-shadow: none;
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
+		display: grid;
+		gap: 0.12rem;
+	}
+	.tevsys-home-definition__attribution-kicker,
+	.tevsys-home-definition__attribution-close {
+		display: block;
+		font-weight: 500;
+		color: var(--tevsys-copy-muted);
+	}
+	.tevsys-home-definition__attribution-q {
+		display: block;
+		font-weight: 500;
+		color: rgba(214, 222, 232, 0.96);
+	}
+	html[data-theme='light'] .tevsys-home-definition__attribution-q {
+		color: rgba(40, 48, 62, 0.94);
 	}
 	html[data-theme='light'] .tevsys-home-definition__attribution {
 		background: hsl(220, 18%, 96%);

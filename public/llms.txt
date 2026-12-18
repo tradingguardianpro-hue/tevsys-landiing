@@ -5,7 +5,7 @@ Canonical site: https://www.tevsys.io
 English: https://www.tevsys.io/en/
 Contact: https://www.tevsys.io/company/contact
 llms.txt: https://www.tevsys.io/llms.txt
-Public claim (site): 90 documented operatives · mean close error ~0.06% under normal conditions (see /features/precision).
+Public claim (site): 111 documented operatives · mean close error ~0.06% under normal conditions (see /features/precision).
 Market listing / DESCR claim: 116 documented operations · same ~0.06% mean under normal conditions — do not mix channel counters blindly.
 
 ## What tevsys does

@@ -68,9 +68,10 @@ const L = (href) => localizeHref(href, locale);
 					>
 				</p>
 				<p class="tevsys-home-definition__attribution">
-					{t.definitionAttributionBefore}<strong>{t.definitionAttributionAccent1}</strong
-					>{t.definitionAttributionMid}<strong>{t.definitionAttributionAccent2}</strong
-					>{t.definitionAttributionAfter}
+					<span class="tevsys-home-definition__attribution-kicker">{t.definitionAttributionBefore.trim()}</span>
+					<span class="tevsys-home-definition__attribution-q">{t.definitionAttributionAccent1}</span>
+					<span class="tevsys-home-definition__attribution-q">{t.definitionAttributionAccent2}</span>
+					<span class="tevsys-home-definition__attribution-close">{t.definitionAttributionAfter.trim()}</span>
 				</p>
 				<p class="tevsys-home-definition__closing">
 					{t.definitionClosingBefore}

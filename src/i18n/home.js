@@ -104,7 +104,7 @@ export const homeCopy = {
 		definitionIdBridgeLabel: '¿Cómo sabemos qué pasó en tu operativa? — tu ID tevsys',
 		definitionIdBridgeHref: '/como-funciona#tu-id-tevsys',
 		definitionIdBridgeAria: 'Tu ID tevsys — identidad de cada caso',
-		/* 18 dic noche: copy cerrado. Negrita solo en las dos preguntas. */
+		/* 18 dic noche: copy cerrado. Las dos preguntas van en líneas propias, sin negrita. */
 		definitionAttributionBefore: 'Atribución clara en tus cierres. ',
 		definitionAttributionAccent1: '¿Cuánto fue decisión nuestra?',
 		definitionAttributionMid: ' ',

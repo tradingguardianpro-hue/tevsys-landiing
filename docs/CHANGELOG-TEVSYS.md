@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Web — contador 111 operativas + atribución home en cuatro líneas (18 dic 2026)
+
+- **Contador:** el claim público pasa de **103** a **111**. Fuente: `PRECISION_*` §3, fichas con cuerpo 4.1–4.9 + 4.40–4.141. No se publica el ID 141. Market / artículo no tocados.
+- **Dónde se ve el número:** sale de `src/config/settings.js` hacia home, Precisión, Evidencia, Para quién y meta. `public/llms.txt` claim del sitio: 111. La línea Market de ese archivo se deja en 116.
+- **Atribución home:** mismo texto ES|EN, sin negrita. Cuatro líneas: concepto, cada pregunta, cierre. Batch sigue alargado; un poco más de aire porque ahora son cuatro líneas.
+- **Archivos:** `src/config/settings.js` · `public/llms.txt` · `src/components/pages/HomePageView.astro` · `src/styles/home-page.css` · `src/i18n/home.js`
+- **Commit:** `web(tevsys): sync 111 documented trades and unbold home attribution`
+
 ## Home — copy atribución + batch más alargado y fino (18 dic 2026)
 
 - **Qué:** el batch bajo el enlace del ID pasa a *Atribución clara en tus cierres. ¿Cuánto fue decisión nuestra? ¿Cuánto ejecución en MT5? Todo en acta, cada día.* EN: *Clear attribution on your closes. How much was our decision? How much was MT5 execution? All on the record, every day.* Negrita solo en las dos preguntas. El recuadro carbón se queda, un poco más ancho (46 rem) y con menos alto de relleno. Enlace del ID, cierre y resto de la home intactos.

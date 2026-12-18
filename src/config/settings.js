@@ -1,9 +1,9 @@
 /**
- * Contador público canónico (14 nov 2026): **103** = fichas con texto íntegro en
- * PRECISION_* §3 (IDs hasta 133; hueco 4.10–4.39 sin cuerpo → no se cuentan en claim).
- * No mezclar carpeta examen personal sin ficha publicada.
+ * Contador público canónico (18 dic 2026): **111** = fichas con texto íntegro en
+ * PRECISION_* §3 (4.1–4.9 + 4.40–4.141; hueco 4.10–4.39 sin cuerpo → no se cuentan).
+ * El ID 141 no es el recuento público. No mezclar carpeta examen personal sin ficha.
  */
-export const TEVSYS_DOCUMENTED_OPERATIVES = 103;
+export const TEVSYS_DOCUMENTED_OPERATIVES = 111;
 
 export default {
   title: "tevsys — Límites que se cumplen, con precisión y trazabilidad · MT5",
