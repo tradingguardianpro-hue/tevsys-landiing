@@ -6,7 +6,7 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 ## Home — copy atribución + batch más alargado y fino (18 dic 2026)
 
-- **Qué:** el batch bajo el enlace del ID pasa a *Atribución clara en tus cierres. ¿Cuánto fue decisión nuestra? ¿Cuánto ejecución en MT5? Todo en acta, cada día.* Negrita solo en las dos preguntas. El recuadro carbón se queda, un poco más ancho (46 rem) y con menos alto de relleno. Enlace del ID, cierre y resto de la home intactos. EN sin traducir en esta pasada.
+- **Qué:** el batch bajo el enlace del ID pasa a *Atribución clara en tus cierres. ¿Cuánto fue decisión nuestra? ¿Cuánto ejecución en MT5? Todo en acta, cada día.* EN: *Clear attribution on your closes. How much was our decision? How much was MT5 execution? All on the record, every day.* Negrita solo en las dos preguntas. El recuadro carbón se queda, un poco más ancho (46 rem) y con menos alto de relleno. Enlace del ID, cierre y resto de la home intactos.
 - **Archivos:** `src/i18n/home.js` · `src/styles/home-page.css`
 - **Commit:** `web(tevsys): update home attribution copy and slim the charcoal batch`
 
