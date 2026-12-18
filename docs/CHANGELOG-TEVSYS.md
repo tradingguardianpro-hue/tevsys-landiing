@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — puntos de las cuatro frases en gris y más pequeños (18 dic 2026)
+
+- **Qué:** los puntos de las cuatro frases del hero (*Gobernamos tu cuenta…*, *Automatizamos la disciplina…*, y las otras dos) pasan de ámbar a un gris neutro, sin brillo, y se reducen a 4 px en escritorio y 3,5 px en móvil. El ámbar queda en las flechas del diagrama de atribución. Resto de la home intacto.
+- **Archivos:** `src/styles/home-page.css`
+- **Commit:** `web(tevsys): gray and shrink the four home hero dots`
+
+## Regla — vista previa de la web siempre encendida (18 dic 2026)
+
+- **Qué:** mientras se trabaja en cualquier cambio de la web, el servidor de vista previa queda encendido y accesible en el navegador. No se cierra al terminar de revisar, salvo que Gabi lo pida. Vale para todos los agentes y el trabajo futuro.
+- **Archivos:** `.cursorrules` · `.cursor/rules/web-preview-siempre-encendido.mdc` (también en el proyecto TGP)
+- **Commit:** `docs(web): keep the tevsys preview server running during web work`
+
 ## Home — atribución simétrica, sin flechas en las preguntas (18 dic 2026)
 
 - **Qué:** en la caja gris, las dos preguntas quedan solo en texto, sin flecha delante. A la izquierda, junto al título, el mismo remate que a la derecha: dos líneas que se juntan. El diagrama converge en el título y otra vez en *Todo en acta, cada día*. *Atribución clara en tus cierres* queda en una sola línea. Las flechas de la derecha no tapan el texto. Las preguntas quedan *¿Cuánto fue decisión de TEVSYS?* y *¿Cuánta ejecución en MT5?*. En inglés se mantiene *How much was TEVSYS’s decision?* y *How much was MT5 execution?*. Resto de la home intacto.

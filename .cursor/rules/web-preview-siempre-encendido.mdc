@@ -1,0 +1,23 @@
+---
+description: Mientras se trabaja en la web tevsys, el servidor de vista previa queda encendido y accesible. No cerrarlo salvo petición explícita de Gabi.
+alwaysApply: true
+---
+
+# Vista previa de la web — siempre encendida
+
+Aplica a **todos los agentes** y a **todo trabajo futuro** de este repo (`tevsys-landiing`).
+
+Gabi quiere ver en vivo lo que se está haciendo, para no desplegar a ciegas.
+
+## Obligatorio
+
+1. Al empezar un cambio de la web, **arrancar o reutilizar** el servidor de vista previa local (Astro).
+2. Dejarlo **encendido y accesible en el navegador** mientras dure el trabajo.
+3. Tras revisar un cambio, **no cerrar** el servidor.
+4. Cerrarlo **solo** si Gabi lo pide de forma explícita (por ejemplo: «cierra el servidor», «apaga la vista previa»).
+
+## Qué no hacer
+
+- No apagar el servidor al terminar una comprobación, al cambiar de punto o al cerrar el turno.
+- No sustituir la vista previa real por una maqueta suelta si el servidor de la landing puede arrancar.
+- Si el servidor no puede arrancar, decirlo en claro y no fingir que la web local está visible.

@@ -1,0 +1,15 @@
+# Normas para IA — tevsys-landiing
+
+## Vista previa — siempre encendida
+
+Mientras se trabaja en cualquier cambio de esta web, el servidor de vista previa debe quedarse **encendido y accesible en el navegador**. No cerrarlo al terminar de revisar.
+
+Gabi quiere ver en vivo lo que se está haciendo, para evitar despliegues innecesarios.
+
+- Arrancar o reutilizar el servidor local de Astro al empezar.
+- Dejarlo encendido durante todo el trabajo.
+- Cerrarlo solo si Gabi lo pide de forma explícita.
+
+Aplica a todos los agentes y a todo el trabajo futuro de la web.
+
+Regla Cursor: `.cursor/rules/web-preview-siempre-encendido.mdc`.

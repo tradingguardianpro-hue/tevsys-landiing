@@ -1815,3 +1815,20 @@
 		opacity: 0.88;
 		margin: 0;
 	}
+	/* Puntos de las cuatro frases del hero: gris neutro, más pequeños. El ámbar queda en el diagrama de atribución. */
+	.hero-pillar-fade .hero-pillar-fade__phrase .hero-pillar-fade__plenitude {
+		width: 4px;
+		height: 4px;
+		background: rgba(176, 184, 196, 0.62);
+		box-shadow: none;
+	}
+	html[data-theme='light'] .hero-pillar-fade .hero-pillar-fade__phrase .hero-pillar-fade__plenitude {
+		background: rgba(90, 98, 110, 0.55);
+		box-shadow: none;
+	}
+	@media (max-width: 768px) {
+		.hero-pillar-fade .hero-pillar-fade__phrase .hero-pillar-fade__plenitude {
+			width: 3.5px;
+			height: 3.5px;
+		}
+	}
