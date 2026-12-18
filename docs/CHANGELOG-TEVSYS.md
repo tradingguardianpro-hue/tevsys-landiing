@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — atribución como esquema centrado (18 dic 2026)
+
+- **Qué:** la caja deja de ser dos filas a la izquierda. Título centrado. Debajo, ↑ *¿Cuánta fue decisión de TEVSYS?* y ↘ *¿Cuánta ejecución en MT5?*, en negrita, flechas ámbar visibles. Cierre *= Todo en acta, cada día*. EN equivalente. Resto de la home intacto.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css` · `src/i18n/home.js`
+- **Commit:** `web(tevsys): center home attribution as a two-arrow scheme`
+
 ## Home — atribución con flechas ámbar (18 dic 2026)
 
 - **Qué:** la caja queda en cuatro líneas. Título *Atribución clara en tus cierres*. Luego ↑ *¿Cuánta fue decisión TEVSYS?* y ↓ *¿Cuánta ejecución en MT5?*, las dos en negrita y con flecha ámbar. Cierre *— Todo en acta, cada día*. EN equivalente. El resto de la home no se toca.

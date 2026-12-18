@@ -104,14 +104,14 @@ export const homeCopy = {
 		definitionIdBridgeLabel: '¿Cómo sabemos qué pasó en tu operativa? — tu ID tevsys',
 		definitionIdBridgeHref: '/como-funciona#tu-id-tevsys',
 		definitionIdBridgeAria: 'Tu ID tevsys — identidad de cada caso',
-		/* 18 dic noche: título, dos preguntas con flecha, cierre con guion. */
+		/* 18 dic noche: esquema centrado. */
 		definitionAttributionBefore: 'Atribución clara en tus cierres',
-		definitionAttributionAccent1: '¿Cuánta fue decisión TEVSYS?',
+		definitionAttributionAccent1: '¿Cuánta fue decisión de TEVSYS?',
 		definitionAttributionMid: ' ',
 		definitionAttributionAccent2: '¿Cuánta ejecución en MT5?',
 		definitionAttributionAfter: 'Todo en acta, cada día',
 		definitionAttribution:
-			'Atribución clara en tus cierres. ¿Cuánta fue decisión TEVSYS? ¿Cuánta ejecución en MT5? — Todo en acta, cada día.',
+			'Atribución clara en tus cierres. ¿Cuánta fue decisión de TEVSYS? ¿Cuánta ejecución en MT5? = Todo en acta, cada día.',
 		definitionClosingBefore: 'No opera por ti: cumple lo que tú decides — y ',
 		definitionClosingAccent: 'lo demuestra, operativa a operativa',
 		definitionClosingAfter: '.',
@@ -334,12 +334,12 @@ export const homeCopy = {
 		definitionIdBridgeHref: '/como-funciona#tu-id-tevsys',
 		definitionIdBridgeAria: 'Your tevsys ID — identity of each case',
 		definitionAttributionBefore: 'Clear attribution on your closes',
-		definitionAttributionAccent1: 'How much was the TEVSYS decision?',
+		definitionAttributionAccent1: 'How much was TEVSYS’s decision?',
 		definitionAttributionMid: ' ',
 		definitionAttributionAccent2: 'How much was MT5 execution?',
 		definitionAttributionAfter: 'All on the record, every day',
 		definitionAttribution:
-			'Clear attribution on your closes. How much was the TEVSYS decision? How much was MT5 execution? — All on the record, every day.',
+			'Clear attribution on your closes. How much was TEVSYS’s decision? How much was MT5 execution? = All on the record, every day.',
 		definitionClosingBefore: 'It does not trade for you: it enforces what you decide — and ',
 		definitionClosingAccent: 'proves it, trade by trade',
 		definitionClosingAfter: '.',
