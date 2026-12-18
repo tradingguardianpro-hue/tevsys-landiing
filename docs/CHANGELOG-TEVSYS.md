@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — recuadro academias mismo carbón que atribución (18 dic 2026)
+
+- **Qué:** el recuadro *Academias — ¿Formáis bien?* deja el degradado lavado y toma el mismo fondo sólido de la atribución (`hsl(222, 16%, 12%)`) y el mismo borde fino. Ancho, copy y enlace intactos.
+- **Archivo:** `src/styles/home-page.css`
+- **Commit:** `web(tevsys): match academy box fill to attribution charcoal`
+
 ## Home — atribución en batch carbón (18 dic 2026)
 
 - **Qué:** el párrafo de atribución bajo el puente ID pasa a bloque carbón contenido (`hsl(222, 16%, 12%)`), columna estrecha alineada a la izquierda. Sin barra ámbar ni halo. Negritas intactas (*decisión de tevsys* / *ejecución en MT5*). Enlace del ID sin tocar.
