@@ -1832,3 +1832,23 @@
 			height: 3.5px;
 		}
 	}
+	/*
+	  Frase MT5 (índice 2), debajo del chevron.
+	  El JS fija margin: 0 en línea; hace falta !important.
+	  margin-bottom no la baja: está colocada en absoluto. El hueco lo abre margin-top.
+	  Mínimo alto para que, en portátil bajo, el 40vh no la vuelva a pegar al chevron.
+	*/
+	@media (min-width: 769px) {
+		.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase[data-hero-pillar-index='2'],
+		.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase[data-hero-pillar-index='2'] {
+			margin-top: clamp(2rem, 4.5vh, 2.4rem) !important;
+		}
+		/*
+		  Gobernamos (índice 0) queda encima del chevron: el mismo hueco pide subirla,
+		  no bajarla. Un margin-top positivo la acercaría al chevron.
+		*/
+		.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase[data-hero-pillar-index='0'],
+		.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase[data-hero-pillar-index='0'] {
+			margin-top: calc(-1 * clamp(1.25rem, 2.5vh, 1.5rem)) !important;
+		}
+	}
