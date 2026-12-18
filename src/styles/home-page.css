@@ -466,6 +466,13 @@
 		grid-column: 3;
 		grid-row: 2;
 	}
+	@media (min-width: 769px) {
+		.tevsys-home-definition__attribution-q--down {
+			justify-content: center;
+			text-align: center;
+			padding-inline: 0;
+		}
+	}
 	.tevsys-home-definition__attribution-close {
 		grid-column: 5;
 		grid-row: 1 / span 2;
