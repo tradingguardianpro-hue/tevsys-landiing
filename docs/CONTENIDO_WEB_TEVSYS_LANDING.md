@@ -611,6 +611,27 @@ Ver handoff hero.
 2. Versión final de vídeo para `sml` — al publicarlo en la micro, **«Convención embeds de vídeo — micropáginas `/features/*`»** (misma estructura que Precisión/HyperClose; **`demo-video--light`** si la grabación es tema claro tipo Nasdaq).
 3. Asesoramiento jurídico para contenido legal definitivo.
 
+### Home — esquema aparcado (18 dic 2026, noche)
+
+**Estado:** pedido de Gabi, tal cual. **No ejecutado.** No tocar código hasta retomarlo. Cuando se empiece, un punto cada vez.
+
+1. **Tipografía de la lista de los cuatro perfiles.** Se ve muy pequeña. Hay que agrandarla. La lista ya está en todas las anchuras; este punto es solo el tamaño.
+2. **Badge con texto desordenado.** Hay dos capturas del 18 dic 2026 noche. La primera muestra una home anterior: pastillas en dos columnas, caja *Academias — ¿Formáis bien?* y hero a mitad de carga con frases cortadas. La segunda muestra la home local actual: lista Trader individual · Academias · Swing / overnight · Fondeo, y la caja nueva. En esa segunda captura la lista se ve pequeña; el punto ámbar de *No juzgamos tu estrategia* se lee alineado. Revisar y corregir el orden del texto cuando se retome. No ejecutado.
+3. **Mapa de clics desde la home.** Decidir destinos de los badges o enlaces «para quién»: trader individual, academia, fondeo, swing, overnight.
+   - Un clic en «academia» no debe llevar al trato a medida ni a un formulario. Solo a ver la sección de academias.
+   - Valorar si cada segmento (trader, fondeo, academias, swing, overnight) necesita su propio badge.
+   - Decidir si el texto de abajo lleva enlace a empresas/academias o es solo texto.
+   - Ramificar bien academias frente a empresas.
+4. **Swing y overnight.** Decidir dónde meterlos.
+5. **Primera frase de las cuatro micropáginas, misma letra que el segundo movimiento de la home.** Pedido de Gabi el 18 dic 2026 noche, actualizado esa misma noche: aplica a Precisión, HyperClose, SML y Evidencia, no solo a Precisión. La letra de referencia es la del segundo movimiento de la home, *Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.* En el código actual ese movimiento usa IBM Plex Mono. Precisión es la micro dada por definitiva en color y jerarquía: su primera frase va en gris, sin cursiva, sin punto ámbar y sin ámbar en la frase. Hoy ninguna de las cuatro usa IBM Plex Mono en esa primera frase. No ejecutado.
+
+**Estado visto en localhost:4321, 18 dic 2026 noche. Sin cambio de código.**
+
+- **Precisión** (`/features/precision`). Referencia. Primera frase: *El mercado siempre encuentra la forma de cobrarte de más. Hasta ahora.* Inter, recta, gris. El ámbar queda en *casi* del título y en las cifras *0,06 %* y *−0,39 %*. Falta: pasar esa primera frase a IBM Plex Mono. El resto de la apertura ya es el modelo.
+- **HyperClose** (`/features/hyperclose`). Primera frase: *Cierre en milisegundos. Hasta la siguiente ventana (día o semana), sin atajos.* Va en cursiva, con punto ámbar, e *Cierre en milisegundos* ya está en ámbar. Precisión no pinta así su primera frase. Falta: quitar el ámbar de *Cierre en milisegundos* para dejarla igual o muy similar a Precisión, y pasar la frase a IBM Plex Mono. El ámbar del título, *no.*, puede quedarse como el *casi* de Precisión.
+- **SML** (`/features/sml`). Primera frase: *Cuando ayer cerraste en verde, puedes ampliar margen — y dejar protegido al menos el 75 %.* Cursiva, punto ámbar, e *75 %* en ámbar. Debajo, *5 %* y *25 %* también en ámbar. Falta: pasar la primera frase a IBM Plex Mono y acercar el arranque a Precisión: sin cursiva de gancho y sin punto ámbar. Las cifras pueden seguir en ámbar, como *0,06 %* en Precisión.
+- **Evidencia** (`/features/evidencia`). Primera frase: *Lo que no se puede demostrar, no cuenta.* Cursiva y punto ámbar, sin ámbar en la frase. La línea siguiente, *Doble trazabilidad*, sí va en ámbar. Falta: pasar la primera frase a IBM Plex Mono y acercar el arranque a Precisión: sin cursiva de gancho y sin punto ámbar. *creemos* del título puede seguir en ámbar.
+
 ---
 
 ## Cola copy / FAQ — acta AuditTrail (jun 2026, pendiente publicar)
