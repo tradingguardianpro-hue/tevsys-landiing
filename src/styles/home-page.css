@@ -399,10 +399,11 @@
 	.tevsys-home-definition__attribution {
 		margin: clamp(1.85rem, 4.2vw, 2.75rem) 0 clamp(0.85rem, 1.8vw, 1.15rem);
 		/* Mismo eje izquierdo que lead / ID: columna 52rem + gutter 1.4rem. */
-		margin-left: calc(max(0rem, (100% - 52rem) / 2) + 1.4rem);
+		margin-left: 1.4rem;
 		margin-right: auto;
-		max-width: min(46rem, calc(100% - 1.4rem));
-		padding: 0.7rem 1.15rem 0.72rem;
+		width: max-content;
+		max-width: calc(100vw - 2.5rem);
+		padding: 0.85rem 1.05rem 0.9rem;
 		background: hsl(222, 16%, 12%);
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		border-radius: 0.75rem;
@@ -410,47 +411,85 @@
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
 		display: grid;
-		justify-items: center;
-		gap: 0.38rem;
-		text-align: center;
+		grid-template-columns: max-content 2.35rem max-content 2.45rem minmax(13.8rem, 1fr);
+		grid-template-rows: auto auto;
+		align-items: center;
+		gap: 0.38rem 0.7rem;
+		text-align: left;
 	}
 	.tevsys-home-definition__attribution-kicker {
 		display: block;
+		grid-column: 1;
+		grid-row: 1 / span 2;
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
+		line-height: 1.35;
+		white-space: nowrap;
+	}
+	.tevsys-home-definition__attribution-fork,
+	.tevsys-home-definition__attribution-join {
+		grid-row: 1 / span 2;
+		width: 100%;
+		height: 100%;
+		min-height: 2.85rem;
+		color: #f5b041;
+		align-self: stretch;
+	}
+	.tevsys-home-definition__attribution-fork {
+		grid-column: 2;
+	}
+	.tevsys-home-definition__attribution-join {
+		grid-column: 4;
+		overflow: hidden;
+		margin-inline-start: 0.35rem;
+	}
+	.tevsys-home-definition__attribution-join path {
+		stroke-width: 1.25;
+	}
+	.tevsys-home-definition__attribution-q {
+		padding-inline-end: 0.4rem;
+	}
+	.tevsys-home-definition__attribution-branches {
+		display: contents;
 	}
 	.tevsys-home-definition__attribution-q,
 	.tevsys-home-definition__attribution-close {
 		display: flex;
-		align-items: baseline;
-		justify-content: center;
-		gap: 0.5rem;
+		align-items: center;
+		gap: 0.4rem;
+	}
+	.tevsys-home-definition__attribution-q--up {
+		grid-column: 3;
+		grid-row: 1;
+	}
+	.tevsys-home-definition__attribution-q--down {
+		grid-column: 3;
+		grid-row: 2;
 	}
 	.tevsys-home-definition__attribution-close {
+		grid-column: 5;
+		grid-row: 1 / span 2;
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
+		line-height: 1.35;
+	}
+	.tevsys-home-definition__attribution-eq {
+		display: none;
+		color: #f5b041;
+		font-weight: 650;
+		flex: 0 0 auto;
 	}
 	.tevsys-home-definition__attribution-q strong {
 		font-weight: 650;
 		color: rgba(220, 228, 238, 0.98);
-	}
-	.tevsys-home-definition__attribution-arrow {
-		color: #f5b041;
-		font-size: 1.15em;
-		font-weight: 700;
-		line-height: 1;
-	}
-	.tevsys-home-definition__attribution-arrow--diag {
-		color: #f5b041;
-	}
-	.tevsys-home-definition__attribution-dash {
-		color: rgba(220, 228, 238, 0.9);
-		font-weight: 650;
+		white-space: nowrap;
 	}
 	html[data-theme='light'] .tevsys-home-definition__attribution-q strong {
 		color: rgba(35, 42, 55, 0.95);
 	}
-	html[data-theme='light'] .tevsys-home-definition__attribution-arrow {
+	html[data-theme='light'] .tevsys-home-definition__attribution-fork,
+	html[data-theme='light'] .tevsys-home-definition__attribution-join,
+	html[data-theme='light'] .tevsys-home-definition__attribution-eq {
 		color: #c47f12;
 	}
 	html[data-theme='light'] .tevsys-home-definition__attribution {
@@ -696,8 +735,28 @@
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
 			line-height: 1.5;
 			margin-left: 1.15rem;
-			max-width: min(46rem, calc(100% - 1.15rem));
-			padding: 0.55rem 0.95rem 0.58rem;
+			max-width: min(52rem, calc(100% - 1.15rem));
+			padding: 0.7rem 0.9rem 0.75rem;
+			grid-template-columns: 1fr;
+			grid-template-rows: none;
+			gap: 0.45rem;
+		}
+		.tevsys-home-definition__attribution-kicker,
+		.tevsys-home-definition__attribution-q--up,
+		.tevsys-home-definition__attribution-q--down,
+		.tevsys-home-definition__attribution-close {
+			grid-column: 1;
+			grid-row: auto;
+		}
+		.tevsys-home-definition__attribution-fork,
+		.tevsys-home-definition__attribution-join {
+			display: none;
+		}
+		.tevsys-home-definition__attribution-eq {
+			display: inline;
+		}
+		.tevsys-home-definition__attribution-q strong {
+			white-space: normal;
 		}
 		.tevsys-home-definition__beats li::before {
 			left: -1.05rem;

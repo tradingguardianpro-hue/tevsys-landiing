@@ -69,16 +69,26 @@ const L = (href) => localizeHref(href, locale);
 				</p>
 				<p class="tevsys-home-definition__attribution">
 					<span class="tevsys-home-definition__attribution-kicker">{t.definitionAttributionBefore}</span>
-					<span class="tevsys-home-definition__attribution-q">
-						<span class="tevsys-home-definition__attribution-arrow" aria-hidden="true">↑</span>
-						<strong>{t.definitionAttributionAccent1}</strong>
+					<svg class="tevsys-home-definition__attribution-fork" viewBox="0 0 28 52" aria-hidden="true">
+						<path d="M26.5 8 L11 26 H1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M26.5 44 L11 26 H1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M5.8 22.2 L1.5 26 L5.8 29.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+					<span class="tevsys-home-definition__attribution-branches">
+						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--up">
+							<strong>{t.definitionAttributionAccent1}</strong>
+						</span>
+						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--down">
+							<strong>{t.definitionAttributionAccent2}</strong>
+						</span>
 					</span>
-					<span class="tevsys-home-definition__attribution-q">
-						<span class="tevsys-home-definition__attribution-arrow tevsys-home-definition__attribution-arrow--diag" aria-hidden="true">↘</span>
-						<strong>{t.definitionAttributionAccent2}</strong>
-					</span>
+					<svg class="tevsys-home-definition__attribution-join" viewBox="0 0 28 52" aria-hidden="true">
+						<path d="M1.5 8 L17 26 H26.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M1.5 44 L17 26 H26.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+						<path d="M22.2 22.2 L26.5 26 L22.2 29.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
 					<span class="tevsys-home-definition__attribution-close">
-						<span class="tevsys-home-definition__attribution-dash" aria-hidden="true">=</span>
+						<span class="tevsys-home-definition__attribution-eq" aria-hidden="true">=</span>
 						{t.definitionAttributionAfter}
 					</span>
 				</p>
