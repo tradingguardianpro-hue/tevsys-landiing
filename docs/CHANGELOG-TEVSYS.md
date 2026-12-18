@@ -4,6 +4,37 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — aire bajo el subrayado y rayas de transición alineadas (18 dic 2026)
+
+- **Qué:** entre el subrayado ámbar de *lo demuestra, operativa a operativa* y la raya de transición queda más aire. Esa raya y la de Precisión · HyperClose · SML · Evidencia, y el resto de rayas de la home, coinciden en inicio, fin, ancho, grosor y centro. La de arriba estaba 6,5 px a la derecha porque el árbol de atribución ensancha la rejilla del panel; ahora se centra en el ancho real del panel.
+- **Medida en localhost:4321, 1920 px:** ambas rayas left 870 · right 1040 · centro 955 · 170 × 3 px. El hueco del subrayado a la raya de arriba es 89 px.
+- **Archivos:** `src/styles/home-page.css`
+- **Commit:** `web(tevsys): align the home transition lines and add air under the closing underline`
+
+## Home — subrayado del cierre, separador de capas y aire (18 dic 2026)
+
+- **Qué:** el subrayado ámbar de *lo demuestra, operativa a operativa* llega hasta la última palabra. La marca ámbar corta entre el cierre y *No es un solo perfil* se sustituye por la misma raya que separa la zona de Precisión, HyperClose, SML y Evidencia. Debajo de esa raya queda el mismo padding inferior que ese puente ya usa antes del título de las cards.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): extend the home closing underline and reuse the cards separator`
+
+## Home — título de perfiles centrado y transición ámbar (18 dic 2026)
+
+- **Qué:** *No es un solo perfil.* y *Misma herramienta, distintos usos.* quedan centrados en el eje del árbol de atribución. Entre la frase de cierre y ese título hay una marca nueva: una línea corta ámbar, más gruesa, que se estrecha en los extremos. La raya gris fina que ya estaba encima de la frase de cierre no cubría este paso. Los cuatro enlaces siguen igual.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): center the home profiles title on the attribution axis`
+
+## Home — «No es un solo perfil» como título de sección (18 dic 2026)
+
+- **Qué:** *No es un solo perfil.* y *Misma herramienta, distintos usos.* pasan a ser el título y el subtítulo de la sección, en una sola columna. El esquema de los cuatro perfiles queda debajo, con los mismos enlaces. En móvil el título sigue arriba y los perfiles se apilan. No hay una sección nueva.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): make home profiles title lead the scheme`
+
+## Home — perfiles como esquema, no pastillas (18 dic 2026)
+
+- **Qué:** en *No es un solo perfil.*, las cuatro pastillas pasan a un esquema propio: cruz fina y un cuadrado ámbar junto a cada nombre. Siguen siendo los mismos cuatro enlaces: Trader individual y Fondeo a Para quién, Swing / overnight a Cómo funciona, Academias a Empresas. No se añade otra sección. En escritorio ancho el esquema es una cruz de dos por dos. Por debajo de 980 px se apila en una columna con una línea a la izquierda, para que los nombres no se corten. El diagrama de atribución no se toca.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): turn home profile pills into a clickable scheme`
+
 ## Home — puntos de las cuatro frases en gris y más pequeños (18 dic 2026)
 
 - **Qué:** los puntos de las cuatro frases del hero (*Gobernamos tu cuenta…*, *Automatizamos la disciplina…*, y las otras dos) pasan de ámbar a un gris neutro, sin brillo, y se reducen a 4 px en escritorio y 3,5 px en móvil. El ámbar queda en las flechas del diagrama de atribución. Resto de la home intacto.

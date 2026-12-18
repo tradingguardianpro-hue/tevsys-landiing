@@ -265,6 +265,7 @@
 		padding: 0;
 		box-sizing: border-box;
 		background: none;
+		container-type: inline-size;
 		border: 0;
 		box-shadow: none;
 	}
@@ -532,44 +533,90 @@
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
 	}
-	/* Ancla izq. + pastillas der. en rejilla 2×2 (no 3+1 colgando). */
-	.tevsys-home-audience__intro {
-		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(12rem, 0.95fr);
-		align-items: start;
-		gap: 1rem 1.75rem;
-		margin: 0 0 1.15rem;
+	/* Misma separación que el puente hacia Precisión · HyperClose · SML · Evidencia. */
+	.tevsys-home-bridge--audience {
+		margin: clamp(1.15rem, 2.4vw, 1.65rem) 0 0;
+		padding: 0.35rem 0 clamp(2.35rem, 5vw, 3.5rem);
+		background: transparent;
 	}
-	.tevsys-home-audience__copy {
-		min-width: 0;
-		padding-top: 0.1rem;
+	.tevsys-home-bridge--audience::after {
+		content: none;
+		display: none;
+	}
+	.tevsys-home-bridge--audience .tevsys-home-hero-bridge__hairline {
+		margin-bottom: 0;
+	}
+	/* Escritorio: título y transición en el mismo eje que el árbol de atribución. */
+	@media (min-width: 769px) {
+		.tevsys-home-definition__panel {
+			display: grid;
+			grid-template-columns: 1.4rem max-content minmax(0, 1fr);
+		}
+		.tevsys-home-definition__lead,
+		.tevsys-home-definition__beats,
+		.tevsys-home-definition__id-bridge,
+		.tevsys-home-definition__closing,
+		.tevsys-home-audience__academy {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: min(52rem, 100%);
+		}
+		.tevsys-home-definition__attribution {
+			grid-column: 2;
+			margin-left: 0;
+			margin-right: 0;
+		}
+		.tevsys-home-audience {
+			display: contents;
+		}
+		.tevsys-home-bridge--audience {
+			grid-column: 1 / -1;
+			justify-self: start;
+			width: 100cqi;
+			max-width: 100cqi;
+		}
+		.tevsys-home-audience__intro,
+		.tevsys-home-audience__profiles--scheme,
+		.tevsys-home-audience__map {
+			grid-column: 2;
+			justify-self: center;
+		}
+		.tevsys-home-audience__intro,
+		.tevsys-home-audience__map {
+			width: 100%;
+		}
+		.tevsys-home-audience__academy {
+			padding-inline-start: 1.4rem;
+			box-sizing: border-box;
+		}
+	}
+	/* El subrayado del cierre llega hasta la última palabra de la frase. */
+	.tevsys-home-definition__closing .tevsys-brand-accent-underline--closing::after {
+		width: 100%;
+	}
+	/* Título de sección arriba, centrado en el eje del árbol de atribución. */
+	.tevsys-home-audience__intro {
+		display: block;
+		margin: 0 0 1.15rem;
+		text-align: center;
 	}
 	.tevsys-home-audience__anchor {
 		position: relative;
-		margin: 0 0 0.4rem;
-		font-size: clamp(1.05rem, 1.25vw + 0.32rem, 1.2rem);
-		font-weight: 650;
-		letter-spacing: -0.01em;
-		line-height: 1.3;
+		margin: 0 0 0.45rem;
+		font-family: inherit;
+		font-size: clamp(1.35rem, 1.6vw + 0.45rem, 1.7rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		line-height: 1.25;
 		color: rgba(246, 248, 252, 0.98);
-	}
-	/* Mismo punto ámbar que las viñetas de la definición. */
-	.tevsys-home-audience__anchor::before {
-		content: '';
-		position: absolute;
-		left: -1.25rem;
-		top: 0.55em;
-		width: 0.4rem;
-		height: 0.4rem;
-		border-radius: 999px;
-		background: rgba(245, 176, 65, 0.85);
-		box-shadow: 0 0 10px rgba(245, 176, 65, 0.35);
+		text-align: center;
 	}
 	.tevsys-home-audience__bridge-note {
-		margin: 0;
-		max-width: 22rem;
-		font-size: clamp(0.88rem, 0.9vw + 0.28rem, 0.98rem);
+		margin: 0 auto;
+		max-width: 28rem;
+		font-size: clamp(0.95rem, 0.9vw + 0.32rem, 1.05rem);
 		line-height: 1.45;
+		text-align: center;
 		opacity: 0.9;
 	}
 	html[data-theme='light'] .tevsys-home-audience__anchor {
@@ -588,63 +635,145 @@
 		margin: 0;
 		min-width: 0;
 	}
-	@media (max-width: 720px) {
-		.tevsys-home-audience__intro {
+	/* Esquema de perfiles: cruz fina y nodos ámbar. Distinto del diagrama de atribución. */
+	.tevsys-home-audience__profiles--scheme {
+		position: relative;
+		gap: 1.15rem 1.35rem;
+		min-height: 5.6rem;
+		max-width: 26rem;
+		margin: 0 auto 1.15rem;
+		padding: 0.15rem 0.1rem;
+		align-items: center;
+	}
+	.tevsys-home-audience__profiles--scheme::before,
+	.tevsys-home-audience__profiles--scheme::after {
+		content: '';
+		position: absolute;
+		background: rgba(245, 176, 65, 0.42);
+		pointer-events: none;
+	}
+	.tevsys-home-audience__profiles--scheme::before {
+		left: 50%;
+		top: 0.35rem;
+		bottom: 0.35rem;
+		width: 1px;
+		transform: translateX(-50%);
+	}
+	.tevsys-home-audience__profiles--scheme::after {
+		top: 50%;
+		left: 0.2rem;
+		right: 0.2rem;
+		height: 1px;
+		transform: translateY(-50%);
+	}
+	.tevsys-home-audience__profiles--scheme > li {
+		position: relative;
+		z-index: 1;
+		display: flex;
+	}
+	.tevsys-home-audience__profiles--scheme > li:nth-child(odd) {
+		justify-content: flex-end;
+		padding-right: 0.85rem;
+	}
+	.tevsys-home-audience__profiles--scheme > li:nth-child(even) {
+		justify-content: flex-start;
+		padding-left: 0.85rem;
+	}
+	@media (max-width: 980px) {
+		.tevsys-home-audience__profiles--scheme {
 			grid-template-columns: 1fr;
-			gap: 0.85rem;
+			gap: 0.55rem;
+			min-height: 0;
+			max-width: 22rem;
+			padding: 0.1rem 0 0.1rem 0.95rem;
 		}
+		.tevsys-home-audience__profiles--scheme::before {
+			left: 0.28rem;
+			top: 0.45rem;
+			bottom: 0.45rem;
+			transform: none;
+		}
+		.tevsys-home-audience__profiles--scheme::after {
+			display: none;
+		}
+		.tevsys-home-audience__profiles--scheme > li:nth-child(odd),
+		.tevsys-home-audience__profiles--scheme > li:nth-child(even) {
+			justify-content: flex-start;
+			padding-right: 0;
+			padding-left: 0.55rem;
+		}
+	}
+	@media (max-width: 720px) {
 		.tevsys-home-audience__profiles {
 			max-width: 22rem;
 		}
 	}
 	.tevsys-home-audience__chip {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		width: 100%;
+		gap: 0.42rem;
+		width: auto;
+		max-width: 100%;
 		box-sizing: border-box;
 		margin: 0;
-		padding: 0.32rem 0.55rem;
+		padding: 0.12rem 0;
 		font-family: var(--tevsys-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
-		font-size: 0.66rem;
+		font-size: 0.68rem;
 		font-weight: 500;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.03em;
 		line-height: 1.3;
-		text-align: center;
+		text-align: left;
 		white-space: nowrap;
-		color: rgba(190, 200, 214, 0.92);
+		color: rgba(220, 228, 238, 0.94);
 		text-decoration: none;
-		border: 1px solid rgba(148, 163, 184, 0.28);
-		border-radius: 999px;
-		background: hsl(222 20% 12% / 0.45);
-		transition:
-			color 0.15s ease,
-			border-color 0.15s ease,
-			background-color 0.15s ease,
-			box-shadow 0.15s ease;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		transition: color 0.15s ease;
+	}
+	.tevsys-home-audience__chip::before {
+		content: '';
+		flex: 0 0 auto;
+		width: 0.38rem;
+		height: 0.38rem;
+		border-radius: 1px;
+		background: #f5b041;
+		box-shadow: none;
 	}
 	.tevsys-home-audience__chip:hover,
 	.tevsys-home-audience__chip:focus-visible {
-		color: rgba(246, 248, 252, 0.98);
-		border-color: rgba(245, 176, 65, 0.55);
-		background: hsl(222 22% 14% / 0.72);
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.18);
+		color: #f5b041;
+		border-color: transparent;
+		background: transparent;
+		box-shadow: none;
 		outline: none;
 	}
+	.tevsys-home-audience__chip:focus-visible {
+		outline: 1px solid rgba(245, 176, 65, 0.7);
+		outline-offset: 3px;
+	}
 	html[data-theme='light'] .tevsys-home-audience__chip {
-		color: rgba(55, 65, 80, 0.88);
-		border-color: rgba(100, 116, 139, 0.28);
-		background: hsl(210 20% 96% / 0.9);
+		color: rgba(35, 42, 55, 0.92);
+		border-color: transparent;
+		background: transparent;
 	}
 	html[data-theme='light'] .tevsys-home-audience__chip:hover,
 	html[data-theme='light'] .tevsys-home-audience__chip:focus-visible {
-		color: rgba(28, 34, 45, 0.96);
-		border-color: rgba(196, 127, 18, 0.55);
-		background: hsl(210 25% 98% / 1);
-		box-shadow: 0 0 0 1px rgba(196, 127, 18, 0.2);
+		color: #a86b0e;
+		border-color: transparent;
+		background: transparent;
+		box-shadow: none;
+	}
+	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::before,
+	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::after {
+		background: rgba(196, 127, 18, 0.45);
+	}
+	html[data-theme='light'] .tevsys-home-audience__chip::before {
+		background: #c47f12;
 	}
 	.tevsys-home-audience__map {
 		margin: 0 0 clamp(1.55rem, 3.4vw, 2.35rem);
+		text-align: center;
 	}
 	.tevsys-home-audience__academy {
 		margin: 0;
@@ -768,9 +897,6 @@
 		.tevsys-home-definition__beats li::before {
 			left: -1.05rem;
 		}
-		.tevsys-home-audience__anchor::before {
-			left: -1.05rem;
-		}
 		.tevsys-home-definition__closing::before {
 			left: 1.15rem;
 		}
@@ -849,6 +975,12 @@
 	.tevsys-home-bridge--hero-cards {
 		padding-top: clamp(3.15rem, 7vw, 5rem);
 		padding-bottom: clamp(2.35rem, 5vw, 3.5rem);
+	}
+	/* Mismo aire inferior que el puente de capas, antes de «No es un solo perfil». */
+	.tevsys-home-hero-bridge.tevsys-home-bridge--audience {
+		margin: clamp(3.4rem, 7vw, 4.6rem) 0 0;
+		padding: 0.35rem 0 clamp(2.35rem, 5vw, 3.5rem);
+		background: transparent;
 	}
 	.tevsys-home-band--cards > .feature-card__section {
 		margin-top: clamp(0.55rem, 1.6vw, 1.05rem);
