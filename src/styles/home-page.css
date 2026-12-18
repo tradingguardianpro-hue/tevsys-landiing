@@ -393,16 +393,16 @@
 	}
 	/*
 	  Atribución: segundo acto tras ID. Batch carbón contenido (18 dic) —
-	  sin barra ámbar ni halo de card. Columna estrecha, mismo eje izquierdo.
-	  Negritas = las de siempre (decisión de tevsys / ejecución en MT5).
+	  sin barra ámbar ni halo de card. Mismo eje izquierdo.
+	  18 dic noche: un poco más alargado y más fino para el copy nuevo.
 	*/
 	.tevsys-home-definition__attribution {
 		margin: clamp(1.85rem, 4.2vw, 2.75rem) 0 clamp(0.85rem, 1.8vw, 1.15rem);
 		/* Mismo eje izquierdo que lead / ID: columna 52rem + gutter 1.4rem. */
 		margin-left: calc(max(0rem, (100% - 52rem) / 2) + 1.4rem);
 		margin-right: auto;
-		max-width: min(36rem, calc(100% - 1.4rem));
-		padding: 0.95rem 1.1rem 1.05rem;
+		max-width: min(46rem, calc(100% - 1.4rem));
+		padding: 0.62rem 1.15rem 0.66rem;
 		background: hsl(222, 16%, 12%);
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		border-radius: 0.75rem;
@@ -651,10 +651,10 @@
 		}
 		.tevsys-home-definition__attribution {
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
-			line-height: 1.58;
+			line-height: 1.5;
 			margin-left: 1.15rem;
-			max-width: min(36rem, calc(100% - 1.15rem));
-			padding: 0.85rem 0.95rem 0.95rem;
+			max-width: min(46rem, calc(100% - 1.15rem));
+			padding: 0.55rem 0.95rem 0.58rem;
 		}
 		.tevsys-home-definition__beats li::before {
 			left: -1.05rem;

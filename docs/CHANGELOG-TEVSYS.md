@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — copy atribución + batch más alargado y fino (18 dic 2026)
+
+- **Qué:** el batch bajo el enlace del ID pasa a *Atribución clara en tus cierres. ¿Cuánto fue decisión nuestra? ¿Cuánto ejecución en MT5? Todo en acta, cada día.* Negrita solo en las dos preguntas. El recuadro carbón se queda, un poco más ancho (46 rem) y con menos alto de relleno. Enlace del ID, cierre y resto de la home intactos. EN sin traducir en esta pasada.
+- **Archivos:** `src/i18n/home.js` · `src/styles/home-page.css`
+- **Commit:** `web(tevsys): update home attribution copy and slim the charcoal batch`
+
 ## Home — recuadro academias mismo carbón que atribución (18 dic 2026)
 
 - **Qué:** el recuadro *Academias — ¿Formáis bien?* deja el degradado lavado y toma el mismo fondo sólido de la atribución (`hsl(222, 16%, 12%)`) y el mismo borde fino. Ancho, copy y enlace intactos.

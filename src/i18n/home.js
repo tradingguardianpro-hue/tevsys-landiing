@@ -104,14 +104,14 @@ export const homeCopy = {
 		definitionIdBridgeLabel: '¿Cómo sabemos qué pasó en tu operativa? — tu ID tevsys',
 		definitionIdBridgeHref: '/como-funciona#tu-id-tevsys',
 		definitionIdBridgeAria: 'Tu ID tevsys — identidad de cada caso',
-		/* 9 sep + 11 sep: negrita solo el contraste decisión vs ejecución (no toda la línea). */
-		definitionAttributionBefore: 'Atribución clara: cuánto fue ',
-		definitionAttributionAccent1: 'decisión de tevsys',
-		definitionAttributionMid: ' al cierre y cuánto la ',
-		definitionAttributionAccent2: 'ejecución en MT5',
-		definitionAttributionAfter: ' — sin mezclarlo con slippage.',
+		/* 18 dic noche: copy cerrado. Negrita solo en las dos preguntas. */
+		definitionAttributionBefore: 'Atribución clara en tus cierres. ',
+		definitionAttributionAccent1: '¿Cuánto fue decisión nuestra?',
+		definitionAttributionMid: ' ',
+		definitionAttributionAccent2: '¿Cuánto ejecución en MT5?',
+		definitionAttributionAfter: ' Todo en acta, cada día.',
 		definitionAttribution:
-			'Atribución clara: cuánto fue decisión de tevsys al cierre y cuánto la ejecución en MT5 — sin mezclarlo con slippage.',
+			'Atribución clara en tus cierres. ¿Cuánto fue decisión nuestra? ¿Cuánto ejecución en MT5? Todo en acta, cada día.',
 		definitionClosingBefore: 'No opera por ti: cumple lo que tú decides — y ',
 		definitionClosingAccent: 'lo demuestra, operativa a operativa',
 		definitionClosingAfter: '.',
