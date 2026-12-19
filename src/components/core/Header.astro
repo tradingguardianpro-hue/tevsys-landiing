@@ -374,5 +374,19 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
       z-index: 2;
       margin: 0;
     }
+    /* Menú abierto: barrido vivo, a medio camino entre el haz fuerte y el casi apagado. */
+    html[data-theme='dark'] #odysseyNavHeader[mobile-menu-open].tevsys-header--with-scanner .tevsys-header-scanner {
+      opacity: 0.56;
+      background-image: linear-gradient(
+        102deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(120, 124, 138, 0.15) 46%,
+        rgba(198, 202, 216, 0.27) 50%,
+        rgba(105, 109, 124, 0.14) 54%,
+        transparent 65%,
+        transparent 100%
+      );
+    }
   }
 </style>
