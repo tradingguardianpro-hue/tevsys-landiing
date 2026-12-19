@@ -4,6 +4,57 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Sesión 19 dic 2026 — home tevsys
+
+Referencia para la siguiente sesión. Todo esto está en local, en `http://localhost:4321/`. No hay commit ni despliegue. La web publicada no cambia hasta el push.
+
+### 🔹 1. Academias: del texto corrido a la píldora
+
+El bloque dejó de ser texto corrido.
+
+1. Primero pasó a una píldora con dos puntas, el llamado lápiz.
+2. Después se alargó.
+3. Al cierre local, la silueta es una píldora con extremos redondeados.
+
+Quedó así:
+
+- Tres frases, cada una en dos tonos: cabeza en gris más fuerte y remate en gris subrayado.
+- Entrada lenta, con apertura desde el centro, cadencia tipo chevron.
+- El bloque entero es clicable y lleva a Empresas.
+- En móvil las tres frases van apiladas, no en una sola línea.
+- Título actual: *Academias. El alumno lo demuestra, vosotros también.*
+- Tercera frase actual: *Con todo el proceso demostrable, curva de aprendizaje real.*
+
+### 🔹 2. Móvil
+
+- Desborde horizontal corregido entre 385 y 360 px. A 384 la página ya no se mueve de lado.
+- Header: nombre a unos 15 px. Selector de idioma cerrado a unos 12 px.
+- Menú hamburguesa a pantalla completa, enlaces centrados, ES y EN en vertical. El selector del menú abierto quedó más grande y más fácil de pulsar. El barrido del menú abierto se dejó a media luz, visible y en movimiento.
+- Halo del hero estirado en vertical, en gris oscuro, ya no en ámbar.
+- Las cuatro frases del hero van en parejas: una arriba y otra abajo del chevron. Cadencia más rápida. Aparecen centradas, sin barrido lateral. La primera aparición también entra directa.
+- *Ellos mueven billones; tú no “ganas la guerra”.* queda en dos líneas y se lee entera.
+- *Disponible en MT5* tiene aire respecto a la foto de la mano. El observador de entrada de la píldora de academias espera a que el bloque esté bien dentro de pantalla.
+- Flechas en Trader individual, Swing / overnight, Fondeo y Empresas. Academias no lleva flecha.
+- En la lista de perfiles móvil se tocaron cuatro puntos: flecha, título, contraste y línea de cierre.
+- También se subió un punto el botón de Nasdaq y la línea *Trading Edge Verification System*, sin llegar a gris duro.
+
+### 🔹 3. Escritorio
+
+El desborde horizontal quedó contenido. A 1280 y a 1440 la página ya no se desplaza de lado.
+
+- La franja de planes se salía 27 px por cada lado. En escritorio ahora llega solo al borde útil.
+- Quedaba un resto de unos 7 px: la última columna de tokens, y las capas a ancho de ventana, que contaban también la barra de scroll. La columna quedó dentro y esas capas usan el ancho visible.
+- El móvil no se tocó en este cierre.
+
+### 🔹 4. Pendiente
+
+1. El badge de *Atribución clara* en móvil. En escritorio ya tiene el subrayado gris; en móvil esa pieza sigue abierta.
+2. El mapeo de cableado de las flechas. Hoy se ven, pero no llevan a ningún destino.
+3. El rediseño del lápiz o píldora en escritorio, si aún no se da por cerrado. En local ya es píldora de extremos redondos; falta tu OK de forma.
+4. El vídeo.
+
+Nada de esto está en la web publicada.
+
 ## Home — píldora de academias con extremos redondos (19 dic 2026)
 
 - **Qué:** el bloque de academias deja las puntas y los quiebros del polígono. La silueta es una píldora con extremos completamente redondeados. El fondo gris discreto, el brillo interior, las tres frases, la cadencia lenta y la apertura desde el centro se mantienen. En escritorio, la primera frase queda a 42 px del borde derecho.
