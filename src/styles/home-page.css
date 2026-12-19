@@ -422,10 +422,32 @@
 		display: block;
 		grid-column: 1;
 		grid-row: 1 / span 2;
+		width: fit-content;
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
 		line-height: 1.35;
 		white-space: nowrap;
+	}
+	.tevsys-home-definition__attribution-kicker,
+	.tevsys-home-definition__attribution-close-label {
+		position: relative;
+	}
+	.tevsys-home-definition__attribution-kicker::after,
+	.tevsys-home-definition__attribution-close-label::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		width: 100%;
+		bottom: -0.14em;
+		height: 1px;
+		border-radius: 999px;
+		background: linear-gradient(
+			90deg,
+			rgba(176, 186, 200, 0.78) 0%,
+			rgba(156, 166, 180, 0.5) 74%,
+			rgba(140, 150, 164, 0.12) 100%
+		);
+		pointer-events: none;
 	}
 	.tevsys-home-definition__attribution-fork,
 	.tevsys-home-definition__attribution-join {
@@ -503,6 +525,15 @@
 	html[data-theme='light'] .tevsys-home-definition__attribution {
 		background: hsl(220, 18%, 96%);
 		border-color: rgba(40, 48, 62, 0.12);
+	}
+	html[data-theme='light'] .tevsys-home-definition__attribution-kicker::after,
+	html[data-theme='light'] .tevsys-home-definition__attribution-close-label::after {
+		background: linear-gradient(
+			90deg,
+			rgba(90, 100, 116, 0.72) 0%,
+			rgba(90, 100, 116, 0.42) 74%,
+			rgba(90, 100, 116, 0.1) 100%
+		);
 	}
 	/* Conclusión gancho: blanco (excepción 9–10 sep — no muted). Aire propio tras atribución. */
 	.tevsys-home-definition__closing {
@@ -879,7 +910,7 @@
 		color: var(--tevsys-copy-muted);
 	}
 	.tevsys-home-audience__academy-lead {
-		color: rgba(246, 248, 252, 0.97);
+		color: rgba(168, 178, 192, 0.98);
 		font-weight: 650;
 	}
 	.tevsys-home-audience__academy-rest {
@@ -893,7 +924,7 @@
 		color: var(--tevsys-copy-muted);
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-lead {
-		color: rgba(28, 34, 45, 0.94);
+		color: rgba(48, 56, 70, 0.94);
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-item::before {
 		background: rgba(90, 100, 116, 0.7);
@@ -905,29 +936,41 @@
 		position: relative;
 		display: inline;
 	}
+	.tevsys-home-audience__academy-item::after {
+		content: none;
+	}
 	.tevsys-home-audience__academy-rest--trace::after {
 		content: '';
 		position: absolute;
 		left: 0;
-		right: auto;
-		width: calc(100% + 1.15em);
-		bottom: -0.16em;
-		height: 2px;
+		width: 100%;
+		bottom: -0.12em;
+		height: 1px;
 		border-radius: 999px;
 		transform: scaleX(0);
 		transform-origin: left center;
 		background: linear-gradient(
 			90deg,
-			rgba(245, 176, 65, 0.88) 0%,
-			rgba(196, 168, 112, 0.72) 48%,
-			rgba(168, 176, 188, 0.42) 100%
+			rgba(176, 186, 200, 0.78) 0%,
+			rgba(156, 166, 180, 0.5) 74%,
+			rgba(140, 150, 164, 0.12) 100%
 		);
 		pointer-events: none;
 	}
-	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace::after {
+	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line .tevsys-home-audience__academy-rest--trace::after {
 		transform: scaleX(1);
 		transition: transform 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
-		transition-delay: 12.35s;
+		transition-delay: 3.2s;
+	}
+	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook .tevsys-home-audience__academy-rest--trace::after {
+		transform: scaleX(1);
+		transition: transform 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+		transition-delay: 7.1s;
+	}
+	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close .tevsys-home-audience__academy-rest--trace::after {
+		transform: scaleX(1);
+		transition: transform 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+		transition-delay: 11s;
 	}
 	.tevsys-home-audience__academy:not(.tevsys-home-audience__academy--motion) .tevsys-home-audience__academy-rest--trace::after {
 		transform: scaleX(1);
@@ -947,6 +990,9 @@
 		opacity: 0;
 		overflow: hidden;
 		transform: translateY(0.55rem);
+	}
+	.tevsys-home-audience__academy--motion:not(.is-revealed) .tevsys-home-audience__academy-rest--trace::after {
+		transform: scaleX(0);
 	}
 	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-item {
 		max-height: 6.5rem;

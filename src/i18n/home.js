@@ -61,9 +61,9 @@ export const homeCopy = {
 			'No juzgamos tu estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
 		academyBlockLine2Lead: 'No juzgamos tu estrategia:',
 		academyBlockLine2Rest: 'te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
-		academyBlockClose: 'Con todo el proceso demostrable. Curva de aprendizaje real.',
-		academyBlockCloseLead: 'Con todo el proceso demostrable.',
-		academyBlockCloseRest: 'Curva de aprendizaje real.',
+		academyBlockClose: 'Con todo el proceso demostrable, curva de aprendizaje real.',
+		academyBlockCloseLead: 'Con todo el proceso demostrable,',
+		academyBlockCloseRest: 'curva de aprendizaje real.',
 		academyBlockLink: 'Empresas →',
 		academyBlockHref: '/company/empresas',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */

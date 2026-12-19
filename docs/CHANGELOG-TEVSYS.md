@@ -4,6 +4,36 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — subrayado gris en el badge de atribución (19 dic 2026)
+
+- **Qué:** bajo *Atribución clara en tus cierres* y *Todo en acta, cada día* hay un subrayado gris sutil, el mismo trazo de 1 px y el mismo degradado que los remates del lápiz. No es clicable. Las preguntas del centro, las flechas ámbar y el resto de la home no cambian.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
+## Home — tercera frase del lápiz con curva de aprendizaje real (19 dic 2026)
+
+- **Qué:** la tercera frase del lápiz queda *Con todo el proceso demostrable, curva de aprendizaje real.* Cabeza en gris hasta la coma. Remate *curva de aprendizaje real* subrayado en gris. Las dos primeras frases no cambian.
+- **Archivos:** `src/i18n/home.js`
+- **Estado:** visible en local.
+
+## Home — tercera frase del lápiz vuelve a demostrable (19 dic 2026)
+
+- **Qué:** la tercera frase del lápiz vuelve a *Con todo el proceso demostrable.* Cabeza en gris *Con todo el proceso* y remate subrayado en gris *demostrable.* Las dos primeras frases no cambian. *No opera por ti* sigue arriba, en el cierre de la definición.
+- **Archivos:** `src/i18n/home.js`
+- **Estado:** visible en local.
+
+## Home — remate del lápiz subrayado solo en la segunda parte (19 dic 2026)
+
+- **Qué:** en las tres frases del lápiz, el subrayado gris queda solo bajo el remate, no bajo la frase entera. La cabeza pasa a un gris más fuerte, sin blanco. Entre cabeza y remate hay pausa: dos puntos en la primera y en la tercera, coma en la segunda. Cadencia, apertura desde el centro, dos puntas y gris del fondo se mantienen.
+- **Archivos:** `src/i18n/home.js` · `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
+## Home — frases del lápiz en gris con subrayado (19 dic 2026)
+
+- **Qué:** dentro del lápiz, sale el subrayado ámbar de *Curva de aprendizaje real*. Las tres frases quedan así: cabeza en gris más fuerte y remate en gris, con un subrayado gris casi a lo largo de cada frase. La tercera pasa a *No opera por ti* + *cumple lo que tú decides y lo demuestra operativa a operativa.* Se mantiene la entrada lenta, la apertura desde el centro, las dos puntas, el gris discreto y el brillo interior.
+- **Archivos:** `src/i18n/home.js` · `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
 ## Home — aire entre el puente de perfiles y la lista (19 dic 2026)
 
 - **Qué:** entre *Misma herramienta, distintos usos.* y la lista de cinco opciones hay más margen vertical. El hueco pasa de unos 23 px a unos 44 px. Tipografía y flechas no cambian.

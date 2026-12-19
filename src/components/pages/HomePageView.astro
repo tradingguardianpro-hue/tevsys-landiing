@@ -89,7 +89,7 @@ const L = (href) => localizeHref(href, locale);
 					</svg>
 					<span class="tevsys-home-definition__attribution-close">
 						<span class="tevsys-home-definition__attribution-eq" aria-hidden="true">=</span>
-						{t.definitionAttributionAfter}
+						<span class="tevsys-home-definition__attribution-close-label">{t.definitionAttributionAfter}</span>
 					</span>
 				</p>
 				<p class="tevsys-home-definition__closing">
@@ -141,7 +141,7 @@ const L = (href) => localizeHref(href, locale);
 							{t.academyBlockLine2Lead ? (
 								<>
 									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
-									<span class="tevsys-home-audience__academy-rest">{t.academyBlockLine2Rest}</span>
+									<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockLine2Rest}</span>
 								</>
 							) : (
 								t.academyBlockLine2
@@ -151,7 +151,7 @@ const L = (href) => localizeHref(href, locale);
 							{t.academyBlockHookLead ? (
 								<>
 									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockHookLead}</strong>{' '}
-									<span class="tevsys-home-audience__academy-rest">{t.academyBlockHookRest}</span>
+									<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockHookRest}</span>
 								</>
 							) : (
 								t.academyBlockHookAfter
