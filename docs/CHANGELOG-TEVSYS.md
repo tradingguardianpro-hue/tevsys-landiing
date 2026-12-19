@@ -37,6 +37,7 @@ Quedó así:
 - Flechas en Trader individual, Swing / overnight, Fondeo y Empresas. Academias no lleva flecha.
 - En la lista de perfiles móvil se tocaron cuatro puntos: flecha, título, contraste y línea de cierre.
 - También se subió un punto el botón de Nasdaq y la línea *Trading Edge Verification System*, sin llegar a gris duro.
+- Header: el chevron junto al nombre pasa a gris claro. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
 
 ### 🔹 3. Escritorio
 
