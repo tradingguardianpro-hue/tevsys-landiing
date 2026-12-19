@@ -134,22 +134,40 @@ const L = (href) => localizeHref(href, locale);
 								t.academyBlockTitle
 							)}
 						</p>
-						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item"
-							>{t.academyBlockLine2}</p
-						>
-						<p class="tevsys-home-audience__academy-hook tevsys-home-audience__academy-item tevsys-copy-muted"
-							>{t.academyBlockHookAfter}</p
-						>
+						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item">
+							{t.academyBlockLine2Lead ? (
+								<>
+									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
+									<span class="tevsys-home-audience__academy-rest">{t.academyBlockLine2Rest}</span>
+								</>
+							) : (
+								t.academyBlockLine2
+							)}
+						</p>
+						<p class="tevsys-home-audience__academy-hook tevsys-home-audience__academy-item">
+							{t.academyBlockHookLead ? (
+								<>
+									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockHookLead}</strong>{' '}
+									<span class="tevsys-home-audience__academy-rest">{t.academyBlockHookRest}</span>
+								</>
+							) : (
+								t.academyBlockHookAfter
+							)}
+						</p>
 						{
 							t.academyBlockClose && (
-								<p class="tevsys-home-audience__academy-close tevsys-home-audience__academy-item">{t.academyBlockClose}</p>
+								<p class="tevsys-home-audience__academy-close tevsys-home-audience__academy-item">
+									{t.academyBlockCloseLead ? (
+										<>
+											<strong class="tevsys-home-audience__academy-lead">{t.academyBlockCloseLead}</strong>{' '}
+											<span class="tevsys-home-audience__academy-rest">{t.academyBlockCloseRest}</span>
+										</>
+									) : (
+										t.academyBlockClose
+									)}
+								</p>
 							)
 						}
-						<p class="tevsys-home-audience__links">
-							<a class="tevsys-home-audience__empresas" href={L(t.academyBlockHref)}
-								>{t.academyBlockLink}</a
-							>
-						</p>
 					</div>
 				</section>
 			</div>

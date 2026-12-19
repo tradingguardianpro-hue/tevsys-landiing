@@ -47,17 +47,23 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Trader individual', href: '/para-quien' },
 			{ label: 'Academias', href: '/company/empresas' },
-			{ label: 'Empresas', href: '' },
 			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Fondeo', href: '/para-quien' },
+			{ label: 'Empresas', href: '' },
 		],
 		academyBlockAria: 'tevsys para academias',
 		academyBlockTitle: 'Academias. El alumno lo demuestra, vosotros también.',
 		academyBlockHookAfter:
-			'Seguimiento individualizado de los alumnos, fácil de llevar.',
+			'Seguimiento individualizado de los alumnos, con todo el recorrido consultable.',
+		academyBlockHookLead: 'Seguimiento individualizado de los alumnos,',
+		academyBlockHookRest: 'con todo el recorrido consultable.',
 		academyBlockLine2:
 			'No juzgamos tu estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
+		academyBlockLine2Lead: 'No juzgamos tu estrategia:',
+		academyBlockLine2Rest: 'te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
 		academyBlockClose: 'Con todo el proceso demostrable. Curva de aprendizaje real.',
+		academyBlockCloseLead: 'Con todo el proceso demostrable.',
+		academyBlockCloseRest: 'Curva de aprendizaje real.',
 		academyBlockLink: 'Empresas →',
 		academyBlockHref: '/company/empresas',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
@@ -282,9 +288,9 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Individual trader', href: '/para-quien' },
 			{ label: 'Academies', href: '/company/empresas' },
-			{ label: 'Companies', href: '' },
 			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Funding', href: '/para-quien' },
+			{ label: 'Companies', href: '' },
 		],
 		academyBlockAria: 'tevsys for academies',
 		academyBlockTitle: 'Academies',
