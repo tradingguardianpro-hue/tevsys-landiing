@@ -115,6 +115,9 @@ const L = (href) => localizeHref(href, locale);
 								) : (
 									<span class="tevsys-home-audience__chip">{chip.label}</span>
 								)}
+								{chip.arrow ? (
+									<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>
+								) : null}
 							</li>
 						))}
 					</ul>
@@ -160,7 +163,7 @@ const L = (href) => localizeHref(href, locale);
 									{t.academyBlockCloseLead ? (
 										<>
 											<strong class="tevsys-home-audience__academy-lead">{t.academyBlockCloseLead}</strong>{' '}
-											<span class="tevsys-home-audience__academy-rest">{t.academyBlockCloseRest}</span>
+											<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockCloseRest}</span>
 										</>
 									) : (
 										t.academyBlockClose

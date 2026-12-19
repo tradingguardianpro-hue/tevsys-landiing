@@ -586,8 +586,8 @@
 			width: 100%;
 		}
 		.tevsys-home-audience__academy {
-			padding-left: 5.4rem;
-			padding-right: 5.4rem;
+			padding-left: 3.4rem;
+			padding-right: 3.4rem;
 			box-sizing: border-box;
 		}
 	}
@@ -615,10 +615,19 @@
 	.tevsys-home-audience__bridge-note {
 		margin: 0 auto;
 		max-width: 28rem;
-		font-size: clamp(0.95rem, 0.9vw + 0.32rem, 1.05rem);
-		line-height: 1.45;
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(0.92rem, 1.45vw, 1.18rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
+		line-height: 1.35;
 		text-align: center;
 		opacity: 0.9;
+	}
+	@media (max-width: 768px) {
+		.tevsys-home-audience__bridge-note {
+			font-size: clamp(0.66rem, 2.4vw, 0.84rem);
+			letter-spacing: 0.02em;
+		}
 	}
 	html[data-theme='light'] .tevsys-home-audience__anchor {
 		color: rgba(28, 34, 45, 0.96);
@@ -642,7 +651,7 @@
 		grid-template-columns: 1fr;
 		gap: 0.55rem;
 		min-height: 0;
-		max-width: 22rem;
+		max-width: 26rem;
 		margin: 0 auto 1.15rem;
 		padding: 0.1rem 0 0.1rem 0.95rem;
 		align-items: center;
@@ -661,13 +670,28 @@
 		position: relative;
 		z-index: 1;
 		display: flex;
+		align-items: baseline;
 		justify-content: flex-start;
+		gap: 0.42rem;
 		padding-left: 0.55rem;
 	}
 	@media (max-width: 720px) {
 		.tevsys-home-audience__profiles {
-			max-width: 22rem;
+			max-width: 26rem;
 		}
+	}
+	.tevsys-home-audience__arrow {
+		color: #f5b041;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(245, 176, 65, 0.45);
+		padding-bottom: 0.04rem;
+		font-weight: 600;
+		line-height: 1.45;
+		cursor: pointer;
+	}
+	html[data-theme='light'] .tevsys-home-audience__arrow {
+		color: #c47f12;
+		border-bottom-color: rgba(196, 127, 18, 0.45);
 	}
 	.tevsys-home-audience__chip {
 		display: inline-flex;
@@ -739,7 +763,7 @@
 		position: relative;
 		isolation: isolate;
 		margin: 0;
-		padding: 1.15rem 5.4rem 1.3rem 5.4rem;
+		padding: 1.15rem 3.4rem 1.3rem 3.4rem;
 		border: 0;
 		border-radius: 0;
 		background: transparent;
@@ -751,14 +775,33 @@
 		inset: 0;
 		z-index: -1;
 		clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
-		background: linear-gradient(
-			168deg,
-			hsl(222, 12%, 6.4%) 0%,
-			hsl(222, 14%, 4.2%) 54%,
-			hsl(222, 16%, 2.8%) 100%
-		);
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.028);
-		filter: drop-shadow(0 0 0.7px rgba(78, 86, 98, 0.28));
+		background:
+			radial-gradient(
+				ellipse 72% 88% at 50% 38%,
+				rgba(118, 136, 164, 0.08) 0%,
+				rgba(42, 50, 66, 0.14) 40%,
+				rgba(12, 14, 20, 0.08) 70%,
+				transparent 100%
+			),
+			linear-gradient(
+				168deg,
+				hsl(222, 16%, 7.4%) 0%,
+				hsl(222, 16%, 5.6%) 52%,
+				hsl(222, 18%, 4.4%) 100%
+			);
+		box-shadow:
+			inset 0 1px 0 rgba(196, 208, 224, 0.05),
+			inset 0 0 2.2rem rgba(92, 112, 142, 0.07);
+		filter: drop-shadow(0 0 0.6px rgba(96, 106, 120, 0.18));
+	}
+	.tevsys-home-audience__academy--motion:not(.is-revealed)::before {
+		clip-path: polygon(47.2% 50%, 48.6% 46.5%, 51.4% 46.5%, 52.8% 50%, 51.4% 53.5%, 48.6% 53.5%);
+		opacity: 0.2;
+	}
+	.tevsys-home-audience__academy--motion.is-revealed::before {
+		transition:
+			clip-path 1.9s cubic-bezier(0.16, 0.08, 0.12, 1),
+			opacity 1.15s ease;
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy::before {
 		background: linear-gradient(168deg, hsl(220, 18%, 97%), hsl(220, 16%, 93%));
@@ -814,6 +857,11 @@
 		position: relative;
 		padding-left: 1.2rem;
 	}
+	@media (min-width: 769px) {
+		.tevsys-home-audience__academy-item {
+			white-space: nowrap;
+		}
+	}
 	.tevsys-home-audience__academy-item::before {
 		content: '';
 		position: absolute;
@@ -853,6 +901,45 @@
 	.tevsys-home-audience__academy-close {
 		margin: 0;
 	}
+	.tevsys-home-audience__academy-rest--trace {
+		position: relative;
+		display: inline;
+	}
+	.tevsys-home-audience__academy-rest--trace::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: auto;
+		width: calc(100% + 1.15em);
+		bottom: -0.16em;
+		height: 2px;
+		border-radius: 999px;
+		transform: scaleX(0);
+		transform-origin: left center;
+		background: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.88) 0%,
+			rgba(196, 168, 112, 0.72) 48%,
+			rgba(168, 176, 188, 0.42) 100%
+		);
+		pointer-events: none;
+	}
+	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace::after {
+		transform: scaleX(1);
+		transition: transform 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+		transition-delay: 12.35s;
+	}
+	.tevsys-home-audience__academy:not(.tevsys-home-audience__academy--motion) .tevsys-home-audience__academy-rest--trace::after {
+		transform: scaleX(1);
+	}
+	.tevsys-home-audience__academy--motion:not(.is-revealed) .tevsys-home-audience__academy-title {
+		opacity: 0;
+	}
+	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-title {
+		opacity: 1;
+		transition: opacity 1.35s cubic-bezier(0.22, 0.08, 0.18, 1);
+		transition-delay: 1.55s;
+	}
 	.tevsys-home-audience__academy--motion:not(.is-revealed) .tevsys-home-audience__academy-item {
 		max-height: 0;
 		margin-top: 0;
@@ -872,21 +959,34 @@
 			margin-bottom 2.1s cubic-bezier(0.22, 0.08, 0.18, 1);
 	}
 	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line {
-		transition-delay: 0.9s;
+		transition-delay: 2.7s;
 	}
 	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook {
-		transition-delay: 3.15s;
+		transition-delay: 6.6s;
 	}
 	.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close {
-		transition-delay: 5.4s;
+		transition-delay: 10.5s;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-item,
-		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-item {
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-item,
+		.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-title,
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-title {
 			max-height: none;
 			opacity: 1;
 			overflow: visible;
 			transform: none;
+			transition: none;
+		}
+		.tevsys-home-audience__academy--motion:not(.is-revealed)::before,
+		.tevsys-home-audience__academy--motion.is-revealed::before {
+			clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
+			opacity: 1;
+			transition: none;
+		}
+		.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace::after,
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace::after {
+			transform: scaleX(1);
 			transition: none;
 		}
 	}
