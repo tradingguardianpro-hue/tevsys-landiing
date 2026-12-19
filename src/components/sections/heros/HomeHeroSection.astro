@@ -1500,6 +1500,16 @@ const heroProductPillars = h.pillars;
     overflow: visible;
   }
 
+  /* Escritorio: 100vw incluye la barra y sacaba la franja ~5px. 100cqi = ancho útil. */
+  @media (min-width: 769px) {
+    .hero-pillar-fade.hero-pillar-fade--ltr-bleed {
+      width: 100cqi;
+      max-width: none;
+      margin-left: calc(50% - 50cqi);
+      margin-right: calc(50% - 50cqi);
+    }
+  }
+
   /*
     Chevron ESTÁTICO (centro). Cierre en X: 2 arriba + 2 abajo.
     Tipografía contenida (no estridente).

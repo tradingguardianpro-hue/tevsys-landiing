@@ -2006,6 +2006,27 @@
 		border: 1px solid rgba(255, 255, 255, 0.055);
 		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.028);
 	}
+	@media (min-width: 769px) {
+		.plans-section {
+			/* El bleed extra sacaba la banda 27px fuera del viewport y abría scroll lateral. */
+			margin-left: -1rem;
+			margin-right: -1rem;
+			width: calc(100% + 2rem);
+		}
+		/* Ancla de ancho útil (sin la barra) para las capas a todo el ancho. */
+		main#content {
+			container-type: inline-size;
+		}
+		/* La columna al 98% se salía ~7px por la derecha. */
+		.audit-teaser-rain__col:last-child {
+			left: auto;
+			right: 0;
+		}
+		.tevsys-home-hero-bridge::after,
+		.tevsys-home-section-bridge::after {
+			width: 100cqi;
+		}
+	}
 	.plans-section__title {
 		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 		font-size: 1.5rem;

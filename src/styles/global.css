@@ -2669,3 +2669,13 @@ html[data-theme='dark'] .tevsys-feature-micro-surface .feature-sml-panel__img {
 html[data-theme='light'] .tevsys-copy-jewel {
 	color: rgba(28, 34, 45, 0.94);
 }
+
+/* Escritorio home: 100vw incluye la barra y abría ~5px de scroll lateral. */
+@media (min-width: 769px) {
+	html[data-theme='dark'] .tevsys-home-mid-glow,
+	html[data-theme='dark'] .tevsys-home-lower-strip,
+	html[data-theme='dark'] .tevsys-home-founder-strip,
+	html[data-theme='dark'] .tevsys-home-tail-bubble-solo {
+		width: 100cqi;
+	}
+}
