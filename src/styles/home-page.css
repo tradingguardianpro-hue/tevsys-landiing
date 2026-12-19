@@ -1100,6 +1100,7 @@
 		.tevsys-home-definition__attribution {
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
 			line-height: 1.5;
+			margin-top: 2.75rem;
 			margin-left: 1.15rem;
 			max-width: min(52rem, calc(100% - 1.15rem));
 			padding: 0.7rem 0.9rem 0.75rem;
@@ -1156,7 +1157,8 @@
 			line-height: 1.4;
 			color: var(--tevsys-copy-muted);
 		}
-		.tevsys-home-definition__attribution.is-open .tevsys-home-definition__attribution-more {
+		.tevsys-home-definition__attribution.is-open[data-open='decide'] .tevsys-home-definition__attribution-more[data-attr-more='decide'],
+		.tevsys-home-definition__attribution.is-open[data-open='exec'] .tevsys-home-definition__attribution-more[data-attr-more='exec'] {
 			display: block;
 		}
 		.tevsys-home-definition__attribution-q--up {

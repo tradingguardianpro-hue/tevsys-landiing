@@ -37,14 +37,12 @@ Quedó así:
 - Flechas en Trader individual, Swing / overnight, Fondeo y Empresas. Academias no lleva flecha.
 - En la lista de perfiles móvil se tocaron cuatro puntos: flecha, título, contraste y línea de cierre.
 - También se subió un punto el botón de Nasdaq y la línea *Trading Edge Verification System*, sin llegar a gris duro.
-- Header: el chevron junto al nombre pasa a gris claro. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
-- Header móvil: se deshacen el centrado, el recorte y el intento de igualar la píldora del nombre con el selector ES. El badge vuelve al tamaño de cuando solo el chevron pasó a gris claro. Sigue en la esquina izquierda, con un poco de aire respecto a las tres líneas. Escritorio sin cambio.
-- Header móvil: se baja un poco el aire interior de la píldora del nombre. Fuente e icono se mantienen. No se iguala al ancho del selector ES. Escritorio sin cambio.
-- Atribución en móvil: el enlace de la operativa queda clicable, con aire respecto al badge. Dentro del badge se quita el igual suelto y se separan título, las dos preguntas y el cierre. Escritorio sin cambio.
-- Atribución en móvil: título más pequeño. Preguntas: *¿Quién decide cada cierre?* y *¿Y quién lo ejecuta?* Cierre: *Todo en acta, cada día*. Un toque abre una frase corta; otro toque la pliega. La frase queda pendiente de OK: *En cada cierre se ve qué decidió tevsys y qué ejecutó MT5.* Escritorio sin cambio.
-- Atribución en móvil: el badge lleva una flecha ámbar a la derecha, la misma de Trader individual y Swing / overnight, para que se vea que se puede tocar. Al abrir, la flecha gira hacia abajo. Escritorio sin cambio. La frase nueva sigue pendiente de OK.
-- Atribución en móvil: se quita la flecha del título. Cada pregunta lleva una flechita ámbar después del signo: *¿Quién decide cada cierre? ›* y *¿Y quién lo ejecuta? ›*. Un toque abre, otro pliega. Escritorio sin cambio. La frase corta sigue pendiente de OK.
-- Atribución en móvil: al abrir el badge se lee *Separamos cuál fue nuestra decisión y qué nos dice MT5.* Las flechitas de cada pregunta se mantienen. El título sigue sin flecha. Escritorio sin cambio.
+- Header: el chevron junto al nombre pasa a gris claro. El icono móvil queda en gris. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
+- Header móvil, estado actual: hamburguesa blanca. El chevron y el nombre tevsys, que son el clic a inicio, pasan a gris más marcado y siguen visibles. ES sigue en ámbar; EN no se toca. Escritorio sin cambio.
+- Header móvil, estado actual del badge del nombre: se deshacen el centrado, el recorte y el intento de igualar su ancho al selector ES. Vuelve al tamaño de cuando solo el chevron pasó a gris. Queda unos 9 px a la derecha de la hamburguesa, con menos aire interior. En Galaxy, el centro vertical del badge y el del selector ES quedan a 1 px. Escritorio sin cambio.
+- Atribución en móvil, estado actual: el badge es un acordeón. Título más pequeño, sin flecha. Preguntas: *¿Quién decide cada cierre? ›* y *¿Y quién lo ejecuta? ›*. Cierre: *Todo en acta, cada día*. Un toque abre esa pregunta; otro pliega. *¿Quién decide cada cierre?* muestra *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* muestra *Decisión nuestra, ejecución de mercado, con el reloj del broker.* Escritorio sin cambio.
+- Atribución en móvil: más aire entre el enlace *¿Cómo sabemos qué pasó en tu operativa?* y el badge. El hueco pasa de unos 40 px a unos 51 px. Escritorio sin cambio.
+- Pasos intermedios de atribución, ya superados: igual suelto quitado; flecha en el título, luego retirada; frases anteriores *En cada cierre se ve qué decidió tevsys y qué ejecutó MT5.* y las propuestas cortas que no se aprobaron.
 
 ### 🔹 3. Escritorio
 
@@ -54,14 +52,40 @@ El desborde horizontal quedó contenido. A 1280 y a 1440 la página ya no se des
 - Quedaba un resto de unos 7 px: la última columna de tokens, y las capas a ancho de ventana, que contaban también la barra de scroll. La columna quedó dentro y esas capas usan el ancho visible.
 - El móvil no se tocó en este cierre.
 
-### 🔹 4. Pendiente
+### 🔹 4. Decisiones de esta sesión y por qué
 
-1. El badge de *Atribución clara* en móvil: frase aprobada en local, *Separamos cuál fue nuestra decisión y qué nos dice MT5.* Falta cierre visual si hace falta.
-2. El mapeo de cableado de las flechas. Hoy se ven, pero no llevan a ningún destino.
-3. El rediseño del lápiz o píldora en escritorio, si aún no se da por cerrado. En local ya es píldora de extremos redondos; falta tu OK de forma.
-4. El vídeo.
+- No igualar el ancho del badge del nombre con el selector ES: igualarlo lo dejaba estrecho y el nombre se leía peor. El badge vuelve a su tamaño y solo se acerca en altura al ES.
+- No centrar el badge del nombre: el fundador lo pidió un momento y luego pidió deshacerlo. Queda en la esquina izquierda, separado unos 9 px de la hamburguesa.
+- Flechas en las preguntas, no en el título: la flecha del título no dejaba claro qué se toca. La flechita detrás de cada pregunta, ámbar como las de Trader individual y Swing / overnight, sí marca el clic.
+- La frase expandida tiene que vender la atribución: separar nuestra decisión de lo que dice MT5. Se aprobó *Separamos cuál fue nuestra decisión y qué nos dice MT5.* No se quedó la frase larga ni *Decisión de tevsys, ejecución de MT5, trazable.*
+- La segunda pregunta tiene frase propia, aprobada por el fundador: *Decisión nuestra, ejecución de mercado, con el reloj del broker.* Cada pregunta abre solo la suya.
+
+### 🔹 5. Estado y commits pendientes
+
+- Preview: `http://localhost:4321/`, vista Galaxy 360×800. El servidor sigue encendido.
+- Sin commits. El fundador hace el push él mismo. Nada de esto está en la web publicada.
+- Nombres de commit ya propuestos en esta sesión, listos para copiar:
+  - `web(tevsys): cierra el desborde horizontal en móvil y escritorio y ajusta header, menú, hero, academias y perfiles en móvil`
+  - `web(tevsys): pasa el chevron del header móvil a gris claro`
+  - `web(tevsys): frase móvil del acordeón de atribución aprobada`
+- El badge del nombre y las flechitas de las preguntas quedaron después del commit del chevron y no tienen un nombre de commit aparte. Van en el mismo trabajo local, todavía sin commit.
+- Nombre de commit propuesto para este gris del header móvil: `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gris`
+
+### 🔹 6. Pendiente
+
+1. El mapeo de cableado de las flechas. Hoy se ven, pero no llevan a ningún destino.
+2. El rediseño del lápiz o píldora en escritorio, si aún no se da por cerrado. En local ya es píldora de extremos redondos; falta tu OK de forma.
+3. El vídeo.
 
 Nada de esto está en la web publicada.
+
+## Home — handoff sesión móvil y scroll escritorio (19 dic 2026)
+
+- **Qué:** cierre documentado de la sesión local. En móvil, el chevron del header pasa a gris claro; el ámbar queda en ES, TEVSYS y Descargar demo; en escritorio el icono sigue dorado. El badge del nombre vuelve a su tamaño, se separa unos 9 px de la hamburguesa, baja un poco el aire interior y queda alineado en altura con ES. El badge de *Atribución clara en tus cierres* es acordeón: sin flecha en el título, flechita ámbar tras cada pregunta. *¿Quién decide cada cierre?* abre *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* abre *Decisión nuestra, ejecución de mercado, con el reloj del broker.* En escritorio el scroll lateral quedó en cero: hero recortado al ancho útil y columna de tokens contenida.
+- **Por qué:** no igualar anchos con ES, no centrar el badge, flechas en las preguntas y no en el título, y una frase que venda la atribución.
+- **Estado:** visible en local, `http://localhost:4321/`, vista Galaxy. Sin commit. El fundador hace el push.
+- **Commits propuestos:** `web(tevsys): cierra el desborde horizontal en móvil y escritorio y ajusta header, menú, hero, academias y perfiles en móvil` · `web(tevsys): pasa el chevron del header móvil a gris claro` · `web(tevsys): frase móvil del acordeón de atribución aprobada`
+- **Archivos de esta pasada de documentación:** `docs/CHANGELOG-TEVSYS.md` · hub V12. El código de la web no se toca en esta pasada.
 
 ## Home — píldora de academias con extremos redondos (19 dic 2026)
 

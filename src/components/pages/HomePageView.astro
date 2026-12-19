@@ -75,12 +75,12 @@ const L = (href) => localizeHref(href, locale);
 						<path d="M5.8 22.2 L1.5 26 L5.8 29.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
 					</svg>
 					<span class="tevsys-home-definition__attribution-branches">
-						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--up">
+						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--up" data-attr-q="decide">
 							<strong class="tevsys-home-definition__attribution-q-desk">{t.definitionAttributionAccent1}</strong>
 							<strong class="tevsys-home-definition__attribution-q-mob">{t.definitionAttributionAccent1Mobile}</strong>
 							<span class="tevsys-home-definition__attribution-q-arrow" aria-hidden="true">›</span>
 						</span>
-						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--down">
+						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--down" data-attr-q="exec">
 							<strong class="tevsys-home-definition__attribution-q-desk">{t.definitionAttributionAccent2}</strong>
 							<strong class="tevsys-home-definition__attribution-q-mob">{t.definitionAttributionAccent2Mobile}</strong>
 							<span class="tevsys-home-definition__attribution-q-arrow" aria-hidden="true">›</span>
@@ -95,7 +95,8 @@ const L = (href) => localizeHref(href, locale);
 						<span class="tevsys-home-definition__attribution-eq" aria-hidden="true">=</span>
 						<span class="tevsys-home-definition__attribution-close-label">{t.definitionAttributionAfter}</span>
 					</span>
-					<span class="tevsys-home-definition__attribution-more">{t.definitionAttributionMore}</span>
+					<span class="tevsys-home-definition__attribution-more" data-attr-more="decide">{t.definitionAttributionMore}</span>
+					<span class="tevsys-home-definition__attribution-more" data-attr-more="exec">{t.definitionAttributionMoreExec}</span>
 				</p>
 				<p class="tevsys-home-definition__closing">
 					{t.definitionClosingBefore}
@@ -502,30 +503,45 @@ const L = (href) => localizeHref(href, locale);
 	const badge = document.getElementById('tevsysAttributionBadge');
 	if (badge) {
 		const mobile = window.matchMedia('(max-width: 768px)');
+		const questions = badge.querySelectorAll('[data-attr-q]');
 		const sync = () => {
 			if (mobile.matches) {
-				badge.setAttribute('role', 'button');
-				badge.tabIndex = 0;
-				badge.setAttribute('aria-expanded', badge.classList.contains('is-open') ? 'true' : 'false');
+				questions.forEach((question) => {
+					question.setAttribute('role', 'button');
+					question.tabIndex = 0;
+					question.setAttribute('aria-expanded', badge.classList.contains('is-open') && badge.dataset.open === question.dataset.attrQ ? 'true' : 'false');
+				});
 			} else {
 				badge.classList.remove('is-open');
-				badge.removeAttribute('role');
-				badge.removeAttribute('tabindex');
-				badge.removeAttribute('aria-expanded');
+				badge.removeAttribute('data-open');
+				questions.forEach((question) => {
+					question.removeAttribute('role');
+					question.removeAttribute('tabindex');
+					question.removeAttribute('aria-expanded');
+				});
 			}
 		};
-		const toggle = () => {
+		const toggle = (key) => {
 			if (!mobile.matches) return;
-			badge.classList.toggle('is-open');
-			badge.setAttribute('aria-expanded', badge.classList.contains('is-open') ? 'true' : 'false');
+			const same = badge.classList.contains('is-open') && badge.dataset.open === key;
+			badge.classList.toggle('is-open', !same);
+			if (same) badge.removeAttribute('data-open');
+			else badge.dataset.open = key;
+			sync();
 		};
-		badge.addEventListener('click', toggle);
+		badge.addEventListener('click', (event) => {
+			if (!mobile.matches) return;
+			const question = event.target.closest('[data-attr-q]');
+			if (!question || !badge.contains(question)) return;
+			toggle(question.dataset.attrQ);
+		});
 		badge.addEventListener('keydown', (event) => {
 			if (!mobile.matches) return;
-			if (event.key === 'Enter' || event.key === ' ') {
-				event.preventDefault();
-				toggle();
-			}
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			const question = event.target.closest('[data-attr-q]');
+			if (!question) return;
+			event.preventDefault();
+			toggle(question.dataset.attrQ);
 		});
 		mobile.addEventListener('change', sync);
 		sync();
