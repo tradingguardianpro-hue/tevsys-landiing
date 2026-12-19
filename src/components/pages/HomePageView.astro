@@ -468,12 +468,12 @@ const L = (href) => localizeHref(href, locale);
 			if ('IntersectionObserver' in window) {
 				const observer = new IntersectionObserver(
 					(entries) => {
-						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.28)) {
+						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.62)) {
 							reveal();
 							observer.disconnect();
 						}
 					},
-					{ threshold: [0.28] },
+					{ threshold: [0.62], rootMargin: '0px 0px -28% 0px' },
 				);
 				observer.observe(academy);
 			} else {

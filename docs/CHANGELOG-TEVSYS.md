@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — aire entre el puente de perfiles y la lista (19 dic 2026)
+
+- **Qué:** entre *Misma herramienta, distintos usos.* y la lista de cinco opciones hay más margen vertical. El hueco pasa de unos 23 px a unos 44 px. Tipografía y flechas no cambian.
+- **Archivos:** `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
+## Home — lápiz de academias más tarde y con aire a la derecha (19 dic 2026)
+
+- **Qué:** el lápiz no se abre al asomar en pantalla. Espera a que el visitante baje más, y mientras tanto no se ve ninguna forma esperando. El texto gana aire a la derecha: el lápiz es un poco más ancho y el margen derecho pasa de 3,4 a 5. Las tres frases siguen en una línea, con el subrayado ámbar, la apertura desde el centro, el gris discreto y las dos puntas.
+- **Archivos:** `src/components/pages/HomePageView.astro` · `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
 ## Home — tipografía del puente y flechas de la lista (19 dic 2026)
 
 - **Qué:** *Misma herramienta, distintos usos.* usa la misma tipografía que la frase del hero *Ellos mueven billones…* (IBM Plex Mono, tamaño, peso y espaciado). El texto no cambia. En la lista, flecha ámbar con subrayado, mismo lenguaje que *¿Cómo sabemos qué pasó en tu operativa?*, en Trader individual, Swing / overnight, Fondeo y Empresas. Sin flecha en Academias. Las flechas aún no llevan a ningún destino. El lápiz de academias no se toca.

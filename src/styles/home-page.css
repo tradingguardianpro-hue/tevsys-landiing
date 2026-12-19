@@ -559,7 +559,7 @@
 		.tevsys-home-audience__academy {
 			grid-column: 1 / -1;
 			justify-self: center;
-			width: min(52rem, 100%);
+			width: min(54rem, 100%);
 		}
 		.tevsys-home-definition__attribution {
 			grid-column: 2;
@@ -587,7 +587,7 @@
 		}
 		.tevsys-home-audience__academy {
 			padding-left: 3.4rem;
-			padding-right: 3.4rem;
+			padding-right: 5rem;
 			box-sizing: border-box;
 		}
 	}
@@ -598,7 +598,7 @@
 	/* Título de sección arriba, centrado en el eje del árbol de atribución. */
 	.tevsys-home-audience__intro {
 		display: block;
-		margin: 0 0 1.15rem;
+		margin: 0 0 2.25rem;
 		text-align: center;
 	}
 	.tevsys-home-audience__anchor {
@@ -763,7 +763,7 @@
 		position: relative;
 		isolation: isolate;
 		margin: 0;
-		padding: 1.15rem 3.4rem 1.3rem 3.4rem;
+		padding: 1.15rem 5rem 1.3rem 3.4rem;
 		border: 0;
 		border-radius: 0;
 		background: transparent;
@@ -796,7 +796,7 @@
 	}
 	.tevsys-home-audience__academy--motion:not(.is-revealed)::before {
 		clip-path: polygon(47.2% 50%, 48.6% 46.5%, 51.4% 46.5%, 52.8% 50%, 51.4% 53.5%, 48.6% 53.5%);
-		opacity: 0.2;
+		opacity: 0;
 	}
 	.tevsys-home-audience__academy--motion.is-revealed::before {
 		transition:
@@ -1076,7 +1076,7 @@
 			font-size: clamp(0.9375rem, 2.8vw, 1rem);
 		}
 		.tevsys-home-audience__academy {
-			padding: 1rem 2.7rem 1.15rem 2.7rem;
+			padding: 1rem 3.4rem 1.15rem 2.7rem;
 		}
 	}
 
