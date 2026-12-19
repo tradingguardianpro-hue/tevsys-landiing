@@ -39,6 +39,7 @@ Quedó así:
 - También se subió un punto el botón de Nasdaq y la línea *Trading Edge Verification System*, sin llegar a gris duro.
 - Header: el chevron junto al nombre pasa a gris claro. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
 - Header móvil: se deshacen el centrado, el recorte y el intento de igualar la píldora del nombre con el selector ES. El badge vuelve al tamaño de cuando solo el chevron pasó a gris claro. Sigue en la esquina izquierda, con un poco de aire respecto a las tres líneas. Escritorio sin cambio.
+- Header móvil: se baja un poco el aire interior de la píldora del nombre. Fuente e icono se mantienen. No se iguala al ancho del selector ES. Escritorio sin cambio.
 
 ### 🔹 3. Escritorio
 
