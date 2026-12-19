@@ -1141,8 +1141,35 @@
 		.tevsys-home-audience__academy--motion:not(.is-revealed)::before {
 			clip-path: inset(46% 42% round 1.7rem);
 		}
+		.tevsys-home-audience__academy {
+			width: 100%;
+			max-width: 100%;
+			padding-left: 0.85rem;
+			padding-right: 0.85rem;
+		}
 		.tevsys-home-audience__academy-title {
 			margin: 0 0 0.95rem;
+			font-size: 1.02rem;
+		}
+		.tevsys-home-audience__academy-title-accent {
+			display: block;
+			white-space: nowrap;
+			font-size: 0.74rem;
+			letter-spacing: -0.035em;
+		}
+		.tevsys-home-audience__academy-line,
+		.tevsys-home-audience__academy-hook,
+		.tevsys-home-audience__academy-close,
+		.tevsys-home-audience__academy-rest {
+			color: rgba(226, 232, 240, 0.96);
+		}
+		.tevsys-home-audience__academy-lead {
+			color: rgba(236, 240, 246, 0.98);
+		}
+		.tevsys-home-bridge--hero-cards .tevsys-home-hero-bridge__text {
+			white-space: nowrap;
+			letter-spacing: 0.02em;
+			font-size: 0.7rem;
 		}
 		.tevsys-home-audience__academy-item {
 			white-space: normal;
