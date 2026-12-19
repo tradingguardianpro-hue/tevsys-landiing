@@ -156,19 +156,19 @@ const heroProductPillars = h.pillars;
     batchHoldMsSoftMobile: 4400,
     /* Cierre en X: aterrizaje gris → surge suave a blanco → arena (sin pum-pum). */
     xConvergeMs: 3400,
-    xConvergeMsMobile: 3000,
+    xConvergeMsMobile: 1800,
     xConvergeMsSoft: 3000,
-    xConvergeMsSoftMobile: 2700,
+    xConvergeMsSoftMobile: 1500,
     xGraySettleMs: 750,
     xGraySettleMsMobile: 650,
     xSurgeMs: 1800,
-    xSurgeMsMobile: 1600,
+    xSurgeMsMobile: 1100,
     xHoldMs: 3900,
-    xHoldMsMobile: 3500,
+    xHoldMsMobile: 1800,
     xHoldMsSoft: 3500,
-    xHoldMsSoftMobile: 3200,
+    xHoldMsSoftMobile: 1600,
     xExitMs: 2600,
-    xExitMsMobile: 2300,
+    xExitMsMobile: 1100,
     xPhraseLeadMs: 1800,
     xPhraseLeadMsMobile: 1600,
     /* legacy LTR (por si algo aún las llama) */
@@ -210,7 +210,7 @@ const heroProductPillars = h.pillars;
     introMarkDelayMsSoftMobile: 100,
     /* Misma alma blur; arranca antes en el timeline de página. */
     introMarkFadeInMs: 5200,
-    introMarkFadeInMsMobile: 4800,
+    introMarkFadeInMsMobile: 2200,
     introMarkFadeInMsSoft: 3400,
     introMarkFadeInMsSoftMobile: 3100,
     /* Hold corto → blur salida un poco antes (blur intacto). */
@@ -827,7 +827,7 @@ const heroProductPillars = h.pillars;
     const whitePromise = surgePhrasesToWhite(phrases, { soft });
     await Promise.all([dotsPromise, whitePromise]);
     /* Móvil: un poco más de lectura por pareja. */
-    await sleep(isMobileHero() ? holdMs + 600 : holdMs);
+    await sleep(isMobileHero() ? holdMs + 280 : holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
     resetPlenitudeDots(phrases);
@@ -855,7 +855,7 @@ const heroProductPillars = h.pillars;
       const pair = pairs[i].filter(Boolean);
       if (!pair.length) continue;
       await convergePhrasesToCenter(pair, { soft });
-      if (i < pairs.length - 1) await sleep(soft ? 420 : 560);
+      if (i < pairs.length - 1) await sleep(soft ? 120 : 160);
     }
   }
 
@@ -1114,7 +1114,7 @@ const heroProductPillars = h.pillars;
         await markIn;
         keepMarkIntroAlive(mark, stage);
         setHomeMarkFocus(false);
-        await sleep(900);
+        await sleep(280);
         await runMobilePhrasePairs(phrases, { soft: false });
       } else {
         /* Mientras el chevron surge: las cuatro ya se acercan al centro. */
@@ -1136,7 +1136,7 @@ const heroProductPillars = h.pillars;
         if (isMobileHero()) {
           await markIn;
           keepMarkIntroAlive(mark, stage);
-          await sleep(700);
+          await sleep(220);
           await runMobilePhrasePairs(phrases, { soft: true });
         } else {
           await sleep(Math.min(leadMs, markFadeMs));
