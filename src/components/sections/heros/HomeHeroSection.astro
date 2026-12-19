@@ -795,14 +795,23 @@ const heroProductPillars = h.pillars;
       const slot = slotForPhrase(el, index);
       const endLeft = slot.endLeft || '50%';
       const delay = index * landStagger;
+      const mobile = isMobileHero();
+      /* Móvil: la primera vez el left CSS arranca en 0. Si se anima left, barre de lado.
+         Los ciclos siguientes ya están centrados, por eso solo fallaba la primera. */
+      if (mobile) {
+        el.style.transition = 'none';
+        el.style.left = endLeft;
+        el.style.transform = 'translate(-50%, -50%)';
+        void el.offsetWidth;
+      }
       el.style.transition = [
         `opacity ${Math.min(convergeMs, 2200)}ms ${HERO_GLOW_IN_EASE} ${delay}ms`,
-        `left ${convergeMs}ms ${easeTravel} ${delay}ms`,
-        `transform ${convergeMs}ms ${easeTravel} ${delay}ms`,
+        mobile ? '' : `left ${convergeMs}ms ${easeTravel} ${delay}ms`,
+        mobile ? '' : `transform ${convergeMs}ms ${easeTravel} ${delay}ms`,
         `filter ${Math.min(convergeMs, 1800)}ms ${HERO_GLOW_IN_EASE} ${delay}ms`,
         `color ${Math.min(convergeMs, 1400)}ms linear ${delay}ms`,
         'visibility 0s linear',
-      ].join(', ');
+      ].filter(Boolean).join(', ');
       el.style.opacity = '1';
       el.style.filter = 'blur(0)';
       el.style.color = HERO_X_COLOR_DIM;
@@ -2101,6 +2110,8 @@ const heroProductPillars = h.pillars;
       width: 100%;
       max-width: 100%;
       box-sizing: border-box;
+      /* Sube el bloque inferior: en 360 la frase MT5 entra en el primer scroll. */
+      margin-top: 0.7rem;
     }
 
     /* Halo: mismo ancho. Sube hasta Academias y baja casi hasta Descargar demo. */
@@ -2111,6 +2122,7 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-section__inner {
+      padding-top: 0.55rem;
       padding-bottom: 1.25rem;
       /* Mismo aire izq/der que el header móvil */
       padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
@@ -2126,8 +2138,13 @@ const heroProductPillars = h.pillars;
       line-height: 1.08;
       gap: 0.2em;
       padding-inline: 0.15rem;
-      margin-bottom: clamp(0.85rem, 2.5vh, 1.35rem);
+      margin-bottom: 0.7rem;
       color: #e8ebf0;
+    }
+
+    .hero-audience-frame {
+      margin-top: 0.65rem;
+      margin-bottom: 0.4rem;
     }
 
     .hero-section__text {
@@ -2142,7 +2159,7 @@ const heroProductPillars = h.pillars;
 
     .hero-pillar-fade {
       /* Menos aire bajo las frases: en 360 la mano y «Disponible en MT5» entran en el primer scroll. */
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.35rem;
       padding-inline: 0.15rem;
       min-height: var(--hero-pillar-stage-min, clamp(11.5rem, 46vw, 14.5rem));
     }
@@ -2246,7 +2263,7 @@ const heroProductPillars = h.pillars;
 
     .hero-section__image {
       flex: 1 1 auto;
-      margin-top: 0.55rem;
+      margin-top: 0.35rem;
       margin-left: auto;
       margin-right: auto;
       width: 100%;
@@ -2256,14 +2273,14 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-platform-note {
-      /* El texto vive bajo este padding. Si es alto, el primer scroll enseña la mano y la frase queda fuera. */
-      padding-top: 0.4rem;
-      padding-bottom: 0.4rem;
+      /* Aire bajo el marco de la mano: en pantallas altas no puede quedar pegada. */
+      padding-top: 1rem;
+      padding-bottom: 0.45rem;
     }
 
     /* Móvil: demo arriba · Nasdaq debajo (no caben en una fila). Desktop sigue nowrap. */
     .hero-cta-row {
-      margin-top: 0.65rem;
+      margin-top: 0.4rem;
       gap: 0.62rem;
       flex-direction: column;
       flex-wrap: nowrap;
@@ -2296,7 +2313,7 @@ const heroProductPillars = h.pillars;
     }
 
     .hero-image__brand {
-      margin-top: clamp(0.5rem, 1.85vw, 0.68rem);
+      margin-top: 0.32rem;
       font-size: clamp(0.5rem, 1.85vw, 0.5625rem);
       letter-spacing: 0.045em;
       color: rgba(255, 255, 255, 0.18);
@@ -2313,8 +2330,7 @@ const heroProductPillars = h.pillars;
       max-width: 100%;
       box-sizing: border-box;
       margin-inline: auto;
-      padding: clamp(0.85rem, 2.5vw, 1.05rem) clamp(0.95rem, 3.5vw, 1.35rem)
-        clamp(0.62rem, 1.8vw, 0.85rem);
+      padding: 0.62rem clamp(0.95rem, 3.5vw, 1.35rem) 0.42rem;
       border-radius: var(--hero-image-radius);
       animation: none;
       box-shadow:
