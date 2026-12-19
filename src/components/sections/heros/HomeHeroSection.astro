@@ -257,11 +257,12 @@ const heroProductPillars = h.pillars;
     { top: '90%', from: 'right', endLeft: '66%', startLeft: '75%' },
   ];
 
+  /* Móvil: una arriba y otra abajo del chevron. El ciclo va por parejas. */
   const HERO_X_SLOTS_MOBILE = [
-    { top: '8%', from: 'left', endLeft: '50%' },
-    { top: '24%', from: 'left', endLeft: '50%' },
-    { top: '76%', from: 'right', endLeft: '50%' },
-    { top: '94%', from: 'right', endLeft: '50%' },
+    { top: '78%', from: 'left', endLeft: '50%' },
+    { top: '22%', from: 'left', endLeft: '50%' },
+    { top: '22%', from: 'left', endLeft: '50%' },
+    { top: '78%', from: 'left', endLeft: '50%' },
   ];
 
   const HERO_X_COLOR_DIM = 'rgba(148, 156, 168, 0.78)';
@@ -360,7 +361,7 @@ const heroProductPillars = h.pillars;
     }
 
     phrases.forEach((el, index) => {
-      const slot = slots[index] || slots[slots.length - 1];
+      const slot = slotForPhrase(el, index);
       placePhraseXSlot(el, slot);
       el.style.left = slot.endLeft || '50%';
       el.style.transition = 'none';
@@ -599,14 +600,28 @@ const heroProductPillars = h.pillars;
     return isMobileHero() ? HERO_X_SLOTS_MOBILE : HERO_X_SLOTS;
   }
 
+  function getCyclePhrases(phrases) {
+    return phrases;
+  }
+
+  function slotForPhrase(el, index) {
+    const slots = getXSlots();
+    if (isMobileHero()) {
+      const pillar = Number(el.dataset.heroPillarIndex);
+      return slots[pillar] || slots[0];
+    }
+    return slots[index] || slots[slots.length - 1];
+  }
+
   function placePhraseXSlot(el, slot) {
     el.style.position = 'absolute';
     el.style.top = slot.top;
     el.style.bottom = 'auto';
     el.style.right = 'auto';
-    el.style.width = 'max-content';
+    el.style.width = isMobileHero() ? 'min(19rem, 88vw)' : 'max-content';
     /* Una sola línea en desktop (14 dic noche): preferimos recorte en zoom bajo a 2 líneas. */
-    el.style.maxWidth = isMobileHero() ? 'min(16.5rem, 70vw)' : 'min(18.5rem, 36vw)';
+    /* Móvil: dos líneas, frase entera, sin salirse de pantalla. */
+    el.style.maxWidth = isMobileHero() ? 'min(19rem, 88vw)' : 'min(18.5rem, 36vw)';
     el.style.textAlign = 'center';
     el.style.margin = '0';
     el.style.padding = '0';
@@ -623,6 +638,12 @@ const heroProductPillars = h.pillars;
     el.style.opacity = '0';
     el.style.filter = 'blur(5px)';
     el.style.color = HERO_X_COLOR_DIM;
+    if (isMobileHero()) {
+      /* Entran ya centradas: si vienen de fuera, el móvil las recorta. */
+      el.style.left = slot.endLeft || '50%';
+      el.style.transform = 'translate(-50%, -50%)';
+      return;
+    }
     if (slot.from === 'left') {
       el.style.left = '-8%';
       el.style.transform = 'translate(-10%, -50%)';
@@ -764,14 +785,14 @@ const heroProductPillars = h.pillars;
     const landStagger = soft ? 90 : 130;
 
     phrases.forEach((el, index) => {
-      const slot = slots[index] || slots[slots.length - 1];
+      const slot = slotForPhrase(el, index);
       armPhraseXStart(el, slot);
     });
     await sleep(40);
 
-    /* Aterrizaje · gris de carga (del mar). */
+    /* Aterrizaje · gris de carga (del mar). En móvil ya están centradas: solo aparecen. */
     phrases.forEach((el, index) => {
-      const slot = slots[index] || slots[slots.length - 1];
+      const slot = slotForPhrase(el, index);
       const endLeft = slot.endLeft || '50%';
       const delay = index * landStagger;
       el.style.transition = [
@@ -797,6 +818,7 @@ const heroProductPillars = h.pillars;
     /* 1.er círculo casi al llegar · secuencia en paralelo con gris→blanco. */
     const landPromise = sleep(landTotalMs);
     const dotsPromise = (async () => {
+      if (isMobileHero()) return;
       await sleep(dotsStartAt);
       await revealPlenitudeDots(phrases);
     })();
@@ -804,7 +826,8 @@ const heroProductPillars = h.pillars;
     await landPromise;
     const whitePromise = surgePhrasesToWhite(phrases, { soft });
     await Promise.all([dotsPromise, whitePromise]);
-    await sleep(holdMs);
+    /* Móvil: un poco más de lectura por pareja. */
+    await sleep(isMobileHero() ? holdMs + 600 : holdMs);
 
     await dissolvePhrasesLikeSand(phrases, exitMs);
     resetPlenitudeDots(phrases);
@@ -821,6 +844,19 @@ const heroProductPillars = h.pillars;
       el.style.minWidth = '';
       el.style.maxWidth = '';
     });
+  }
+
+  async function runMobilePhrasePairs(phrases, { soft = false } = {}) {
+    const pairs = [
+      [phrases[0], phrases[1]],
+      [phrases[2], phrases[3]],
+    ];
+    for (let i = 0; i < pairs.length; i += 1) {
+      const pair = pairs[i].filter(Boolean);
+      if (!pair.length) continue;
+      await convergePhrasesToCenter(pair, { soft });
+      if (i < pairs.length - 1) await sleep(soft ? 420 : 560);
+    }
   }
 
   async function movePhraseToSlot(el, slot, { fadeOutMs = 0 } = {}) {
@@ -1073,14 +1109,23 @@ const heroProductPillars = h.pillars;
 
       const markFadeMs = getHeroTiming('introMarkFadeInMs', { soft: false });
       const markIn = animateMarkSurface(mark, true, markFadeMs);
-      /* Mientras el chevron surge: las cuatro ya se acercan al centro. */
-      await sleep(Math.min(getHeroTiming('xPhraseLeadMs'), markFadeMs));
-      keepMarkIntroAlive(mark, stage);
-      const converge = convergePhrasesToCenter(phrases, { soft: false });
-      await markIn;
-      keepMarkIntroAlive(mark, stage);
-      setHomeMarkFocus(false);
-      await converge;
+      if (isMobileHero()) {
+        /* Móvil: el chevron sale solo. Las frases entran cuando él ya está. */
+        await markIn;
+        keepMarkIntroAlive(mark, stage);
+        setHomeMarkFocus(false);
+        await sleep(900);
+        await runMobilePhrasePairs(phrases, { soft: false });
+      } else {
+        /* Mientras el chevron surge: las cuatro ya se acercan al centro. */
+        await sleep(Math.min(getHeroTiming('xPhraseLeadMs'), markFadeMs));
+        keepMarkIntroAlive(mark, stage);
+        const converge = convergePhrasesToCenter(phrases, { soft: false });
+        await markIn;
+        keepMarkIntroAlive(mark, stage);
+        setHomeMarkFocus(false);
+        await converge;
+      }
     } else {
       /* Soft: chevron vuelve a surgir (más corto) tras el acto postura. */
       stage.classList.add('hero-pillar-fade__stage--ltr-read', 'hero-pillar-fade__stage--x-converge');
@@ -1088,17 +1133,28 @@ const heroProductPillars = h.pillars;
         const markFadeMs = Math.round(getHeroTiming('introMarkFadeInMs', { soft: true }) * 0.72);
         const leadMs = Math.round(getHeroTiming('xPhraseLeadMs') * 0.55);
         const markIn = animateMarkSurface(mark, true, markFadeMs);
-        await sleep(Math.min(leadMs, markFadeMs));
-        keepMarkIntroAlive(mark, stage);
-        const converge = convergePhrasesToCenter(phrases, { soft: true });
-        await markIn;
-        keepMarkIntroAlive(mark, stage);
-        await converge;
+        if (isMobileHero()) {
+          await markIn;
+          keepMarkIntroAlive(mark, stage);
+          await sleep(700);
+          await runMobilePhrasePairs(phrases, { soft: true });
+        } else {
+          await sleep(Math.min(leadMs, markFadeMs));
+          keepMarkIntroAlive(mark, stage);
+          const converge = convergePhrasesToCenter(phrases, { soft: true });
+          await markIn;
+          keepMarkIntroAlive(mark, stage);
+          await converge;
+        }
       } else {
-        await convergePhrasesToCenter(phrases, { soft: true });
+        await runMobilePhrasePairs(phrases, { soft: true });
       }
     }
 
+    if (isMobileHero()) {
+      /* Tras irse las frases, el chevron se queda solo un momento. */
+      await sleep(800);
+    }
     await sinkMarkThenPosture(mark, stage, { soft });
     await sleep(getHeroTiming('loopPauseAfterPostureMs', { soft }));
   }
@@ -1173,7 +1229,7 @@ const heroProductPillars = h.pillars;
 
     stage.dataset.heroPillarInit = '1';
     stage.classList.add('hero-pillar-fade__stage--js');
-    measureAndLockStageHeight(stage, phrases);
+    measureAndLockStageHeight(stage, getCyclePhrases(phrases));
     armHeroClaimReveal();
 
     (async () => {
@@ -1631,7 +1687,10 @@ const heroProductPillars = h.pillars;
     .hero-pillar-fade__posture {
       top: 52%;
       font-size: clamp(0.66rem, 2.4vw, 0.84rem);
-      max-width: 96vw;
+      width: min(20.5rem, 90vw);
+      max-width: min(20.5rem, 90vw);
+      white-space: normal;
+      line-height: 1.4;
       letter-spacing: 0.02em;
       padding: 0 0.35rem;
     }
@@ -2044,12 +2103,11 @@ const heroProductPillars = h.pillars;
       box-sizing: border-box;
     }
 
-    /* Halo centrado suave: se lee, no pegote (punto medio entre negro plano y 0.28). */
+    /* Halo: mismo ancho, más alto. No baja hasta Descargar demo. */
     .hero-section__glow {
       background:
-        radial-gradient(ellipse 100% 70% at 50% 34%, rgba(245, 176, 65, 0.16) 0%, transparent 60%),
-        radial-gradient(ellipse 78% 56% at 50% 50%, rgba(255, 200, 100, 0.09) 0%, transparent 56%),
-        radial-gradient(ellipse 62% 46% at 50% 64%, rgba(247, 192, 80, 0.05) 0%, transparent 52%);
+        radial-gradient(ellipse 62% 24% at 50% 36%, rgba(245, 176, 65, 0.18) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 16% at 50% 36%, rgba(255, 200, 100, 0.08) 0%, transparent 64%);
     }
 
     .hero-section__inner {
@@ -2104,7 +2162,18 @@ const heroProductPillars = h.pillars;
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read,
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge {
-      min-height: clamp(15rem, 58vw, 18.5rem);
+      min-height: clamp(16.5rem, 64vw, 20rem);
+    }
+
+    .hero-pillar-fade__plenitude {
+      display: none;
+    }
+
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase,
+    .hero-pillar-fade__stage--js.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase--jewel {
+      white-space: normal;
+      max-width: min(19rem, 88vw);
+      line-height: 1.28;
     }
 
     .hero-pillar-fade__stage--js.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__mark,

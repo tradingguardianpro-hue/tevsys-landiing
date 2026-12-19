@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — píldora de academias con extremos redondos (19 dic 2026)
+
+- **Qué:** el bloque de academias deja las puntas y los quiebros del polígono. La silueta es una píldora con extremos completamente redondeados. El fondo gris discreto, el brillo interior, las tres frases, la cadencia lenta y la apertura desde el centro se mantienen. En escritorio, la primera frase queda a 42 px del borde derecho.
+- **Archivos:** `src/styles/home-page.css`
+- **Estado:** visible en local. La web publicada no cambia hasta el despliegue.
+
 ## Home — subrayado gris en el badge de atribución (19 dic 2026)
 
 - **Qué:** bajo *Atribución clara en tus cierres* y *Todo en acta, cada día* hay un subrayado gris sutil, el mismo trazo de 1 px y el mismo degradado que los remates del lápiz. No es clicable. Las preguntas del centro, las flechas ámbar y el resto de la home no cambian.

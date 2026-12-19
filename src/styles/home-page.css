@@ -617,8 +617,8 @@
 			width: 100%;
 		}
 		.tevsys-home-audience__academy {
-			padding-left: 3.4rem;
-			padding-right: 5rem;
+			padding-left: 5.22rem;
+			padding-right: 6.68rem;
 			box-sizing: border-box;
 		}
 	}
@@ -794,18 +794,25 @@
 		position: relative;
 		isolation: isolate;
 		margin: 0;
-		padding: 1.15rem 5rem 1.3rem 3.4rem;
+		padding: 1.15rem 6.68rem 1.3rem 5.22rem;
 		border: 0;
 		border-radius: 0;
 		background: transparent;
 		box-shadow: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.tevsys-home-audience__academy:focus-visible {
+		outline: 1px solid rgba(176, 186, 200, 0.55);
+		outline-offset: 3px;
 	}
 	.tevsys-home-audience__academy::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
+		border-radius: 999px;
+		clip-path: inset(0 round 999px);
 		background:
 			radial-gradient(
 				ellipse 72% 88% at 50% 38%,
@@ -826,7 +833,7 @@
 		filter: drop-shadow(0 0 0.6px rgba(96, 106, 120, 0.18));
 	}
 	.tevsys-home-audience__academy--motion:not(.is-revealed)::before {
-		clip-path: polygon(47.2% 50%, 48.6% 46.5%, 51.4% 46.5%, 52.8% 50%, 51.4% 53.5%, 48.6% 53.5%);
+		clip-path: inset(46% 48% round 999px);
 		opacity: 0;
 	}
 	.tevsys-home-audience__academy--motion.is-revealed::before {
@@ -1026,7 +1033,7 @@
 		}
 		.tevsys-home-audience__academy--motion:not(.is-revealed)::before,
 		.tevsys-home-audience__academy--motion.is-revealed::before {
-			clip-path: polygon(0 50%, 8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%);
+			clip-path: inset(0 round 999px);
 			opacity: 1;
 			transition: none;
 		}
@@ -1122,7 +1129,61 @@
 			font-size: clamp(0.9375rem, 2.8vw, 1rem);
 		}
 		.tevsys-home-audience__academy {
-			padding: 1rem 3.4rem 1.15rem 2.7rem;
+			width: min(22.5rem, 100%);
+			margin-inline: auto;
+			padding: 1.2rem 1.15rem 1.3rem;
+			box-sizing: border-box;
+		}
+		.tevsys-home-audience__academy::before {
+			border-radius: 1.7rem;
+			clip-path: inset(0 round 1.7rem);
+		}
+		.tevsys-home-audience__academy--motion:not(.is-revealed)::before {
+			clip-path: inset(46% 42% round 1.7rem);
+		}
+		.tevsys-home-audience__academy-title {
+			margin: 0 0 0.95rem;
+		}
+		.tevsys-home-audience__academy-item {
+			white-space: normal;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-item {
+			max-height: 14rem;
+			overflow: visible;
+		}
+		.tevsys-home-audience__academy-rest--trace {
+			text-decoration-line: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.18em;
+			text-decoration-color: transparent;
+		}
+		.tevsys-home-audience__academy-rest--trace::after {
+			content: none;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line .tevsys-home-audience__academy-rest--trace,
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook .tevsys-home-audience__academy-rest--trace,
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close .tevsys-home-audience__academy-rest--trace,
+		.tevsys-home-audience__academy:not(.tevsys-home-audience__academy--motion) .tevsys-home-audience__academy-rest--trace {
+			text-decoration-color: rgba(176, 186, 200, 0.72);
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line .tevsys-home-audience__academy-rest--trace {
+			transition: text-decoration-color 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+			transition-delay: 3.2s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook .tevsys-home-audience__academy-rest--trace {
+			transition: text-decoration-color 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+			transition-delay: 7.1s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close .tevsys-home-audience__academy-rest--trace {
+			transition: text-decoration-color 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
+			transition-delay: 11s;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace,
+			.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace {
+				text-decoration-color: rgba(176, 186, 200, 0.72);
+				transition: none;
+			}
 		}
 	}
 
@@ -1595,6 +1656,10 @@
 		.audit-teaser-rain__col:nth-child(2),
 		.audit-teaser-rain__col:nth-child(5) {
 			display: none;
+		}
+		/* Móvil: la columna al 98% se salía ~25px y el teléfono alejaba toda la home. */
+		.audit-teaser-rain {
+			overflow: hidden;
 		}
 	}
 	/* Etiquetas pequeÃ±as â€” misma familia que puente hero y capas (IBM Plex Mono). */
@@ -2125,9 +2190,12 @@
 			grid-template-columns: 1fr;
 		}
 		.plans-section {
-			--plans-band-bleed: min(0.85rem, 2.8vw);
-			margin-inline: calc(-1rem - var(--plans-band-bleed));
-			width: calc(100% + 2rem + 2 * var(--plans-band-bleed));
+			/* Móvil: el bleed extra sacaba la banda ~10px fuera de pantalla. */
+			--plans-band-bleed: 0px;
+			width: 100vw;
+			max-width: 100vw;
+			margin-left: calc(50% - 50vw);
+			margin-right: calc(50% - 50vw);
 			padding: 1.05rem 0.95rem 1.2rem;
 		}
 	}
@@ -2195,6 +2263,15 @@
 	  margin-bottom no la baja: está colocada en absoluto. El hueco lo abre margin-top.
 	  Mínimo alto para que, en portátil bajo, el 40vh no la vuelva a pegar al chevron.
 	*/
+	/* Móvil: si algo se sale, no ensanchar la página ni correr el contenido a la izquierda. */
+	@media (max-width: 768px) {
+		html,
+		body {
+			overflow-x: clip;
+			max-width: 100%;
+		}
+	}
+
 	@media (min-width: 769px) {
 		.hero-pillar-fade__stage--ltr-read .hero-pillar-fade__phrase[data-hero-pillar-index='2'],
 		.hero-pillar-fade__stage--x-converge .hero-pillar-fade__phrase[data-hero-pillar-index='2'] {

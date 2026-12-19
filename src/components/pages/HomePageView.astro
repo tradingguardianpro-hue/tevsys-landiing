@@ -126,7 +126,13 @@ const L = (href) => localizeHref(href, locale);
 							>{t.audienceBridgeLink}</a
 						>
 					</p>
-					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria} data-academy-reveal>
+					<div
+						class="tevsys-home-audience__academy"
+						role="link"
+						tabindex="0"
+						aria-label={t.academyBlockAria}
+						data-academy-reveal
+					>
 						<p class="tevsys-home-audience__academy-title">
 							{t.academyBlockTitle.startsWith('Academias. ') ? (
 								<>
@@ -461,6 +467,11 @@ const L = (href) => localizeHref(href, locale);
 <script>
 	const academy = document.querySelector('[data-academy-reveal]');
 	if (academy instanceof HTMLElement) {
+		academy.addEventListener('keydown', (event) => {
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+			}
+		});
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!reduce) {
 			academy.classList.add('tevsys-home-audience__academy--motion');
