@@ -74,5 +74,18 @@ const currentLocale = getLocaleFromUrl(Astro.url);
 			padding: 0.32rem 0.48rem;
 			font-size: 0.68rem;
 		}
+		:global(#odysseyNavHeader[mobile-menu-open]) .tevsys-lang-switch {
+			flex-direction: column;
+			align-items: center;
+			gap: 0.42rem;
+			padding: 0.55rem 0.7rem;
+			font-size: 0.78rem;
+		}
+		:global(#odysseyNavHeader[mobile-menu-open]) .tevsys-lang-switch__item {
+			justify-content: center;
+		}
+		:global(#odysseyNavHeader[mobile-menu-open]) .tevsys-lang-switch__sep {
+			display: none;
+		}
 	}
 </style>

@@ -329,5 +329,50 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
       padding: 0.65rem 1rem;
       font-size: 1.05rem;
     }
+    /*
+      Menú abierto: el escáner global deja el nav en relative y lo aplasta
+      entre la cruz y el idioma. En móvil el panel ocupa la pantalla,
+      los enlaces quedan al centro y el idioma baja debajo, en vertical.
+    */
+    html[data-theme='dark'] #odysseyNavHeader[mobile-menu-open].header--right,
+    #odysseyNavHeader[mobile-menu-open].header--right {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      width: auto;
+      max-width: none;
+      height: auto;
+      margin: 0;
+      border-radius: 0;
+      border-color: transparent;
+      padding: 4.6rem 1.25rem 2rem;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1.35rem;
+      background: var(--theme-bg);
+      overflow: auto;
+    }
+    header[mobile-menu-open] .header-logo-menu__container {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      flex: none;
+      width: auto;
+    }
+    header[mobile-menu-open].tevsys-header--with-scanner .header-nav__container {
+      position: static;
+      inset: auto;
+      z-index: 1;
+      display: flex;
+      width: auto;
+      height: auto;
+      background: transparent;
+    }
+    header[mobile-menu-open].tevsys-header--with-scanner .header-action-item__container {
+      position: static;
+      z-index: 2;
+      margin: 0;
+    }
   }
 </style>
