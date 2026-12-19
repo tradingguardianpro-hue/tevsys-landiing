@@ -1,7 +1,10 @@
 ---
 ---
 <div class="brand-oval">
-  <img class="brand-oval__logo" src="/favicon.png" alt="" width="28" height="28" />
+  <picture>
+    <source media="(max-width: 768px)" srcset="/brand-oval-mobile-gray.png" />
+    <img class="brand-oval__logo" src="/favicon.png" alt="" width="28" height="28" />
+  </picture>
   <span class="brand-oval__text">tevsys</span>
 </div>
 
@@ -16,6 +19,9 @@
     border-radius: 2.5rem;
     background: var(--tevsys-header-pill-surface, rgba(255, 255, 255, 0.035));
     font-family: 'Inter', system-ui, sans-serif;
+  }
+  .brand-oval picture {
+    display: contents;
   }
   .brand-oval__logo {
     flex-shrink: 0;
@@ -37,9 +43,9 @@
       /* Gris visible: es el clic a inicio. El blanco queda en la hamburguesa. */
       color: rgba(186, 194, 206, 0.88);
     }
-    /* El chevron del nombre, más gris que el blanco, sin perderse en el negro. */
+    /* El icono móvil ya viene en un solo gris; no filtrar o el fondo se pinta. */
     .brand-oval__logo {
-      filter: grayscale(1) brightness(0.72);
+      filter: none;
     }
   }
 </style>
