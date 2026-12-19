@@ -40,6 +40,11 @@ Quedó así:
 - Header: el chevron junto al nombre pasa a gris claro. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
 - Header móvil: se deshacen el centrado, el recorte y el intento de igualar la píldora del nombre con el selector ES. El badge vuelve al tamaño de cuando solo el chevron pasó a gris claro. Sigue en la esquina izquierda, con un poco de aire respecto a las tres líneas. Escritorio sin cambio.
 - Header móvil: se baja un poco el aire interior de la píldora del nombre. Fuente e icono se mantienen. No se iguala al ancho del selector ES. Escritorio sin cambio.
+- Atribución en móvil: el enlace de la operativa queda clicable, con aire respecto al badge. Dentro del badge se quita el igual suelto y se separan título, las dos preguntas y el cierre. Escritorio sin cambio.
+- Atribución en móvil: título más pequeño. Preguntas: *¿Quién decide cada cierre?* y *¿Y quién lo ejecuta?* Cierre: *Todo en acta, cada día*. Un toque abre una frase corta; otro toque la pliega. La frase queda pendiente de OK: *En cada cierre se ve qué decidió tevsys y qué ejecutó MT5.* Escritorio sin cambio.
+- Atribución en móvil: el badge lleva una flecha ámbar a la derecha, la misma de Trader individual y Swing / overnight, para que se vea que se puede tocar. Al abrir, la flecha gira hacia abajo. Escritorio sin cambio. La frase nueva sigue pendiente de OK.
+- Atribución en móvil: se quita la flecha del título. Cada pregunta lleva una flechita ámbar después del signo: *¿Quién decide cada cierre? ›* y *¿Y quién lo ejecuta? ›*. Un toque abre, otro pliega. Escritorio sin cambio. La frase corta sigue pendiente de OK.
+- Atribución en móvil: al abrir el badge se lee *Separamos cuál fue nuestra decisión y qué nos dice MT5.* Las flechitas de cada pregunta se mantienen. El título sigue sin flecha. Escritorio sin cambio.
 
 ### 🔹 3. Escritorio
 
@@ -51,7 +56,7 @@ El desborde horizontal quedó contenido. A 1280 y a 1440 la página ya no se des
 
 ### 🔹 4. Pendiente
 
-1. El badge de *Atribución clara* en móvil. En escritorio ya tiene el subrayado gris; en móvil esa pieza sigue abierta.
+1. El badge de *Atribución clara* en móvil: frase aprobada en local, *Separamos cuál fue nuestra decisión y qué nos dice MT5.* Falta cierre visual si hace falta.
 2. El mapeo de cableado de las flechas. Hoy se ven, pero no llevan a ningún destino.
 3. El rediseño del lápiz o píldora en escritorio, si aún no se da por cerrado. En local ya es píldora de extremos redondos; falta tu OK de forma.
 4. El vídeo.

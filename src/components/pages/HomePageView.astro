@@ -67,7 +67,7 @@ const L = (href) => localizeHref(href, locale);
 						>{t.definitionIdBridgeLabel}</a
 					>
 				</p>
-				<p class="tevsys-home-definition__attribution">
+				<p class="tevsys-home-definition__attribution" id="tevsysAttributionBadge">
 					<span class="tevsys-home-definition__attribution-kicker">{t.definitionAttributionBefore}</span>
 					<svg class="tevsys-home-definition__attribution-fork" viewBox="0 0 28 52" aria-hidden="true">
 						<path d="M26.5 8 L11 26 H1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -76,10 +76,14 @@ const L = (href) => localizeHref(href, locale);
 					</svg>
 					<span class="tevsys-home-definition__attribution-branches">
 						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--up">
-							<strong>{t.definitionAttributionAccent1}</strong>
+							<strong class="tevsys-home-definition__attribution-q-desk">{t.definitionAttributionAccent1}</strong>
+							<strong class="tevsys-home-definition__attribution-q-mob">{t.definitionAttributionAccent1Mobile}</strong>
+							<span class="tevsys-home-definition__attribution-q-arrow" aria-hidden="true">›</span>
 						</span>
 						<span class="tevsys-home-definition__attribution-q tevsys-home-definition__attribution-q--down">
-							<strong>{t.definitionAttributionAccent2}</strong>
+							<strong class="tevsys-home-definition__attribution-q-desk">{t.definitionAttributionAccent2}</strong>
+							<strong class="tevsys-home-definition__attribution-q-mob">{t.definitionAttributionAccent2Mobile}</strong>
+							<span class="tevsys-home-definition__attribution-q-arrow" aria-hidden="true">›</span>
 						</span>
 					</span>
 					<svg class="tevsys-home-definition__attribution-join" viewBox="0 0 28 52" aria-hidden="true">
@@ -91,6 +95,7 @@ const L = (href) => localizeHref(href, locale);
 						<span class="tevsys-home-definition__attribution-eq" aria-hidden="true">=</span>
 						<span class="tevsys-home-definition__attribution-close-label">{t.definitionAttributionAfter}</span>
 					</span>
+					<span class="tevsys-home-definition__attribution-more">{t.definitionAttributionMore}</span>
 				</p>
 				<p class="tevsys-home-definition__closing">
 					{t.definitionClosingBefore}
@@ -491,5 +496,38 @@ const L = (href) => localizeHref(href, locale);
 				reveal();
 			}
 		}
+	}
+</script>
+<script>
+	const badge = document.getElementById('tevsysAttributionBadge');
+	if (badge) {
+		const mobile = window.matchMedia('(max-width: 768px)');
+		const sync = () => {
+			if (mobile.matches) {
+				badge.setAttribute('role', 'button');
+				badge.tabIndex = 0;
+				badge.setAttribute('aria-expanded', badge.classList.contains('is-open') ? 'true' : 'false');
+			} else {
+				badge.classList.remove('is-open');
+				badge.removeAttribute('role');
+				badge.removeAttribute('tabindex');
+				badge.removeAttribute('aria-expanded');
+			}
+		};
+		const toggle = () => {
+			if (!mobile.matches) return;
+			badge.classList.toggle('is-open');
+			badge.setAttribute('aria-expanded', badge.classList.contains('is-open') ? 'true' : 'false');
+		};
+		badge.addEventListener('click', toggle);
+		badge.addEventListener('keydown', (event) => {
+			if (!mobile.matches) return;
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				toggle();
+			}
+		});
+		mobile.addEventListener('change', sync);
+		sync();
 	}
 </script>
