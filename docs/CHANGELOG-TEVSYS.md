@@ -6,7 +6,7 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 ## Sesión 19 dic 2026 — home tevsys
 
-Referencia para la siguiente sesión. Todo esto está en local, en `http://localhost:4321/`. No hay commit ni despliegue. La web publicada no cambia hasta el push.
+Referencia para la siguiente sesión. Preview: `http://localhost:4321/`. El código de este cierre está en `main`, commit `3d3ad27`. Esta pasada solo actualiza documentación y no se ha hecho commit de docs.
 
 ### 🔹 1. Academias: del texto corrido a la píldora
 
@@ -38,13 +38,12 @@ Quedó así:
 - En la lista de perfiles móvil se tocaron cuatro puntos: flecha, título, contraste y línea de cierre.
 - También se subió un punto el botón de Nasdaq y la línea *Trading Edge Verification System*, sin llegar a gris duro.
 - Header: el chevron junto al nombre pasa a gris claro. El icono móvil queda en gris. El ámbar queda en ES, en el titular TEVSYS y en Descargar demo. En escritorio el icono sigue dorado.
-- Header móvil, estado actual: hamburguesa blanca. El chevron y el nombre tevsys, que son el clic a inicio, pasan a gris más marcado y siguen visibles. ES sigue en ámbar; EN no se toca. Escritorio sin cambio.
-- Header móvil: el chevron del nombre queda en un solo gris. Antes, al quitar el ámbar, esas puntas se veían más oscuras que el resto. El idioma elegido sigue en ámbar, ES o EN. Escritorio sin cambio.
-- Hero móvil: más aire entre el header y *Tú pones los límites*. El hueco pasa de unos 22 px a unos 40 px. Escritorio sin cambio.
-- Header móvil, estado actual del badge del nombre: se deshacen el centrado, el recorte y el intento de igualar su ancho al selector ES. Vuelve al tamaño de cuando solo el chevron pasó a gris. Queda unos 9 px a la derecha de la hamburguesa, con menos aire interior. En Galaxy, el centro vertical del badge y el del selector ES quedan a 1 px. Escritorio sin cambio.
-- Atribución en móvil, estado actual: el badge es un acordeón. Título más pequeño, sin flecha. Preguntas: *¿Quién decide cada cierre? ›* y *¿Y quién lo ejecuta? ›*. Cierre: *Todo en acta, cada día*. Un toque abre esa pregunta; otro pliega. *¿Quién decide cada cierre?* muestra *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* muestra *Decisión nuestra, ejecución de mercado, con el reloj del broker.* Escritorio sin cambio.
+- Header móvil, estado actual: hamburguesa blanca. El nombre tevsys queda en gris visible, porque es el clic a inicio. El chevron del nombre queda en un solo gris, el más claro de los dos que había: al quitar el ámbar, esas puntas se veían más oscuras que el resto. El ámbar queda solo en el idioma seleccionado, ES o EN. Escritorio sin cambio: el icono sigue dorado y el nombre blanco.
+- Header móvil, estado actual del badge del nombre: se deshacen el centrado, el recorte y el intento de igualar su ancho al selector ES. Vuelve al tamaño original. Queda unos 9 px a la derecha de la hamburguesa, con menos aire interior. En Galaxy, el centro vertical del badge y el del selector ES quedan a 1 px. Escritorio sin cambio.
+- Hero móvil: más aire entre el header y *Tú pones los límites*. El hueco pasa de unos 22 px a unos 40 px. El botón de demo sigue en la primera pantalla. Escritorio sin cambio.
+- Atribución en móvil, estado actual: el badge es un acordeón. Título más pequeño, sin flecha. Preguntas: *¿Quién decide cada cierre? ›* y *¿Y quién lo ejecuta? ›*. Cierre: *Todo en acta, cada día*. Un toque abre esa pregunta; otro pliega. *¿Quién decide cada cierre?* muestra *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* muestra *La orden la manda tevsys. MT5 cierra la operación y su informe lo confirma.* Escritorio sin cambio.
 - Atribución en móvil: más aire entre el enlace *¿Cómo sabemos qué pasó en tu operativa?* y el badge. El hueco pasa de unos 40 px a unos 51 px. Escritorio sin cambio.
-- Pasos intermedios de atribución, ya superados: igual suelto quitado; flecha en el título, luego retirada; frases anteriores *En cada cierre se ve qué decidió tevsys y qué ejecutó MT5.* y las propuestas cortas que no se aprobaron.
+- Pasos intermedios de atribución, ya superados: igual suelto quitado; flecha en el título, luego retirada; frases anteriores *En cada cierre se ve qué decidió tevsys y qué ejecutó MT5.* y las propuestas cortas que no se aprobaron. También quedó superado el gris a dos tonos del chevron.
 
 ### 🔹 3. Escritorio
 
@@ -60,18 +59,24 @@ El desborde horizontal quedó contenido. A 1280 y a 1440 la página ya no se des
 - No centrar el badge del nombre: el fundador lo pidió un momento y luego pidió deshacerlo. Queda en la esquina izquierda, separado unos 9 px de la hamburguesa.
 - Flechas en las preguntas, no en el título: la flecha del título no dejaba claro qué se toca. La flechita detrás de cada pregunta, ámbar como las de Trader individual y Swing / overnight, sí marca el clic.
 - La frase expandida tiene que vender la atribución: separar nuestra decisión de lo que dice MT5. Se aprobó *Separamos cuál fue nuestra decisión y qué nos dice MT5.* No se quedó la frase larga ni *Decisión de tevsys, ejecución de MT5, trazable.*
-- La segunda pregunta tiene frase propia, aprobada por el fundador: *Decisión nuestra, ejecución de mercado, con el reloj del broker.* Cada pregunta abre solo la suya.
+- La segunda pregunta tiene frase propia. Primero se aprobó *Decisión nuestra, ejecución de mercado, con el reloj del broker.* Después pasó por *La orden sale de tevsys. El fill lo cierra MT5, con su tiempo y su resultado.* La frase vigente, elegida porque fill sonaba técnico, es *La orden la manda tevsys. MT5 cierra la operación y su informe lo confirma.* Cada pregunta abre solo la suya.
+- Hamburguesa blanca y nosotros en gris: la hamburguesa es la puerta del menú y tiene que destacar. El nombre y el chevron son el clic a inicio, así que bajan un tono, pero siguen visibles.
+- Un solo gris en el chevron: el icono original tiene puntas blancas y puntas ámbar. Al pasarlas a gris, el ámbar quedaba más oscuro. Se unificó al gris más claro para que el icono se lea como una sola pieza.
+- Más aire bajo el header: unos 22 px dejaban *Tú pones los límites* pegado a la barra. Unos 40 px separan sin empujar el botón de demo fuera de la primera pantalla.
+- Scroll de escritorio en cero: la página no debe moverse de lado. Se contuvo la franja de planes, la columna de tokens y las capas que usaban el ancho de ventana.
 
-### 🔹 5. Estado y commits pendientes
+### 🔹 5. Estado y commits
 
 - Preview: `http://localhost:4321/`, vista Galaxy 360×800. El servidor sigue encendido.
-- Sin commits. El fundador hace el push él mismo. Nada de esto está en la web publicada.
-- Nombres de commit ya propuestos en esta sesión, listos para copiar:
+- El fundador hace el push. El código de este cierre ya está en `main` y en `origin/main`.
+- Commits de esta sesión:
   - `web(tevsys): cierra el desborde horizontal en móvil y escritorio y ajusta header, menú, hero, academias y perfiles en móvil`
   - `web(tevsys): pasa el chevron del header móvil a gris claro`
   - `web(tevsys): frase móvil del acordeón de atribución aprobada`
-- El badge del nombre y las flechitas de las preguntas quedaron después del commit del chevron y no tienen un nombre de commit aparte. Van en el mismo trabajo local, todavía sin commit.
-- Nombre de commit propuesto para este gris del header móvil: `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gris`
+  - `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gris`
+  - `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gkkkk` — mensaje cortado; el cambio de ese commit es el aire de unos 40 px bajo el header.
+  - `web(tevsys): ajusta header y atribución móvil, separa el titular y cierra el scroll de escritorio` — chevron del nombre en un solo gris.
+- Esta pasada de documentación no tiene commit.
 
 ### 🔹 6. Pendiente
 
@@ -79,14 +84,14 @@ El desborde horizontal quedó contenido. A 1280 y a 1440 la página ya no se des
 2. El rediseño del lápiz o píldora en escritorio, si aún no se da por cerrado. En local ya es píldora de extremos redondos; falta tu OK de forma.
 3. El vídeo.
 
-Nada de esto está en la web publicada.
+Lo pendiente de esta lista no forma parte del cierre de header, atribución, aire y scroll.
 
 ## Home — handoff sesión móvil y scroll escritorio (19 dic 2026)
 
-- **Qué:** cierre documentado de la sesión local. En móvil, el chevron del header pasa a gris claro; el ámbar queda en ES, TEVSYS y Descargar demo; en escritorio el icono sigue dorado. El badge del nombre vuelve a su tamaño, se separa unos 9 px de la hamburguesa, baja un poco el aire interior y queda alineado en altura con ES. El badge de *Atribución clara en tus cierres* es acordeón: sin flecha en el título, flechita ámbar tras cada pregunta. *¿Quién decide cada cierre?* abre *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* abre *Decisión nuestra, ejecución de mercado, con el reloj del broker.* En escritorio el scroll lateral quedó en cero: hero recortado al ancho útil y columna de tokens contenida.
-- **Por qué:** no igualar anchos con ES, no centrar el badge, flechas en las preguntas y no en el título, y una frase que venda la atribución.
-- **Estado:** visible en local, `http://localhost:4321/`, vista Galaxy. Sin commit. El fundador hace el push.
-- **Commits propuestos:** `web(tevsys): cierra el desborde horizontal en móvil y escritorio y ajusta header, menú, hero, academias y perfiles en móvil` · `web(tevsys): pasa el chevron del header móvil a gris claro` · `web(tevsys): frase móvil del acordeón de atribución aprobada`
+- **Qué:** cierre de la sesión. En móvil, hamburguesa blanca; nombre tevsys en gris; chevron del nombre en un solo gris, el más claro; ámbar solo en el idioma seleccionado. El badge del nombre vuelve a su tamaño, se separa unos 9 px de la hamburguesa, baja un poco el aire interior y queda alineado en altura con ES. *Tú pones los límites* empieza unos 40 px bajo el header. El badge de *Atribución clara en tus cierres* es acordeón: sin flecha en el título, flechita ámbar tras cada pregunta. *¿Quién decide cada cierre?* abre *Separamos cuál fue nuestra decisión y qué nos dice MT5.* *¿Y quién lo ejecuta?* abre *La orden la manda tevsys. MT5 cierra la operación y su informe lo confirma.* En escritorio el scroll lateral quedó en cero: hero recortado al ancho útil y columna de tokens contenida. El icono de escritorio sigue dorado.
+- **Por qué:** la hamburguesa tiene que destacar; el nombre es el clic a inicio y baja a gris sin desaparecer; el chevron no puede quedar a dos grises; no igualar anchos con ES; no centrar el badge; flechas en las preguntas y no en el título; cada pregunta vende su parte de la atribución; el titular no debe nacer pegado al header; la página de escritorio no debe moverse de lado.
+- **Estado:** visible en `http://localhost:4321/`, vista Galaxy. Código en `main`, commit `3d3ad27`, alineado con `origin/main`. Esta documentación no tiene commit.
+- **Commits:** `web(tevsys): cierra el desborde horizontal en móvil y escritorio y ajusta header, menú, hero, academias y perfiles en móvil` · `web(tevsys): pasa el chevron del header móvil a gris claro` · `web(tevsys): frase móvil del acordeón de atribución aprobada` · `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gris` · `web(tevsys): deja la hamburguesa blanca y pasa el nombre del header móvil a gkkkk` · `web(tevsys): ajusta header y atribución móvil, separa el titular y cierra el scroll de escritorio`
 - **Archivos de esta pasada de documentación:** `docs/CHANGELOG-TEVSYS.md` · hub V12. El código de la web no se toca en esta pasada.
 
 ## Home — píldora de academias con extremos redondos (19 dic 2026)
