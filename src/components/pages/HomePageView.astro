@@ -123,7 +123,7 @@ const L = (href) => localizeHref(href, locale);
 							>{t.audienceBridgeLink}</a
 						>
 					</p>
-					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria}>
+					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria} data-academy-reveal>
 						<p class="tevsys-home-audience__academy-title">
 							{t.academyBlockTitle.startsWith('Academias. ') ? (
 								<>
@@ -454,3 +454,28 @@ const L = (href) => localizeHref(href, locale);
 		<div class="tevsys-home-tail-bubble-solo" aria-hidden="true"></div>
 	</div>
 </Layout>
+
+<script>
+	const academy = document.querySelector('[data-academy-reveal]');
+	if (academy instanceof HTMLElement) {
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduce) {
+			academy.classList.add('tevsys-home-audience__academy--motion');
+			const reveal = () => academy.classList.add('is-revealed');
+			if ('IntersectionObserver' in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.28)) {
+							reveal();
+							observer.disconnect();
+						}
+					},
+					{ threshold: [0.28] },
+				);
+				observer.observe(academy);
+			} else {
+				reveal();
+			}
+		}
+	}
+</script>
