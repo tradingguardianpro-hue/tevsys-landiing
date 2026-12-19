@@ -678,7 +678,7 @@
 		margin: 0;
 		padding: 0.12rem 0;
 		font-family: var(--tevsys-font-mono, 'IBM Plex Mono', ui-monospace, monospace);
-		font-size: 0.68rem;
+		font-size: 0.8rem;
 		font-weight: 500;
 		letter-spacing: 0.03em;
 		line-height: 1.3;
@@ -736,8 +736,8 @@
 	}
 	.tevsys-home-audience__academy {
 		margin: 0;
-		padding: 0.95rem 1.05rem 1rem;
-		border-radius: 10px;
+		padding: 0.9rem 1.15rem 0.95rem;
+		border-radius: 0.75rem;
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		background: hsl(222, 16%, 12%);
 		box-shadow: none;
@@ -747,45 +747,80 @@
 		background: hsl(220, 18%, 96%);
 	}
 	.tevsys-home-audience__academy-title {
-		margin: 0 0 0.55rem;
-		font-size: clamp(1.05rem, 1.2vw + 0.35rem, 1.22rem);
+		margin: 0 0 0.7rem;
+		font-size: clamp(1.14rem, 1.25vw + 0.38rem, 1.3rem);
 		font-weight: 650;
-		line-height: 1.35;
-		letter-spacing: -0.01em;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
 		color: rgba(246, 248, 252, 0.98);
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-title {
 		color: rgba(28, 34, 45, 0.96);
 	}
-	.tevsys-home-audience__academy-hook,
-	.tevsys-home-audience__academy-line {
-		margin: 0 0 0.4rem;
-		font-size: inherit;
-		line-height: 1.5;
-	}
-	.tevsys-home-audience__academy-line {
-		padding-left: 0.85rem;
+	.tevsys-home-audience__academy-title-accent {
+		display: inline-block;
 		position: relative;
+		max-width: 100%;
 	}
-	.tevsys-home-audience__academy-line::before {
+	.tevsys-home-audience__academy-title-accent::after {
+		content: '';
+		display: block;
+		height: 3px;
+		margin: 0.16rem 0 0 0.72em;
+		width: calc(100% - 0.72em);
+		border-radius: 999px;
+		background: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.95) 0%,
+			rgba(148, 154, 168, 0.62) 72%,
+			rgba(110, 116, 128, 0.35) 100%
+		);
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-title-accent::after {
+		background: linear-gradient(
+			90deg,
+			rgba(218, 155, 48, 0.9) 0%,
+			rgba(120, 125, 138, 0.5) 75%,
+			rgba(90, 95, 108, 0.28) 100%
+		);
+	}
+	.tevsys-home-audience__academy-hook,
+	.tevsys-home-audience__academy-line,
+	.tevsys-home-audience__academy-close {
+		margin: 0 0 0.32rem;
+		font-size: inherit;
+		line-height: 1.4;
+	}
+	.tevsys-home-audience__academy-item {
+		position: relative;
+		padding-left: 0.9rem;
+	}
+	.tevsys-home-audience__academy-item::before {
 		content: '';
 		position: absolute;
 		left: 0;
-		top: 0.55em;
-		width: 0.32rem;
-		height: 0.32rem;
+		top: 0.52em;
+		width: 0.28rem;
+		height: 0.28rem;
 		border-radius: 999px;
-		background: rgba(245, 176, 65, 0.85);
+		background: rgba(168, 178, 192, 0.72);
 	}
+	.tevsys-home-audience__academy-line,
+	.tevsys-home-audience__academy-hook,
 	.tevsys-home-audience__academy-close {
-		margin: 0.15rem 0 0;
-		font-size: inherit;
 		font-weight: 600;
-		line-height: 1.45;
 		color: rgba(220, 228, 238, 0.98);
 	}
+	html[data-theme='light'] .tevsys-home-audience__academy-line,
+	html[data-theme='light'] .tevsys-home-audience__academy-hook,
 	html[data-theme='light'] .tevsys-home-audience__academy-close {
 		color: rgba(35, 42, 55, 0.95);
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-item::before {
+		background: rgba(90, 100, 116, 0.7);
+	}
+	.tevsys-home-audience__academy-close {
+		margin: 0;
 	}
 	.tevsys-home-audience__links {
 		margin: 0.55rem 0 0.35rem;

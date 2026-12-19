@@ -110,7 +110,11 @@ const L = (href) => localizeHref(href, locale);
 					<ul class="tevsys-home-audience__profiles tevsys-home-audience__profiles--scheme" aria-label={t.audienceProfilesAria}>
 						{t.audienceProfiles.map((chip) => (
 							<li>
-								<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
+								{chip.href ? (
+									<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
+								) : (
+									<span class="tevsys-home-audience__chip">{chip.label}</span>
+								)}
 							</li>
 						))}
 					</ul>
@@ -120,16 +124,25 @@ const L = (href) => localizeHref(href, locale);
 						>
 					</p>
 					<div class="tevsys-home-audience__academy" aria-label={t.academyBlockAria}>
-						<p class="tevsys-home-audience__academy-title">{t.academyBlockTitle}</p>
-						<p class="tevsys-home-audience__academy-hook tevsys-copy-muted"
-							>{t.academyBlockHookAfter}</p
-						>
-						<p class="tevsys-home-audience__academy-line tevsys-copy-muted"
+						<p class="tevsys-home-audience__academy-title">
+							{t.academyBlockTitle.startsWith('Academias. ') ? (
+								<>
+									Academias.{' '}
+									<span class="tevsys-home-audience__academy-title-accent">El alumno lo demuestra, vosotros también.</span>
+								</>
+							) : (
+								t.academyBlockTitle
+							)}
+						</p>
+						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item"
 							>{t.academyBlockLine2}</p
+						>
+						<p class="tevsys-home-audience__academy-hook tevsys-home-audience__academy-item tevsys-copy-muted"
+							>{t.academyBlockHookAfter}</p
 						>
 						{
 							t.academyBlockClose && (
-								<p class="tevsys-home-audience__academy-close">{t.academyBlockClose}</p>
+								<p class="tevsys-home-audience__academy-close tevsys-home-audience__academy-item">{t.academyBlockClose}</p>
 							)
 						}
 						<p class="tevsys-home-audience__links">

@@ -254,7 +254,7 @@ const heroProductPillars = h.pillars;
     { top: '26%', from: 'left', endLeft: '36%' },
     { top: '12%', from: 'left', endLeft: '64%' },
     { top: '70%', from: 'right', endLeft: '35%' },
-    { top: '90%', from: 'right', endLeft: '66%' },
+    { top: '90%', from: 'right', endLeft: '66%', startLeft: '75%' },
   ];
 
   const HERO_X_SLOTS_MOBILE = [
@@ -627,7 +627,7 @@ const heroProductPillars = h.pillars;
       el.style.left = '-8%';
       el.style.transform = 'translate(-10%, -50%)';
     } else {
-      el.style.left = '108%';
+      el.style.left = slot.startLeft || '108%';
       el.style.transform = 'translate(-90%, -50%)';
     }
   }

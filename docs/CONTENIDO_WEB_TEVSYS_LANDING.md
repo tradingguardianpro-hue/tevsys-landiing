@@ -615,8 +615,10 @@ Ver handoff hero.
 
 **Estado:** pedido de Gabi, tal cual. **No ejecutado.** No tocar código hasta retomarlo. Cuando se empiece, un punto cada vez.
 
+**Pendientes de hoy, juntos:** tipografía pequeña de la lista de perfiles · badge con texto desordenado, con la captura de Gabi · mapa de clics por segmento (trader, academia, fondeo, swing, overnight) · Precisión como referencia de las micros y HyperClose a igualar · letra del movimiento de la home en las cuatro micros · posible corte de las frases del hero según el ancho de pantalla, a verificar.
+
 1. **Tipografía de la lista de los cuatro perfiles.** Se ve muy pequeña. Hay que agrandarla. La lista ya está en todas las anchuras; este punto es solo el tamaño.
-2. **Badge con texto desordenado.** Hay dos capturas del 18 dic 2026 noche. La primera muestra una home anterior: pastillas en dos columnas, caja *Academias — ¿Formáis bien?* y hero a mitad de carga con frases cortadas. La segunda muestra la home local actual: lista Trader individual · Academias · Swing / overnight · Fondeo, y la caja nueva. En esa segunda captura la lista se ve pequeña; el punto ámbar de *No juzgamos tu estrategia* se lee alineado. Revisar y corregir el orden del texto cuando se retome. No ejecutado.
+2. **Badge con texto desordenado.** Hay dos capturas del 18 dic 2026 noche. La primera muestra una home anterior: pastillas en dos columnas y caja *Academias — ¿Formáis bien?*. La segunda muestra la home local actual: lista Trader individual · Academias · Swing / overnight · Fondeo, y la caja nueva. En esa segunda captura la lista se ve pequeña; el punto ámbar de *No juzgamos tu estrategia* se lee alineado. Revisar y corregir el orden del texto cuando se retome. No ejecutado.
 3. **Mapa de clics desde la home.** Decidir destinos de los badges o enlaces «para quién»: trader individual, academia, fondeo, swing, overnight.
    - Un clic en «academia» no debe llevar al trato a medida ni a un formulario. Solo a ver la sección de academias.
    - Valorar si cada segmento (trader, fondeo, academias, swing, overnight) necesita su propio badge.
@@ -624,6 +626,7 @@ Ver handoff hero.
    - Ramificar bien academias frente a empresas.
 4. **Swing y overnight.** Decidir dónde meterlos.
 5. **Primera frase de las cuatro micropáginas, misma letra que el segundo movimiento de la home.** Pedido de Gabi el 18 dic 2026 noche, actualizado esa misma noche: aplica a Precisión, HyperClose, SML y Evidencia, no solo a Precisión. La letra de referencia es la del segundo movimiento de la home, *Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.* En el código actual ese movimiento usa IBM Plex Mono. Precisión es la micro dada por definitiva en color y jerarquía: su primera frase va en gris, sin cursiva, sin punto ámbar y sin ámbar en la frase. Hoy ninguna de las cuatro usa IBM Plex Mono en esa primera frase. No ejecutado.
+6. **Posible corte de las frases del hero según el ancho de pantalla.** En localhost:4321, el 18 dic 2026 noche, a unos 1137 px, las cuatro frases de los lados del hero se vieron cortadas en los bordes durante el motion: trozos como *us reglas*, *Automati*, *un MT5*. Gabi, en su escritorio, no lo percibe. Sospecha que en portátiles u otras anchuras sí podrían verse cortadas. Queda como posible problema dependiente del viewport: hay que verificarlo en portátil y en anchos reducidos. No asumir que es solo diseño expreso. No ejecutado.
 
 **Estado visto en localhost:4321, 18 dic 2026 noche. Sin cambio de código.**
 

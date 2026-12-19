@@ -47,6 +47,7 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Trader individual', href: '/para-quien' },
 			{ label: 'Academias', href: '/company/empresas' },
+			{ label: 'Empresas', href: '' },
 			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Fondeo', href: '/para-quien' },
 		],
@@ -54,7 +55,8 @@ export const homeCopy = {
 		academyBlockTitle: 'Academias. El alumno lo demuestra, vosotros también.',
 		academyBlockHookAfter:
 			'Seguimiento individualizado de los alumnos, fácil de llevar.',
-		academyBlockLine2: 'No juzgamos tu estrategia.',
+		academyBlockLine2:
+			'No juzgamos tu estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
 		academyBlockClose: 'Con todo el proceso demostrable. Curva de aprendizaje real.',
 		academyBlockLink: 'Empresas →',
 		academyBlockHref: '/company/empresas',
@@ -280,6 +282,7 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Individual trader', href: '/para-quien' },
 			{ label: 'Academies', href: '/company/empresas' },
+			{ label: 'Companies', href: '' },
 			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable' },
 			{ label: 'Funding', href: '/para-quien' },
 		],
