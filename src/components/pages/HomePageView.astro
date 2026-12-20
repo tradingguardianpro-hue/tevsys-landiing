@@ -196,8 +196,21 @@ const L = (href) => localizeHref(href, locale);
 			<section class="feature-card__section">
 				<h2 class="feature-section__title">{t.sectionTitle}</h2>
 				<div class="feature-card__checklist-static feature-card__checklist-static--punch tevsys-shell-punch">
+					{
+						t.sectionHookLines?.length ? (
+							<div class="feature-section__hook-lines">
+								{t.sectionHookLines.map((line, i) => (
+									<p class="feature-section__hook-line">
+										{line}
+										{i === 1 && t.sectionHookLineNote ? (
+											<span class="feature-section__hook-note">{t.sectionHookLineNote}</span>
+										) : null}
+									</p>
+								))}
+							</div>
+						) : null
+					}
 					<p class="feature-section__hook">
-						{t.sectionHookBefore}
 						<span class="tevsys-brand-accent-underline tevsys-brand-accent-underline--punch-cta"
 							>{t.sectionHookAccent}</span
 						>

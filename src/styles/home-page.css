@@ -1494,12 +1494,33 @@
 	/* Eslogan largo (cerrar / bloquear / constancia): línea propia + raya a ancho de frase. */
 	.feature-card__checklist-static--punch .tevsys-brand-accent-underline--punch-cta {
 		display: block;
-		margin-top: clamp(0.55rem, 1.2vw, 0.75rem);
+		margin-top: 0;
 		max-width: min(36rem, 100%);
 	}
 	.feature-card__checklist-static--punch .tevsys-brand-accent-underline--punch-cta::after {
 		width: min(100%, calc(100% + 0.5rem));
 		margin-top: 0.32rem;
+	}
+	.feature-card__checklist-static--punch .feature-section__hook-lines {
+		margin: 0 0 clamp(0.72rem, 1.4vw, 0.95rem);
+		padding-left: 0.35rem;
+	}
+	.feature-card__checklist-static--punch .feature-section__hook-line {
+		margin: 0 0 0.42rem;
+		font-size: 1rem;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
+	}
+	.feature-card__checklist-static--punch .feature-section__hook-line:last-child {
+		margin-bottom: 0;
+	}
+	.feature-card__checklist-static--punch .feature-section__hook-note {
+		display: block;
+		margin-top: 0.12rem;
+		font-size: 0.78rem;
+		line-height: 1.4;
+		color: var(--tevsys-copy-muted);
+		opacity: 0.82;
 	}
 	.feature-card__checklist-static-items {
 		margin: 0;

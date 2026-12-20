@@ -137,11 +137,14 @@ export const homeCopy = {
 		bridgeLayers: 'Precisión · HyperClose · SML · Evidencia',
 		bridgeLayersAria: 'Capas del producto: Precisión, HyperClose, SML, Evidencia',
 		sectionTitle: '¿Has perdido dinero por no parar a tiempo — y por deslizamiento al límite?',
-		/* 5 sep: fuera la enumeración cerrar/bloquear/acta — ya está dicha arriba en la definición.
-		   Aquí toca el contraste emocional, no repetir capacidades. */
-		sectionHookBefore:
-			'La disciplina que solo existe en tu cabeza no se ejecuta a las 15:31. ',
 		sectionHookAccent: 'Cerramos, bloqueamos y dejamos constancia.',
+		sectionHookLines: [
+			'En ganancia no cerramos hasta consolidar con un 0,01 de margen.',
+			'Si reinicias MT5, el pacto no se pierde.',
+			'Cada cierre deja dos tiempos trazables.',
+		],
+		sectionHookLineNote:
+			'El estado se guarda; con MT5 cerrado no hay vigilancia tick a tick.',
 		/* Checklist bullets retirados 5 sep (eco del párrafo definicional). Ver V12 homeTransicionDuplicada. */
 		ellos: 'Ellos deslizan. En tevsys cerramos.',
 		saberMas: 'Saber más',
@@ -370,13 +373,14 @@ export const homeCopy = {
 		bridgeLayers: 'Precision · HyperClose · SML · Evidence',
 		bridgeLayersAria: 'Product layers: Precision, HyperClose, SML, Evidence',
 		sectionTitle: 'Have you lost money by not stopping in time — and by slippage at the limit?',
-		/* Ancla horaria localizada, no traducida: ES 15:31 (apertura US vista desde Europa),
-		   EN 9:31 a.m. (un minuto despuÃ©s de la campana). Regla para futuros idiomas: la hora
-		   se adapta al mercado del lector; el mecanismo es el mismo â€” un minuto despuÃ©s del
-		   momento crÃ­tico. */
-		sectionHookBefore:
-			'Discipline that only lives in your head does not execute at 9:31 a.m. ',
 		sectionHookAccent: 'We close, we block — and we leave the record.',
+		sectionHookLines: [
+			'On gains we do not close until it consolidates with a 0.01 margin.',
+			'If you restart MT5, the pact is not lost.',
+			'Each close leaves two traceable times.',
+		],
+		sectionHookLineNote:
+			'The state is saved; with MT5 closed there is no tick-by-tick watch.',
 		/* Checklist bullets retired 5 Sep (echoed definition block). */
 		ellos: 'Others slip. In tevsys, we close.',
 		saberMas: 'Learn more',
