@@ -4,6 +4,24 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — más aire en el separador gris de intradía (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, el separador gris entre las pestañas y la frase *Primero preparas la protección…* / *First you prepare protection…* gana aire arriba y abajo. El hueco pasa de unos 14 a unos 31 píxeles por lado. Grosor y color del separador no cambian.
+- **No tocado:** pestañas, frases, vídeo, miniaturas, título.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — bloque intradía sin marco (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, el vídeo central y las tres miniaturas quedan sobre el fondo de la página, sin el marco redondeado de la caja. Se quita el título interior *Preparar la protección* / *Prepare protection*, que repetía la pestaña. El clic en miniaturas sigue cambiando el vídeo y reproduciéndolo solo.
+- **No tocado:** textos de las frases de entrada, pestañas, subrayado del título, aire bajo el título.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — más aire bajo el título intradía (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, el título *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* deja más margen inferior. El hueco hasta las pestañas pasa de unos 31 a unos 52 píxeles en escritorio, para que el título respire antes de las pestañas, la transición gris y el bloque.
+- **No tocado:** texto del título, subrayado, pestañas, transición, caja del vídeo, miniaturas.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — pestañas intradía un punto más pequeñas (20 dic 2026)
 
 - **Qué:** en `#intradia` ES y EN, la letra de las tres pestañas baja de 16 a 15 píxeles. Siguen en letra de máquina, gris en reposo, flecha ámbar al pasar el ratón y ámbar en la activa.

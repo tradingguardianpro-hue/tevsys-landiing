@@ -1017,7 +1017,6 @@ const microclipBranches: MicroclipBranch[] = [
 
 				<section class="how-rama how-intradia__panel is-active" id="preparar" role="tabpanel" aria-labelledby="tab-preparar">
 					<header class="how-intradia__block-head">
-						<h3><span class="how-intradia__accent">Prepare protection</span></h3>
 						<p class="how-intradia__lead how-intradia__lead--intro">First you prepare protection. Then, with the limits on, you see what happens while you trade.</p>
 						<p class="how-intradia__lead">The three flashes leave the panel ready to trade and watch.</p>
 					</header>
@@ -4127,7 +4126,7 @@ const microclipBranches: MicroclipBranch[] = [
 		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
 	}
 	.how-intradia h2 {
-		margin: 0 auto 0.8rem;
+		margin: 0 auto 2.6rem;
 		width: fit-content;
 		max-width: 100%;
 		font-size: clamp(1.28rem, 3vw, 1.55rem);
@@ -4211,7 +4210,7 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 	.how-intradia__bridge {
 		margin: 0;
-		padding: 0.7rem 0 0.65rem;
+		padding: 1.55rem 0 1.5rem;
 		text-align: center;
 	}
 	.how-intradia__bridge-hairline {
@@ -4293,12 +4292,13 @@ const microclipBranches: MicroclipBranch[] = [
 		color: #c47f12;
 		border-bottom-color: rgba(196, 127, 18, 0.45);
 	}
-	.how-intradia .how-rama {
+	.how-intradia .how-rama,
+	html[data-theme='light'] .how-intradia .how-rama {
 		margin: 0 0 clamp(1.35rem, 3.5vw, 2rem);
-		padding: clamp(0.75rem, 2vw, 1.1rem) clamp(0.55rem, 1.8vw, 0.9rem);
-		border-radius: clamp(0.85rem, 2.2vw, 1.25rem);
-		border: 1.5px solid rgba(168, 178, 192, 0.42);
-		background: rgba(0, 0, 0, 0.28);
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
 	}
 	.how-intradia__block-head {
 		text-align: center;
@@ -4329,8 +4329,8 @@ const microclipBranches: MicroclipBranch[] = [
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		object-fit: cover;
-		border-radius: 0.55rem;
-		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: 0;
+		border: 0;
 		background: #06080d;
 	}
 	.how-intradia__player figcaption {
