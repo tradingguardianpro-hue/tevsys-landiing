@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — pestañas intradía un punto más pequeñas (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, la letra de las tres pestañas baja de 16 a 15 píxeles. Siguen en letra de máquina, gris en reposo, flecha ámbar al pasar el ratón y ámbar en la activa.
+- **No tocado:** textos, subrayado del título, caja del vídeo, miniaturas, tamaño de la flecha.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — pestañas intradía como los perfiles de la home (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, las tres pestañas usan la misma letra, el mismo tamaño y el mismo gris que los perfiles de la home (*Trader individual*, *Academias*, *Swing / overnight*, *Fondeo*, *Empresas*). En reposo no hay flecha. Al pasar el ratón el texto se pone ámbar y aparece la flecha pequeña. La pestaña activa queda en ámbar con la flecha visible. El clic sigue cambiando el tramo.
+- **No tocado:** textos de las pestañas, subrayado del título, caja redondeada del vídeo, miniaturas.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — subrayado desde la ó y pestañas intradía más ligeras (20 dic 2026)
 
 - **Qué:** en `#intradia` ES, el subrayado del título arranca en la ó de *Cómo*, no en la C, y llega hasta el final del texto, con el mismo degradado ámbar a gris. En EN arranca tras la H de *How*. Las tres pestañas quedan en texto más fino, sin pastilla ni borde: la activa en blanco con raya ámbar bajo la frase; al pasar el ratón el texto se aclara y aparece una raya ámbar suave.
