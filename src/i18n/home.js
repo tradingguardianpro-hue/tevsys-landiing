@@ -58,9 +58,9 @@ export const homeCopy = {
 		academyBlockHookLead: 'Seguimiento individualizado de los alumnos,',
 		academyBlockHookRest: 'con todo el recorrido consultable.',
 		academyBlockLine2:
-			'No juzgamos tu estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
-		academyBlockLine2Lead: 'No juzgamos tu estrategia:',
-		academyBlockLine2Rest: 'te mostramos qué ocurre en la cuenta bajo las reglas de tu academia.',
+			'No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.',
+		academyBlockLine2Lead: 'No juzgamos vuestra estrategia:',
+		academyBlockLine2Rest: 'te mostramos qué ocurre en la cuenta bajo las reglas de la academia.',
 		academyBlockClose: 'Con todo el proceso demostrable, curva de aprendizaje real.',
 		academyBlockCloseLead: 'Con todo el proceso demostrable,',
 		academyBlockCloseRest: 'curva de aprendizaje real.',
@@ -140,11 +140,9 @@ export const homeCopy = {
 		sectionHookAccent: 'Cerramos, bloqueamos y dejamos constancia.',
 		sectionHookLines: [
 			'En ganancia no cerramos hasta consolidar con un 0,01 de margen.',
-			'Si reinicias MT5, el pacto no se pierde.',
+			'Si reinicias MT5, el pacto sigue guardado; con MT5 cerrado no hay vigilancia tick a tick.',
 			'Cada cierre deja dos tiempos trazables.',
 		],
-		sectionHookLineNote:
-			'El estado se guarda; con MT5 cerrado no hay vigilancia tick a tick.',
 		/* Checklist bullets retirados 5 sep (eco del párrafo definicional). Ver V12 homeTransicionDuplicada. */
 		ellos: 'Ellos deslizan. En tevsys cerramos.',
 		saberMas: 'Saber más',
@@ -376,11 +374,9 @@ export const homeCopy = {
 		sectionHookAccent: 'We close, we block — and we leave the record.',
 		sectionHookLines: [
 			'On gains we do not close until it consolidates with a 0.01 margin.',
-			'If you restart MT5, the pact is not lost.',
+			'If you restart MT5, the pact stays saved; with MT5 closed there is no tick-by-tick watch.',
 			'Each close leaves two traceable times.',
 		],
-		sectionHookLineNote:
-			'The state is saved; with MT5 closed there is no tick-by-tick watch.',
 		/* Checklist bullets retired 5 Sep (echoed definition block). */
 		ellos: 'Others slip. In tevsys, we close.',
 		saberMas: 'Learn more',

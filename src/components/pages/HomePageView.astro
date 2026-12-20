@@ -199,13 +199,8 @@ const L = (href) => localizeHref(href, locale);
 					{
 						t.sectionHookLines?.length ? (
 							<div class="feature-section__hook-lines">
-								{t.sectionHookLines.map((line, i) => (
-									<p class="feature-section__hook-line">
-										{line}
-										{i === 1 && t.sectionHookLineNote ? (
-											<span class="feature-section__hook-note">{t.sectionHookLineNote}</span>
-										) : null}
-									</p>
+								{t.sectionHookLines.map((line) => (
+									<p class="feature-section__hook-line">{line}</p>
 								))}
 							</div>
 						) : null

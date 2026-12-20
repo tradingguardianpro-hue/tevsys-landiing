@@ -1478,9 +1478,12 @@
 	/* Golpe emocional (5 sep): cáscara = .tevsys-shell-punch; aquí solo tipografía/raya. */
 	.feature-card__checklist-static--punch {
 		padding: clamp(1.05rem, 2.2vw, 1.35rem) clamp(1.15rem, 2.4vw, 1.55rem);
+		isolation: isolate;
+		background: hsl(222, 16%, 8%);
 	}
 	.feature-card__checklist-static--punch .feature-section__hook {
 		padding-left: 0.35rem;
+		padding-right: 0.35rem;
 	}
 	.feature-card__checklist-static--punch .tevsys-brand-accent-underline::after {
 		height: 3.5px;
@@ -1504,6 +1507,7 @@
 	.feature-card__checklist-static--punch .feature-section__hook-lines {
 		margin: 0 0 clamp(0.85rem, 1.5vw, 1.05rem);
 		padding-left: 0.35rem;
+		padding-right: 0.35rem;
 	}
 	.feature-card__checklist-static--punch .feature-section__hook-line {
 		margin: 0 0 0.62rem;
@@ -2302,7 +2306,8 @@
 		}
 		.feature-card__checklist-static--punch {
 			padding: 0.95rem 1rem;
-			background: linear-gradient(180deg, hsl(222, 18%, 13%), hsl(222, 14%, 8%));
+			isolation: isolate;
+			background: hsl(222, 16%, 9%);
 			border: 1px solid rgba(245, 176, 65, 0.28);
 			box-shadow:
 				inset 0 1px 0 rgba(255, 255, 255, 0.07),
