@@ -1001,7 +1001,7 @@ const microclipBranches: MicroclipBranch[] = [
 					<p class="how-intradia__kicker">Intraday</p>
 					<h2 id="how-intradia-title">
 						How does tevsys look when
-						<span class="how-intradia__accent">the market moves?</span>
+						<span class="how-intradia__accent">the market <span class="how-intradia__title-end">moves?</span></span>
 					</h2>
 				</header>
 
@@ -4128,6 +4128,14 @@ const microclipBranches: MicroclipBranch[] = [
 	.how-intradia__accent {
 		position: relative;
 		display: inline;
+	}
+	.how-intradia__title-end {
+		white-space: nowrap;
+	}
+	@media (min-width: 360px) {
+		.how-intradia h2 .how-intradia__accent {
+			white-space: nowrap;
+		}
 	}
 	.how-intradia__accent::after {
 		content: '';

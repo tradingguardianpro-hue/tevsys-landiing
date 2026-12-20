@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — título intradía sin cortar mueve? (20 dic 2026)
+
+- **Qué:** el título de `#intradia` ya no deja *mueve?* (EN *moves?*) solo en la línea siguiente. El tramo final no se parte. En pantallas muy estrechas el resto del título puede seguir bajando de línea, sin salirse del ancho.
+- **No tocado:** subrayado ámbar del título, pestañas, textos.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — pestañas intradía como texto (20 dic 2026)
 
 - **Qué:** en `#intradia` de `/como-funciona` y `/en/como-funciona`, las tres pestañas dejan las píldoras. Quedan frases en Plex Sans: la activa en blanco con subrayado ámbar corto; las otras en gris apagado; al pasar el ratón el texto se pone ámbar.
