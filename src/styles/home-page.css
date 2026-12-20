@@ -1491,36 +1491,38 @@
 			rgba(148, 154, 168, 0.45) 100%
 		);
 	}
-	/* Eslogan largo (cerrar / bloquear / constancia): línea propia + raya a ancho de frase. */
+	/* Eslogan largo (cerrar / bloquear / constancia): raya al ancho de la frase, no del recuadro. */
 	.feature-card__checklist-static--punch .tevsys-brand-accent-underline--punch-cta {
-		display: block;
+		display: inline-block;
 		margin-top: 0;
-		max-width: min(36rem, 100%);
+		max-width: 100%;
 	}
 	.feature-card__checklist-static--punch .tevsys-brand-accent-underline--punch-cta::after {
-		width: min(100%, calc(100% + 0.5rem));
+		width: calc(100% + 0.35rem);
 		margin-top: 0.32rem;
 	}
 	.feature-card__checklist-static--punch .feature-section__hook-lines {
-		margin: 0 0 clamp(0.72rem, 1.4vw, 0.95rem);
+		margin: 0 0 clamp(0.85rem, 1.5vw, 1.05rem);
 		padding-left: 0.35rem;
 	}
 	.feature-card__checklist-static--punch .feature-section__hook-line {
-		margin: 0 0 0.42rem;
-		font-size: 1rem;
-		line-height: 1.55;
-		color: var(--tevsys-copy-muted);
+		margin: 0 0 0.62rem;
+		font-size: 1.05rem;
+		font-weight: 500;
+		line-height: 1.45;
+		color: rgba(220, 228, 238, 0.98);
 	}
 	.feature-card__checklist-static--punch .feature-section__hook-line:last-child {
 		margin-bottom: 0;
 	}
 	.feature-card__checklist-static--punch .feature-section__hook-note {
 		display: block;
-		margin-top: 0.12rem;
-		font-size: 0.78rem;
+		margin-top: 0.18rem;
+		font-size: 0.92rem;
+		font-weight: 400;
 		line-height: 1.4;
-		color: var(--tevsys-copy-muted);
-		opacity: 0.82;
+		color: rgba(190, 200, 214, 0.96);
+		opacity: 1;
 	}
 	.feature-card__checklist-static-items {
 		margin: 0;
