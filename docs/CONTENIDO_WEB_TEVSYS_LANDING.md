@@ -95,7 +95,7 @@ Documento de contenido/copy actual para revisión de equipo.
 - **+ Acto 3 postura (17 dic 2026):** tras salida + chevron hundido → **IBM Plex Mono** · frase entera en un fade (*…guerra.* + *Ganas tramos…* un pelín más firme) → pausa → reinicio. Sin ritmo 2 tiempos. H1 no rota. V12 **(homeHeroPostureBillones)**.
 - **Hero 11 dic (histórico prueba):** claim *Tus reglas…* · 3 capas quietas · pastilla academia. V12 **(homeHeroMarcoPastilla)**.
 - **Marca hero:** `hero-tevsys-chevrons.png` — chevron estático en el cierre en X (12 dic).
-- **Microfrase de desmarque (`hero-disclaimer`):** vacía en home actual (12 dic; no pegote bajo H1).
+- **Microfrase de desmarque (`hero-disclaimer`):** restaurada el 20 dic 2026, fija encima de los botones del hero: *No damos señales ni promesas de beneficio.* · EN *We do not give signals or profit promises.*
 - **Tipografía (19 abr 2026):** **DM Sans** solo en `.hero-title` (H1); resto del bloque hero y header en **Inter**. Carga de fuentes en `BaseHead.astro` (Inter + DM Sans).
 - **Tagline:** `Where precision meets the edge`
 - **Punto de tagline:** amarillo (dot + badge)

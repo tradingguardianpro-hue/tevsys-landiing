@@ -9,7 +9,7 @@ export const homeCopy = {
 			line1: 'Tú pones los límites.',
 			line2Before: '',
 			line2After: ' los blinda.',
-			/* 11 dic noche — chevron limpio + laterales; marco audience restaurado (feedback). Sin disclaimer. */
+			/* 11 dic noche — chevron limpio + laterales; marco audience restaurado (feedback). Disclaimer restaurado 20 dic. */
 			claimHook: '',
 			claimHookAria: '',
 			/* 17 dic 2026 — brokers → equipos (honestidad: no claim institucional/broker hoy). */
@@ -31,7 +31,7 @@ export const homeCopy = {
 			postureLine:
 				'Ellos mueven billones; tú no “ganas la guerra”. Ganas tramos con reglas.',
 			postureLineAria: 'Postura tevsys — tramos con reglas',
-			disclaimer: '',
+			disclaimer: 'No damos señales ni promesas de beneficio.',
 			ctaDemo: 'Descargar demo →',
 			ctaNasdaq: 'Nasdaq 100 — sesión real (~3:47)',
 			/* Pastilla Formáis bien? retirada del hero (11 dic — pegote). Puerta academia = otra zona. */
@@ -256,7 +256,7 @@ export const homeCopy = {
 			line1: 'You set the limits.',
 			line2Before: '',
 			line2After: ' locks them in.',
-			/* 11 Dec night — clean chevron + side layers; audience frame restored. No disclaimer. */
+			/* 11 Dec night — clean chevron + side layers; audience frame restored. Disclaimer restored 20 Dec. */
 			claimHook: '',
 			claimHookAria: '',
 			/* 17 Dec 2026 — brokers → teams (honesty: not institutional/broker claim today). */
@@ -277,7 +277,7 @@ export const homeCopy = {
 			postureLine:
 				'They move billions; you don’t “win the war.” You win stretches with rules.',
 			postureLineAria: 'tevsys stance — stretches with rules',
-			disclaimer: '',
+			disclaimer: 'We do not give signals or profit promises.',
 			ctaDemo: 'Download demo →',
 			ctaNasdaq: 'Nasdaq 100 — live session (~3:47)',
 			ctaAcademia: '',

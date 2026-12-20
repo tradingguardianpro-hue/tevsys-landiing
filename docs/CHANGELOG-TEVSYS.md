@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — disclaimer del hero restaurado (20 dic 2026)
+
+- **Qué:** vuelve, fija encima de los botones del hero, la frase que se vació el 11 dic en `4c0ef51`. ES: *No damos señales ni promesas de beneficio.* EN: *We do not give signals or profit promises.*
+- **Presentación:** misma clase `hero-disclaimer`, DM Sans, peso 600. El margen extra de los botones, puesto cuando no había frase, vuelve a 0.
+- **No tocado:** intro, titular, capas del chevron, resto de la home.
+- **Estado:** local, sin commit.
+
 ## Sesión 19 dic 2026 — home tevsys
 
 Referencia para la siguiente sesión. Preview: `http://localhost:4321/`, vista Galaxy. El gris uniforme del chevron quedó en `main` con el commit `3d3ad27`. La frase pública de la segunda pregunta quedó después en `main` con el commit `466e24b`. Esta pasada solo actualiza documentación y no se ha hecho commit de docs.

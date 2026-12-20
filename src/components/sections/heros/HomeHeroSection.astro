@@ -76,7 +76,9 @@ const heroProductPillars = h.pillars;
           </div>
         </div>
         <div class="hero-action-block">
-          {h.disclaimer ? <p class="hero-disclaimer">{h.disclaimer}</p> : null}
+          <p class="hero-disclaimer">
+            {h.disclaimer}
+          </p>
           <div class="hero-cta-row">
             <a href={localizeHref(h.hrefDemo, locale)} class="hero-download-btn">
               {h.ctaDemo}
@@ -1883,8 +1885,7 @@ const heroProductPillars = h.pillars;
   }
 
   .hero-cta-row {
-    /* Sin disclaimer: aire bajo stage — corto, sin “hueco muerto”. */
-    margin-top: clamp(0.75rem, 2.2vh, 1.25rem);
+    margin-top: 0;
     align-self: center;
     display: flex;
     align-items: center;
@@ -2291,7 +2292,7 @@ const heroProductPillars = h.pillars;
 
     /* Móvil: demo arriba · Nasdaq debajo (no caben en una fila). Desktop sigue nowrap. */
     .hero-cta-row {
-      margin-top: 0.4rem;
+      margin-top: 0;
       gap: 0.62rem;
       flex-direction: column;
       flex-wrap: nowrap;
