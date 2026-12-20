@@ -20,6 +20,9 @@ const { locale = 'es' } = Astro.props;
 const t = getHomeCopy(locale);
 const n = settings.documentedOperatives;
 const L = (href) => localizeHref(href, locale);
+const academyTitleBreak = t.academyBlockTitle.indexOf('. ');
+const academyTitleLead = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(0, academyTitleBreak + 1) : '';
+const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(academyTitleBreak + 2) : '';
 ---
 
 <Layout seo={{ title: t.seoTitle, description: t.seoDescription }} lang={locale}>
@@ -140,10 +143,10 @@ const L = (href) => localizeHref(href, locale);
 						data-academy-reveal
 					>
 						<p class="tevsys-home-audience__academy-title">
-							{t.academyBlockTitle.startsWith('Academias. ') ? (
+							{academyTitleAccent ? (
 								<>
-									Academias.{' '}
-									<span class="tevsys-home-audience__academy-title-accent">El alumno lo demuestra, vosotros también.</span>
+									{academyTitleLead}{' '}
+									<span class="tevsys-home-audience__academy-title-accent">{academyTitleAccent}</span>
 								</>
 							) : (
 								t.academyBlockTitle

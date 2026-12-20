@@ -297,7 +297,7 @@ export const homeCopy = {
 			{ label: 'Companies', href: '', arrow: true },
 		],
 		academyBlockAria: 'tevsys for academies',
-		academyBlockTitle: 'Academies',
+		academyBlockTitle: 'Academies. The student proves it, and so do you.',
 		academyBlockQuestion: 'Do you train well?',
 		academyBlockHookAfter:
 			'Let the student prove it — agreed limits and evidence, not a story.',
