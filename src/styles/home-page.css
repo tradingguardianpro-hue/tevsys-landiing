@@ -244,8 +244,8 @@
 		z-index: 20;
 		isolation: isolate;
 		margin: 0;
-		padding: clamp(1.55rem, 3.4vw, 2.35rem) clamp(0.65rem, 2.5vw, 1.25rem)
-			clamp(1.35rem, 3.2vw, 2.15rem);
+		padding: calc(clamp(1.55rem, 3.4vw, 2.35rem) - 10px) clamp(0.65rem, 2.5vw, 1.25rem)
+			calc(clamp(1.35rem, 3.2vw, 2.15rem) - 10px);
 		/* Sin losa propia: el bloque continúa el negro de la home (una losa aquí crea banda visible
 		   contra la viñeta del hero). */
 		background-color: transparent;
@@ -398,7 +398,7 @@
 	  18 dic noche: un poco más alargado y más fino para el copy nuevo.
 	*/
 	.tevsys-home-definition__attribution {
-		margin: clamp(1.85rem, 4.2vw, 2.75rem) 0 clamp(0.85rem, 1.8vw, 1.15rem);
+		margin: calc(clamp(1.85rem, 4.2vw, 2.75rem) - 10px) 0 calc(clamp(0.85rem, 1.8vw, 1.15rem) - 6px);
 		/* Mismo eje izquierdo que lead / ID: columna 52rem + gutter 1.4rem. */
 		margin-left: 1.4rem;
 		margin-right: auto;
@@ -563,8 +563,8 @@
 	}
 	/* 14 dic 2026 — puente polivalencia: ancla + chips + academias + links. */
 	.tevsys-home-audience {
-		margin: clamp(1.65rem, 3.6vw, 2.45rem) auto 0;
-		padding-top: clamp(1.15rem, 2.4vw, 1.55rem);
+		margin: calc(clamp(1.65rem, 3.6vw, 2.45rem) - 10px) auto 0;
+		padding-top: calc(clamp(1.15rem, 2.4vw, 1.55rem) - 8px);
 		border-top: 1px solid rgba(148, 163, 184, 0.16);
 		font-weight: 500;
 		color: var(--tevsys-copy-muted);
@@ -639,7 +639,7 @@
 	/* Título de sección arriba, centrado en el eje del árbol de atribución. */
 	.tevsys-home-audience__intro {
 		display: block;
-		margin: 0 0 2.25rem;
+		margin: 0 0 calc(2.25rem - 10px);
 		text-align: center;
 	}
 	.tevsys-home-audience__anchor {
@@ -804,7 +804,7 @@
 		position: relative;
 		isolation: isolate;
 		margin: 0;
-		padding: 1.15rem 6.42rem 1.3rem 5.22rem;
+		padding: calc(1.15rem - 10px) 6.42rem calc(1.3rem - 10px) 5.22rem;
 		border: 0;
 		border-radius: 0;
 		background: transparent;
@@ -857,7 +857,7 @@
 		filter: drop-shadow(0 0 0.6px rgba(40, 48, 62, 0.16));
 	}
 	.tevsys-home-audience__academy-title {
-		margin: 0 0 1.05rem 1.2rem;
+		margin: 0 0 calc(1.05rem - 8px) 1.2rem;
 		font-size: clamp(1.14rem, 1.25vw + 0.38rem, 1.3rem);
 		font-weight: 650;
 		line-height: 1.3;
@@ -1090,7 +1090,8 @@
 	}
 	@media (max-width: 768px) {
 		.tevsys-home-definition {
-			padding-top: clamp(1.15rem, 3.5vw, 1.65rem);
+			padding-top: calc(clamp(1.15rem, 3.5vw, 1.65rem) - 10px);
+			padding-bottom: calc(clamp(1.35rem, 3.2vw, 2.15rem) - 10px);
 			padding-inline: clamp(0.55rem, 3vw, 0.85rem);
 		}
 		.tevsys-home-definition__lead,
@@ -1105,7 +1106,7 @@
 		.tevsys-home-definition__attribution {
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
 			line-height: 1.5;
-			margin-top: 2.75rem;
+			margin-top: calc(2.75rem - 10px);
 			margin-left: 1.15rem;
 			max-width: min(52rem, calc(100% - 1.15rem));
 			padding: 0.7rem 0.9rem 0.75rem;
@@ -1187,7 +1188,7 @@
 		.tevsys-home-audience__academy {
 			width: min(22.5rem, 100%);
 			margin-inline: auto;
-			padding: 1.2rem 1.15rem 1.3rem;
+			padding: calc(1.2rem - 10px) 1.15rem calc(1.3rem - 10px);
 			box-sizing: border-box;
 		}
 		.tevsys-home-audience__academy::before {
@@ -1204,7 +1205,7 @@
 			padding-right: 0.85rem;
 		}
 		.tevsys-home-audience__academy-title {
-			margin: 0 0 0.95rem;
+			margin: 0 0 calc(0.95rem - 8px);
 			font-size: 1.02rem;
 		}
 		.tevsys-home-audience__academy-title-accent {
@@ -1366,8 +1367,8 @@
 	}
 	/* Mismo aire inferior que el puente de capas, antes de «No es un solo perfil». */
 	.tevsys-home-hero-bridge.tevsys-home-bridge--audience {
-		margin: clamp(3.4rem, 7vw, 4.6rem) 0 0;
-		padding: 0.35rem 0 clamp(2.35rem, 5vw, 3.5rem);
+		margin: calc(clamp(3.4rem, 7vw, 4.6rem) - 10px) 0 0;
+		padding: 0.35rem 0 calc(clamp(2.35rem, 5vw, 3.5rem) - 10px);
 		background: transparent;
 	}
 	.tevsys-home-band--cards > .feature-card__section {
@@ -1375,7 +1376,7 @@
 	}
 	.tevsys-home-band--cards > .feature-card__section .feature-section__title {
 		margin-top: clamp(0.15rem, 0.5vw, 0.35rem);
-		margin-bottom: clamp(1.5rem, 3.2vw, 1.85rem);
+		margin-bottom: calc(clamp(1.5rem, 3.2vw, 1.85rem) - 10px);
 	}
 	/* Espacio puente heroâ†’cards (el puente ya no vive dentro de la banda con burbujas). */
 	.tevsys-home-band--cards {
@@ -1383,7 +1384,7 @@
 	}
 	.feature-card__section {
 		--feature-card-radius: clamp(0.85rem, 1.5vw, 1.15rem);
-		margin: var(--section-margin) auto;
+		margin: var(--section-margin) auto calc(var(--section-margin) - 10px);
 		font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
@@ -1395,7 +1396,7 @@
 		font-weight: 700;
 		letter-spacing: -0.03em;
 		line-height: 1.25;
-		margin: 0 0 1.35rem;
+		margin: 0 0 calc(1.35rem - 8px);
 	}
 	.feature-section__hook {
 		font-size: 1rem;
@@ -1482,7 +1483,7 @@
 	}
 	/* Golpe emocional (5 sep): cáscara = .tevsys-shell-punch; aquí solo tipografía/raya. */
 	.feature-card__checklist-static--punch {
-		padding: clamp(1.05rem, 2.2vw, 1.35rem) clamp(1.15rem, 2.4vw, 1.55rem);
+		padding: calc(clamp(1.05rem, 2.2vw, 1.35rem) - 4px) clamp(1.15rem, 2.4vw, 1.55rem);
 		isolation: isolate;
 		background: hsl(222, 16%, 8%);
 	}
@@ -2101,7 +2102,7 @@
 	.plans-section {
 		/* Mismo negro que el stack del hero (`#000` en tema oscuro); sin cian aquÃ­ â€” reservado al teaser auditorÃ­a */
 		--plans-band-bleed: min(1.35rem, 3.2vw);
-		margin: clamp(0.35rem, 1vw, 0.65rem) calc(-1rem - var(--plans-band-bleed)) var(--section-margin);
+		margin: clamp(0.35rem, 1vw, 0.65rem) calc(-1rem - var(--plans-band-bleed)) calc(var(--section-margin) - 10px);
 		width: calc(100% + 2rem + 2 * var(--plans-band-bleed));
 		max-width: none;
 		box-sizing: border-box;
@@ -2109,7 +2110,7 @@
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
-		padding: clamp(1.45rem, 2.9vw, 2.05rem) clamp(1.25rem, 2.6vw, 1.85rem) clamp(1.55rem, 3vw, 2.25rem);
+		padding: calc(clamp(1.45rem, 2.9vw, 2.05rem) - 10px) clamp(1.25rem, 2.6vw, 1.85rem) calc(clamp(1.55rem, 3vw, 2.25rem) - 10px);
 		border-radius: clamp(0.85rem, 1.5vw, 1.15rem);
 		background-color: #000;
 		border: 1px solid rgba(255, 255, 255, 0.055);
@@ -2141,12 +2142,12 @@
 		font-size: 1.5rem;
 		font-weight: 600;
 		letter-spacing: -0.02em;
-		margin-bottom: 0.5rem;
+		margin-bottom: calc(0.5rem - 2px);
 		line-height: 1.3;
 	}
 	.plans-section__subtitle {
 		margin-top: 0;
-		margin-bottom: clamp(1.35rem, 2.5vw, 1.65rem);
+		margin-bottom: calc(clamp(1.35rem, 2.5vw, 1.65rem) - 8px);
 		line-height: 1.55;
 		color: var(--tevsys-copy-muted);
 		opacity: 1;
@@ -2310,7 +2311,7 @@
 				0 16px 40px -28px rgba(0, 0, 0, 0.72);
 		}
 		.feature-card__checklist-static--punch {
-			padding: 0.95rem 1rem;
+			padding: calc(0.95rem - 4px) 1rem;
 			isolation: isolate;
 			background: hsl(222, 16%, 9%);
 			border: 1px solid rgba(245, 176, 65, 0.28);
@@ -2354,7 +2355,7 @@
 			max-width: 100vw;
 			margin-left: calc(50% - 50vw);
 			margin-right: calc(50% - 50vw);
-			padding: 1.05rem 0.95rem 1.2rem;
+			padding: calc(1.05rem - 10px) 0.95rem calc(1.2rem - 10px);
 		}
 	}
 	.founder-section {
