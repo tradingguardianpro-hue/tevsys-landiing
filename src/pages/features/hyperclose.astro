@@ -18,20 +18,20 @@ const seo = {
 				HyperClose: cuando tu disciplina falla, HyperClose <span class="feature-title__accent">no.</span>
 			</h1>
 			<p class="hyperclose-hero-lead">
-				Puedes fallar tú. El freno, no.
+				Te paramos los pies, con acta.
 			</p>
-			<p class="hyperclose-hero-definition">
-				HyperClose te para los pies, con acta. Si intentas operar cuando no debes, cierra al instante.
+			<p class="hyperclose-hero-layer">
+				En esta capa, tevsys te ayuda a mantener tu plan con trazabilidad.
 			</p>
 			<div class="hyperclose-hero-cases tevsys-shell-punch">
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose normal · operación intradía</p>
-					<p class="hyperclose-hero-case__text">Si intentas operar otra vez cuando has alcanzado el STOP, cierra todo, semáforos educativos.</p>
-					<a class="hyperclose-hero-case__jump" href="#hyperclose-semaphore">(Abajo, clicable, para hacer scroll y ver las capturas de los semáforos.)</a>
+					<p class="hyperclose-hero-case__text">Si intentas operar otra vez cuando has alcanzado el STOP, cierra todo, semáforos educativos. <a class="hyperclose-hero-case__jump" href="#hyperclose-semaphore">ver semáforos <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
 				</div>
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose selectivo · operación swing</p>
-					<p class="hyperclose-hero-case__text">Operación swing ya cruzada: el intento nuevo se cierra, lo abierto no.</p>
+					<p class="hyperclose-hero-case__text">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue.</p>
+					<p class="hyperclose-hero-case__note">HyperClose en todas las cuentas y en brokers, netting y hedging.</p>
 				</div>
 			</div>
 			<p class="hyperclose-hero-trace">Lo que pasa queda trazado para poder comprobarlo.</p>
@@ -364,9 +364,21 @@ const seo = {
 			}
 		});
 	}
+	function jumpToSemaphores(event) {
+		const link = event.currentTarget;
+		const target = document.getElementById('hyperclose-semaphore');
+		if (!target) return;
+		event.preventDefault();
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+		history.replaceState(null, '', link.getAttribute('href'));
+	}
 	document.addEventListener('DOMContentLoaded', () => {
 		playDemoIfTarget();
 		initDemoExpand();
+		document.querySelectorAll('a.hyperclose-hero-case__jump').forEach((link) => {
+			link.addEventListener('click', jumpToSemaphores);
+		});
 	});
 	window.addEventListener('hashchange', playDemoIfTarget);
 </script>
@@ -442,7 +454,7 @@ const seo = {
 		line-height: 1.55;
 		color: var(--tevsys-copy-muted);
 	}
-	.hyperclose-hero-definition {
+	.hyperclose-hero-layer {
 		max-width: none;
 		margin: 0 0 clamp(2rem, 5vw, 2.75rem);
 		font-size: clamp(0.92rem, 1.1vw, 1rem);
@@ -473,14 +485,35 @@ const seo = {
 		color: var(--tevsys-copy-muted);
 	}
 	.hyperclose-hero-case__jump {
-		display: inline-block;
-		margin: 0.4rem 0 0;
+		display: inline;
+		margin: 0;
 		color: #f5b041;
 		text-decoration: underline;
 		text-underline-offset: 0.18em;
+		white-space: nowrap;
 	}
 	.hyperclose-hero-case__jump:hover {
 		color: #f7c050;
+	}
+	.hyperclose-hero-case__jump-arrow {
+		color: #f5b041;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(245, 176, 65, 0.45);
+		padding-bottom: 0.04rem;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+	html[data-theme='light'] .hyperclose-hero-case__jump-arrow {
+		color: #c47f12;
+		border-bottom-color: rgba(196, 127, 18, 0.45);
+	}
+	.hyperclose-hero-case__note {
+		margin: 0;
+		color: #f5b041;
+		line-height: 1.45;
+	}
+	.hyperclose-hero-case__note {
+		margin-top: 0.4rem;
 	}
 	.hyperclose-hero-trace {
 		max-width: 62ch;
