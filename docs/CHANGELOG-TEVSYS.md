@@ -4,11 +4,21 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — bloque intradía del boceto en la página real (20 dic 2026)
+
+- **Qué:** el diseño de `boceto-intradia.astro` pasa a `/como-funciona` y `/en/como-funciona`. Sustituye el bloque viejo «Siguiente nivel / Escenarios en clips cortos».
+- **Dónde queda:** sección visible `#intradia`, después del carril Advanced · Pro y antes de «Las cuatro piezas». Ya no vive dentro del carril cerrado, así que el clic de navegación «Cómo funciona» la muestra sin abrir Advanced · Pro.
+- **Qué se portó:** kicker Intradía / Intraday · título del boceto · pestañas Preparar la protección / Ya estás protegido / Operación en curso (EN: Prepare protection / You are protected / Trade in progress) · frase y nota · separador gris · vídeo central real de Preparar (lunes por defecto) · tres miniaturas · línea de planes. Las pestañas 2 y 3 siguen con el texto de espera del boceto.
+- **Ancla:** la home sigue en `/como-funciona#intradia` (EN `/en/como-funciona#intradia`). El aterrizaje queda al inicio del bloque nuevo. Alias ocultos (`#siguiente-nivel`, `#mas-comportamientos`, ramas y clips viejos) caen en el mismo sitio.
+- **No tocado:** swing, panel adaptativo, resto de Cómo funciona, boceto local `/boceto-intradia`.
+- **Queda:** la nota del carril Advanced · Pro aún dice «escenarios en clips cortos» / «short scenario clips».
+- **Estado:** local, sin commit.
+
 ## Home — clic intradía aterriza en Cómo funciona (20 dic 2026)
 
-- **Qué:** el enlace ámbar *intradía* / *intraday* de la definición de la home ya no va a `#rama-protegido`. Ahora lleva a `#intradia`, ancla nueva al inicio del bloque de escenarios de `/como-funciona` y `/en/como-funciona`.
-- **Aterrizaje:** se abre el carril Advanced · Pro y la vista queda en «Escenarios en clips cortos». Se puede subir (presentación, Descubre cómo funcionamos, Desde cero, Instalar y fijar límites) o bajar al resto.
-- **No tocado:** contenido de Cómo funciona, boceto local, clic de swing.
+- **Qué:** el enlace ámbar *intradía* / *intraday* de la definición de la home ya no va a `#rama-protegido`. Ahora lleva a `#intradia`.
+- **Aterrizaje actual:** inicio del bloque intradía nuevo (ver § *Cómo funciona — bloque intradía del boceto en la página real*). El aterrizaje viejo en «Escenarios en clips cortos» y la apertura del carril Advanced · Pro ya no aplican.
+- **No tocado:** clic de swing.
 - **Estado:** local, sin commit.
 
 ## Home — disclaimer del hero restaurado (20 dic 2026)

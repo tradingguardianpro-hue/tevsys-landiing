@@ -978,176 +978,109 @@ const microclipBranches: MicroclipBranch[] = [
 				</div>
 			</section>
 
-			<p class="how-act-cut" role="presentation">
-				<span class="how-act-cut__label">Scenarios in practice · Advanced · Pro</span>
-				<span class="how-act-cut__line" aria-hidden="true"></span>
-			</p>
+		</section>
 
-			<section class="how-more how-more--stage" id="siguiente-nivel" aria-labelledby="how-more-title">
-				<span id="intradia" class="how-intradia-anchor" aria-hidden="true"></span>
-				<div class="how-more__shell" aria-hidden="true"></div>
-				<div class="how-more__glow" aria-hidden="true"></div>
-				<div class="how-more__inner">
-					<header class="how-section-head how-more__head">
-						<p class="how-eyebrow how-eyebrow--center">Next level</p>
-						<h2 id="how-more-title">
-							Scenarios in <span class="how-present-title__accent">short clips</span>
-						</h2>
-						<p class="how-section-sub how-more__siguiente-aspiration">
-							How tevsys reacts in practice — scenario by scenario (Advanced · Pro plans).
-						</p>
+		<section class="how-more how-more--stage how-intradia" id="intradia" aria-labelledby="how-intradia-title">
+			<span id="siguiente-nivel" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="mas-comportamientos" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="rama-preparar" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="rama-protegido" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="rama-operacion" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-programado-lunes" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-lunes-entra-proteccion" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-corrige-errores" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-limite-hyperclose" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-off" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-pasiva" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-finde-operacion" class="how-intradia-anchor" aria-hidden="true"></span>
+			<span id="videoclip-inputs-sml-carry" class="how-intradia-anchor" aria-hidden="true"></span>
+			<div class="how-more__shell" aria-hidden="true"></div>
+			<div class="how-more__glow" aria-hidden="true"></div>
+			<div class="how-more__inner">
+				<header class="how-intradia__hero">
+					<p class="how-intradia__kicker">Intraday</p>
+					<h2 id="how-intradia-title">
+						How does tevsys look when
+						<span class="how-intradia__accent">the market moves?</span>
+					</h2>
+				</header>
+
+				<div class="how-intradia__tabs" role="tablist" aria-label="Intraday stages">
+					<button class="how-intradia__tab is-active" type="button" role="tab" id="tab-preparar" aria-selected="true" aria-controls="preparar" data-intradia-tab="preparar">Prepare protection</button>
+					<button class="how-intradia__tab" type="button" role="tab" id="tab-protegido" aria-selected="false" aria-controls="protegido" data-intradia-tab="protegido" tabindex="-1">You are protected</button>
+					<button class="how-intradia__tab" type="button" role="tab" id="tab-operacion" aria-selected="false" aria-controls="operacion" data-intradia-tab="operacion" tabindex="-1">Trade in progress</button>
+				</div>
+
+				<p class="how-intradia__bridge" aria-hidden="true">
+					<span class="how-intradia__bridge-hairline"></span>
+				</p>
+
+				<section class="how-rama how-intradia__panel is-active" id="preparar" role="tabpanel" aria-labelledby="tab-preparar">
+					<header class="how-intradia__block-head">
+						<h3><span class="how-intradia__accent">Prepare protection</span></h3>
+						<p class="how-intradia__lead how-intradia__lead--intro">First you prepare protection. Then, with the limits on, you see what happens if you trade or adjust.</p>
+						<p class="how-intradia__lead">The three flashes leave the panel ready to trade and watch.</p>
 					</header>
 
-					<section class="how-microclip-ramas" id="mas-comportamientos" aria-labelledby="how-more-title">
-						<nav class="how-rama-jump" aria-label="Jump to a clip branch">
-							{
-								microclipBranches.map((branch) => (
-									<a class="how-rama-jump__link" href={`#${branch.id}`}>
-										{branch.title}
-									</a>
-								))
-							}
-						</nav>
+					<div class="how-intradia__stage">
+						<figure class="how-intradia__player">
+							<video
+								id="intradia-player-video"
+								controls
+								preload="none"
+								playsinline
+								poster="/videos/como-funciona/tevsys-mc-lunes-entra-proteccion-40s-poster.jpg?v=20261024"
+								title="Monday: the protection you scheduled kicks in">
+								<source src="/videos/como-funciona/tevsys-mc-lunes-entra-proteccion-40s.mp4?v=20261020" type="video/mp4" />
+								Your browser does not support HTML5 video.
+							</video>
+							<figcaption>
+								<p class="how-intradia__player-kicker" id="intradia-player-kicker">Main video · about 40 s</p>
+								<p class="how-intradia__player-title" id="intradia-player-title">Monday: the protection you scheduled kicks in</p>
+							</figcaption>
+						</figure>
 
-						{
-							microclipBranches.map((branch) => (
-								<section class="how-rama" id={branch.id} aria-labelledby={`${branch.id}-title`}>
-									<header class="how-rama__head">
-										<h3 id={`${branch.id}-title`} class="how-rama__title">
-											<span class="how-present-title__accent">{branch.title}</span>
-										</h3>
-										{branch.announcement ? (
-											<p class="how-rama__announcement">{branch.announcement}</p>
-										) : null}
-										{branch.edge ? (
-											<div class="how-rama__edge">
-												<p class="how-rama__edge-body">{branch.edge.body}</p>
-												{branch.edge.screen ? (
-													<p class="how-rama__edge-screen">{branch.edge.screen}</p>
-												) : null}
-												{branch.edge.lockNote ? (
-													<p class="how-rama__edge-lock">{branch.edge.lockNote}</p>
-												) : null}
-												{branch.edge.bridgeHref && branch.edge.bridgeLabel ? (
-													<p class="how-rama__edge-bridge">
-														{branch.edge.bridgeBefore}
-														<a href={branch.edge.bridgeHref}>{branch.edge.bridgeLabel}</a>.
-													</p>
-												) : null}
-												{branch.edge.faqHref && branch.edge.faqLabel ? (
-													<p class="how-rama__edge-bridge how-rama__edge-faq">
-														{branch.edge.faqBefore}
-														<a href={branch.edge.faqHref}>{branch.edge.faqLabel}</a>.
-													</p>
-												) : null}
-											</div>
-										) : null}
-									</header>
+						<ul class="how-intradia__thumbs" aria-label="Choose clip">
+							<li>
+								<button class="how-intradia__thumb" type="button" data-intradia-clip data-title="Weekend: leave protection ready for Monday" data-kicker="Main video · about 60 s" data-poster="/videos/como-funciona/tevsys-mc-programado-lunes-1min-poster.jpg?v=20261024b" data-video="/videos/como-funciona/tevsys-mc-programado-lunes-1min.mp4?v=20261024">
+									<img src="/videos/como-funciona/tevsys-mc-programado-lunes-1min-poster.jpg?v=20261024b" alt="" width="112" height="63" loading="lazy" decoding="async" />
+									<span>Weekend: leave protection ready for Monday</span>
+								</button>
+							</li>
+							<li>
+								<button class="how-intradia__thumb is-active" type="button" data-intradia-clip data-title="Monday: the protection you scheduled kicks in" data-kicker="Main video · about 40 s" data-poster="/videos/como-funciona/tevsys-mc-lunes-entra-proteccion-40s-poster.jpg?v=20261024" data-video="/videos/como-funciona/tevsys-mc-lunes-entra-proteccion-40s.mp4?v=20261020">
+									<img src="/videos/como-funciona/tevsys-mc-lunes-entra-proteccion-40s-poster.jpg?v=20261024" alt="" width="112" height="63" loading="lazy" decoding="async" />
+									<span>Monday: the protection you scheduled kicks in</span>
+								</button>
+							</li>
+							<li>
+								<button class="how-intradia__thumb" type="button" data-intradia-clip data-title="Wrong limit? — tevsys tells you" data-kicker="Main video · about 30 s" data-poster="/videos/como-funciona/tevsys-mc-corrige-errores-30s-poster.jpg?v=20261026" data-video="/videos/como-funciona/tevsys-mc-corrige-errores-30s.mp4?v=20261026">
+									<img src="/videos/como-funciona/tevsys-mc-corrige-errores-30s-poster.jpg?v=20261026" alt="" width="112" height="63" loading="lazy" decoding="async" />
+									<span>Wrong limit? — tevsys tells you</span>
+								</button>
+							</li>
+						</ul>
+					</div>
+				</section>
 
-									{(branch.groups?.length
-										? branch.groups
-										: branch.clips.length
-											? [{ id: `${branch.id}-clips`, title: '', clips: branch.clips }]
-											: []
-									).length > 0 ? (
-										<div class="how-rama__body">
-											{(branch.groups?.length
-												? branch.groups
-												: [{ id: `${branch.id}-clips`, title: '', clips: branch.clips }]
-											).map((group) => (
-												<section
-													class:list={['how-rama__group', !group.title && 'how-rama__group--flat']}
-													id={group.id}
-													aria-labelledby={group.title ? `${group.id}-title` : undefined}>
-													{group.title ? (
-														<h4 class="how-rama__group-title" id={`${group.id}-title`}>
-															{group.title}
-														</h4>
-													) : null}
-													<div
-														class="how-more-grid how-more-grid--practical how-rama__grid"
-														id={group.title ? `${group.id}-clips` : group.id}>
-														{group.clips.map((row) => (
-															<article
-																id={row.anchorId}
-																class:list={[
-																	'how-more-cell',
-																	'how-more-cell--video',
-																	'how-more-cell--practical-clip',
-																]}
-																aria-labelledby={`clip-title-${row.anchorId}`}>
-																<header class="how-block-head how-block-head--compact">
-																	<h4 class="how-more-card__title" id={`clip-title-${row.anchorId}`}>
-																		{row.title}
-																	</h4>
-																</header>
-																<div
-																	class:list={[
-																		'how-practical-card__media',
-																		!row.posterSrc &&
-																			!row.stillSrc &&
-																			!row.brandStill &&
-																			!row.videoSrc &&
-																			'how-practical-card__media--brand-fallback',
-																	]}>
-																	{row.videoSrc ? (
-																		<div class="how-embed how-embed--chrome how-more-embed how-practical-card__embed">
-																			<video
-																				controls
-																				preload="none"
-																				playsinline
-																				poster={row.posterSrc}
-																				title={row.videoLabel ?? row.title}>
-																				<source src={row.videoSrc} type="video/mp4" />
-																				Your browser does not support HTML5 video.
-																			</video>
-																		</div>
-																	) : row.stillSrc ? (
-																		<div class="how-embed how-embed--chrome how-more-embed how-practical-card__embed how-practical-card__embed--still">
-																			<EvidenceImageLightbox
-																				src={row.stillSrc}
-																				alt={row.stillAlt ?? row.title}
-																				caption={row.stillCaption}
-																				width={1280}
-																				height={720}
-																				figureClass="how-rama-still"
-																				triggerClass="how-rama-still__zoom"
-																				imgClass="how-rama-still__img"
-																				capClass="how-rama-still__cap"
-																			/>
-																		</div>
-																	) : (
-																		<BrandStill
-																			tone={row.brandStillTone ?? 'amber'}
-																			orb={row.brandStillOrb ?? 'c'}
-																			label={row.brandStillLabel ?? 'tevsys'}
-																			aria={row.brandStillAria ?? `tevsys brand — ${row.title}`}
-																		/>
-																	)}
-																</div>
-																{row.videoSrc || row.stillSrc ? (
-																	<span class="how-more-card__cta">
-																		{row.videoSrc
-																			? `${row.ctaLabel ?? 'Watch clip'} →`
-																			: `${row.ctaLabel ?? 'Enlarge still'} →`}
-																	</span>
-																) : null}
-															</article>
-														))}
-													</div>
-												</section>
-											))}
-										</div>
-									) : (
-										<p class="how-rama__soon">More clips will land here.</p>
-									)}
-								</section>
-							))
-						}
-					</section>
-				</div>
-			</section>
+				<section class="how-rama how-intradia__panel" id="protegido" role="tabpanel" aria-labelledby="tab-protegido" hidden>
+					<header class="how-intradia__block-head">
+						<h3><span class="how-intradia__accent">You are protected</span></h3>
+						<p class="how-intradia__lead">Limits on. What happens if you trade or adjust.</p>
+					</header>
+				</section>
+
+				<section class="how-rama how-intradia__panel" id="operacion" role="tabpanel" aria-labelledby="tab-operacion" hidden>
+					<header class="how-intradia__block-head">
+						<h3><span class="how-intradia__accent">Trade in progress</span></h3>
+						<p class="how-intradia__lead">The trade continues. Protection does not drop just because the day changes.</p>
+					</header>
+				</section>
+
+				<p class="how-intradia__plans">Essential, Advanced and Pro. Each plan, with its own clock.</p>
+			</div>
 		</section>
+
 
 		<p class="how-more-act-cut">
 			<span class="how-more-act-cut__line" aria-hidden="true"></span>
@@ -1614,22 +1547,6 @@ const microclipBranches: MicroclipBranch[] = [
 		const advChildIds = new Set([
 			'overnight-laborable',
 			'panel-adaptativo',
-			'siguiente-nivel',
-			'intradia',
-			'mas-comportamientos',
-			'rama-preparar',
-			'rama-protegido',
-			'rama-operacion',
-			'rama-operacion-sin-sml',
-			'rama-operacion-sml',
-			'videoclip-programado-lunes',
-			'videoclip-lunes-entra-proteccion',
-			'videoclip-corrige-errores',
-			'videoclip-limite-hyperclose',
-			'videoclip-off',
-			'videoclip-pasiva',
-			'videoclip-finde-operacion',
-			'videoclip-inputs-sml-carry',
 		]);
 
 		const syncPlanRails = () => {
@@ -1642,6 +1559,54 @@ const microclipBranches: MicroclipBranch[] = [
 
 		syncPlanRails();
 		window.addEventListener('hashchange', syncPlanRails);
+	})();
+</script>
+<script is:inline data-astro-rerun>
+	(() => {
+		const root = document.getElementById('intradia');
+		if (!root) return;
+		const video = document.getElementById('intradia-player-video');
+		const title = document.getElementById('intradia-player-title');
+		const kicker = document.getElementById('intradia-player-kicker');
+		const tabs = Array.from(root.querySelectorAll('[data-intradia-tab]'));
+		const panels = Array.from(root.querySelectorAll('.how-intradia__panel'));
+		const thumbs = Array.from(root.querySelectorAll('[data-intradia-clip]'));
+
+		const showTab = (id) => {
+			tabs.forEach((tab) => {
+				const on = tab.getAttribute('data-intradia-tab') === id;
+				tab.classList.toggle('is-active', on);
+				tab.setAttribute('aria-selected', on ? 'true' : 'false');
+				tab.tabIndex = on ? 0 : -1;
+			});
+			panels.forEach((panel) => {
+				const on = panel.id === id;
+				panel.classList.toggle('is-active', on);
+				panel.hidden = !on;
+			});
+		};
+
+		tabs.forEach((tab) => {
+			tab.addEventListener('click', () => {
+				showTab(tab.getAttribute('data-intradia-tab') || 'preparar');
+			});
+		});
+
+		thumbs.forEach((thumb) => {
+			thumb.addEventListener('click', () => {
+				thumbs.forEach((item) => item.classList.toggle('is-active', item === thumb));
+				if (title) title.textContent = thumb.getAttribute('data-title') || '';
+				if (kicker) kicker.textContent = thumb.getAttribute('data-kicker') || '';
+				if (!(video instanceof HTMLVideoElement)) return;
+				const src = thumb.getAttribute('data-video') || '';
+				const poster = thumb.getAttribute('data-poster') || '';
+				video.pause();
+				video.poster = poster;
+				const source = video.querySelector('source');
+				if (source) source.src = src;
+				video.load();
+			});
+		});
 	})();
 </script>
 <script is:inline data-astro-rerun>
@@ -4136,6 +4101,206 @@ const microclipBranches: MicroclipBranch[] = [
 		display: block;
 		height: 0;
 		scroll-margin-top: clamp(4rem, 12vh, 6rem);
+	}
+
+	.how-intradia {
+		scroll-margin-top: clamp(4rem, 12vh, 6rem);
+	}
+	.how-intradia__hero {
+		text-align: center;
+	}
+	.how-intradia__kicker {
+		margin: 0 0 0.55rem;
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		text-align: center;
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+	}
+	.how-intradia h2 {
+		margin: 0 0 0.8rem;
+		font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+		line-height: 1.15;
+		font-weight: 650;
+		color: var(--theme-on-bg, #fff);
+	}
+	.how-intradia__accent {
+		position: relative;
+		display: inline;
+	}
+	.how-intradia__accent::after {
+		content: '';
+		display: block;
+		height: 2px;
+		margin-top: 0.18rem;
+		background: linear-gradient(90deg, #f5b041, rgba(245, 176, 65, 0.15));
+	}
+	.how-intradia__lead {
+		margin: 0;
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		line-height: 1.5;
+	}
+	.how-intradia__lead--intro {
+		margin: 0 0 0.95rem;
+		font-size: 1.06rem;
+		font-weight: 650;
+		color: rgba(220, 228, 238, 0.98);
+	}
+	.how-intradia__tabs {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.4rem;
+		margin: 1.35rem 0 0;
+	}
+	.how-intradia__bridge {
+		margin: 0;
+		padding: 1.55rem 0 1.35rem;
+		text-align: center;
+	}
+	.how-intradia__bridge-hairline {
+		display: block;
+		width: min(8.5rem, 48vw);
+		height: 3px;
+		margin: 0 auto;
+		border: 0;
+		border-radius: 999px;
+		background: radial-gradient(
+			ellipse 58% 100% at 50% 50%,
+			rgba(228, 232, 240, 0.78) 0%,
+			rgba(228, 232, 240, 0.38) 38%,
+			rgba(228, 232, 240, 0.1) 62%,
+			transparent 78%
+		);
+	}
+	.how-intradia__tab {
+		appearance: none;
+		border: 1px solid rgba(168, 178, 192, 0.28);
+		border-radius: 999px;
+		background: transparent;
+		padding: 0.42rem 0.85rem;
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgba(168, 178, 192, 0.88);
+		cursor: pointer;
+	}
+	.how-intradia__tab:hover,
+	.how-intradia__tab:focus-visible {
+		color: rgba(220, 228, 238, 0.96);
+		border-color: rgba(168, 178, 192, 0.5);
+	}
+	.how-intradia__tab.is-active {
+		color: var(--theme-on-bg, #fff);
+		border-color: rgba(220, 228, 238, 0.42);
+		background: rgba(168, 178, 192, 0.14);
+	}
+	.how-intradia .how-rama {
+		margin: 0 0 clamp(1.35rem, 3.5vw, 2rem);
+		padding: clamp(0.75rem, 2vw, 1.1rem) clamp(0.55rem, 1.8vw, 0.9rem);
+		border-radius: clamp(0.85rem, 2.2vw, 1.25rem);
+		border: 1.5px solid rgba(168, 178, 192, 0.42);
+		background: rgba(0, 0, 0, 0.28);
+	}
+	.how-intradia__block-head {
+		text-align: center;
+		margin-bottom: 1.35rem;
+	}
+	.how-intradia__block-head h3 {
+		margin: 0 0 1.15rem;
+		font-size: 1.35rem;
+		font-weight: 650;
+		color: var(--theme-on-bg, #fff);
+	}
+	.how-intradia__block-head .how-intradia__accent::after {
+		margin-left: auto;
+		margin-right: auto;
+		width: 4.5rem;
+	}
+	.how-intradia__stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+		gap: 0.85rem;
+		align-items: start;
+	}
+	.how-intradia__player {
+		margin: 0;
+	}
+	.how-intradia__player video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 0.55rem;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: #06080d;
+	}
+	.how-intradia__player figcaption {
+		margin-top: 0.7rem;
+	}
+	.how-intradia__player-kicker {
+		margin: 0 0 0.2rem;
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+	}
+	.how-intradia__player-title {
+		margin: 0 0 0.25rem;
+		color: var(--theme-on-bg, #fff);
+		font-weight: 600;
+	}
+	.how-intradia__thumbs {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+	.how-intradia__thumb {
+		width: 100%;
+		display: grid;
+		grid-template-columns: 112px minmax(0, 1fr);
+		gap: 0.65rem;
+		align-items: center;
+		padding: 0.4rem;
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		border-radius: 0.55rem;
+		background: rgba(0, 0, 0, 0.22);
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		font: inherit;
+		font-size: 0.86rem;
+		line-height: 1.3;
+		text-align: left;
+		cursor: pointer;
+	}
+	.how-intradia__thumb img {
+		width: 112px;
+		height: 63px;
+		object-fit: cover;
+		border-radius: 0.35rem;
+		background: #06080d;
+	}
+	.how-intradia__thumb.is-active {
+		color: var(--theme-on-bg, #fff);
+		border-color: rgba(245, 176, 65, 0.55);
+		box-shadow: inset 0 -2px 0 #f5b041;
+	}
+	.how-intradia__plans {
+		margin: 1.6rem 0 0;
+		color: rgba(220, 228, 238, 0.98);
+	}
+	html[data-theme='light'] .how-intradia__lead--intro,
+	html[data-theme='light'] .how-intradia__plans {
+		color: rgba(28, 34, 45, 0.94);
+	}
+	@media (max-width: 760px) {
+		.how-intradia__stage {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.how-more.how-more--stage {
