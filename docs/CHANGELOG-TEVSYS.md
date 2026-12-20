@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — título intradía al tono de sección (20 dic 2026)
+
+- **Qué:** el título de `#intradia` baja al mismo tamaño que *Capital* (unos 31 px en escritorio). El subrayado pasa a gris del cuerpo de la home, mismo grosor, mismo ancho que el texto. El aire entre las pestañas y el bloque de vídeo se aprieta. La caja redondeada se mantiene. Las rayas ámbar cortas de dentro del bloque no cambian.
+- **No tocado:** textos, pestañas, caja del vídeo.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — subrayado del título intradía al ancho del texto (20 dic 2026)
 
 - **Qué:** el subrayado ámbar de *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* mide lo mismo que el título. Ya no se estira al ancho de la columna. Color y grosor iguales.

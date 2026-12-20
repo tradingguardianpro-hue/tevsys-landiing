@@ -4122,7 +4122,7 @@ const microclipBranches: MicroclipBranch[] = [
 		margin: 0 auto 0.8rem;
 		width: fit-content;
 		max-width: 100%;
-		font-size: clamp(1.35rem, 2.15vw, 2.05rem);
+		font-size: clamp(1.28rem, 3vw, 1.55rem);
 		line-height: 1.15;
 		font-weight: 650;
 		color: var(--theme-on-bg, #fff);
@@ -4130,7 +4130,7 @@ const microclipBranches: MicroclipBranch[] = [
 	@media (min-width: 768px) {
 		.how-intradia h2 {
 			white-space: nowrap;
-			font-size: clamp(1.28rem, 1.85vw, 2.02rem);
+			font-size: clamp(1.28rem, 3vw, 1.55rem);
 		}
 	}
 	.how-intradia__accent {
@@ -4152,6 +4152,9 @@ const microclipBranches: MicroclipBranch[] = [
 		margin-top: 0.18rem;
 		background: linear-gradient(90deg, #f5b041, rgba(245, 176, 65, 0.15));
 	}
+	.how-intradia h2 .how-intradia__accent::after {
+		background: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+	}
 	.how-intradia__lead {
 		margin: 0;
 		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
@@ -4172,7 +4175,7 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 	.how-intradia__bridge {
 		margin: 0;
-		padding: 1.55rem 0 1.35rem;
+		padding: 0.7rem 0 0.65rem;
 		text-align: center;
 	}
 	.how-intradia__bridge-hairline {
