@@ -984,6 +984,7 @@ const microclipBranches: MicroclipBranch[] = [
 			</p>
 
 			<section class="how-more how-more--stage" id="siguiente-nivel" aria-labelledby="how-more-title">
+				<span id="intradia" class="how-intradia-anchor" aria-hidden="true"></span>
 				<div class="how-more__shell" aria-hidden="true"></div>
 				<div class="how-more__glow" aria-hidden="true"></div>
 				<div class="how-more__inner">
@@ -1614,6 +1615,7 @@ const microclipBranches: MicroclipBranch[] = [
 			'overnight-laborable',
 			'panel-adaptativo',
 			'siguiente-nivel',
+			'intradia',
 			'mas-comportamientos',
 			'rama-preparar',
 			'rama-protegido',
@@ -4130,6 +4132,12 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 
 	/* "Siguiente nivel": misma familia negra que Capital/Puesta (30 ago). */
+	.how-intradia-anchor {
+		display: block;
+		height: 0;
+		scroll-margin-top: clamp(4rem, 12vh, 6rem);
+	}
+
 	.how-more.how-more--stage {
 		position: relative;
 		isolation: isolate;

@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — clic intradía aterriza en Cómo funciona (20 dic 2026)
+
+- **Qué:** el enlace ámbar *intradía* / *intraday* de la definición de la home ya no va a `#rama-protegido`. Ahora lleva a `#intradia`, ancla nueva al inicio del bloque de escenarios de `/como-funciona` y `/en/como-funciona`.
+- **Aterrizaje:** se abre el carril Advanced · Pro y la vista queda en «Escenarios en clips cortos». Se puede subir (presentación, Descubre cómo funcionamos, Desde cero, Instalar y fijar límites) o bajar al resto.
+- **No tocado:** contenido de Cómo funciona, boceto local, clic de swing.
+- **Estado:** local, sin commit.
+
 ## Home — disclaimer del hero restaurado (20 dic 2026)
 
 - **Qué:** vuelve, fija encima de los botones del hero, la frase que se vació el 11 dic en `4c0ef51`. ES: *No damos señales ni promesas de beneficio.* EN: *We do not give signals or profit promises.*

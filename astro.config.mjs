@@ -27,6 +27,7 @@ export default defineConfig({
           /^\/(en\/)?company\/about\/?$/,
           /-thank-you\/?$/,
           /^\/(en\/)?auditoria-ia\/(empezar|pack|no-disponible)\/?$/,
+          /^\/boceto-intradia\/?$/,
         ];
         return !excluded.some((pattern) => pattern.test(pathname));
       },

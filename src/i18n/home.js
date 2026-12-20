@@ -77,7 +77,7 @@ export const homeCopy = {
 		definitionLeadBefore:
 			'tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5. Tú decides las reglas — límites de pérdida y ganancia (día y semana) y tus días OFF. Se aplican sobre toda la cuenta desde un solo gráfico, en ',
 		definitionLeadIntraday: 'intradía',
-		definitionLeadIntradayHref: '/como-funciona#rama-protegido',
+		definitionLeadIntradayHref: '/como-funciona#intradia',
 		definitionLeadMid: ' y ',
 		definitionLeadSwing: 'swing',
 		definitionLeadSwingHref: '/como-funciona#overnight-laborable',
@@ -321,7 +321,7 @@ export const homeCopy = {
 		definitionLeadBefore:
 			'tevsys is governance software for the trader’s account on MetaTrader 5. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in ',
 		definitionLeadIntraday: 'intraday',
-		definitionLeadIntradayHref: '/como-funciona#rama-protegido',
+		definitionLeadIntradayHref: '/como-funciona#intradia',
 		definitionLeadMid: ' and ',
 		definitionLeadSwing: 'swing',
 		definitionLeadSwingHref: '/como-funciona#overnight-laborable',
