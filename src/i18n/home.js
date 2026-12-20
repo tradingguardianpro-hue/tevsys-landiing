@@ -304,7 +304,9 @@ export const homeCopy = {
 		academyBlockHookLead: 'Individualized follow-up of the students,',
 		academyBlockHookRest: 'with the full journey available to consult.',
 		academyBlockLine2:
-			'We don’t judge the strategy: we see what they do under your rules.',
+			'We don’t judge the strategy. We see what they do under your academy rules.',
+		academyBlockLine2Lead: 'We don’t judge the strategy.',
+		academyBlockLine2Rest: 'We see what they do under your academy rules.',
 		academyBlockClose: 'An opportunity no academy had before: proving its quality with real data.',
 		academyBlockCloseLead: 'An opportunity no academy had before:',
 		academyBlockCloseRest: 'proving its quality with real data.',
