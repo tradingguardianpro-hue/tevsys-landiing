@@ -139,7 +139,7 @@ export const homeCopy = {
 		sectionTitle: '¿Has perdido dinero por no parar a tiempo — y por deslizamiento al límite?',
 		sectionHookAccent: 'Cerramos, bloqueamos y dejamos constancia.',
 		sectionHookLines: [
-			'En ganancia no cerramos hasta consolidar con un 0,01 por ciento de margen.',
+			'En ganancia no cerramos hasta consolidar con un 0,01% de margen.',
 			'Si reinicias MT5, el pacto sigue guardado; con MT5 cerrado no hay vigilancia tick a tick.',
 			'Cada cierre deja dos tiempos trazables.',
 		],
@@ -373,7 +373,7 @@ export const homeCopy = {
 		sectionTitle: 'Have you lost money by not stopping in time — and by slippage at the limit?',
 		sectionHookAccent: 'We close, we block — and we leave the record.',
 		sectionHookLines: [
-			'On gains we do not close until it consolidates with a 0.01 margin.',
+			'On gains we do not close until it consolidates with a 0.01% margin.',
 			'If you restart MT5, the pact stays saved; with MT5 closed there is no tick-by-tick watch.',
 			'Each close leaves two traceable times.',
 		],
