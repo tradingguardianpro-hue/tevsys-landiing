@@ -141,7 +141,6 @@ export const homeCopy = {
 		sectionHookLines: [
 			'En ganancia no cerramos hasta consolidar con un 0,01% de margen.',
 			'Si reinicias MT5, el pacto sigue guardado; con MT5 cerrado no hay vigilancia tick a tick.',
-			'Cada cierre deja dos tiempos trazables.',
 		],
 		/* Checklist bullets retirados 5 sep (eco del párrafo definicional). Ver V12 homeTransicionDuplicada. */
 		ellos: 'Ellos deslizan. En tevsys cerramos.',
@@ -375,7 +374,6 @@ export const homeCopy = {
 		sectionHookLines: [
 			'On gains we do not close until it consolidates with a 0.01% margin.',
 			'If you restart MT5, the pact stays saved; with MT5 closed there is no tick-by-tick watch.',
-			'Each close leaves two traceable times.',
 		],
 		/* Checklist bullets retired 5 Sep (echoed definition block). */
 		ellos: 'Others slip. In tevsys, we close.',
