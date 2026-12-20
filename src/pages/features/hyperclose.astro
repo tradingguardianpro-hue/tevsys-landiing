@@ -33,7 +33,7 @@ const seo = {
 					<p class="hyperclose-hero-case__text">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue.</p>
 				</div>
 			</div>
-			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, netting y hedging.</p>
+			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, <span class="hyperclose-hero-scope__accent">netting y hedging</span>.</p>
 		</section>
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
@@ -507,10 +507,13 @@ const seo = {
 		margin: 0 0 clamp(0.85rem, 2vw, 1.1rem);
 		font-size: 0.96rem;
 		line-height: 1.55;
-		font-weight: 700;
-		color: #f5b041;
+		color: var(--tevsys-copy-muted);
 	}
-	html[data-theme='light'] .hyperclose-hero-scope {
+	.hyperclose-hero-scope__accent {
+		color: #f5b041;
+		font-weight: 700;
+	}
+	html[data-theme='light'] .hyperclose-hero-scope__accent {
 		color: #c8871a;
 	}
 	.feature-extreme-note {

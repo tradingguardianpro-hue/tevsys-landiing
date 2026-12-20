@@ -34,7 +34,7 @@ const seo = {
 					<p class="hyperclose-hero-case__text">If a swing trade crosses the day and the limits are already set, HyperClose closes only the new exposure and records it. The trade you already had open stays.</p>
 				</div>
 			</div>
-			<p class="hyperclose-hero-scope">All versions of HyperClose, on all accounts and on netting and hedging brokers.</p>
+			<p class="hyperclose-hero-scope">All versions of HyperClose, on all accounts and on <span class="hyperclose-hero-scope__accent">netting and hedging</span> brokers.</p>
 		</section>
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
@@ -509,10 +509,13 @@ const seo = {
 		margin: 0 0 clamp(0.85rem, 2vw, 1.1rem);
 		font-size: 0.96rem;
 		line-height: 1.55;
-		font-weight: 700;
-		color: #f5b041;
+		color: var(--tevsys-copy-muted);
 	}
-	html[data-theme='light'] .hyperclose-hero-scope {
+	.hyperclose-hero-scope__accent {
+		color: #f5b041;
+		font-weight: 700;
+	}
+	html[data-theme='light'] .hyperclose-hero-scope__accent {
 		color: #c8871a;
 	}
 	.feature-extreme-note {
