@@ -193,14 +193,21 @@ const start = clips[1];
 	}
 	.sketch__accent {
 		position: relative;
-		display: inline;
+		display: inline-block;
 	}
 	.sketch__accent::after {
 		content: '';
 		display: block;
-		height: 2px;
-		margin-top: 0.18rem;
-		background: linear-gradient(90deg, #f5b041, rgba(245, 176, 65, 0.15));
+		width: min(8.35rem, calc(100% + 1.35rem));
+		height: 3px;
+		margin: 0.34rem 0 0 0.04rem;
+		border-radius: 999px;
+		background: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.95) 0%,
+			rgba(148, 154, 168, 0.62) 72%,
+			rgba(110, 116, 128, 0.35) 100%
+		);
 	}
 	.sketch__lead {
 		margin: 0;
@@ -220,12 +227,12 @@ const start = clips[1];
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.4rem;
-		margin: 1.35rem 0 0;
+		gap: 0.85rem 1.7rem;
+		margin: 1.7rem 0 0;
 	}
 	.sketch__bridge {
 		margin: 0;
-		padding: 1.55rem 0 1.35rem;
+		padding: clamp(2rem, 4.2vw, 2.75rem) 0 clamp(1.85rem, 3.8vw, 2.45rem);
 		text-align: center;
 	}
 	.sketch__bridge-hairline {
@@ -248,26 +255,45 @@ const start = clips[1];
 	}
 	.sketch__tab {
 		appearance: none;
-		border: 1px solid rgba(168, 178, 192, 0.28);
+		position: relative;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		padding: 0.1rem 0 0.42rem;
+		font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: clamp(0.98rem, 1.05vw + 0.32rem, 1.08rem);
+		font-weight: 500;
+		letter-spacing: 0.004em;
+		line-height: 1.35;
+		text-transform: none;
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		cursor: pointer;
+		transition: color 0.15s ease;
+	}
+	.sketch__tab::after {
+		content: '';
+		display: block;
+		width: 2.15rem;
+		height: 2px;
+		margin: 0.32rem auto 0;
 		border-radius: 999px;
 		background: transparent;
-		padding: 0.42rem 0.85rem;
-		font-family: 'IBM Plex Mono', ui-monospace, monospace;
-		font-size: 0.72rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: rgba(168, 178, 192, 0.88);
-		cursor: pointer;
 	}
 	.sketch__tab:hover,
 	.sketch__tab:focus-visible {
-		color: rgba(220, 228, 238, 0.96);
-		border-color: rgba(168, 178, 192, 0.5);
+		color: #f5b041;
 	}
 	.sketch__tab.is-active {
 		color: var(--theme-on-bg, #fff);
-		border-color: rgba(220, 228, 238, 0.42);
-		background: rgba(168, 178, 192, 0.14);
+		font-weight: 650;
+		background: transparent;
+	}
+	.sketch__tab.is-active::after {
+		background: #f5b041;
+	}
+	.sketch__tab.is-active:hover,
+	.sketch__tab.is-active:focus-visible {
+		color: var(--theme-on-bg, #fff);
 	}
 	.how-more.how-more--stage {
 		position: relative;
@@ -331,7 +357,7 @@ const start = clips[1];
 	.sketch__block-head .sketch__accent::after {
 		margin-left: auto;
 		margin-right: auto;
-		width: 4.5rem;
+		width: min(4.5rem, 100%);
 	}
 	.sketch__stage {
 		display: grid;
