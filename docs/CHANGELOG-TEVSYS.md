@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — pestañas intradía como texto (20 dic 2026)
+
+- **Qué:** en `#intradia` de `/como-funciona` y `/en/como-funciona`, las tres pestañas dejan las píldoras. Quedan frases en Plex Sans: la activa en blanco con subrayado ámbar corto; las otras en gris apagado; al pasar el ratón el texto se pone ámbar.
+- **Comportamiento:** mismos botones, mismos `id`, mismo clic y mismas anclas (`#intradia`, `#preparar`, `#protegido`, `#operacion`).
+- **No tocado:** textos de las pestañas, vídeos, subrayado del título, huso, boceto local.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — frase de Preparar la protección sin retocar (20 dic 2026)
 
 - **Qué:** en la pestaña *Preparar la protección* de `#intradia` cambia la frase de entrada. ES: *Primero preparas la protección. Después, con los límites activos, ves qué pasa mientras operas.* EN: *First you prepare protection. Then, with the limits on, you see what happens while you trade.*
