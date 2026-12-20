@@ -483,14 +483,19 @@ const L = (href) => localizeHref(href, locale);
 			academy.classList.add('tevsys-home-audience__academy--motion');
 			const reveal = () => academy.classList.add('is-revealed');
 			if ('IntersectionObserver' in window) {
+				const mobileAcademy = window.matchMedia('(max-width: 768px)');
+				const revealAt = mobileAcademy.matches ? 0.28 : 0.62;
 				const observer = new IntersectionObserver(
 					(entries) => {
-						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.62)) {
+						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= revealAt)) {
 							reveal();
 							observer.disconnect();
 						}
 					},
-					{ threshold: [0.62], rootMargin: '0px 0px -28% 0px' },
+					{
+						threshold: [revealAt],
+						rootMargin: mobileAcademy.matches ? '0px 0px -6% 0px' : '0px 0px -28% 0px',
+					},
 				);
 				observer.observe(academy);
 			} else {

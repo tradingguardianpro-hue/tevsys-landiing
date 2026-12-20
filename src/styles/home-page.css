@@ -1256,6 +1256,32 @@
 			transition: text-decoration-color 1.45s cubic-bezier(0.22, 0.08, 0.18, 1);
 			transition-delay: 11s;
 		}
+		/* Móvil: las tres frases entran antes y con menos espera entre una y otra. Escritorio intacto. */
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-title {
+			transition-duration: 0.7s;
+			transition-delay: 0.35s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-item {
+			transition-duration: 0.9s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line {
+			transition-delay: 0.75s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook {
+			transition-delay: 1.7s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close {
+			transition-delay: 2.65s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-line .tevsys-home-audience__academy-rest--trace {
+			transition-delay: 1.05s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-hook .tevsys-home-audience__academy-rest--trace {
+			transition-delay: 2s;
+		}
+		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-close .tevsys-home-audience__academy-rest--trace {
+			transition-delay: 2.95s;
+		}
 		@media (prefers-reduced-motion: reduce) {
 			.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace,
 			.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace {
