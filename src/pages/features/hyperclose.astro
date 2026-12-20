@@ -31,10 +31,9 @@ const seo = {
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose selectivo · operación swing</p>
 					<p class="hyperclose-hero-case__text">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue.</p>
-					<p class="hyperclose-hero-case__note">HyperClose en todas las cuentas y en brokers, netting y hedging.</p>
 				</div>
 			</div>
-			<p class="hyperclose-hero-trace">Lo que pasa queda trazado para poder comprobarlo.</p>
+			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, netting y hedging.</p>
 		</section>
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
@@ -460,7 +459,7 @@ const seo = {
 	}
 	.hyperclose-hero-cases {
 		max-width: 72ch;
-		margin: 0 0 0.85rem;
+		margin: 0 0 clamp(1.35rem, 3.2vw, 1.75rem);
 		padding: clamp(1rem, 2.5vw, 1.2rem) clamp(1.15rem, 2.5vw, 1.35rem);
 		display: flex;
 		flex-direction: column;
@@ -475,8 +474,7 @@ const seo = {
 	html[data-theme='light'] .hyperclose-hero-case__label {
 		color: rgba(28, 36, 48, 0.95);
 	}
-	.hyperclose-hero-case__text,
-	.hyperclose-hero-trace {
+	.hyperclose-hero-case__text {
 		margin: 0;
 		line-height: 1.55;
 		color: var(--tevsys-copy-muted);
@@ -504,16 +502,16 @@ const seo = {
 		color: #c47f12;
 		border-bottom-color: rgba(196, 127, 18, 0.45);
 	}
-	.hyperclose-hero-case__note {
-		margin: 0;
+	.hyperclose-hero-scope {
+		max-width: 72ch;
+		margin: 0 0 clamp(0.85rem, 2vw, 1.1rem);
+		font-size: 0.96rem;
+		line-height: 1.55;
+		font-weight: 700;
 		color: #f5b041;
-		line-height: 1.45;
 	}
-	.hyperclose-hero-case__note {
-		margin-top: 0.4rem;
-	}
-	.hyperclose-hero-trace {
-		max-width: 62ch;
+	html[data-theme='light'] .hyperclose-hero-scope {
+		color: #c8871a;
 	}
 	.feature-extreme-note {
 		max-width: 72ch;
