@@ -996,8 +996,8 @@ const microclipBranches: MicroclipBranch[] = [
 				<header class="how-intradia__hero">
 					<p class="how-intradia__kicker">Intradía</p>
 					<h2 id="how-intradia-title">
-						¿Cómo se ve tevsys cuando
-						<span class="how-intradia__accent">el mercado se <span class="how-intradia__title-end">mueve?</span></span>
+						¿C<span class="how-intradia__under">ómo se ve tevsys cuando
+						<span class="how-intradia__accent">el mercado se <span class="how-intradia__title-end">mueve?</span></span></span>
 					</h2>
 				</header>
 
@@ -4186,6 +4186,11 @@ const microclipBranches: MicroclipBranch[] = [
 			font-size: clamp(1.28rem, 3vw, 1.55rem);
 		}
 	}
+	@media (max-width: 767px) {
+		.how-intradia h2 {
+			line-height: 1.55;
+		}
+	}
 	.how-intradia__accent {
 		position: relative;
 		display: inline;
@@ -4206,7 +4211,29 @@ const microclipBranches: MicroclipBranch[] = [
 		background: linear-gradient(90deg, #f5b041, rgba(245, 176, 65, 0.15));
 	}
 	.how-intradia h2 .how-intradia__accent::after {
-		background: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		display: none;
+	}
+	.how-intradia__under {
+		background-image: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.95) 0%,
+			rgba(148, 154, 168, 0.62) 72%,
+			rgba(110, 116, 128, 0.35) 100%
+		);
+		background-repeat: no-repeat;
+		background-position: left calc(100% - 0.02rem);
+		background-size: 100% 3px;
+		padding-bottom: 0.28rem;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	html[data-theme='light'] .how-intradia__under {
+		background-image: linear-gradient(
+			90deg,
+			rgba(218, 155, 48, 0.9) 0%,
+			rgba(120, 125, 138, 0.5) 75%,
+			rgba(90, 95, 108, 0.28) 100%
+		);
 	}
 	.how-intradia__lead {
 		margin: 0;
@@ -4223,8 +4250,9 @@ const microclipBranches: MicroclipBranch[] = [
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.85rem 1.7rem;
-		margin: 1.7rem 0 0;
+		align-items: baseline;
+		gap: 0.35rem 1.85rem;
+		margin: 1.55rem 0 0;
 	}
 	.how-intradia__bridge {
 		margin: 0;
@@ -4248,37 +4276,49 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 	.how-intradia__tab {
 		appearance: none;
+		-webkit-appearance: none;
 		position: relative;
 		border: 0;
 		border-radius: 0;
+		outline: none;
+		box-shadow: none;
 		background: transparent;
-		padding: 0.1rem 0 0.42rem;
+		padding: 0.15rem 0 0.5rem;
 		font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-		font-size: clamp(0.98rem, 1.05vw + 0.32rem, 1.08rem);
+		font-size: clamp(0.9rem, 0.35vw + 0.82rem, 0.98rem);
 		font-weight: 500;
-		letter-spacing: 0.004em;
+		letter-spacing: 0.012em;
 		line-height: 1.35;
 		text-transform: none;
 		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
 		cursor: pointer;
-		transition: color 0.15s ease;
+		transition: color 0.18s ease;
 	}
 	.how-intradia__tab::after {
 		content: '';
 		display: block;
-		width: 2.15rem;
+		width: 100%;
 		height: 2px;
-		margin: 0.32rem auto 0;
+		margin: 0.4rem 0 0;
 		border-radius: 999px;
 		background: transparent;
+		transition: background 0.18s ease;
 	}
 	.how-intradia__tab:hover,
 	.how-intradia__tab:focus-visible {
-		color: #f5b041;
+		color: rgba(232, 236, 242, 0.98);
+	}
+	.how-intradia__tab:hover::after,
+	.how-intradia__tab:focus-visible::after {
+		background: rgba(245, 176, 65, 0.38);
+	}
+	html[data-theme='light'] .how-intradia__tab:hover,
+	html[data-theme='light'] .how-intradia__tab:focus-visible {
+		color: rgba(28, 34, 45, 0.98);
 	}
 	.how-intradia__tab.is-active {
 		color: var(--theme-on-bg, #fff);
-		font-weight: 650;
+		font-weight: 600;
 		background: transparent;
 	}
 	.how-intradia__tab.is-active::after {
@@ -4287,6 +4327,9 @@ const microclipBranches: MicroclipBranch[] = [
 	.how-intradia__tab.is-active:hover,
 	.how-intradia__tab.is-active:focus-visible {
 		color: var(--theme-on-bg, #fff);
+	}
+	.how-intradia__tab:focus-visible {
+		outline: none;
 	}
 	.how-intradia .how-rama {
 		margin: 0 0 clamp(1.35rem, 3.5vw, 2rem);

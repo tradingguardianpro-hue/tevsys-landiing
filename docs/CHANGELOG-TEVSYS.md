@@ -4,6 +4,24 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — subrayado desde la ó y pestañas intradía más ligeras (20 dic 2026)
+
+- **Qué:** en `#intradia` ES, el subrayado del título arranca en la ó de *Cómo*, no en la C, y llega hasta el final del texto, con el mismo degradado ámbar a gris. En EN arranca tras la H de *How*. Las tres pestañas quedan en texto más fino, sin pastilla ni borde: la activa en blanco con raya ámbar bajo la frase; al pasar el ratón el texto se aclara y aparece una raya ámbar suave.
+- **No tocado:** textos de las pestañas, caja redondeada del vídeo, miniaturas.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — subrayado del título intradía en degradado ámbar a gris (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, el subrayado de *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* deja el gris plano y usa el mismo degradado que el resto de títulos de la web: ámbar al inicio y gris al final. Arranca en la primera letra y mide lo mismo que el texto. El tamaño del título sigue al de *Capital*.
+- **No tocado:** pestañas ámbar, textos, caja redondeada del vídeo, miniaturas.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — pestañas ámbar y subrayado de título desde la primera letra (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, la pestaña activa vuelve a llevar el subrayado ámbar corto. Al pasar el ratón, el texto de la pestaña se aclara. El título *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* lleva una raya gris corta que arranca en la primera letra, como el resto de títulos de la web, y sigue al tamaño de *Capital*.
+- **No tocado:** textos, caja redondeada del vídeo, miniaturas, rayas ámbar cortas de dentro del bloque.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — miniaturas intradía cambian y reproducen el vídeo (20 dic 2026)
 
 - **Qué:** en `#intradia` ES y EN, al pulsar una miniatura el vídeo grande cambia al clip elegido y arranca solo. La miniatura pulsada queda marcada. El título y la duración bajo el vídeo se actualizan.
