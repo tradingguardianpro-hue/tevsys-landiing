@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — miniaturas intradía cambian y reproducen el vídeo (20 dic 2026)
+
+- **Qué:** en `#intradia` ES y EN, al pulsar una miniatura el vídeo grande cambia al clip elegido y arranca solo. La miniatura pulsada queda marcada. El título y la duración bajo el vídeo se actualizan.
+- **No tocado:** textos, pestañas, caja del vídeo, pestañas Ya estás protegido / Operación en curso.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — título intradía al tono de sección (20 dic 2026)
 
 - **Qué:** el título de `#intradia` baja al mismo tamaño que *Capital* (unos 31 px en escritorio). El subrayado pasa a gris del cuerpo de la home, mismo grosor, mismo ancho que el texto. El aire entre las pestañas y el bloque de vídeo se aprieta. La caja redondeada se mantiene. Las rayas ámbar cortas de dentro del bloque no cambian.

@@ -1629,11 +1629,17 @@ const microclipBranches: MicroclipBranch[] = [
 				if (!(video instanceof HTMLVideoElement)) return;
 				const src = thumb.getAttribute('data-video') || '';
 				const poster = thumb.getAttribute('data-poster') || '';
-				video.pause();
+				if (!src) return;
 				video.poster = poster;
-				const source = video.querySelector('source');
-				if (source) source.src = src;
-				video.load();
+				video.title = thumb.getAttribute('data-title') || '';
+				const current = video.currentSrc || video.getAttribute('src') || '';
+				if (!current.endsWith(src) && current !== src) {
+					video.src = src;
+				} else {
+					video.currentTime = 0;
+				}
+				const playNow = video.play();
+				if (playNow && typeof playNow.catch === 'function') playNow.catch(() => {});
 			});
 		});
 	})();
