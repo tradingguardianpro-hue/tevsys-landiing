@@ -1,7 +1,6 @@
 ---
 import { Container } from '@components/odyssey-theme';
 import Layout from '../../layouts/Page.astro';
-import settings from '../../config/settings.js';
 
 const seo = {
 	title: 'Precisión de cierre | tevsys',
@@ -15,7 +14,7 @@ const seo = {
 		<section class="feature-hero">
 			<p class="feature-kicker">Cierre medible · no “casi”</p>
 			<h1>
-				Precisión de cierre. Menos "<span class="feature-title__accent">casi</span>": más cierre donde toca.
+				Precisión de cierre. El límite, medido en MT5.
 			</h1>
 			<p class="feature-intro precision-hero-lead">
 				El mercado siempre encuentra la forma de cobrarte de más. Hasta ahora.
@@ -27,8 +26,7 @@ const seo = {
 
 			<div class="precision-hero-evidence tevsys-shell-punch">
 				<p class="precision-hero-stat">
-					<strong>{settings.documentedOperatives} operativas documentadas</strong>
-					· error medio <span class="precision-hero-stat__accent">0,06 %</span> en condiciones normales
+					Error medio <span class="precision-hero-stat__accent">0,06 %</span> en condiciones normales, sobre operativas documentadas.
 				</p>
 				<p class="precision-hero-secondary">
 					En cada cierre medimos por separado la decisión de tevsys y la ejecución del bróker en MT5 — sin
@@ -168,8 +166,7 @@ const seo = {
 		</section>
 
 		<section class="feature-cta">
-			<h2>¿Quieres probarlo en tu operativa?</h2>
-			<p class="tevsys-copy-muted">Te guiamos para validar encaje real con tu estilo, sin fricción ni promesas vacías.</p>
+			<h2>Pruébalo en tu operativa.</h2>
 			<a href="/company/contact?feature=precision&flow=demo" class="feature-cta__button">Probar precisión en demo</a>
 		</section>
 	</Container>
