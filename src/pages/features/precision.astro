@@ -93,9 +93,6 @@ const seo = {
 			<p class="feature-demo-attrib">
 				Atribución · tevsys decide −1,5106 % (≈ −1 526 €) · broker ejecuta −1,5064 % (−1 521,71 €) · 41 ms · fill acercó ≈ 4,20 €
 			</p>
-			<p class="demo-edit-note demo-edit-note--slim">
-				Sesión real ActivTrades demo #6288233 · 12 nov 2026 · base ≈ 101 013,73 € (no 100k redondos).
-			</p>
 		</section>
 
 		<section id="precision-mas" class="precision-after-demo" aria-labelledby="precision-mas-title">
@@ -217,13 +214,16 @@ const seo = {
 
 	.precision-hero-lead {
 		margin: clamp(0.65rem, 2vw, 0.85rem) 0 clamp(1.35rem, 3.5vw, 1.75rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
 		font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
 		color: var(--tevsys-copy-muted);
 		opacity: 1;
 		max-width: none;
 	}
 
-	@media (min-width: 640px) {
+	@media (min-width: 980px) {
 		.precision-hero-lead {
 			white-space: nowrap;
 		}
