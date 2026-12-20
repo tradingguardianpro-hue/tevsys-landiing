@@ -47,7 +47,7 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Trader individual', href: '/para-quien', arrow: true },
 			{ label: 'Academias', href: '/company/empresas' },
-			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable', arrow: true },
+			{ label: 'Swing / overnight' },
 			{ label: 'Fondeo', href: '/para-quien', arrow: true },
 			{ label: 'Empresas', href: '', arrow: true },
 		],
@@ -293,7 +293,7 @@ export const homeCopy = {
 		audienceProfiles: [
 			{ label: 'Individual trader', href: '/para-quien', arrow: true },
 			{ label: 'Academies', href: '/company/empresas' },
-			{ label: 'Swing / overnight', href: '/como-funciona#overnight-laborable', arrow: true },
+			{ label: 'Swing / overnight' },
 			{ label: 'Funding', href: '/para-quien', arrow: true },
 			{ label: 'Companies', href: '', arrow: true },
 		],

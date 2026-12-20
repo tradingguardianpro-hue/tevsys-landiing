@@ -119,7 +119,7 @@ const L = (href) => localizeHref(href, locale);
 								{chip.href ? (
 									<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
 								) : (
-									<span class="tevsys-home-audience__chip">{chip.label}</span>
+									<span class:list={['tevsys-home-audience__chip', !chip.arrow && 'tevsys-home-audience__chip--plain']}>{chip.label}</span>
 								)}
 								{chip.arrow ? (
 									<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>

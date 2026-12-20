@@ -778,6 +778,13 @@
 		outline: 1px solid rgba(245, 176, 65, 0.7);
 		outline-offset: 3px;
 	}
+	.tevsys-home-audience__chip.tevsys-home-audience__chip--plain,
+	.tevsys-home-audience__chip.tevsys-home-audience__chip--plain:hover,
+	.tevsys-home-audience__chip.tevsys-home-audience__chip--plain:focus-visible {
+		cursor: default;
+		color: rgba(220, 228, 238, 0.94);
+		outline: none;
+	}
 	html[data-theme='light'] .tevsys-home-audience__chip {
 		color: rgba(35, 42, 55, 0.92);
 		border-color: transparent;
@@ -789,6 +796,11 @@
 		border-color: transparent;
 		background: transparent;
 		box-shadow: none;
+	}
+	html[data-theme='light'] .tevsys-home-audience__chip.tevsys-home-audience__chip--plain,
+	html[data-theme='light'] .tevsys-home-audience__chip.tevsys-home-audience__chip--plain:hover,
+	html[data-theme='light'] .tevsys-home-audience__chip.tevsys-home-audience__chip--plain:focus-visible {
+		color: rgba(35, 42, 55, 0.92);
 	}
 	html[data-theme='light'] .tevsys-home-audience__profiles--scheme::before {
 		background: rgba(196, 127, 18, 0.45);
