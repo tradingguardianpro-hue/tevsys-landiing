@@ -18,15 +18,24 @@ const seo = {
 			<h1>
 				HyperClose: when your discipline fails, HyperClose <span class="feature-title__accent">doesn’t.</span>
 			</h1>
-			<p class="feature-hook">
-				<span class="feature-hook__dot" aria-hidden="true"></span><span class="feature-title__accent">Close in milliseconds.</span> Until the next window (day or week), no shortcuts.
+			<p class="hyperclose-hero-lead">
+				You can fail. The brake won’t.
 			</p>
-			<p class="feature-lead">
-				Trading while locked triggers an instant close; what happens is traced so you can verify it.
+			<p class="hyperclose-hero-definition">
+				HyperClose is tevsys’s brake, with a record: if you try to trade when you shouldn’t, it closes instantly.
 			</p>
-			<p class="feature-extreme-note tevsys-shell-punch">
-				This is not the close when you hit your limit — it is the brake if, already in STOP, you try to open again.
-			</p>
+			<div class="hyperclose-hero-cases tevsys-shell-punch">
+				<div class="hyperclose-hero-case">
+					<p class="hyperclose-hero-case__label">Normal HyperClose · intraday trade</p>
+					<p class="hyperclose-hero-case__text">If you try to trade again after you have hit the STOP, it closes everything, with educational traffic lights.</p>
+					<a class="hyperclose-hero-case__jump" href="#hyperclose-semaphore">(Below, clickable, to scroll and see the semaphore captures.)</a>
+				</div>
+				<div class="hyperclose-hero-case">
+					<p class="hyperclose-hero-case__label">Selective HyperClose · swing trade</p>
+					<p class="hyperclose-hero-case__text">Swing trade already crossed: the new attempt closes; what was open does not.</p>
+				</div>
+			</div>
+			<p class="hyperclose-hero-trace">What happens is recorded so you can verify it.</p>
 		</section>
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
@@ -214,24 +223,6 @@ const seo = {
 			</details>
 		</section>
 
-		<section class="feature-proof">
-			<h2>What you can verify</h2>
-			<ul class="feature-proof-list">
-				<li>
-					<span class="feature-proof-list__text">Automatic close in milliseconds when you try to trade while locked.</span>
-					<a class="evidence-link evidence-link--short" href="#hyperclose-demo">view →</a>
-				</li>
-				<li>
-					<span class="feature-proof-list__text">Progressive responsibility semaphore on repeat attempts (3 levels).</span>
-					<a class="evidence-link evidence-link--short" href="#hyperclose-semaphore">view →</a>
-				</li>
-				<li>
-					<span class="feature-proof-list__text">Protection on an OFF day with automatic rotation and the same close logic.</span>
-					<a class="evidence-link evidence-link--short" href="#hyperclose-off-demo">view →</a>
-				</li>
-			</ul>
-		</section>
-
 		<section id="hyperclose-semaphore" class="feature-proof-detail">
 			<h3>Responsibility semaphore</h3>
 			<div class="hyperclose-semaphore-intro">
@@ -345,8 +336,7 @@ const seo = {
 		</section>
 
 		<section class="feature-cta">
-			<h2>Want to validate HyperClose in your own trading?</h2>
-			<p>We walk through the full protocol in your context and show you the proofs to check it.</p>
+			<h2>Try it in your trading.</h2>
 			<a href="/en/company/contact?feature=hyperclose&flow=demo" class="feature-cta__button">Try HyperClose in demo</a>
 		</section>
 	</Container>
@@ -444,6 +434,58 @@ const seo = {
 		max-width: 70ch;
 		line-height: 1.55;
 		margin: 0 0 0.85rem;
+	}
+	.hyperclose-hero-lead {
+		margin: clamp(0.65rem, 2vw, 0.85rem) 0 clamp(0.85rem, 2vw, 1.1rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
+	}
+	.hyperclose-hero-definition {
+		max-width: 62ch;
+		margin: 0 0 clamp(1.1rem, 2.6vw, 1.5rem);
+		font-size: clamp(0.92rem, 1.1vw, 1rem);
+		line-height: 1.6;
+		color: var(--tevsys-copy-muted);
+	}
+	.hyperclose-hero-cases {
+		max-width: 72ch;
+		margin: 0 0 0.85rem;
+		padding: clamp(1rem, 2.5vw, 1.2rem) clamp(1.15rem, 2.5vw, 1.35rem);
+		display: flex;
+		flex-direction: column;
+		gap: 0.95rem;
+	}
+	.hyperclose-hero-case__label {
+		margin: 0 0 0.28rem;
+		font-weight: 700;
+		line-height: 1.35;
+		color: rgba(244, 246, 248, 0.98);
+	}
+	html[data-theme='light'] .hyperclose-hero-case__label {
+		color: rgba(28, 36, 48, 0.95);
+	}
+	.hyperclose-hero-case__text,
+	.hyperclose-hero-trace {
+		margin: 0;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
+	}
+	.hyperclose-hero-case__jump {
+		display: inline-block;
+		margin: 0.4rem 0 0;
+		color: #f5b041;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	.hyperclose-hero-case__jump:hover {
+		color: #f7c050;
+	}
+	.hyperclose-hero-trace {
+		max-width: 62ch;
 	}
 	.feature-extreme-note {
 		max-width: 72ch;
