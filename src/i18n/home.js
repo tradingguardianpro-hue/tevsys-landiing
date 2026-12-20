@@ -118,7 +118,7 @@ export const homeCopy = {
 		definitionAttributionAccent2: '¿Cuánta ejecución en MT5?',
 		definitionAttributionAccent1Mobile: '¿Quién decide cada cierre?',
 		definitionAttributionAccent2Mobile: '¿Y quién lo ejecuta?',
-		definitionAttributionMore: 'Separamos cuál fue nuestra decisión y qué nos dice MT5.',
+		definitionAttributionMore: 'Separamos cuál fue nuestra decisión, y cuál fue la ejecución de MT5.',
 		definitionAttributionMoreExec: 'La orden la manda tevsys. MT5 cierra la operación y su informe lo confirma.',
 		definitionAttributionAfter: 'Todo en acta, cada día',
 		definitionAttribution:
@@ -351,7 +351,7 @@ export const homeCopy = {
 		definitionAttributionAccent2: 'How much was MT5 execution?',
 		definitionAttributionAccent1Mobile: 'Who decides each close?',
 		definitionAttributionAccent2Mobile: 'And who executes it?',
-		definitionAttributionMore: 'We separate what was our decision and what MT5 tells us.',
+		definitionAttributionMore: 'We separate what was our decision, and what was MT5’s execution.',
 		definitionAttributionMoreExec: 'tevsys sends the order. MT5 closes the trade, and its report confirms it.',
 		definitionAttributionAfter: 'All on the record, every day',
 		definitionAttribution:
