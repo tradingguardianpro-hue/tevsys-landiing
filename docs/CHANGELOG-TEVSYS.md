@@ -4,9 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
-## Cómo funciona — título intradía sin cortar mueve? (20 dic 2026)
+## Cómo funciona — subrayado del título intradía al ancho del texto (20 dic 2026)
 
-- **Qué:** el título de `#intradia` ya no deja *mueve?* (EN *moves?*) solo en la línea siguiente. El tramo final no se parte. En pantallas muy estrechas el resto del título puede seguir bajando de línea, sin salirse del ancho.
+- **Qué:** el subrayado ámbar de *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* mide lo mismo que el título. Ya no se estira al ancho de la columna. Color y grosor iguales.
+- **No tocado:** textos, pestañas, subrayados cortos de los bloques.
+- **Estado:** local, sin commit.
+
+## Cómo funciona — título intradía en una línea (20 dic 2026)
+
+- **Qué:** en escritorio, el título de `#intradia` queda en una sola línea: *¿Cómo se ve tevsys cuando el mercado se mueve?* / *How does tevsys look when the market moves?* El tamaño baja un poco para caber sin desbordar. En móvil puede partirse, pero *mueve?* / *moves?* no se separa del interrogante.
 - **No tocado:** subrayado ámbar del título, pestañas, textos.
 - **Estado:** local, sin commit.
 

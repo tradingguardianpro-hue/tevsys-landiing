@@ -4119,11 +4119,19 @@ const microclipBranches: MicroclipBranch[] = [
 		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
 	}
 	.how-intradia h2 {
-		margin: 0 0 0.8rem;
-		font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+		margin: 0 auto 0.8rem;
+		width: fit-content;
+		max-width: 100%;
+		font-size: clamp(1.35rem, 2.15vw, 2.05rem);
 		line-height: 1.15;
 		font-weight: 650;
 		color: var(--theme-on-bg, #fff);
+	}
+	@media (min-width: 768px) {
+		.how-intradia h2 {
+			white-space: nowrap;
+			font-size: clamp(1.28rem, 1.85vw, 2.02rem);
+		}
 	}
 	.how-intradia__accent {
 		position: relative;
