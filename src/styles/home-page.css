@@ -591,11 +591,16 @@
 		.tevsys-home-definition__lead,
 		.tevsys-home-definition__beats,
 		.tevsys-home-definition__id-bridge,
-		.tevsys-home-definition__closing,
-		.tevsys-home-audience__academy {
+		.tevsys-home-definition__closing {
 			grid-column: 1 / -1;
 			justify-self: center;
 			width: min(54rem, 100%);
+		}
+		.tevsys-home-audience__academy {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: max-content;
+			max-width: calc(100vw - 2rem);
 		}
 		.tevsys-home-definition__attribution {
 			grid-column: 2;
@@ -623,7 +628,7 @@
 		}
 		.tevsys-home-audience__academy {
 			padding-left: 5.22rem;
-			padding-right: 6.68rem;
+			padding-right: 6.42rem;
 			box-sizing: border-box;
 		}
 	}
