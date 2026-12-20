@@ -149,16 +149,6 @@ const L = (href) => localizeHref(href, locale);
 								t.academyBlockTitle
 							)}
 						</p>
-						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item">
-							{t.academyBlockLine2Lead ? (
-								<>
-									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
-									<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockLine2Rest}</span>
-								</>
-							) : (
-								t.academyBlockLine2
-							)}
-						</p>
 						<p class="tevsys-home-audience__academy-hook tevsys-home-audience__academy-item">
 							{t.academyBlockHookLead ? (
 								<>
@@ -183,6 +173,16 @@ const L = (href) => localizeHref(href, locale);
 								</p>
 							)
 						}
+						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item">
+							{t.academyBlockLine2Lead ? (
+								<>
+									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
+									<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockLine2Rest}</span>
+								</>
+							) : (
+								t.academyBlockLine2
+							)}
+						</p>
 					</div>
 				</section>
 			</div>

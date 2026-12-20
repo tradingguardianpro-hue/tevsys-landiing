@@ -61,9 +61,9 @@ export const homeCopy = {
 			'No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.',
 		academyBlockLine2Lead: 'No juzgamos vuestra estrategia:',
 		academyBlockLine2Rest: 'te mostramos qué ocurre en la cuenta bajo las reglas de la academia.',
-		academyBlockClose: 'Con todo el proceso demostrable, curva de aprendizaje real.',
-		academyBlockCloseLead: 'Con todo el proceso demostrable,',
-		academyBlockCloseRest: 'curva de aprendizaje real.',
+		academyBlockClose: 'Una oportunidad que ninguna academia había tenido: demostrar su calidad con datos reales.',
+		academyBlockCloseLead: 'Una oportunidad que ninguna academia había tenido:',
+		academyBlockCloseRest: 'demostrar su calidad con datos reales.',
 		academyBlockLink: 'Empresas →',
 		academyBlockHref: '/company/empresas',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
@@ -303,6 +303,9 @@ export const homeCopy = {
 			'Let the student prove it — agreed limits and evidence, not a story.',
 		academyBlockLine2:
 			'We don’t judge the strategy: we see what they do under your rules.',
+		academyBlockClose: 'An opportunity no academy had before: proving its quality with real data.',
+		academyBlockCloseLead: 'An opportunity no academy had before:',
+		academyBlockCloseRest: 'proving its quality with real data.',
 		academyBlockLink: 'Companies →',
 		academyBlockHref: '/company/empresas',
 		/* Home stance (14 Nov 2026): anti-dopamine hook + filter — under hero. */
