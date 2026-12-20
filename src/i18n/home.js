@@ -300,7 +300,9 @@ export const homeCopy = {
 		academyBlockTitle: 'Academies. The student proves it, and so do you.',
 		academyBlockQuestion: 'Do you train well?',
 		academyBlockHookAfter:
-			'Let the student prove it — agreed limits and evidence, not a story.',
+			'Individualized follow-up of the students, with the full journey available to consult.',
+		academyBlockHookLead: 'Individualized follow-up of the students,',
+		academyBlockHookRest: 'with the full journey available to consult.',
 		academyBlockLine2:
 			'We don’t judge the strategy: we see what they do under your rules.',
 		academyBlockClose: 'An opportunity no academy had before: proving its quality with real data.',

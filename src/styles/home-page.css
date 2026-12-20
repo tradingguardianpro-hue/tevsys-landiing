@@ -961,6 +961,10 @@
 	.tevsys-home-audience__academy-close {
 		margin: 0;
 	}
+	/* Tras el reorden, la tercera frase es academy-line: el mismo aire que hay entre la 1 y la 2. */
+	.tevsys-home-audience__academy-line {
+		margin-top: 0.72rem;
+	}
 	.tevsys-home-audience__academy-rest--trace {
 		position: relative;
 		display: inline;
