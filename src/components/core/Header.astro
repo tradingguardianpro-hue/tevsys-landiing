@@ -73,14 +73,6 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
 <header id="odysseyNavHeader" class:list={headerClasses}>
 	{showHeaderScanner && <div class="tevsys-header-scanner" aria-hidden="true"></div>}
   <div class="header-logo-menu__container">
-  <button id="menuButton" title={menuOpenTitle} data-title-open={menuOpenTitle} data-title-close={locale === 'en' ? 'Close main menu' : 'Close Main Menu'}>
-    <span id="menuButtonIconHam">
-      <Icon name="ic:baseline-menu" width="24px" height="24px" />
-    </span>
-    <span id="menuButtonIconClose" hidden>
-      <Icon name="ic:baseline-close" width="24px" height="24px" />
-    </span>
-  </button>
   <a class="header-logo__link" href={logoHref}>
     <slot name="logo" />
   </a>
@@ -112,6 +104,14 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
   <div class="header-action-item__container">
     <slot name="action-item">
     </slot>
+    <button id="menuButton" title={menuOpenTitle} data-title-open={menuOpenTitle} data-title-close={locale === 'en' ? 'Close main menu' : 'Close Main Menu'}>
+      <span id="menuButtonIconHam">
+        <Icon name="ic:baseline-menu" width="24px" height="24px" />
+      </span>
+      <span id="menuButtonIconClose" hidden>
+        <Icon name="ic:baseline-close" width="24px" height="24px" />
+      </span>
+    </button>
   </div>
 </header>
 
@@ -280,13 +280,14 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
       flex: 1;
       min-width: 0;
     }
-    /* Esquina izquierda, un poco separada de las tres líneas. */
+    /* Badge a la izquierda del todo. La hamburguesa pasa a la derecha, junto al idioma. */
     .header-logo__link {
-      margin-left: 0.5rem;
+      margin-left: 0;
     }
     .header-action-item__container {
       flex-shrink: 0;
       margin: 0;
+      gap: 0.55rem;
     }
     #menuButton {
       display: block;
@@ -364,6 +365,13 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
       flex: none;
       width: auto;
     }
+    /* Menú abierto: la cruz se queda a la derecha, donde estaba la hamburguesa. */
+    header[mobile-menu-open] #menuButton {
+      position: absolute;
+      top: 0.95rem;
+      right: 0.95rem;
+      z-index: 230;
+    }
     header[mobile-menu-open].tevsys-header--with-scanner .header-nav__container {
       position: static;
       inset: auto;
@@ -373,6 +381,7 @@ const menuOpenTitle = locale === 'en' ? 'Open main menu' : 'Open Main Menu';
       height: auto;
       background: transparent;
     }
+    html[data-theme='dark'] #odysseyNavHeader[mobile-menu-open].tevsys-header--with-scanner .header-action-item__container,
     header[mobile-menu-open].tevsys-header--with-scanner .header-action-item__container {
       position: static;
       z-index: 2;
