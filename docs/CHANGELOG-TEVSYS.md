@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — demo UsaTec 3 lotes (21 dic 2026)
+
+- **Qué:** `/features/hyperclose` ES|EN deja la marca y cuelga la demo nueva. El gancho pasa de 15 lotes GER40 a `3 lotes · UsaTec · STOP −1,01 % · desviación 3,36 € · HyperClose en 3 niveles`. Bajo el vídeo se separan el límite pactado −1,00 %, el cierre del STOP −203,36 €, el modal −1,05 %, el informe final −250,07 € y el balance 19.749,93 €.
+- **Vídeo:** el corte `tevsys-hyperclose-demo-20261221.mov` se publica como MP4 para el navegador: `tevsys-hyperclose-demo-20261221.mp4` + poster del primer semáforo (~68 s: panel STOP y modal de sistema bloqueado). Duración 2:27.
+- **Evidencia vieja:** la galería y el HTML de 15 lotes GER40 dejan de presentarse como esta demo. En Evidencia, ese HTML queda marcado como la demo anterior.
+- **No tocado:** día OFF, collage del semáforo, commit y push.
+- **Estado:** local, sin commit.
+
 ## Cableado — decisiones de intradía y pendiente (21 dic 2026)
 
 - **Qué:** queda en `docs/cableado-home-decisiones.md` lo acordado del bloque intradía, y una sección pendiente: swing con la misma imagen, Tu ID tevsys con tono más de trazabilidad, y clics de la home (trader individual y fondeo al mismo sitio; empresas sin destino).

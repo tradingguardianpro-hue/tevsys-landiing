@@ -47,172 +47,47 @@ const seo = {
 			</div>
 			<h2>Demo — millimetric precision + HyperClose</h2>
 			<p class="feature-demo-hook">
-				15 lots · GER40 · −1% limit · <strong class="feature-title__accent">€1.31 deviation</strong> · Wall Street open · <strong class="feature-title__accent">HyperClose in 3 levels</strong>.
+				3 lots · UsaTec · STOP −1.01% · <strong class="feature-title__accent">€3.36 deviation</strong> · <strong class="feature-title__accent">HyperClose in 3 levels</strong>.
 			</p>
 			<p class="demo-edit-note">On-screen EA UI may still appear in Spanish.</p>
 			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="hyperclose-demo-container">
-				<BrandStill tone="cool" orb="tr" aria="tevsys brand — HyperClose" />
+				<video
+					id="hyperclose-demo-video"
+					controls
+					preload="metadata"
+					playsinline
+					poster="/videos/features/tevsys-hyperclose-demo-20261221-poster.jpg?v=20261221b"
+					title="tevsys — HyperClose · UsaTec 3 lots">
+					<source
+						src="/videos/features/tevsys-hyperclose-demo-20261221.mp4?v=20261221"
+						type="video/mp4"
+					/>
+					Your browser does not support HTML5 video.
+				</video>
 			</div>
+			<p class="demo-edit-note">
+				Agreed limit −1.00%. STOP close −€203.36 on 20,000. First-attempt modal: reached −1.05%. After the HyperClose attempts, the report closes at −€250.07 and the balance at €19,749.93.
+			</p>
 			<details class="proof-accordion hyperclose-demo-evidence">
-				<summary class="proof-capture-link">Verify it yourself — MT5 report, screenshots and history</summary>
+				<summary class="proof-capture-link">Verify it yourself — figures from the video and the MT5 report</summary>
 				<div class="hyperclose-demo-evidence__text">
-					<div class="hyperclose-mt5-captures proof-gallery">
-						<p class="proof-gallery__hint">
-							Official MT5 report (same account as the video). Report period covering the recorded session and, where applicable, later trades. Click to enlarge.
-						</p>
-						<div class="proof-gallery__grid">
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">Summary</p>
-								<p class="proof-gallery__title">Overview</p>
-								<p class="proof-gallery__desc">Global view: net profit, balance and ratios for the period selected in MT5.</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-informe-summary.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open Summary screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-informe-summary.png"
-										alt="MT5 HyperClose demo report: Summary tab."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">Profit &amp; Loss</p>
-								<p class="proof-gallery__title">Profit and loss</p>
-								<p class="proof-gallery__desc">Gross/net breakdown and time distribution over the period.</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-informe-profit-loss.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open Profit and Loss screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-informe-profit-loss.png"
-										alt="MT5 HyperClose demo report: Profit and Loss tab."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">Long &amp; Short</p>
-								<p class="proof-gallery__title">Longs and shorts</p>
-								<p class="proof-gallery__desc">Trade and volume distribution by direction over the period.</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-informe-long-short.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open Long and Short screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-informe-long-short.png"
-										alt="MT5 HyperClose demo report: Long and Short tab."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">Symbols</p>
-								<p class="proof-gallery__title">Symbols</p>
-								<p class="proof-gallery__desc">Main instrument (Ger40) and result attributed by symbol.</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-informe-symbols.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open Symbols screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-informe-symbols.png"
-										alt="MT5 HyperClose demo report: Symbols tab."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">Risks</p>
-								<p class="proof-gallery__title">Risks</p>
-								<p class="proof-gallery__desc">Drawdown, best/worst trades and risk metrics for the period.</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-informe-risks.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open Risks screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-informe-risks.png"
-										alt="MT5 HyperClose demo report: Risks tab."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-							<article class="proof-gallery__item">
-								<p class="proof-gallery__step">History</p>
-								<p class="proof-gallery__title">Toolbox — History</p>
-								<p class="proof-gallery__desc">
-									Same-day list: close of the trade in the video and later closes if you tested while locked (e.g. day total −€1,146.40 vs −€1,066.05 in the HTML exported earlier alone).
-								</p>
-								<a
-									class="proof-gallery__zoom"
-									href="/images/evidence/hyperclose-demo-mt5-historial-hoy.png"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="Open same-day history screenshot full size"
-								>
-									<img
-										class="proof-gallery__image"
-										src="/images/evidence/hyperclose-demo-mt5-historial-hoy.png"
-										alt="MT5: same-day history in Toolbox, Ger40 trades."
-										loading="lazy"
-										width="1200"
-										height="800"
-										decoding="async"
-									/>
-								</a>
-							</article>
-						</div>
-					</div>
-					<p class="hyperclose-demo-evidence__html-row">
-						<a
-							class="proof-capture-link"
-							href="/docs/evidencia-hyperclose-demo-historial-transacciones.html"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Open HTML history for this demo <span class="proof-link-meta">HTML</span>
-						</a>
+					<p class="proof-gallery__hint">
+						These figures are the ones shown in this video. Do not mix the STOP close with the final report.
 					</p>
+					<ul class="hyperclose-demo-evidence__facts">
+						<li>Instrument and size: UsaTec · 3 lots</li>
+						<li>Agreed daily limit: −1.00%</li>
+						<li>Panel STOP: −1.01%</li>
+						<li>STOP close: −€203.36 · €3.36 deviation on 20,000</li>
+						<li>First-attempt modal: reached −1.05%</li>
+						<li>Final report, including the HyperClose attempts: −€250.07 · balance €19,749.93</li>
+					</ul>
 					<p class="demo-edit-note hyperclose-demo-evidence__evidencia-hint">
 						First time with report tabs?
 						<a class="proof-capture-link" href="/en/features/evidencia#evidencia-informe-mt5">Example on another account (100k demo)</a>.
 					</p>
 					<p class="demo-edit-note hyperclose-demo-evidence__mt5-note">
-						<strong>MT5 vs HTML:</strong> the HTML is an export at the <strong>exact close moment</strong> of the trade in the video. MT5 reports and history over a range that covers what came after <strong>also include</strong> the trades that show <strong>how HyperClose closes</strong> when you try to trade while locked.
+						<strong>STOP close and final report:</strong> −€203.36 is the close of the STOP trade. −€250.07 and the €19,749.93 balance are the report net at the end of the video, after the HyperClose attempts.
 					</p>
 				</div>
 			</details>
@@ -252,7 +127,7 @@ const seo = {
 				<figcaption class="hyperclose-semaphore-collage__caption">
 					<span class="hyperclose-semaphore-collage__caption-label">See in video:</span>
 					<span class="hyperclose-semaphore-collage__demo-links">
-						<a class="proof-capture-link" href="#hyperclose-demo">HyperClose demo · 15 lots and traffic lights (2:23)</a>
+						<a class="proof-capture-link" href="#hyperclose-demo">HyperClose demo · 3 lots and traffic lights (2:27)</a>
 						<span class="hyperclose-semaphore-collage__demo-sep" aria-hidden="true">·</span>
 						<a class="proof-capture-link" href="/en/como-funciona?play=1#evidencia-nasdaq-100">Nasdaq 100 — live session (~3:47)</a>
 					</span>
@@ -608,6 +483,15 @@ const seo = {
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 2px;
+	}
+	.hyperclose-demo-evidence__facts {
+		margin: 0.55rem 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--tevsys-copy-muted);
+	}
+	.hyperclose-demo-evidence__facts li {
+		margin: 0.2rem 0;
 	}
 	.hyperclose-demo-evidence__html-row {
 		margin-top: 0.9rem;

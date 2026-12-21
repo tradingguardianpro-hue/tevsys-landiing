@@ -495,13 +495,13 @@ Ver handoff hero.
 - **Nota extremos (30 abr 2026):** bajo el hook, párrafo `feature-extreme-note` — desviación máxima documentada **−0,39%** (acento + cursiva en el porcentaje).
 - Primera evidencia y Semáforo enlazan a la misma demo; scroll + resaltado al llegar.
 
-### Estado actual HyperClose (Mar 2026 — actualizado 26 Mar 2026; hero 30 abr 2026)
-- **Vídeo principal:** `hyperclose-demo.mp4` — metraje objetivo **2:23** (§57.3 overlays 1–11, 13–17). **Export interno** puede llamarse *Video Project 090920*; en repo el binario debe seguir siendo **`hyperclose-demo.mp4`** (ruta fija en `hyperclose.astro`). **8 abr 2026:** reemplazo con reedit **espejo + Manrope**; si el vídeo “desaparece” en web, comprobar que el archivo no se renombró sin tocar Astro — ver `CHANGELOG-TEVSYS.md` **§63**.
+### Estado actual HyperClose (21 dic 2026 — demo UsaTec; hero anterior se mantiene)
+- **Vídeo principal:** `tevsys-hyperclose-demo-20261221.mp4` + poster `tevsys-hyperclose-demo-20261221-poster.jpg` · **2:27**. Origen: corte `tevsys-hyperclose-demo-20261221.mov`. Gancho: `3 lotes · UsaTec · STOP −1,01 % · desviación 3,36 € · HyperClose en 3 niveles`. Cifras que no se mezclan: límite pactado −1,00 % · cierre STOP −203,36 € · modal −1,05 % · informe final −250,07 € · balance 19.749,93 €. La demo anterior de 15 lotes GER40 / 2:23 queda fuera de esta micropágina.
 - **YouTube (lista `/videos-cierre-youtube`):** tercera tarjeta reservada para **esta misma demo** (enlace pendiente hasta publicar en canal); **no** confundir con parte 1/2 del artículo Market.
 - **Hero (30 abr 2026):** `Cierre en milisegundos.` + ventana (día o semana) sin atajos; lead de bloqueo + trazabilidad comprobable — `CHANGELOG-TEVSYS.md` *Paquete 30 abr 2026 (II)*.
 - **Nota matiz (15 ago 2026):** *No es el cierre al llegar al límite: es el freno si, ya en STOP, intentas abrir otra vez.* Aire alineado a Precisión.
 - **Página:** h2 con duración; hook **sin** cuenta ni broker; **sin** nota pública de audio bajo el embed.
-- **Acordeón “Compruébalo tú mismo”:** galería **6** capturas (informe MT5 ×5 + historial día MT5); enlace **HTML** `evidencia-hyperclose-demo-historial-transacciones.html`; línea *¿Primera vez con las pestañas?* → Evidencia (demo 100k); nota **MT5 vs HTML** (cierre concreto vs cierres posteriores HyperClose). **PNG:** pendiente en `public/images/evidence/` — ver `CHANGELOG-TEVSYS.md` **§58.2**.
+- **Acordeón “Compruébalo tú mismo”:** cifras del vídeo nuevo, separando el cierre del STOP y el informe final. La galería y el HTML de 15 lotes GER40 ya no se presentan como esta demo. Línea *¿Primera vez con las pestañas?* → Evidencia (demo 100k).
 - **Cierre inmediato y Semáforo:** enlazan a la demo. Acordeón modales 3 niveles.
 - **Día OFF:** `hyperclose-dias-off-demo.mp4` (51 s) + 5 capturas. **Pendiente agenda:** sustituir captura 1 (día OFF sin protección previa) cuando haya material nuevo.
 

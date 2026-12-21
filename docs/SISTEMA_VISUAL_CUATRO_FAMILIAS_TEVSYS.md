@@ -137,7 +137,7 @@ Regla transversal: **claims alineados** con `docs/CONTENIDO_WEB_TEVSYS_LANDING.m
 6. **CTA demo** al final: **opción B** — separador ligero (línea superior + aire + botón); **sin** caja `--theme-surface-1`.
 7. **Prohibido:** `--theme-surface-1` opaco / gris rancio neutro; halos en cada bloque; repetir el hero en párrafos largos.
 
-**Hook demo HyperClose (canon copy):** `15 lotes · GER40 · límite −1 % · desviación 1,31 € · Apertura Wall Street · HyperClose en 3 niveles.` — cifra y «HyperClose en 3 niveles» en **ámbar** (`feature-title__accent`); encima del embed.
+**Hook demo HyperClose (canon copy, 21 dic 2026):** `3 lotes · UsaTec · STOP −1,01 % · desviación 3,36 € · HyperClose en 3 niveles.` — desviación y «HyperClose en 3 niveles» en **ámbar** (`feature-title__accent`); encima del embed.
 
 **No copiar en:** guías operativas (demasiado marketing).
 
