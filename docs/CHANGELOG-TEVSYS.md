@@ -4,6 +4,22 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — sin enlace 100k + acordeón sin cifras repetidas (21 dic 2026)
+
+- **Qué:** en `/features/hyperclose` ES|EN, el enlace a la demo 100k de Evidencia queda sin destino; marcador `TODO(hyperclose-enlace-futuro)` + texto visible *pendiente de cablear*. El reproductor y el póster se mantienen. «Compruébalo tú mismo» deja de repetir límite/STOP/informe: solo contexto del semáforo e intentos bloqueados.
+- **Estado:** local, sin commit.
+
+## HyperClose — título Precisión de cierre (21 dic 2026)
+
+- **Qué:** el h2 de la demo en `/features/hyperclose` pasa de `Demo — precisión milimétrica + HyperClose` a `Demo · Precisión de cierre · HyperClose`. En inglés: `Demo · Closing precision · HyperClose`. Se mantiene **Demo** porque el titular original la llevaba.
+- **No tocado:** otras menciones de «precisión milimétrica» en precios y contacto, porque no son ese titular. Sin commit.
+
+## Copy web — «modal» pasa a aviso / alert (21 dic 2026)
+
+- **Qué:** en el copy visible, «modal» y «modales» pasan a **aviso** / **avisos** en español y **alert** / **alerts** en inglés. No se tocan nombres de archivo, comentarios internos ni `aria-modal`.
+- **Dónde:** HyperClose ES|EN, Evidencia, Cómo funciona, SML, configuración fin de semana y la lista de vídeos de cierre.
+- **Estado:** local, sin commit.
+
 ## HyperClose — demo UsaTec 3 lotes (21 dic 2026)
 
 - **Qué:** `/features/hyperclose` ES|EN deja la marca y cuelga la demo nueva. El gancho pasa de 15 lotes GER40 a `3 lotes · UsaTec · STOP −1,01 % · desviación 3,36 € · HyperClose en 3 niveles`. Bajo el vídeo se separan el límite pactado −1,00 %, el cierre del STOP −203,36 €, el modal −1,05 %, el informe final −250,07 € y el balance 19.749,93 €.

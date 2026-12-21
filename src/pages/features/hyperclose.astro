@@ -44,7 +44,7 @@ const seo = {
 				</p>
 				<p class="hyperclose-multichart__sub">Los avisos de protección aparecen en todos tus gráficos abiertos.</p>
 			</div>
-			<h2>Demo — precisión milimétrica + HyperClose</h2>
+			<h2>Demo · Precisión de cierre · HyperClose</h2>
 			<p class="feature-demo-hook">
 				3 lotes · UsaTec · STOP −1,01 % · <strong class="feature-title__accent">desviación 3,36 €</strong> · <strong class="feature-title__accent">HyperClose en 3 niveles</strong>.
 			</p>
@@ -64,28 +64,17 @@ const seo = {
 				</video>
 			</div>
 			<p class="demo-edit-note">
-				Límite pactado −1,00 %. Cierre del STOP −203,36 € sobre 20.000. Modal del primer intento: alcanzado −1,05 %. Tras los intentos HyperClose, el informe cierra en −250,07 € y el balance en 19.749,93 €.
+				Límite pactado −1,00 %. Cierre del STOP −203,36 € sobre 20.000. Aviso del primer intento: alcanzado −1,05 %. Tras los intentos HyperClose, el informe cierra en −250,07 € y el balance en 19.749,93 €.
 			</p>
 			<details class="proof-accordion hyperclose-demo-evidence">
-				<summary class="proof-capture-link">Compruébalo tú mismo — cifras del vídeo e informe MT5</summary>
+				<summary class="proof-capture-link">Compruébalo tú mismo — qué aporta el vídeo</summary>
 				<div class="hyperclose-demo-evidence__text">
 					<p class="proof-gallery__hint">
-						Estas cifras son las que se ven en este vídeo. No mezclar el cierre del STOP con el informe final.
+						En el vídeo se ve el freno en vivo: tres avisos del semáforo y los intentos bloqueados después del STOP. El cierre del STOP y el informe final son momentos distintos; no mezclarlos.
 					</p>
-					<ul class="hyperclose-demo-evidence__facts">
-						<li>Activo y lotaje: UsaTec · 3 lotes</li>
-						<li>Límite diario pactado: −1,00 %</li>
-						<li>STOP del panel: −1,01 %</li>
-						<li>Cierre del STOP: −203,36 € · desviación 3,36 € sobre 20.000</li>
-						<li>Modal del primer intento: alcanzado −1,05 %</li>
-						<li>Informe final, con los intentos HyperClose: −250,07 € · balance 19.749,93 €</li>
-					</ul>
-					<p class="demo-edit-note hyperclose-demo-evidence__evidencia-hint">
-						¿Primera vez con las pestañas del informe?
-						<a class="proof-capture-link" href="/features/evidencia#evidencia-informe-mt5">Ejemplo en otra cuenta (demo 100k)</a>.
-					</p>
-					<p class="demo-edit-note hyperclose-demo-evidence__mt5-note">
-						<strong>Cierre del STOP e informe final:</strong> el −203,36 € es el cierre de la operación del STOP. El −250,07 € y el balance 19.749,93 € son el neto del informe al final del vídeo, después de los intentos HyperClose.
+					{/* TODO(hyperclose-enlace-futuro): cablear aquí el enlace al vídeo o evidencia correcta cuando esté listo. Antes iba a /features/evidencia#evidencia-informe-mt5 (demo 100k). Sin destino por ahora. */}
+					<p class="demo-edit-note hyperclose-demo-evidence__evidencia-hint" data-todo="hyperclose-enlace-futuro">
+						Enlace a evidencia adicional: pendiente de cablear.
 					</p>
 				</div>
 			</details>
@@ -115,7 +104,7 @@ const seo = {
 					<img
 						class="hyperclose-semaphore-collage__image"
 						src="/images/evidence/hyperclose-semaforos-collage-panel-modales.png"
-						alt="HyperClose: panel en STOP y tres modales del semáforo (1.º sistema bloqueado, 2.º advertencia, 3.º exención) con flechas señalando cada nivel."
+						alt="HyperClose: panel en STOP y tres avisos del semáforo (1.º sistema bloqueado, 2.º advertencia, 3.º exención) con flechas señalando cada nivel."
 						loading="lazy"
 						width="1920"
 						height="1080"
@@ -142,7 +131,7 @@ const seo = {
 					Día OFF con límites bloqueados: candado verde y panel protegido desde el primer tick operativo.
 				</p>
 				<p class="feature-proof-lead hyperclose-semaphore-intro__line">
-					Si aun así intentas operar, el cierre es inmediato y el modal sube de tono — la misma lógica que con límites alcanzados.
+					Si aun así intentas operar, el cierre es inmediato y el aviso sube de tono — la misma lógica que con límites alcanzados.
 				</p>
 			</div>
 			<div id="hyperclose-off-demo" class="demo-video demo-video--compact hyperclose-off-demo" tabindex="-1">
@@ -151,21 +140,21 @@ const seo = {
 			<details class="proof-accordion">
 				<summary class="proof-capture-link">Capturas de los escenarios día OFF</summary>
 				<div class="proof-gallery">
-					<p class="proof-gallery__hint">Configuración, panel protegido y modales al intentar operar. Haz clic en cada captura para verla en tamaño completo.</p>
+					<p class="proof-gallery__hint">Configuración, panel protegido y avisos al intentar operar. Haz clic en cada captura para verla en tamaño completo.</p>
 					<div class="proof-gallery__grid">
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Configuración</p>
 							<p class="proof-gallery__title">No se puede activar protección</p>
 							<p class="proof-gallery__desc">Día configurado como OFF. Si intentas bloquear límites, el sistema lo impide. Para operar ese día, primero tienes que quitar el día OFF en inputs (F7), luego configurar límites y bloquear. Sin ese paso, no hay protección activa.</p>
 							<p class="proof-gallery__caption">🔓 Candado gris (esquina inf. izq. del gráfico) = sin protección. Configura y bloquea.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-00-config.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir modal configuración día OFF en tamaño completo">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-00-config.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-00-config.png" alt="Modal día OFF: no se puede activar protección." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-00-config.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir aviso configuración día OFF en tamaño completo">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-00-config.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-00-config.png" alt="Aviso día OFF: no se puede activar protección." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Panel protegido</p>
 							<p class="proof-gallery__title">Día OFF con límites bloqueados</p>
-							<p class="proof-gallery__desc">Día configurado como OFF y límites previamente bloqueados. Los candados en SEMANA indican protección activa; el botón muestra "DÍA OFF · Protegido". Flotante hoy 0,00% porque no se ha operado. Si intentas abrir un trade, el sistema cierra de inmediato y muestra los modales.</p>
+							<p class="proof-gallery__desc">Día configurado como OFF y límites previamente bloqueados. Los candados en SEMANA indican protección activa; el botón muestra "DÍA OFF · Protegido". Flotante hoy 0,00% porque no se ha operado. Si intentas abrir un trade, el sistema cierra de inmediato y muestra los avisos.</p>
 							<p class="proof-gallery__caption">🔒 Candado verde (esquina inf. izq. del gráfico) = protección activa.</p>
 							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-panel-protegido.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir panel día OFF protegido en tamaño completo">
 								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-panel-protegido.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-panel-protegido.png" alt="Panel día OFF: protegido con límites bloqueados." loading="lazy" width="800" height="600" decoding="async" /></picture>
@@ -175,24 +164,24 @@ const seo = {
 							<p class="proof-gallery__step">Nivel 1</p>
 							<p class="proof-gallery__title">Educativo</p>
 							<p class="proof-gallery__desc">Primer intento de operar en día OFF con límites bloqueados. El sistema cierra el trade de inmediato y muestra un recordatorio: este día está configurado como OFF, tevsys protege tu decisión y cierra automáticamente. Opciones: esperar a mañana o reconfigurar días ON/OFF en fin de semana.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-01.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir modal nivel 1 día OFF en tamaño completo">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-01.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-01.png" alt="Modal nivel 1 día OFF: educativo." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-01.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir aviso nivel 1 día OFF en tamaño completo">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-01.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-01.png" alt="Aviso nivel 1 día OFF: educativo." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Nivel 2</p>
 							<p class="proof-gallery__title">Advertencia</p>
 							<p class="proof-gallery__desc">Segundo intento de operar en día OFF. Tono más serio: comisiones y spreads quedan a tu cargo. El sistema no se hace responsable de pérdidas por intentos repetidos. El cierre sigue siendo inmediato en cada intento.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-02.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir modal nivel 2 día OFF en tamaño completo">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-02.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-02.png" alt="Modal nivel 2 día OFF: advertencia." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-02.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir aviso nivel 2 día OFF en tamaño completo">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-02.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-02.png" alt="Aviso nivel 2 día OFF: advertencia." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Nivel 3</p>
 							<p class="proof-gallery__title">Cláusula final</p>
 							<p class="proof-gallery__desc">Tercer intento en día OFF. Cláusula de exención de responsabilidad: tevsys no se responsabiliza de comisiones, spreads ni pérdidas por intentos repetidos. Último aviso del día. A partir del cuarto intento, solo se registra en logs, sin más popups.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-03.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir modal nivel 3 día OFF en tamaño completo">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-03.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-03.png" alt="Modal nivel 3 día OFF: cláusula final." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-03.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir aviso nivel 3 día OFF en tamaño completo">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-03.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-03.png" alt="Aviso nivel 3 día OFF: cláusula final." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 					</div>

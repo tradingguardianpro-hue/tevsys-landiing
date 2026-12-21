@@ -45,7 +45,7 @@ const seo = {
 				</p>
 				<p class="hyperclose-multichart__sub">Protection alerts appear on all your open charts.</p>
 			</div>
-			<h2>Demo — millimetric precision + HyperClose</h2>
+			<h2>Demo · Closing precision · HyperClose</h2>
 			<p class="feature-demo-hook">
 				3 lots · UsaTec · STOP −1.01% · <strong class="feature-title__accent">€3.36 deviation</strong> · <strong class="feature-title__accent">HyperClose in 3 levels</strong>.
 			</p>
@@ -66,28 +66,17 @@ const seo = {
 				</video>
 			</div>
 			<p class="demo-edit-note">
-				Agreed limit −1.00%. STOP close −€203.36 on 20,000. First-attempt modal: reached −1.05%. After the HyperClose attempts, the report closes at −€250.07 and the balance at €19,749.93.
+				Agreed limit −1.00%. STOP close −€203.36 on 20,000. First-attempt alert: reached −1.05%. After the HyperClose attempts, the report closes at −€250.07 and the balance at €19,749.93.
 			</p>
 			<details class="proof-accordion hyperclose-demo-evidence">
-				<summary class="proof-capture-link">Verify it yourself — figures from the video and the MT5 report</summary>
+				<summary class="proof-capture-link">Verify it yourself — what the video adds</summary>
 				<div class="hyperclose-demo-evidence__text">
 					<p class="proof-gallery__hint">
-						These figures are the ones shown in this video. Do not mix the STOP close with the final report.
+						The video shows the brake live: three traffic-light alerts and the blocked attempts after the STOP. The STOP close and the final report are different moments; do not mix them.
 					</p>
-					<ul class="hyperclose-demo-evidence__facts">
-						<li>Instrument and size: UsaTec · 3 lots</li>
-						<li>Agreed daily limit: −1.00%</li>
-						<li>Panel STOP: −1.01%</li>
-						<li>STOP close: −€203.36 · €3.36 deviation on 20,000</li>
-						<li>First-attempt modal: reached −1.05%</li>
-						<li>Final report, including the HyperClose attempts: −€250.07 · balance €19,749.93</li>
-					</ul>
-					<p class="demo-edit-note hyperclose-demo-evidence__evidencia-hint">
-						First time with report tabs?
-						<a class="proof-capture-link" href="/en/features/evidencia#evidencia-informe-mt5">Example on another account (100k demo)</a>.
-					</p>
-					<p class="demo-edit-note hyperclose-demo-evidence__mt5-note">
-						<strong>STOP close and final report:</strong> −€203.36 is the close of the STOP trade. −€250.07 and the €19,749.93 balance are the report net at the end of the video, after the HyperClose attempts.
+					{/* TODO(hyperclose-enlace-futuro): wire the correct video or evidence link here when ready. Previously pointed to /en/features/evidencia#evidencia-informe-mt5 (100k demo). No destination for now. */}
+					<p class="demo-edit-note hyperclose-demo-evidence__evidencia-hint" data-todo="hyperclose-enlace-futuro">
+						Link to additional evidence: pending wiring.
 					</p>
 				</div>
 			</details>
@@ -117,7 +106,7 @@ const seo = {
 					<img
 						class="hyperclose-semaphore-collage__image"
 						src="/images/evidence/hyperclose-semaforos-collage-panel-modales.png"
-						alt="HyperClose: panel in STOP and three traffic light modals (1st system locked, 2nd warning, 3rd disclaimer) with arrows marking each level."
+						alt="HyperClose: panel in STOP and three traffic light alerts (1st system locked, 2nd warning, 3rd disclaimer) with arrows marking each level."
 						loading="lazy"
 						width="1920"
 						height="1080"
@@ -144,7 +133,7 @@ const seo = {
 					OFF day with limits locked: green padlock and protected panel from the first live tick.
 				</p>
 				<p class="feature-proof-lead hyperclose-semaphore-intro__line">
-					If you still try to trade, the close is immediate and the modal escalates — the same logic as when limits are hit.
+					If you still try to trade, the close is immediate and the alert escalates — the same logic as when limits are hit.
 				</p>
 			</div>
 			<div id="hyperclose-off-demo" class="demo-video demo-video--compact hyperclose-off-demo" tabindex="-1">
@@ -153,21 +142,21 @@ const seo = {
 			<details class="proof-accordion">
 				<summary class="proof-capture-link">Screenshots of OFF-day scenarios</summary>
 				<div class="proof-gallery">
-					<p class="proof-gallery__hint">Setup, protected panel and modals when you try to trade. Click each capture to view full size.</p>
+					<p class="proof-gallery__hint">Setup, protected panel and alerts when you try to trade. Click each capture to view full size.</p>
 					<div class="proof-gallery__grid">
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Setup</p>
 							<p class="proof-gallery__title">Protection cannot be activated</p>
 							<p class="proof-gallery__desc">Day set as OFF. If you try to lock limits, the system blocks it. To trade that day, first clear the OFF day in Inputs (F7), then set limits and lock. Without that step, there is no active protection.</p>
 							<p class="proof-gallery__caption">🔓 Grey padlock (lower-left corner of the chart) = no protection. Configure and lock.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-00-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day setup modal full size">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-00-config.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-00-config.png" alt="OFF-day modal: protection cannot be activated." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-00-config.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day setup alert full size">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-00-config.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-00-config.png" alt="OFF-day alert: protection cannot be activated." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Protected panel</p>
 							<p class="proof-gallery__title">OFF day with limits locked</p>
-							<p class="proof-gallery__desc">Day set as OFF and limits previously locked. WEEK padlocks show active protection; the button shows «DÍA OFF · Protegido» (OFF day · Protected). Floating today 0.00% because nothing was traded. If you try to open a trade, the system closes immediately and shows the modals.</p>
+							<p class="proof-gallery__desc">Day set as OFF and limits previously locked. WEEK padlocks show active protection; the button shows «DÍA OFF · Protegido» (OFF day · Protected). Floating today 0.00% because nothing was traded. If you try to open a trade, the system closes immediately and shows the alerts.</p>
 							<p class="proof-gallery__caption">🔒 Green padlock (lower-left corner of the chart) = active protection.</p>
 							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-panel-protegido.png" target="_blank" rel="noopener noreferrer" aria-label="Open protected OFF-day panel full size">
 								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-panel-protegido.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-panel-protegido.png" alt="OFF-day panel: protected with limits locked." loading="lazy" width="800" height="600" decoding="async" /></picture>
@@ -177,24 +166,24 @@ const seo = {
 							<p class="proof-gallery__step">Level 1</p>
 							<p class="proof-gallery__title">Educational</p>
 							<p class="proof-gallery__desc">First attempt to trade on an OFF day with limits locked. The system closes the trade immediately and shows a reminder: this day is configured as OFF, tevsys protects that decision and closes automatically. Options: wait until tomorrow or reconfigure ON/OFF days over the weekend.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-01.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 1 modal full size">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-01.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-01.png" alt="OFF-day level 1 modal: educational." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-01.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 1 alert full size">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-01.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-01.png" alt="OFF-day level 1 alert: educational." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Level 2</p>
 							<p class="proof-gallery__title">Warning</p>
 							<p class="proof-gallery__desc">Second attempt to trade on an OFF day. Stronger tone: commissions and spreads are on you. The system does not take responsibility for losses from repeated attempts. The close remains immediate on every attempt.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-02.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 2 modal full size">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-02.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-02.png" alt="OFF-day level 2 modal: warning." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-02.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 2 alert full size">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-02.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-02.png" alt="OFF-day level 2 alert: warning." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 						<article class="proof-gallery__item">
 							<p class="proof-gallery__step">Level 3</p>
 							<p class="proof-gallery__title">Final clause</p>
 							<p class="proof-gallery__desc">Third attempt on an OFF day. Liability disclaimer: tevsys is not responsible for commissions, spreads or losses from repeated attempts. Last warning of the day. From the fourth attempt onward, only logs record it — no more popups.</p>
-							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-03.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 3 modal full size">
-								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-03.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-03.png" alt="OFF-day level 3 modal: final clause." loading="lazy" width="800" height="600" decoding="async" /></picture>
+							<a class="proof-gallery__zoom" href="/images/evidence/hyperclose-dias-off-modal-03.png" target="_blank" rel="noopener noreferrer" aria-label="Open OFF-day level 3 alert full size">
+								<picture><source type="image/webp" srcset="/images/evidence/hyperclose-dias-off-modal-03.webp" /><img class="proof-gallery__image" src="/images/evidence/hyperclose-dias-off-modal-03.png" alt="OFF-day level 3 alert: final clause." loading="lazy" width="800" height="600" decoding="async" /></picture>
 							</a>
 						</article>
 					</div>
