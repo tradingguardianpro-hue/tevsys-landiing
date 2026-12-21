@@ -37,13 +37,6 @@ const seo = {
 		</section>
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
-			<div class="hyperclose-multichart">
-				<p class="feature-hook hyperclose-multichart__lead">
-					<span class="feature-hook__dot" aria-hidden="true"></span>
-					<span>Un gráfico para tevsys. Toda tu cuenta, protegida.</span>
-				</p>
-				<p class="hyperclose-multichart__sub">Los avisos de protección aparecen en todos tus gráficos abiertos.</p>
-			</div>
 			<h2>Demo · Precisión de cierre · HyperClose</h2>
 			<p class="feature-demo-hook">
 				3 lotes · UsaTec · STOP −1,01 % · <strong class="feature-title__accent">desviación 3,36 €</strong> · <strong class="feature-title__accent">HyperClose en 3 niveles</strong>.
@@ -366,45 +359,6 @@ const seo = {
 	.feature-demo--hero {
 		position: relative;
 	}
-	.hyperclose-multichart {
-		margin: 0 0 clamp(1rem, 2.8vw, 1.5rem);
-		max-width: 52ch;
-		padding-bottom: clamp(0.6rem, 1.8vw, 0.85rem);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-	}
-	html[data-theme='light'] .hyperclose-multichart {
-		border-bottom-color: rgba(0, 0, 0, 0.08);
-	}
-	.hyperclose-multichart__lead {
-		margin: 0 0 0.35rem;
-		align-items: flex-start;
-		gap: 0.4rem;
-		font-size: clamp(0.92rem, 2.1vw, 0.98rem);
-		font-style: normal;
-		font-weight: 500;
-		opacity: 0.82;
-		line-height: 1.45;
-	}
-	.hyperclose-multichart__lead .feature-hook__dot {
-		margin-top: 0.32rem;
-		width: 0.35rem;
-		height: 0.35rem;
-		opacity: 0.85;
-		flex-shrink: 0;
-	}
-	.hyperclose-multichart__sub {
-		margin: 0;
-		padding-left: calc(0.35rem + 0.4rem);
-		font-size: clamp(0.8rem, 1.85vw, 0.86rem);
-		font-style: normal;
-		font-weight: 400;
-		opacity: 0.62;
-		line-height: 1.5;
-		letter-spacing: 0.01em;
-	}
-	html[data-theme='light'] .hyperclose-multichart__sub {
-		opacity: 0.68;
-	}
 	.feature-demo--hero::before {
 		content: '';
 		position: absolute;
@@ -438,7 +392,8 @@ const seo = {
 		margin-left: auto;
 		margin-right: auto;
 		transition: max-width 0.35s ease, box-shadow 0.25s ease;
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.35), 0 12px 40px rgba(0, 0, 0, 0.35);
+		border-color: rgba(255, 255, 255, 0.14);
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.35);
 	}
 	.demo-video--hero-elegant {
 		background: var(--theme-embed-chrome);
@@ -449,7 +404,7 @@ const seo = {
 	}
 	.demo-video--hero.demo-video--playing {
 		max-width: none;
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.45), 0 16px 48px rgba(0, 0, 0, 0.4);
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 48px rgba(0, 0, 0, 0.4);
 	}
 	.demo-video--hero-elegant.demo-video--playing {
 		box-shadow:
@@ -516,10 +471,10 @@ const seo = {
 		line-height: 1.2;
 	}
 	#hyperclose-demo:target {
-		border: 1px solid rgba(245, 176, 65, 0.55);
-		background: rgba(245, 176, 65, 0.08);
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.25);
-		padding: 1rem;
+		border: none;
+		background: transparent;
+		box-shadow: none;
+		padding: 0;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 	}
 	#hyperclose-off-demo:target {
@@ -581,10 +536,16 @@ const seo = {
 	}
 	.demo-video {
 		background: #06080d;
-		border: 1px solid rgba(245, 176, 65, 0.3);
+		border: 1px solid rgba(255, 255, 255, 0.14);
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 		overflow: hidden;
 		margin-bottom: 0.75rem;
+	}
+	#hyperclose-demo-container.demo-video {
+		border-color: rgba(255, 255, 255, 0.14);
+		box-shadow:
+			0 0 0 1px rgba(255, 255, 255, 0.05),
+			0 12px 36px rgba(0, 0, 0, 0.34);
 	}
 	.demo-video video {
 		display: block;

@@ -4,6 +4,10 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — sin marco ámbar del vídeo + quita titular multichart (21 dic 2026)
+
+- **Qué:** el reproductor de la demo pierde el borde/sombra ámbar (marco neutro). Se quita el bloque *Un gráfico para tevsys…* encima del vídeo; encima quedan solo el h2 y el gancho. La frase multichart sigue en SML. Local, sin commit.
+
 ## HyperClose — sin enlace 100k + acordeón sin cifras repetidas (21 dic 2026)
 
 - **Qué:** en `/features/hyperclose` ES|EN, el enlace a la demo 100k de Evidencia queda sin destino; marcador `TODO(hyperclose-enlace-futuro)` + texto visible *pendiente de cablear*. El reproductor y el póster se mantienen. «Compruébalo tú mismo» deja de repetir límite/STOP/informe: solo contexto del semáforo e intentos bloqueados.
