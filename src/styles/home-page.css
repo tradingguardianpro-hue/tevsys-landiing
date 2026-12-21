@@ -736,7 +736,7 @@
 	}
 	.tevsys-home-audience__chip {
 		display: inline-flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.42rem;
 		width: auto;
 		max-width: 100%;
@@ -756,6 +756,7 @@
 		border-radius: 0;
 		background: transparent;
 		transition: color 0.15s ease;
+		cursor: pointer;
 	}
 	.tevsys-home-audience__chip::before {
 		content: '';
@@ -878,6 +879,46 @@
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-title {
 		color: rgba(28, 34, 45, 0.96);
+	}
+	.tevsys-home-audience__academy-title-link {
+		color: inherit;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(245, 176, 65, 0.45);
+		padding-bottom: 0.02rem;
+		transition: color 0.15s ease, border-color 0.15s ease;
+	}
+	.tevsys-home-audience__academy-title-link:hover,
+	.tevsys-home-audience__academy-title-link:focus-visible {
+		color: #f5b041;
+		border-bottom-color: rgba(247, 192, 80, 0.75);
+		outline: none;
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy-title-link:hover,
+	html[data-theme='light'] .tevsys-home-audience__academy-title-link:focus-visible {
+		color: #a86b0e;
+		border-bottom-color: rgba(168, 107, 14, 0.65);
+	}
+	.tevsys-home-audience__academy-cta {
+		position: relative;
+		z-index: 1;
+		/* Anula el padding asimétrico de la píldora; el eje fino se iguala en escritorio al puente. */
+		margin: 0.95rem -6.42rem 0 -5.22rem;
+		text-align: center;
+	}
+	@media (min-width: 769px) {
+		.tevsys-home-audience__academy-cta {
+			/* Columna 1 del grid de atribución = 1.4rem; desplaza el centro al eje de Who it's for / Para quién. */
+			transform: translateX(calc(1.4rem / 2));
+		}
+	}
+	@media (max-width: 768px) {
+		.tevsys-home-audience__academy-cta {
+			margin: 0.95rem 0 0;
+			transform: none;
+		}
+	}
+	.tevsys-home-audience__academy {
+		cursor: pointer;
 	}
 	.tevsys-home-audience__academy-title-accent {
 		display: inline-block;

@@ -120,13 +120,20 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 						{t.audienceProfiles.map((chip) => (
 							<li>
 								{chip.href ? (
-									<a class="tevsys-home-audience__chip" href={L(chip.href)}>{chip.label}</a>
+									<a class="tevsys-home-audience__chip" href={L(chip.href)}>
+										{chip.label}
+										{chip.arrow ? (
+											<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>
+										) : null}
+									</a>
 								) : (
-									<span class:list={['tevsys-home-audience__chip', !chip.arrow && 'tevsys-home-audience__chip--plain']}>{chip.label}</span>
+									<span class:list={['tevsys-home-audience__chip', !chip.arrow && 'tevsys-home-audience__chip--plain']}>
+										{chip.label}
+										{chip.arrow ? (
+											<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>
+										) : null}
+									</span>
 								)}
-								{chip.arrow ? (
-									<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>
-								) : null}
 							</li>
 						))}
 					</ul>
@@ -141,15 +148,20 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 						tabindex="0"
 						aria-label={t.academyBlockAria}
 						data-academy-reveal
+						data-academy-href={L(t.academyBlockHref)}
 					>
 						<p class="tevsys-home-audience__academy-title">
 							{academyTitleAccent ? (
 								<>
-									{academyTitleLead}{' '}
+									<a class="tevsys-home-audience__academy-title-link" href={L(t.academyBlockHref)}
+										>{academyTitleLead}</a
+									>{' '}
 									<span class="tevsys-home-audience__academy-title-accent">{academyTitleAccent}</span>
 								</>
 							) : (
-								t.academyBlockTitle
+								<a class="tevsys-home-audience__academy-title-link" href={L(t.academyBlockHref)}
+									>{t.academyBlockTitle}</a
+								>
 							)}
 						</p>
 						<p class="tevsys-home-audience__academy-hook tevsys-home-audience__academy-item">
@@ -185,6 +197,9 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 							) : (
 								t.academyBlockLine2
 							)}
+						</p>
+						<p class="tevsys-home-audience__academy-cta">
+							<a class="tevsys-home-audience__empresas" href={L(t.academyBlockHref)}>{t.academyBlockLink}</a>
 						</p>
 					</div>
 				</section>
@@ -484,10 +499,22 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 <script>
 	const academy = document.querySelector('[data-academy-reveal]');
 	if (academy instanceof HTMLElement) {
+		const academyHref = academy.getAttribute('data-academy-href');
+		const goAcademy = () => {
+			if (academyHref) window.location.assign(academyHref);
+		};
+		academy.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			if (target.closest('a')) return;
+			goAcademy();
+		});
 		academy.addEventListener('keydown', (event) => {
-			if (event.key === 'Enter' || event.key === ' ') {
-				event.preventDefault();
-			}
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			event.preventDefault();
+			const target = event.target;
+			if (target instanceof Element && target.closest('a') && target !== academy) return;
+			goAcademy();
 		});
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (!reduce) {
