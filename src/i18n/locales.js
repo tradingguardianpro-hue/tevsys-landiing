@@ -55,6 +55,7 @@ export const enReadyPaths = new Set([
 	'/company/contact-thank-you',
 	'/company/empresas',
 	'/company/empresas-thank-you',
+	'/company/academias',
 	'/company/legal',
 	'/company/privacidad',
 	'/company/terminos',

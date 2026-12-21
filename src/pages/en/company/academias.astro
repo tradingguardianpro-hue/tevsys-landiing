@@ -1,0 +1,94 @@
+---
+import { Container } from '@components/odyssey-theme';
+import Layout from '../../../layouts/Page.astro';
+import '../../../styles/feature-micro-en.css';
+
+const seo = {
+	title: 'Academies | tevsys',
+	description:
+		'tevsys for academies, groups and training rooms: student-journey follow-up and tailored terms. The B2B companies channel stays separate.',
+};
+---
+
+<Layout seo={seo} lang="en">
+	<Container>
+		<section class="feature-hero academias-hero">
+			<p class="feature-kicker">Academies channel</p>
+			<h1>Academies · groups · tailored treatment</h1>
+			<p class="feature-hook academias-feature-hook">
+				<span class="feature-hook__dot" aria-hidden="true"></span>
+				Progress tracking for each student.
+			</p>
+			<p class="feature-lead">
+				Agreed limits, close at STOP, and a record you can check against MT5, account by account.
+			</p>
+			<p class="feature-lead">
+				Built for groups and training rooms: the same criterion for everyone, without MAM/PAMM software or a multi-account manager.
+			</p>
+			<p class="feature-lead">
+				We don’t judge your strategy. We see what happens on each account under the academy’s rules.
+			</p>
+			<p class="feature-trace-note">
+				Tailored treatment for training audiences: academies, groups and rooms. The Companies channel stays for corporate capital.
+			</p>
+			<p class="academias-contact">
+				If you train and this fits, write to
+				<a href="mailto:info@tevsys.io" class="evidence-link">info@tevsys.io</a>.
+				Companies channel:
+				<a href="/en/company/empresas" class="evidence-link">Companies →</a>
+			</p>
+		</section>
+	</Container>
+</Layout>
+
+<style>
+	.academias-hero {
+		padding-top: clamp(1.15rem, 3vw, 1.75rem);
+		margin-bottom: 2.5rem;
+	}
+	.feature-kicker {
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		opacity: 0.8;
+		margin-bottom: 0.5rem;
+	}
+	.academias-feature-hook {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-style: italic;
+		font-weight: 600;
+		font-size: 1.15rem;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
+		margin: 0 0 0.7rem;
+	}
+	.feature-hook__dot {
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+		background: #f5b041;
+		flex-shrink: 0;
+	}
+	.feature-lead,
+	.feature-trace-note,
+	.academias-contact {
+		max-width: 72ch;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
+		margin: 0.5rem 0 0;
+	}
+	.academias-contact {
+		margin-top: 1.25rem;
+	}
+	.evidence-link {
+		color: #ffffff;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.evidence-link:hover {
+		color: #f5b041;
+	}
+</style>

@@ -413,6 +413,13 @@ Ver handoff hero.
 
 ---
 
+## Micro-página Academias (`/company/academias`)
+
+- **Estado:** local 21 dic 2026, sin commit. ES `/company/academias` · EN `/en/company/academias`.
+- **Hero:** kicker *Canal academias* · h1 *Academias · grupos · trato a medida* (EN: *Academies · groups · tailored treatment*).
+- **Sin formulario.** Contacto: `info@tevsys.io`. Enlace al canal Empresas, que sigue aparte.
+- **Home:** píldora Academias y chip Academias → esta URL. Chip Empresas sigue a `/company/empresas`.
+
 ## Micro-página Empresas (`/company/empresas`)
 
 - **Nav:** Empresas visible en header (Inicio | Empresas | Acceso | Contacto). Accesible desde home y todas las micro-páginas de features.

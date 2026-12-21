@@ -39,14 +39,14 @@ export const homeCopy = {
 			platform: '· Disponible en MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/como-funciona?play=1#evidencia-nasdaq-100',
-			hrefAcademia: '/company/empresas',
+			hrefAcademia: '/company/academias',
 		},
 		/* Academias — chips = puertas (15 dic 2026 · opción A). No fingir pestañas. */
 		audienceProfilesAria: 'Perfiles que usan tevsys',
 		audienceAnchor: 'No es un solo perfil.',
 		audienceProfiles: [
 			{ label: 'Trader individual', href: '/para-quien', arrow: true },
-			{ label: 'Academias', href: '/company/empresas' },
+			{ label: 'Academias', href: '/company/academias' },
 			{ label: 'Swing / overnight' },
 			{ label: 'Fondeo', href: '/para-quien', arrow: true },
 			{ label: 'Empresas', href: '/company/empresas', arrow: true },
@@ -65,7 +65,7 @@ export const homeCopy = {
 		academyBlockCloseLead: 'Una oportunidad que ninguna academia había tenido:',
 		academyBlockCloseRest: 'demostrar su calidad con datos reales.',
 		academyBlockLink: 'Academias →',
-		academyBlockHref: '/company/empresas',
+		academyBlockHref: '/company/academias',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
 		stanceAria: 'Posicionamiento tevsys',
 		stanceHook: 'No vendemos el sueño de enriquecerse en un clic.',
@@ -284,14 +284,14 @@ export const homeCopy = {
 			platform: '· Available on MT5 ·',
 			hrefDemo: '/company/contact?flow=demo',
 			hrefNasdaq: '/en/como-funciona?play=1#evidencia-nasdaq-100',
-			hrefAcademia: '/company/empresas',
+			hrefAcademia: '/company/academias',
 		},
 		/* Academies — chips = doors (15 Dec 2026 · option A). Not fake tabs. */
 		audienceProfilesAria: 'Who uses tevsys',
 		audienceAnchor: 'Not one profile.',
 		audienceProfiles: [
 			{ label: 'Individual trader', href: '/para-quien', arrow: true },
-			{ label: 'Academies', href: '/company/empresas' },
+			{ label: 'Academies', href: '/company/academias' },
 			{ label: 'Swing / overnight' },
 			{ label: 'Funding', href: '/para-quien', arrow: true },
 			{ label: 'Companies', href: '/company/empresas', arrow: true },
@@ -311,7 +311,7 @@ export const homeCopy = {
 		academyBlockCloseLead: 'An opportunity no academy had before:',
 		academyBlockCloseRest: 'proving its quality with real data.',
 		academyBlockLink: 'Academies →',
-		academyBlockHref: '/company/empresas',
+		academyBlockHref: '/company/academias',
 		/* Home stance (14 Nov 2026): anti-dopamine hook + filter — under hero. */
 		stanceAria: 'tevsys positioning',
 		stanceHook: 'We don’t sell the dream of getting rich in one click.',

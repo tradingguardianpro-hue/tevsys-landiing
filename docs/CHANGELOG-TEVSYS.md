@@ -4,6 +4,10 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Academias — micropágina propia; píldora deja de ir a Empresas (21 dic 2026)
+
+- **Qué:** `/company/academias` ES|EN, misma familia visual que Empresas, **sin formulario**. Titular *Academias · grupos · trato a medida* / *Academies · groups · tailored treatment*. La píldora y el chip Academias de la home apuntan aquí. Empresas B2B intacta (nav, formulario, canal corporativo). Local, sin commit.
+
 ## Home — píldora academias clicable; lista sin flechas (21 dic 2026)
 
 - **Qué:** la lista de perfiles (Academias, Empresas, etc.) **sin** flechas. Solo la píldora que se ensancha lleva *Empresas →* / *Companies →* con la flecha **dentro** del `<a>`. *Academias.* / *Academies.* clicable; clic en el resto de la píldora → Empresas. Local, sin commit.
