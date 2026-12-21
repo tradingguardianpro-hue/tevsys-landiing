@@ -4,6 +4,19 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cableado — decisiones de intradía y pendiente (21 dic 2026)
+
+- **Qué:** queda en `docs/cableado-home-decisiones.md` lo acordado del bloque intradía, y una sección pendiente: swing con la misma imagen, Tu ID tevsys con tono más de trazabilidad, y clics de la home (trader individual y fondeo al mismo sitio; empresas sin destino).
+- **Pendiente marcado:** el carril horizontal, porque ahora las miniaturas son verticales, y el orden con Lunes primero.
+- **No tocado:** la página. Sin commit.
+
+## Cómo funciona — decisiones del bloque intradía (21 dic 2026)
+
+- **Qué:** queda escrito lo acordado para el bloque `#intradia`: un solo rectángulo de vídeo, carril horizontal de miniaturas, reproducción al pulsar, título, pestañas, frases y llegada desde la home.
+- **Dónde:** `docs/como-funciona-intradia-decisiones.md`. No se usa el documento de academias: aquel es de la home.
+- **Estado real anotado:** el carril horizontal y el rectángulo único aún no están en la página. La frase provisional de *Ya estás protegido* tampoco. El orden de la primera miniatura queda por confirmar, porque el texto pedido mezcla el clip de fin de semana y el de lunes.
+- **No tocado:** la página. Sin commit.
+
 ## Cómo funciona — más aire en el separador gris de intradía (20 dic 2026)
 
 - **Qué:** en `#intradia` ES y EN, el separador gris entre las pestañas y la frase *Primero preparas la protección…* / *First you prepare protection…* gana aire arriba y abajo. El hueco pasa de unos 14 a unos 31 píxeles por lado. Grosor y color del separador no cambian.
