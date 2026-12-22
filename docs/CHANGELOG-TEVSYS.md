@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Precisión — tres pasos numerados en el residual (22 dic 2026)
+
+- **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, los tres pasos llevan un número ámbar pequeño (**1**, **2**, **3**) delante del título. Se quitan las tres rayas ámbar de dentro, para que no compitan con la barra izquierda de la caja. Títulos siguen claros; explicaciones, en gris. Hay un poco más de aire entre pasos. Siguen en ámbar *reintentos* / *retries* y *45 segundos* / *45 seconds*. Prueba: si no convence, se revierte.
+- **No tocado:** copy, cuadrados de la home, el resto de palabras, vídeo, cifras, HyperClose, SML, portada.
+- **Commit:** pendiente. Mensaje: `web(tevsys): numera los tres pasos del residual en Precisión`.
+
+## Precisión — cajas sin marco ámbar (22 dic 2026)
+
+- **Qué:** en `/features/precision` y `/en/features/precision`, las dos cajas de arriba (*Error medio 0,06 %* / *mean error 0.06%* y *Cierre al límite y exposición residual* / *Close at the limit and residual exposure*) dejan el contorno ámbar y el brillo. Sigue la barra ámbar de la izquierda. El 0,06 % sigue en ámbar. El cuerpo sigue en gris. El fundador lo ve mejor así.
+- **No tocado:** copy, vídeo, cifras, el resto de micros, la portada. Las tres líneas de dentro, en la pasada siguiente (§ *tres pasos numerados*).
+- **Commit:** pendiente. Mensaje: `web(tevsys): baja el marco ámbar de las cajas de Precisión`.
+
 ## Cómo funciona — TEVSYS centrado en el póster Nasdaq (22 dic 2026)
 
 - **Qué:** en `/como-funciona#evidencia-nasdaq-100` y `/en/como-funciona#evidencia-nasdaq-100`, el nombre TEVSYS del póster, antes de dar al play, pasa al centro del vídeo. Queda a plomo con el título, la atribución y el enlace de documentación. Misma letra y mismo gris; solo cambia la posición. `?v=20261222`.
