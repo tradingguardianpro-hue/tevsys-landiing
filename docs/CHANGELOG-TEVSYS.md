@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — guía Desde cero con el vídeo de primera carga (22 dic 2026)
+
+- **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, el still de marca se sustituye por el mismo escenario que Intradía: vídeo central + dos miniaturas. El centro y la primera miniatura son la guía de ~60 s *¿Llegaste con una operación abierta?* / *Did you arrive with a position already open?* (`tevsys-pasiva-carga-inicial.mp4` + poster del panel en observación pasiva, `?v=20261222`). La segunda miniatura reserva el escenario *¿Abres con tevsys ya cargado?* / *Did you open with tevsys already loaded?* con still de marca y título, sin frase de vídeo en preparación. El copy del bloque no cambia. `#videoclip-pasiva` sigue en still.
+- **No tocado:** intradía, Capital, home, píldora de academias.
+- **Commit:** pendiente. Mensaje: `web(tevsys): cuelga la guía Desde cero con el vídeo de carga inicial`.
+
 ## Cómo funciona — énfasis del cuerpo en gris claro (22 dic 2026)
 
 - **Qué:** en `/como-funciona` y `/en/como-funciona`, el cuerpo sigue en gris y las frases de regla se marcan un peldaño más claras, en negrita, sin ámbar. En *Desde cero, siempre*: *operaciones ya abiertas*, *no activamos la protección*, *observación pasiva*, *empezamos de cero*. EN: *positions already open*, *we do not turn protection on*, *passive observation*, *we start from zero*. Misma lectura en Capital (ya aplicada), swing (*mismos % que aceptaste*, *«día nuevo = libre»*, la línea de pantalla, *el candado no se borra*, *mismos % del pacto*), panel adaptativo (*intradía*, *overnight*, *escenario*, *contrastable con MT5*), el puente de planes (*distinto reloj*) y las FAQ, cuyo cuerpo pasa de blanco a gris. La línea *En pantalla* de swing deja el dorado.

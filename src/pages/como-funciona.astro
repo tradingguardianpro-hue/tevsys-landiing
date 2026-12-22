@@ -92,7 +92,7 @@ const tuIdTevsysBlock = {
 	auditPageLabel: 'Auditoría',
 };
 
-/** Guía política «Desde cero». MP4 retirado oleada 1 (28 sep 2026) — still marca hasta guía con panel actual. */
+/** Guía política «Desde cero». Vídeo 1 (primera carga) colgado 22 dic 2026. Vídeo 2 pendiente. */
 const desdeCeroGuide = {
 	id: 'desde-cero',
 	eyebrow: 'Condición innegociable',
@@ -100,6 +100,11 @@ const desdeCeroGuide = {
 	titleAccent: 'cero, siempre',
 	blurb:
 		'Si cargas tevsys con operaciones ya abiertas, no activamos la protección. Entras en observación pasiva: te avisamos y no intervenimos. Cuando las cierras, empezamos de cero.',
+	videoSrc: '/videos/como-funciona/tevsys-pasiva-carga-inicial.mp4?v=20261222',
+	posterSrc: '/videos/como-funciona/tevsys-pasiva-carga-inicial-poster.jpg?v=20261222',
+	videoTitle: '¿Llegaste con una operación abierta?',
+	videoKicker: 'Vídeo central · unos 60 s',
+	pendingTitle: '¿Abres con tevsys ya cargado?',
 	brandStillLabel: 'tevsys',
 	brandStillAria: 'Marca tevsys — empezar de cero',
 	brandStillTone: 'cool',
@@ -733,15 +738,75 @@ const microclipBranches: MicroclipBranch[] = [
 						cierras, <strong class="how-copy-em">empezamos de cero</strong>.
 					</p>
 				</header>
-				<article class="how-pair-cell how-desde-cero__cell">
-					<BrandStill
-						tone={desdeCeroGuide.brandStillTone ?? 'cool'}
-						orb={desdeCeroGuide.brandStillOrb ?? 'c'}
-						label={desdeCeroGuide.brandStillLabel}
-						aria={desdeCeroGuide.brandStillAria}
-						clip={false}
-					/>
-				</article>
+				<div class="how-intradia__stage how-desde-cero__stage">
+					<figure class="how-intradia__player">
+						<video
+							id="desde-cero-player-video"
+							controls
+							preload="none"
+							playsinline
+							poster={desdeCeroGuide.posterSrc}
+							title={desdeCeroGuide.videoTitle}>
+							<source src={desdeCeroGuide.videoSrc} type="video/mp4" />
+							Tu navegador no soporta reproducción de video HTML5.
+						</video>
+						<div id="desde-cero-player-still" class="how-desde-cero__player-still" hidden>
+							<BrandStill
+								tone={desdeCeroGuide.brandStillTone ?? 'cool'}
+								orb={desdeCeroGuide.brandStillOrb ?? 'tr'}
+								label={desdeCeroGuide.brandStillLabel}
+								aria={desdeCeroGuide.brandStillAria}
+								clip={true}
+							/>
+						</div>
+						<figcaption>
+							<p class="how-intradia__player-kicker" id="desde-cero-player-kicker">{desdeCeroGuide.videoKicker}</p>
+							<p class="how-intradia__player-title" id="desde-cero-player-title">{desdeCeroGuide.videoTitle}</p>
+						</figcaption>
+					</figure>
+
+					<ul class="how-intradia__thumbs" aria-label="Elegir escenario">
+						<li>
+							<button
+								class="how-intradia__thumb is-active"
+								type="button"
+								data-desde-cero-clip
+								data-title={desdeCeroGuide.videoTitle}
+								data-kicker={desdeCeroGuide.videoKicker}
+								data-poster={desdeCeroGuide.posterSrc}
+								data-video={desdeCeroGuide.videoSrc}>
+								<img
+									src={desdeCeroGuide.posterSrc}
+									alt=""
+									width="112"
+									height="63"
+									loading="lazy"
+									decoding="async"
+								/>
+								<span>{desdeCeroGuide.videoTitle}</span>
+							</button>
+						</li>
+						<li>
+							<button
+								class="how-intradia__thumb"
+								type="button"
+								data-desde-cero-clip
+								data-pending="1"
+								data-title={desdeCeroGuide.pendingTitle}
+								data-kicker="">
+								<span class="how-desde-cero__thumb-still" aria-hidden="true">
+									<BrandStill
+										tone={desdeCeroGuide.brandStillTone ?? 'cool'}
+										orb={desdeCeroGuide.brandStillOrb ?? 'tr'}
+										label={desdeCeroGuide.brandStillLabel}
+										clip={true}
+									/>
+								</span>
+								<span>{desdeCeroGuide.pendingTitle}</span>
+							</button>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</section>
 			</div>
@@ -1664,6 +1729,45 @@ const microclipBranches: MicroclipBranch[] = [
 				if (title) title.textContent = thumb.getAttribute('data-title') || '';
 				if (kicker) kicker.textContent = thumb.getAttribute('data-kicker') || '';
 				if (!(video instanceof HTMLVideoElement)) return;
+				const src = thumb.getAttribute('data-video') || '';
+				const poster = thumb.getAttribute('data-poster') || '';
+				if (!src) return;
+				video.poster = poster;
+				video.title = thumb.getAttribute('data-title') || '';
+				const current = video.currentSrc || video.getAttribute('src') || '';
+				if (!current.endsWith(src) && current !== src) {
+					video.src = src;
+				} else {
+					video.currentTime = 0;
+				}
+				const playNow = video.play();
+				if (playNow && typeof playNow.catch === 'function') playNow.catch(() => {});
+			});
+		});
+	})();
+</script>
+<script is:inline data-astro-rerun>
+	(() => {
+		const root = document.getElementById('desde-cero');
+		if (!root) return;
+		const video = document.getElementById('desde-cero-player-video');
+		const still = document.getElementById('desde-cero-player-still');
+		const title = document.getElementById('desde-cero-player-title');
+		const kicker = document.getElementById('desde-cero-player-kicker');
+		const thumbs = Array.from(root.querySelectorAll('[data-desde-cero-clip]'));
+
+		thumbs.forEach((thumb) => {
+			thumb.addEventListener('click', () => {
+				thumbs.forEach((item) => item.classList.toggle('is-active', item === thumb));
+				if (title) title.textContent = thumb.getAttribute('data-title') || '';
+				if (kicker) kicker.textContent = thumb.getAttribute('data-kicker') || '';
+				const pending = thumb.getAttribute('data-pending') === '1';
+				if (video instanceof HTMLVideoElement) {
+					video.pause();
+					video.hidden = pending;
+				}
+				if (still) still.hidden = !pending;
+				if (pending || !(video instanceof HTMLVideoElement)) return;
 				const src = thumb.getAttribute('data-video') || '';
 				const poster = thumb.getAttribute('data-poster') || '';
 				if (!src) return;
@@ -3371,7 +3475,7 @@ const microclipBranches: MicroclipBranch[] = [
 	.how-desde-cero__inner {
 		position: relative;
 		z-index: 1;
-		max-width: min(48rem, 100%);
+		max-width: min(56rem, 100%);
 		margin: 0 auto;
 	}
 
@@ -3381,8 +3485,47 @@ const microclipBranches: MicroclipBranch[] = [
 		margin-left: 0.12rem;
 	}
 
-	.how-desde-cero__cell {
+	.how-desde-cero__cell,
+	.how-desde-cero__stage {
 		margin-top: clamp(0.85rem, 2.5vw, 1.25rem);
+	}
+
+	.how-desde-cero__player-still[hidden],
+	.how-desde-cero #desde-cero-player-video[hidden] {
+		display: none;
+	}
+
+	.how-desde-cero #desde-cero-player-kicker:empty {
+		display: none;
+	}
+
+	.how-desde-cero__thumb-still {
+		display: block;
+		width: 112px;
+		height: 63px;
+		overflow: hidden;
+		border-radius: 0.35rem;
+		background: #06080d;
+	}
+
+	.how-desde-cero__thumb-still :global(.how-brand-still),
+	.how-desde-cero__thumb-still :global(.how-brand-still--clip) {
+		width: 112px;
+		min-width: 112px;
+		max-width: 112px;
+		min-height: 63px;
+		height: 63px;
+		margin: 0;
+		border-radius: 0.35rem;
+	}
+
+	.how-desde-cero__thumb-still :global(.how-brand-still__name),
+	.how-desde-cero__thumb-still :global(.how-brand-still--clip .how-brand-still__name) {
+		font-size: 0.58rem;
+	}
+
+	.how-desde-cero__thumb-still :global(.how-brand-still__orb) {
+		width: 2.35rem;
 	}
 
 	/* Mismo patrón que Nasdaq: sin esto el MP4 se recorta (overflow + sin width/object-fit). */
