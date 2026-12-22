@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — TEVSYS centrado en el póster Nasdaq (22 dic 2026)
+
+- **Qué:** en `/como-funciona#evidencia-nasdaq-100` y `/en/como-funciona#evidencia-nasdaq-100`, el nombre TEVSYS del póster, antes de dar al play, pasa al centro del vídeo. Queda a plomo con el título, la atribución y el enlace de documentación. Misma letra y mismo gris; solo cambia la posición. `?v=20261222`.
+- **No tocado:** el MP4, el copy, la atribución, Transparencia.
+- **Commit:** pendiente. Mensaje: `web(tevsys): centra TEVSYS en el póster del vídeo Nasdaq`.
+
 ## Evidencia — caso de capital sin ámbar en el cuerpo (22 dic 2026)
 
 - **Qué:** en `/features/evidencia#movimiento-de-caja` y `/en/features/evidencia#movimiento-de-caja`, el destino de *Caso en Evidencia* / *Case on Evidence* deja el ámbar del texto. *capital real* / *real capital* pasa a blanco con la raya ámbar, como en Cómo funciona. Las frases *depende del capital de la cuenta*, *no es trading* y *balance actual* (EN: *depends on account capital*, *is not trading*, *current balance*) quedan en gris claro negrita, un peldaño más claras que el cuerpo. En móvil el título vuelve a leerse en línea, sin partir *capital real* a la derecha.
