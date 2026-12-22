@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — menos halo en Descargar demo del hero (22 dic 2026)
+
+- **Qué:** en `/` y `/en`, el botón *Descargar demo* / *Download demo* del hero, junto a Nasdaq ~3:47, baja el resplandor ámbar un tono. Sigue siendo el CTA principal; el relleno ámbar y el texto no cambian. En móvil el halo ya era más suave y se deja igual.
+- **No tocado:** botón Nasdaq, píldora de academias, motion del hero, otros CTAs ámbar de micros y planes.
+- **Commit:** pendiente. Mensaje: `web(tevsys): baja un tono el halo de Descargar demo en el hero`.
+
 ## Cómo funciona — trazabilidad en la definición + Puesta en marcha baja (22 dic 2026)
 
 - **Qué:** en `/como-funciona` y `/en/como-funciona`, la definición de arriba pasa de *Deja acta desde la instalación* a *Deja trazabilidad desde la instalación*, y conserva el cierre de atribución tevsys vs MT5. EN: *It leaves traceability from install*. La meta descripción alinea la misma palabra. *Puesta en marcha* / *Getting started* deja de ir justo debajo de Desde cero: ahora va después del panel adaptativo y antes de Las cuatro piezas. Tras la evidencia quedan Desde cero y Capital, luego intradía y swing.
