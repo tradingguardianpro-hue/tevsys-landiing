@@ -30,7 +30,7 @@ const seo = {
 				</div>
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose selectivo · operación swing</p>
-					<p class="hyperclose-hero-case__text">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue.</p>
+					<p class="hyperclose-hero-case__text">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue. <a class="hyperclose-hero-case__jump" href="#hyperclose-selectivo">ver selectivo <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
 				</div>
 			</div>
 			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, <span class="hyperclose-hero-scope__accent">netting y hedging</span>.</p>
@@ -81,9 +81,9 @@ const seo = {
 					El panel se queda en STOP. Si insistes, los avisos suben de tono:
 				</p>
 				<ul class="hyperclose-semaphore-levels">
-					<li><strong>1.º semáforo</strong> — sistema bloqueado</li>
-					<li><strong>2.º semáforo</strong> — advertencia por reiteración</li>
-					<li><strong>3.º semáforo</strong> — exención de responsabilidad</li>
+					<li><strong class="hyperclose-semaphore-levels__l1">1.º semáforo</strong> — sistema bloqueado</li>
+					<li><strong class="hyperclose-semaphore-levels__l2">2.º semáforo</strong> — advertencia por reiteración</li>
+					<li><strong class="hyperclose-semaphore-levels__l3">3.º semáforo</strong> — exención de responsabilidad</li>
 				</ul>
 			</div>
 			<figure class="hyperclose-semaphore-collage">
@@ -113,6 +113,14 @@ const seo = {
 					</span>
 				</figcaption>
 			</figure>
+		</section>
+
+		<section id="hyperclose-selectivo" class="feature-proof-detail">
+			<h3>HyperClose selectivo · operación swing</h3>
+			<p class="feature-proof-lead">Si cruzas el día con una operación swing y los límites ya están pactados, HyperClose cierra solo la exposición nueva y la deja trazada. La operación que ya tenías abierta sigue.</p>
+			<div id="hyperclose-selectivo-demo" class="demo-video demo-video--compact hyperclose-off-demo" tabindex="-1">
+				<BrandStill tone="steel" orb="bl" aria="Marca tevsys — HyperClose selectivo" />
+			</div>
 		</section>
 
 		<!-- PENDIENTE jun 2026: collage día OFF (mismo criterio que #hyperclose-semaphore) + capturas composito modal+panel regrabadas en terminal (tevsys con día OFF, intento operar); mantener vídeo actual y acordeón de escenarios. -->
@@ -382,6 +390,7 @@ const seo = {
 		transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 	}
 	#hyperclose-semaphore,
+	#hyperclose-selectivo,
 	#hyperclose-off-demo {
 		scroll-margin-top: 5.5rem;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
@@ -488,6 +497,7 @@ const seo = {
 		animation: hyperclose-target-flash 1.35s ease-out 1;
 	}
 	#hyperclose-semaphore:target,
+	#hyperclose-selectivo:target,
 	#hyperclose-off:target {
 		border-color: rgba(245, 176, 65, 0.42);
 		background: linear-gradient(148deg, rgba(245, 176, 65, 0.06), rgba(255, 255, 255, 0.02));
@@ -705,6 +715,27 @@ const seo = {
 	}
 	.hyperclose-semaphore-levels li + li {
 		margin-top: 0.35rem;
+	}
+	.hyperclose-semaphore-levels__l1 {
+		color: #2bb8b4;
+	}
+	.hyperclose-semaphore-levels__l2 {
+		color: #f0a04a;
+	}
+	.hyperclose-semaphore-levels__l3 {
+		color: #e0566a;
+	}
+	html[data-theme='light'] .hyperclose-semaphore-levels__l1,
+	html[data-theme='default'] .hyperclose-semaphore-levels__l1 {
+		color: #0a7a78;
+	}
+	html[data-theme='light'] .hyperclose-semaphore-levels__l2,
+	html[data-theme='default'] .hyperclose-semaphore-levels__l2 {
+		color: #c56a00;
+	}
+	html[data-theme='light'] .hyperclose-semaphore-levels__l3,
+	html[data-theme='default'] .hyperclose-semaphore-levels__l3 {
+		color: #b4233a;
 	}
 	.hyperclose-semaphore-collage {
 		margin: clamp(1rem, 2.5vw, 1.35rem) 0 0;
