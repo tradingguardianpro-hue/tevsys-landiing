@@ -602,7 +602,7 @@ Ver handoff hero.
 - **Titular (cómo-funciona):** *El riesgo se mide sobre el capital real* (accent en *capital real*).
 - **Ceja:** Capital y riesgo · acto propio tras Puesta (no pastilla bajo el mismo saco).
 - **Cuerpo CF (29 ago):** dos tiempos — (1) riesgo = capital; retiro/ingreso ≠ trading · (2) protección se reinicia → pactar sobre balance actual. Sin *En tevsys entendemos…*; ancla *Otro capital exige…* queda implícita en el 2.º.
-- **Evidencia:** tras contención · puente *cuando el capital ya no es el mismo* · H3 *Movimiento de caja — el riesgo se vuelve a pactar*.
+- **Evidencia:** tras contención · H3 *El riesgo se mide sobre el capital real*. **22 dic:** *capital real* en blanco con raya ámbar; frases de regla del cuerpo en gris claro negrita, sin ámbar de texto. V12 **(evidenciaCajaSinAmbarCuerpo)**.
 - **Asset:** `public/images/evidence/evidencia-movimiento-caja-retiro-800.png`
 - **Commit:** `web(tevsys): split capital risk copy into rule then consequence`
 - **V12:** **(webCajaCapitalReal)** · **(cfCashflowCopy)**

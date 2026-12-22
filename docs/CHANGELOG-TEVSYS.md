@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Evidencia — caso de capital sin ámbar en el cuerpo (22 dic 2026)
+
+- **Qué:** en `/features/evidencia#movimiento-de-caja` y `/en/features/evidencia#movimiento-de-caja`, el destino de *Caso en Evidencia* / *Case on Evidence* deja el ámbar del texto. *capital real* / *real capital* pasa a blanco con la raya ámbar, como en Cómo funciona. Las frases *depende del capital de la cuenta*, *no es trading* y *balance actual* (EN: *depends on account capital*, *is not trading*, *current balance*) quedan en gris claro negrita, un peldaño más claras que el cuerpo. En móvil el título vuelve a leerse en línea, sin partir *capital real* a la derecha.
+- **No tocado:** el resto de ámbar de la página Evidencia (cifras, enlaces, viñetas), la captura del retiro, el copy.
+- **Commit:** pendiente. Mensaje: `web(tevsys): baja el ámbar del caso de capital en Evidencia`.
+
 ## Cómo funciona — guía Desde cero con el vídeo de primera carga (22 dic 2026)
 
 - **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, el still de marca se sustituye por el mismo escenario que Intradía: vídeo central + dos miniaturas. El centro y la primera miniatura son la guía de ~60 s *¿Llegaste con una operación abierta?* / *Did you arrive with a position already open?* (`tevsys-pasiva-carga-inicial.mp4` + poster del panel en observación pasiva, `?v=20261222`). La segunda miniatura reserva el escenario *¿Abres una operación con tevsys cargado y sin bloquear límites?* / *Did you open a trade with tevsys loaded and limits not locked?* con still de marca y título, sin frase de vídeo en preparación. El copy del bloque no cambia. `#videoclip-pasiva` sigue en still.

@@ -298,16 +298,16 @@ const seo = {
 				<p class="evidencia-cashflow-eyebrow">Capital and risk</p>
 				<h3 id="evidencia-movimiento-caja-title" class="evidencia-contencion-title evidencia-cashflow-title">
 					Risk is measured on
-					<span class="feature-title__accent">real capital</span>
+					<span class="evidencia-cashflow-title__accent">real capital</span>
 				</h3>
 			</div>
 			<p class="feature-proof-lead evidencia-cashflow-body">
 				In tevsys we understand that risk{' '}
-				<span class="feature-title__accent">depends on account capital</span>. If you withdraw or deposit money,
-				the capital has changed — and that <span class="feature-title__accent">is not trading</span>. That is why
+				<span class="evidencia-cashflow-em">depends on account capital</span>. If you withdraw or deposit money,
+				the capital has changed — and that <span class="evidencia-cashflow-em">is not trading</span>. That is why
 				protection resets: a risk pact anchored to a balance that no longer exists makes no sense. You confirm the
 				notice and set and lock limits again on the{' '}
-				<span class="feature-title__accent">current balance</span>. New capital means you must re-agree the risk.
+				<span class="evidencia-cashflow-em">current balance</span>. New capital means you must re-agree the risk.
 			</p>
 			<p class="evidencia-cashflow-note">
 				No smoke: we do not promise returns; we do align the risk reading with your account.
@@ -982,11 +982,54 @@ const seo = {
 		text-transform: uppercase;
 		opacity: 0.62;
 	}
-	.evidencia-cashflow-title {
+	.feature-proof-detail h3.evidencia-cashflow-title {
+		display: block;
 		margin: 0;
+		color: var(--theme-on-bg, #fff);
+	}
+	.feature-proof-detail h3.evidencia-cashflow-title::before {
+		display: inline-block;
+		vertical-align: 0.12em;
+		margin-right: 0.45rem;
+	}
+	.evidencia-cashflow-title__accent {
+		display: inline-block;
+		white-space: nowrap;
+		color: var(--theme-on-bg, #fff);
+		font-weight: 700;
+	}
+	.evidencia-cashflow-title__accent::after {
+		content: '';
+		display: block;
+		width: 100%;
+		height: 3px;
+		margin: 0.28rem 0 0;
+		border-radius: 999px;
+		background: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.95) 0%,
+			rgba(148, 154, 168, 0.62) 72%,
+			rgba(110, 116, 128, 0.35) 100%
+		);
+	}
+	html[data-theme='light'] .evidencia-cashflow-title__accent::after {
+		background: linear-gradient(
+			90deg,
+			rgba(218, 155, 48, 0.9) 0%,
+			rgba(120, 125, 138, 0.5) 75%,
+			rgba(90, 95, 108, 0.28) 100%
+		);
 	}
 	.evidencia-cashflow-body {
 		max-width: 42rem;
+		color: var(--tevsys-copy-muted);
+	}
+	.evidencia-cashflow-em {
+		color: rgba(220, 228, 238, 0.98);
+		font-weight: 650;
+	}
+	html[data-theme='light'] .evidencia-cashflow-em {
+		color: rgba(35, 42, 55, 0.95);
 	}
 	.evidencia-cashflow-note {
 		margin: 0.65rem 0 0;
