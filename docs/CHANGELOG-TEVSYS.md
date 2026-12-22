@@ -4,6 +4,25 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — trazabilidad en la definición + Puesta en marcha baja (22 dic 2026)
+
+- **Qué:** en `/como-funciona` y `/en/como-funciona`, la definición de arriba pasa de *Deja acta desde la instalación* a *Deja trazabilidad desde la instalación*, y conserva el cierre de atribución tevsys vs MT5. EN: *It leaves traceability from install*. La meta descripción alinea la misma palabra. *Puesta en marcha* / *Getting started* deja de ir justo debajo de Desde cero: ahora va después del panel adaptativo y antes de Las cuatro piezas. Tras la evidencia quedan Desde cero y Capital, luego intradía y swing.
+- **No tocado:** píldora de academias, home, copy de los enlaces de instalar.
+- **Commit:** pendiente, junto con el acordeón y el reorden. Mensaje: `web(tevsys): reordena Cómo funciona, baja la puesta en marcha y cambia acta por trazabilidad`.
+
+## Cómo funciona — reorden tras la evidencia + kicker Intradía (22 dic 2026)
+
+- **Qué:** en `/como-funciona` y `/en/como-funciona`, *Después de la evidencia* / *After the evidence* sigue de corte. Debajo ya no salen los planes: suben el camino común (Desde cero, Puesta en marcha, Capital), luego Intradía, Operación swing y el panel adaptativo (salen del carril oculto de Advanced · Pro), Las cuatro piezas, y al final *Descubre cómo funcionamos* con las puertas de plan. Se quita *Común a todos los planes*. El kicker **Intradía** copia el estilo de las cejas *Capital y riesgo*, *Puesta en marcha* y *Condición innegociable*. El titular grande de intradía no cambia.
+- **Puertas:** al pulsar Essential o Advanced · Pro el carril se abre. El relato de swing ya está más arriba, en el recorrido común. Essential sigue mostrando el esqueleto de laboratorio.
+- **No tocado en esa pasada:** píldora de academias, home. El copy *Deja acta* y el sitio de Puesta en marcha se ajustan en la entrada de arriba, mismo día.
+- **Commit:** pendiente. Si se publica junto con el ajuste de arriba, usar el mensaje combinado de esa entrada.
+
+## Cómo funciona — acordeón «Qué hay detrás de este vídeo» (22 dic 2026)
+
+- **Qué:** en `/como-funciona` y `/en/como-funciona`, el dossier de la sesión Nasdaq queda cerrado bajo el vídeo. El visitante ve el título y un `+`. Al pulsar, o al llegar por el enlace o por `#documentacion-sesion-nasdaq`, se abre: tiempos, atribución, registro e informe. El texto no se borra.
+- **No tocado en esa pasada:** píldora de academias, copy *Deja acta*. El orden de la página se reordena en la entrada de arriba, mismo día.
+- **Commit:** pendiente. Si se publica junto al reorden, usar el mensaje combinado de esa entrada.
+
 ## HyperClose — quita nota interna + home Nasdaq ~3:47 (22 dic 2026)
 
 - **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, el acordeón «Compruébalo tú mismo» deja de mostrar *pendiente de cablear* / *pending wiring*. Queda el comentario interno `TODO(hyperclose-enlace-futuro)`. En home ES|EN, el lead de escenarios pasa de Nasdaq ~3:35 a ~3:47, igual que el botón del hero.

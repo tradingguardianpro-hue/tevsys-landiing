@@ -12,7 +12,7 @@ import SwingSectionAnalytics from '../../components/analytics/SwingSectionAnalyt
 const seo = {
 	title: 'How tevsys works | tevsys',
 	description:
-		'How tevsys works in MT5: intraday and swing limits, HyperClose, audit trail from install (Tu ID TVS-…), tevsys vs MT5 close attribution, overnight without midnight reset. Nasdaq evidence and guides.',
+		'How tevsys works in MT5: intraday and swing limits, HyperClose, traceability from install (Tu ID TVS-…), tevsys vs MT5 close attribution, overnight without midnight reset. Nasdaq evidence and guides.',
 };
 
 /**
@@ -456,7 +456,7 @@ const microclipBranches: MicroclipBranch[] = [
 								{' '}and on{' '}
 								<a class="how-hero__def-world" href="#how-presentation-title"
 									><strong>swing</strong></a
-								>. It leaves a record from install and separates, at the close, the tevsys decision from
+								>. It leaves traceability from install and separates, at the close, the tevsys decision from
 								the <span class="how-hero__def-nowrap">MT5 execution</span>.
 							</p>
 						</div>
@@ -565,33 +565,31 @@ const microclipBranches: MicroclipBranch[] = [
 						id={sessionDocumentation.id}
 						class="how-doc-session"
 						aria-labelledby="how-doc-session-title">
-						<header class="how-doc-session__head">
-							<p class="how-eyebrow how-eyebrow--center">Transparency</p>
-							{
-								presentationLeadVideo.pending ? (
-									<>
-										<h3 id="how-doc-session-title" class="how-doc-session__title">
-											New Nasdaq evidence —{' '}
-											<span class="how-present-title__accent">in the edit</span>
-										</h3>
-										<p class="how-doc-session__edited tevsys-copy-muted">
-											We'll publish it on <strong>11/11/2026</strong>.
-										</p>
-									</>
-								) : (
-									<>
-										<h3 id="how-doc-session-title" class="how-doc-session__title">
+						{
+							presentationLeadVideo.pending ? (
+								<header class="how-doc-session__head">
+									<p class="how-eyebrow how-eyebrow--center">Transparency</p>
+									<h3 id="how-doc-session-title" class="how-doc-session__title">
+										New Nasdaq evidence —{' '}
+										<span class="how-present-title__accent">in the edit</span>
+									</h3>
+									<p class="how-doc-session__edited tevsys-copy-muted">
+										We'll publish it on <strong>11/11/2026</strong>.
+									</p>
+								</header>
+							) : (
+								<details class="how-doc-session__fold">
+									<summary class="how-doc-session__summary">
+										<span class="how-eyebrow how-eyebrow--center">Transparency</span>
+										<span id="how-doc-session-title" class="how-doc-session__title">
 											What sits behind this video —{' '}
 											<span class="how-present-title__accent">Nasdaq 100 · 10 lots · +1.20%</span>
-										</h3>
-										<p class="how-doc-session__edited">
-											Dead time cut; the clock may jump between shots. Same session of 9 Nov 2026 —
-											check it in MT5 and against the sources below.
-										</p>
-									</>
-								)
-							}
-						</header>
+										</span>
+									</summary>
+									<p class="how-doc-session__edited">
+										Dead time cut; the clock may jump between shots. Same session of 9 Nov 2026 —
+										check it in MT5 and against the sources below.
+									</p>
 
 						{
 							!presentationLeadVideo.pending ? (
@@ -705,52 +703,20 @@ const microclipBranches: MicroclipBranch[] = [
 								</div>
 							) : null
 						}
+								</details>
+							)
+						}
 					</section>
 				</section>
 			</div>
 		</div>
 
-		{/* Plan bridge — skeleton 11 Nov 2026. Fine copy + per-rail clips = later passes. */}
-		<section class="how-plan-bridge" id="elige-tu-plan" aria-labelledby="how-plan-bridge-title">
-			<p class="how-act-cut how-plan-bridge__cut" role="presentation">
-				<span class="how-act-cut__label">After the evidence</span>
-				<span class="how-act-cut__line" aria-hidden="true"></span>
-			</p>
-			<header class="how-plan-bridge__head">
-				<h2 id="how-plan-bridge-title" class="how-plan-bridge__title">
-					See <span class="how-present-title__accent">how we work</span>
-				</h2>
-				<p class="how-plan-bridge__lead tevsys-copy-muted">Same protection, different clock.</p>
-			</header>
-			<p class="how-plan-bridge__motor" aria-hidden="true">Same engine · three plans</p>
-			<nav class="how-plan-bridge__doors" aria-label="Plans">
-				<a class="how-plan-door" href="#carril-essential">
-					<span class="how-plan-door__kicker">Plan</span>
-					<span class="how-plan-door__name">Essential</span>
-					<ul class="how-plan-door__list">
-						<li>Day-to-day protection</li>
-						<li>Midnight rotation</li>
-						<li>Intraday and swing</li>
-					</ul>
-					<span class="how-plan-door__go" aria-hidden="true">→</span>
-				</a>
-				<a class="how-plan-door" href="#carril-advanced-pro">
-					<span class="how-plan-door__kicker">Plans</span>
-					<span class="how-plan-door__name">Advanced · Pro</span>
-					<ul class="how-plan-door__list">
-						<li>Week-long protection</li>
-						<li>Weekend · Saturday unlock</li>
-						<li>Intraday and swing</li>
-					</ul>
-					<span class="how-plan-door__go" aria-hidden="true">→</span>
-				</a>
-			</nav>
-		</section>
-
-		<p class="how-act-cut" role="presentation">
-			<span class="how-act-cut__label">Common to all plans</span>
+		<p class="how-act-cut how-plan-bridge__cut" role="presentation">
+			<span class="how-act-cut__label">After the evidence</span>
 			<span class="how-act-cut__line" aria-hidden="true"></span>
 		</p>
+
+
 
 		<div class="how-mid-act how-mid-act--stage">
 			<div class="how-mid-act__shell" aria-hidden="true"></div>
@@ -775,41 +741,6 @@ const microclipBranches: MicroclipBranch[] = [
 						clip={false}
 					/>
 				</article>
-			</div>
-		</section>
-
-		<section
-			class="how-puesta-marcha how-puesta-marcha--stage"
-			id={puestaEnMarchaLegend.id}
-			aria-labelledby="how-puesta-marcha-title">
-			<div class="how-puesta-marcha__halo" aria-hidden="true"></div>
-			<div class="how-puesta-marcha__stage-inner">
-				<header class="how-section-head">
-					<p class="how-eyebrow how-eyebrow--center">{puestaEnMarchaLegend.eyebrow}</p>
-					<h2 id="how-puesta-marcha-title" class="how-puesta-marcha__lead">
-						{puestaEnMarchaLegend.leadBefore}
-						<span class="how-present-title__accent how-puesta-marcha__accent">{puestaEnMarchaLegend.leadAccent}</span>
-					</h2>
-				</header>
-				<ul class="how-puesta-marcha__links">
-					{
-						puestaEnMarchaLegend.links.map((link) => (
-							<li>
-								<a
-									class:list={[
-										'how-puesta-marcha__link',
-										link.primary ? 'how-puesta-marcha__link--primary' : 'how-puesta-marcha__link--secondary',
-									]}
-									href={link.href}>
-									{link.label}
-									<span class="how-puesta-marcha__arrow" aria-hidden="true">
-										→
-									</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
 			</div>
 		</section>
 			</div>
@@ -862,126 +793,6 @@ const microclipBranches: MicroclipBranch[] = [
 		</div>
 
 		
-
-		<section
-			class="how-plan-rail how-plan-rail--skeleton how-plan-rail-panel"
-			id="carril-essential"
-			aria-labelledby="how-rail-essential-title">
-			<header class="how-plan-rail__head">
-				<p class="how-eyebrow">Essential plan</p>
-				<h2 id="how-rail-essential-title" class="how-plan-rail__title">
-					Essential — <span class="how-present-title__accent">skeleton</span>
-				</h2>
-				<p class="how-plan-rail__note tevsys-copy-muted">
-					Scenarios and videos for this plan land here (overnight lab in progress). Copy and clips: next
-					pass.
-				</p>
-			</header>
-		</section>
-
-		<section
-			class="how-plan-rail-wrap how-plan-rail-panel"
-			id="carril-advanced-pro"
-			aria-labelledby="how-rail-advpro-title">
-			<header class="how-plan-rail__head how-plan-rail__head--live">
-				<p class="how-eyebrow how-eyebrow--center">Advanced · Pro plans</p>
-				<h2 id="how-rail-advpro-title" class="how-plan-rail__title how-plan-rail__title--live">
-					Advanced · Pro — <span class="how-present-title__accent">week and swing</span>
-				</h2>
-				<p class="how-plan-rail__note tevsys-copy-muted">
-					Weekly pact, weekend and trades that cross the calendar — plus short scenario clips for these
-					plans.
-				</p>
-			</header>
-
-			{/* Own black act (capital family): overnight + Operación en curso copy — not shared with From zero. */}
-			<div class="how-overnight-act how-overnight-act--stage">
-				<div class="how-overnight-act__shell" aria-hidden="true"></div>
-				<div class="how-overnight-act__glow" aria-hidden="true"></div>
-				<div class="how-overnight-act__inner">
-					<section
-						class="how-overnight how-overnight--stage"
-						id={overnightLaborableGuide.id}
-						aria-labelledby="how-overnight-laborable-title">
-						<div class="how-overnight__halo" aria-hidden="true"></div>
-						<div class="how-overnight__stage-inner">
-							<header class="how-overnight__head">
-								<h2 id="how-overnight-laborable-title" class="how-rama__title">
-									<span class="how-present-title__accent">{overnightLaborableGuide.title}</span>
-								</h2>
-								<p class="how-rama__announcement">{overnightLaborableGuide.announcement}</p>
-								<div class="how-rama__edge">
-									<p class="how-rama__edge-body">{overnightLaborableGuide.edge.body}</p>
-									<p class="how-rama__edge-screen">{overnightLaborableGuide.edge.screen}</p>
-									<p class="how-rama__edge-lock">{overnightLaborableGuide.edge.lockNote}</p>
-									<p class="how-rama__edge-bridge">
-										{overnightLaborableGuide.edge.bridgeBefore}
-										<a href={overnightLaborableGuide.edge.bridgeHref}>{overnightLaborableGuide.edge.bridgeLabel}</a>.
-									</p>
-									<p class="how-rama__edge-bridge how-rama__edge-faq">
-										{overnightLaborableGuide.edge.faqBefore}
-										<a href={overnightLaborableGuide.edge.faqHref}>{overnightLaborableGuide.edge.faqLabel}</a>.
-									</p>
-									<p class="how-rama__edge-bridge">
-										How it reads on the panel:{' '}
-										<a href="#panel-adaptativo">intraday vs overnight and click detail</a>.
-									</p>
-								</div>
-							</header>
-							<article class="how-overnight__cell">
-								<div class="how-embed how-embed--chrome how-overnight__embed">
-									<video
-										controls
-										preload="none"
-										playsinline
-										poster={overnightLaborableGuide.posterSrc}
-										title={overnightLaborableGuide.videoLabel}>
-										<source src={overnightLaborableGuide.videoSrc} type="video/mp4" />
-										Your browser does not support HTML5 video.
-									</video>
-								</div>
-							</article>
-						</div>
-					</section>
-				</div>
-			</div>
-
-			{/* visual-first order; light island reverted. */}
-			<section
-				class="how-cashflow how-cashflow--stage how-cashflow--visual-first"
-				id={panelAdaptativo.id}
-				aria-labelledby="how-panel-adaptativo-title">
-				<div class="how-cashflow__halo" aria-hidden="true"></div>
-				<div class="how-cashflow__stage-inner">
-					<header class="how-section-head">
-						<p class="how-eyebrow how-eyebrow--center">{panelAdaptativo.eyebrow}</p>
-						<h2 id="how-panel-adaptativo-title" class="how-puesta-marcha__lead">
-							{panelAdaptativo.titleBefore}
-							{' '}
-							<span class="how-present-title__accent how-puesta-marcha__accent">{panelAdaptativo.titleAccent}</span>
-						</h2>
-					</header>
-					<p class="how-cashflow__body how-cashflow__body--lead tevsys-copy-muted">{panelAdaptativo.body}</p>
-					<EvidenceImageLightbox
-						src={panelAdaptativo.imgSrc}
-						alt={panelAdaptativo.imgAlt}
-						caption={panelAdaptativo.imgCaption}
-						figureClass="how-cashflow__figure"
-						triggerClass="how-cashflow__zoom"
-						imgClass="how-cashflow__img"
-						capClass="how-cashflow__cap"
-					/>
-					<p class="how-cashflow__body how-cashflow__body--follow tevsys-copy-muted">{panelAdaptativo.bodyFollow}</p>
-					<p class="how-cashflow__cta">
-						<a class="how-puesta-marcha__link how-puesta-marcha__link--primary" href={panelAdaptativo.ctaHref}>
-							{panelAdaptativo.ctaLabel}
-							<span class="how-puesta-marcha__arrow" aria-hidden="true">→</span>
-						</a>
-					</p>
-				</div>
-			</section>
-
-		</section>
 
 		<section class="how-more how-more--stage how-intradia" id="intradia" aria-labelledby="how-intradia-title">
 			<span id="siguiente-nivel" class="how-intradia-anchor" aria-hidden="true"></span>
@@ -1084,6 +895,127 @@ const microclipBranches: MicroclipBranch[] = [
 		</section>
 
 
+			<div class="how-overnight-act how-overnight-act--stage">
+				<div class="how-overnight-act__shell" aria-hidden="true"></div>
+				<div class="how-overnight-act__glow" aria-hidden="true"></div>
+				<div class="how-overnight-act__inner">
+					<section
+						class="how-overnight how-overnight--stage"
+						id={overnightLaborableGuide.id}
+						aria-labelledby="how-overnight-laborable-title">
+						<div class="how-overnight__halo" aria-hidden="true"></div>
+						<div class="how-overnight__stage-inner">
+							<header class="how-overnight__head">
+								<h2 id="how-overnight-laborable-title" class="how-rama__title">
+									<span class="how-present-title__accent">{overnightLaborableGuide.title}</span>
+								</h2>
+								<p class="how-rama__announcement">{overnightLaborableGuide.announcement}</p>
+								<div class="how-rama__edge">
+									<p class="how-rama__edge-body">{overnightLaborableGuide.edge.body}</p>
+									<p class="how-rama__edge-screen">{overnightLaborableGuide.edge.screen}</p>
+									<p class="how-rama__edge-lock">{overnightLaborableGuide.edge.lockNote}</p>
+									<p class="how-rama__edge-bridge">
+										{overnightLaborableGuide.edge.bridgeBefore}
+										<a href={overnightLaborableGuide.edge.bridgeHref}>{overnightLaborableGuide.edge.bridgeLabel}</a>.
+									</p>
+									<p class="how-rama__edge-bridge how-rama__edge-faq">
+										{overnightLaborableGuide.edge.faqBefore}
+										<a href={overnightLaborableGuide.edge.faqHref}>{overnightLaborableGuide.edge.faqLabel}</a>.
+									</p>
+									<p class="how-rama__edge-bridge">
+										How it reads on the panel:{' '}
+										<a href="#panel-adaptativo">intraday vs overnight and click detail</a>.
+									</p>
+								</div>
+							</header>
+							<article class="how-overnight__cell">
+								<div class="how-embed how-embed--chrome how-overnight__embed">
+									<video
+										controls
+										preload="none"
+										playsinline
+										poster={overnightLaborableGuide.posterSrc}
+										title={overnightLaborableGuide.videoLabel}>
+										<source src={overnightLaborableGuide.videoSrc} type="video/mp4" />
+										Your browser does not support HTML5 video.
+									</video>
+								</div>
+							</article>
+						</div>
+					</section>
+				</div>
+			</div>
+
+			{/* visual-first order; light island reverted. */}
+			<section
+				class="how-cashflow how-cashflow--stage how-cashflow--visual-first"
+				id={panelAdaptativo.id}
+				aria-labelledby="how-panel-adaptativo-title">
+				<div class="how-cashflow__halo" aria-hidden="true"></div>
+				<div class="how-cashflow__stage-inner">
+					<header class="how-section-head">
+						<p class="how-eyebrow how-eyebrow--center">{panelAdaptativo.eyebrow}</p>
+						<h2 id="how-panel-adaptativo-title" class="how-puesta-marcha__lead">
+							{panelAdaptativo.titleBefore}
+							{' '}
+							<span class="how-present-title__accent how-puesta-marcha__accent">{panelAdaptativo.titleAccent}</span>
+						</h2>
+					</header>
+					<p class="how-cashflow__body how-cashflow__body--lead tevsys-copy-muted">{panelAdaptativo.body}</p>
+					<EvidenceImageLightbox
+						src={panelAdaptativo.imgSrc}
+						alt={panelAdaptativo.imgAlt}
+						caption={panelAdaptativo.imgCaption}
+						figureClass="how-cashflow__figure"
+						triggerClass="how-cashflow__zoom"
+						imgClass="how-cashflow__img"
+						capClass="how-cashflow__cap"
+					/>
+					<p class="how-cashflow__body how-cashflow__body--follow tevsys-copy-muted">{panelAdaptativo.bodyFollow}</p>
+					<p class="how-cashflow__cta">
+						<a class="how-puesta-marcha__link how-puesta-marcha__link--primary" href={panelAdaptativo.ctaHref}>
+							{panelAdaptativo.ctaLabel}
+							<span class="how-puesta-marcha__arrow" aria-hidden="true">→</span>
+						</a>
+					</p>
+				</div>
+			</section>
+
+		<section
+			class="how-puesta-marcha how-puesta-marcha--stage"
+			id={puestaEnMarchaLegend.id}
+			aria-labelledby="how-puesta-marcha-title">
+			<div class="how-puesta-marcha__halo" aria-hidden="true"></div>
+			<div class="how-puesta-marcha__stage-inner">
+				<header class="how-section-head">
+					<p class="how-eyebrow how-eyebrow--center">{puestaEnMarchaLegend.eyebrow}</p>
+					<h2 id="how-puesta-marcha-title" class="how-puesta-marcha__lead">
+						{puestaEnMarchaLegend.leadBefore}
+						<span class="how-present-title__accent how-puesta-marcha__accent">{puestaEnMarchaLegend.leadAccent}</span>
+					</h2>
+				</header>
+				<ul class="how-puesta-marcha__links">
+					{
+						puestaEnMarchaLegend.links.map((link) => (
+							<li>
+								<a
+									class:list={[
+										'how-puesta-marcha__link',
+										link.primary ? 'how-puesta-marcha__link--primary' : 'how-puesta-marcha__link--secondary',
+									]}
+									href={link.href}>
+									{link.label}
+									<span class="how-puesta-marcha__arrow" aria-hidden="true">
+										→
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
 		<p class="how-more-act-cut">
 			<span class="how-more-act-cut__line" aria-hidden="true"></span>
 			<span class="how-more-act-cut__label">The four pieces</span>
@@ -1146,6 +1078,73 @@ const microclipBranches: MicroclipBranch[] = [
 					</div>
 			</div>
 				</section>
+
+		{/* Plan bridge — skeleton 11 Nov 2026. Fine copy + per-rail clips = later passes. */}
+		<section class="how-plan-bridge" id="elige-tu-plan" aria-labelledby="how-plan-bridge-title">
+						<header class="how-plan-bridge__head">
+				<h2 id="how-plan-bridge-title" class="how-plan-bridge__title">
+					See <span class="how-present-title__accent">how we work</span>
+				</h2>
+				<p class="how-plan-bridge__lead tevsys-copy-muted">Same protection, different clock.</p>
+			</header>
+			<p class="how-plan-bridge__motor" aria-hidden="true">Same engine · three plans</p>
+			<nav class="how-plan-bridge__doors" aria-label="Plans">
+				<a class="how-plan-door" href="#carril-essential">
+					<span class="how-plan-door__kicker">Plan</span>
+					<span class="how-plan-door__name">Essential</span>
+					<ul class="how-plan-door__list">
+						<li>Day-to-day protection</li>
+						<li>Midnight rotation</li>
+						<li>Intraday and swing</li>
+					</ul>
+					<span class="how-plan-door__go" aria-hidden="true">→</span>
+				</a>
+				<a class="how-plan-door" href="#carril-advanced-pro">
+					<span class="how-plan-door__kicker">Plans</span>
+					<span class="how-plan-door__name">Advanced · Pro</span>
+					<ul class="how-plan-door__list">
+						<li>Week-long protection</li>
+						<li>Weekend · Saturday unlock</li>
+						<li>Intraday and swing</li>
+					</ul>
+					<span class="how-plan-door__go" aria-hidden="true">→</span>
+				</a>
+			</nav>
+		</section>
+
+		<section
+			class="how-plan-rail how-plan-rail--skeleton how-plan-rail-panel"
+			id="carril-essential"
+			aria-labelledby="how-rail-essential-title">
+			<header class="how-plan-rail__head">
+				<p class="how-eyebrow">Essential plan</p>
+				<h2 id="how-rail-essential-title" class="how-plan-rail__title">
+					Essential — <span class="how-present-title__accent">skeleton</span>
+				</h2>
+				<p class="how-plan-rail__note tevsys-copy-muted">
+					Scenarios and videos for this plan land here (overnight lab in progress). Copy and clips: next
+					pass.
+				</p>
+			</header>
+		</section>
+
+		<section
+			class="how-plan-rail-wrap how-plan-rail-panel"
+			id="carril-advanced-pro"
+			aria-labelledby="how-rail-advpro-title">
+			<header class="how-plan-rail__head how-plan-rail__head--live">
+				<p class="how-eyebrow how-eyebrow--center">Advanced · Pro plans</p>
+				<h2 id="how-rail-advpro-title" class="how-plan-rail__title how-plan-rail__title--live">
+					Advanced · Pro — <span class="how-present-title__accent">week and swing</span>
+				</h2>
+				<p class="how-plan-rail__note tevsys-copy-muted">
+					Weekly pact, weekend and trades that cross the calendar — plus short scenario clips for these
+					plans.
+				</p>
+			</header>
+
+			{/* Own black act (capital family): overnight + Operación en curso copy — not shared with From zero. */}
+		</section>
 
 		<section
 			class="how-more how-more--stage how-puesta-marcha how-puesta-marcha--panel how-puesta-marcha--siente"
@@ -1561,10 +1560,7 @@ const microclipBranches: MicroclipBranch[] = [
 		const advPro = document.getElementById('carril-advanced-pro');
 		if (!essential || !advPro) return;
 
-		const advChildIds = new Set([
-			'overnight-laborable',
-			'panel-adaptativo',
-		]);
+		const advChildIds = new Set();
 
 		const syncPlanRails = () => {
 			const id = (location.hash || '').replace(/^#/, '');
@@ -1677,6 +1673,19 @@ const microclipBranches: MicroclipBranch[] = [
 			'documentacion-sesion-nasdaq',
 			980
 		);
+
+		const docFold = document.querySelector('#documentacion-sesion-nasdaq .how-doc-session__fold');
+		const openDocFold = () => {
+			if (docFold instanceof HTMLDetailsElement) docFold.open = true;
+		};
+		if (location.hash === '#documentacion-sesion-nasdaq') openDocFold();
+		window.addEventListener('hashchange', () => {
+			if (location.hash === '#documentacion-sesion-nasdaq') openDocFold();
+		});
+		const docJump = document.querySelector(
+			'.how-doc-session-jump__link[href="#documentacion-sesion-nasdaq"]'
+		);
+		if (docJump) docJump.addEventListener('click', openDocFold, true);
 	})();
 </script>
 <script is:inline data-astro-rerun>
@@ -2007,6 +2016,59 @@ const microclipBranches: MicroclipBranch[] = [
 	.how-doc-session-jump__link {
 		font-size: 0.98rem;
 		font-weight: 600;
+	}
+
+	.how-doc-session:has(.how-doc-session__fold:not([open])) {
+		padding-top: 1.05rem;
+		padding-bottom: 1.05rem;
+	}
+
+	.how-doc-session__fold {
+		margin: 0;
+	}
+
+	.how-doc-session__summary {
+		display: block;
+		cursor: pointer;
+		list-style: none;
+		text-align: center;
+	}
+
+	.how-doc-session__summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.how-doc-session__summary .how-doc-session__title {
+		display: block;
+		margin-bottom: 0;
+	}
+
+	.how-doc-session__summary::after {
+		content: '+';
+		display: block;
+		margin-top: 0.45rem;
+		color: #f5b041;
+		font-size: 1.15rem;
+		font-weight: 500;
+		line-height: 1;
+	}
+
+	.how-doc-session__fold[open] > .how-doc-session__summary {
+		margin-bottom: clamp(1.15rem, 3vw, 1.55rem);
+	}
+
+	.how-doc-session__fold[open] > .how-doc-session__summary::after {
+		content: '−';
+	}
+
+	.how-doc-session__summary:hover .how-doc-session__title,
+	.how-doc-session__summary:focus-visible .how-doc-session__title {
+		color: #f5b041;
+	}
+
+	.how-doc-session__summary:focus-visible {
+		outline: 1px solid rgba(245, 176, 65, 0.7);
+		outline-offset: 4px;
 	}
 
 	.how-doc-session {
@@ -4135,13 +4197,13 @@ const microclipBranches: MicroclipBranch[] = [
 		text-align: center;
 	}
 	.how-intradia__kicker {
-		margin: 0 0 0.55rem;
-		font-family: 'IBM Plex Mono', ui-monospace, monospace;
-		font-size: 0.74rem;
-		letter-spacing: 0.12em;
+		margin: 0 0 0.5rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		text-align: center;
-		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		opacity: 0.65;
 	}
 	.how-intradia h2 {
 		margin: 0 auto 2.6rem;
