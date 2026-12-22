@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — cuándo actúa el selectivo (22 dic 2026)
+
+- **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, la frase del HyperClose selectivo dice el momento. Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. Misma frase en la caja de arriba y en el bloque *HyperClose selectivo*. EN: *If a swing trade crosses the day with the limits already set and stays open, you cannot add to the position. If you try, HyperClose closes only the new trade and records it. The trade you already had open stays.*
+- **No tocado:** HyperClose normal, semáforos, vídeo, día OFF, home.
+- **Commit:** pendiente. Mensaje: `web(tevsys): dice cuándo actúa el HyperClose selectivo`.
+
 ## Precisión — título del residual con peso (22 dic 2026)
 
 - **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, *Diferenciador · no es un cierre “a ciegas”* / *Differentiator · not a blind close* vuelve a etiqueta pequeña gris. *Cierre al límite y exposición residual* / *Close at the limit and residual exposure* pasa al mismo tamaño que los demás títulos de la micro, en blanco, con la raya de siempre. Hay más aire entre la etiqueta, el título y los tres pasos. El copy no cambia. Los números 1 / 2 / 3 se quedan.

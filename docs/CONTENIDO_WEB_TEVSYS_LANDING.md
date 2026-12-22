@@ -60,6 +60,7 @@ Documento de contenido/copy actual para revisión de equipo.
 - **Lead:** operar en bloqueo → cierre al instante + trazabilidad.
 - **Nota matiz (15 ago 2026):** *No es el cierre al llegar al límite: es el freno si, ya en STOP, intentas abrir otra vez.* (aire tipo Precisión `feature-extreme-note`).
 - **Lead:** cierre al instante si operas en bloqueo; constancia trazable para comprobar.
+- **Selectivo (22 dic 2026):** *Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.* EN: *If a swing trade crosses the day with the limits already set and stays open, you cannot add to the position. If you try, HyperClose closes only the new trade and records it. The trade you already had open stays.*
 
 ### Poda de densidad y otras iteraciones el mismo día
 - **Home** (`index.astro`): bajo **Elige tu cuenta** — *No vendemos señales. Vendemos reglas que se ejecutan y se pueden contrastar en MT5.* (30 ago 2026; micros HyperClose/SML sin duplicar).
