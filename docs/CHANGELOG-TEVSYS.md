@@ -14,12 +14,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 - **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, *Diferenciador · no es un cierre “a ciegas”* / *Differentiator · not a blind close* vuelve a etiqueta pequeña gris. *Cierre al límite y exposición residual* / *Close at the limit and residual exposure* pasa al mismo tamaño que los demás títulos de la micro, en blanco, con la raya de siempre. Hay más aire entre la etiqueta, el título y los tres pasos. El copy no cambia. Los números 1 / 2 / 3 se quedan.
 - **No tocado:** palabras, vídeo, cifras, home, Cómo funciona, SML, Evidencia.
+- **Mirada del fundador:** OK. Caja del residual cerrada.
 - **Commit:** pendiente. Mensaje: `web(tevsys): da peso al título del residual en Precisión`.
 
 ## HyperClose — caja sin marco ámbar (22 dic 2026)
 
 - **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, la caja de los dos casos (*normal · intradía* / *selectivo · swing*) deja el contorno ámbar y el brillo. Sigue la barra ámbar de la izquierda, como en Precisión.
 - **No tocado:** copy, vídeo, semáforos, SML, Evidencia, home.
+- **Mirada del fundador:** OK.
 - **Pendiente de canon:** cuando toque SML y Evidencia, las cajas de aviso de esas micros siguen esta misma lectura. Home y Cómo funciona no se igualan a las micros en esta pasada.
 - **Commit:** pendiente. Mensaje: `web(tevsys): baja el marco ámbar de la caja de HyperClose`.
 
