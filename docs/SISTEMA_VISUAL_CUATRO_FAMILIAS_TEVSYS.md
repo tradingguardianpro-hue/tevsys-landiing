@@ -37,6 +37,18 @@ Aplica a **todas** las familias (A–D) cuando el texto sea párrafo/lead explic
 
 ---
 
+## Cajas de aviso en micropáginas (22 dic 2026)
+
+**Canon Familia A — micros de producto:** las cajas de aviso llevan barra ámbar a la izquierda, sin marco ámbar y sin brillo. El título del bloque manda: etiqueta pequeña gris encima, título blanco al tamaño de los demás títulos de la micro.
+
+- **Ya aplicado:** Precisión · HyperClose (ES|EN).
+- **Pendiente al abrirlas:** SML · Evidencia. Misma caja. No improvisar otro marco.
+- **No igualar en esta pasada:** home (conserva su golpe) · Cómo funciona (familia narrativa; se toca aparte).
+
+Retomar: *«cajas quietas micros»*.
+
+---
+
 ## Qué debe explicar cada familia (contenido, no solo visual)
 
 Regla transversal: **claims alineados** con `docs/CONTENIDO_WEB_TEVSYS_LANDING.md` (repo TGP). Nada prometido que el build o la evidencia no respalden.

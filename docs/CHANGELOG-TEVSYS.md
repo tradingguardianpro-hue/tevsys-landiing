@@ -4,9 +4,22 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Precisión — título del residual con peso (22 dic 2026)
+
+- **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, *Diferenciador · no es un cierre “a ciegas”* / *Differentiator · not a blind close* vuelve a etiqueta pequeña gris. *Cierre al límite y exposición residual* / *Close at the limit and residual exposure* pasa al mismo tamaño que los demás títulos de la micro, en blanco, con la raya de siempre. Hay más aire entre la etiqueta, el título y los tres pasos. El copy no cambia. Los números 1 / 2 / 3 se quedan.
+- **No tocado:** palabras, vídeo, cifras, home, Cómo funciona, SML, Evidencia.
+- **Commit:** pendiente. Mensaje: `web(tevsys): da peso al título del residual en Precisión`.
+
+## HyperClose — caja sin marco ámbar (22 dic 2026)
+
+- **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, la caja de los dos casos (*normal · intradía* / *selectivo · swing*) deja el contorno ámbar y el brillo. Sigue la barra ámbar de la izquierda, como en Precisión.
+- **No tocado:** copy, vídeo, semáforos, SML, Evidencia, home.
+- **Pendiente de canon:** cuando toque SML y Evidencia, las cajas de aviso de esas micros siguen esta misma lectura. Home y Cómo funciona no se igualan a las micros en esta pasada.
+- **Commit:** pendiente. Mensaje: `web(tevsys): baja el marco ámbar de la caja de HyperClose`.
+
 ## Precisión — tres pasos numerados en el residual (22 dic 2026)
 
-- **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, los tres pasos llevan un número ámbar pequeño (**1**, **2**, **3**) delante del título. Se quitan las tres rayas ámbar de dentro, para que no compitan con la barra izquierda de la caja. Títulos siguen claros; explicaciones, en gris. Hay un poco más de aire entre pasos. Siguen en ámbar *reintentos* / *retries* y *45 segundos* / *45 seconds*. Prueba: si no convence, se revierte.
+- **Qué:** en `/features/precision#precision-residual` y `/en/features/precision#precision-residual`, los tres pasos llevan un número ámbar pequeño (**1**, **2**, **3**) delante del título. Se quitan las tres rayas ámbar de dentro, para que no compitan con la barra izquierda de la caja. Títulos de paso claros; explicaciones, en gris. Hay un poco más de aire entre pasos. Siguen en ámbar *reintentos* / *retries* y *45 segundos* / *45 seconds*. El fundador acepta los números. El título del bloque, en la pasada siguiente (§ *título del residual con peso*).
 - **No tocado:** copy, cuadrados de la home, el resto de palabras, vídeo, cifras, HyperClose, SML, portada.
 - **Commit:** pendiente. Mensaje: `web(tevsys): numera los tres pasos del residual en Precisión`.
 

@@ -306,6 +306,21 @@ const seo = {
 		flex-direction: column;
 		gap: 1.25rem;
 	}
+
+	/* Micro canon 22 Dec: quiet callout — left amber bar, no amber frame or glow. */
+	.hyperclose-hero-cases.tevsys-shell-punch {
+		border-color: rgba(255, 255, 255, 0.06);
+		box-shadow:
+			0 18px 44px -32px rgba(0, 0, 0, 0.55),
+			inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	}
+
+	html[data-theme='light'] .hyperclose-hero-cases.tevsys-shell-punch {
+		border-color: rgba(28, 36, 48, 0.1);
+		box-shadow:
+			0 14px 36px -28px rgba(0, 0, 0, 0.2),
+			inset 0 1px 0 rgba(255, 255, 255, 0.8);
+	}
 	.hyperclose-hero-case__label {
 		margin: 0 0 0.4rem;
 		font-weight: 700;
