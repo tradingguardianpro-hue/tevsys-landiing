@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — énfasis del cuerpo en gris claro (22 dic 2026)
+
+- **Qué:** en `/como-funciona` y `/en/como-funciona`, el cuerpo sigue en gris y las frases de regla se marcan un peldaño más claras, en negrita, sin ámbar. En *Desde cero, siempre*: *operaciones ya abiertas*, *no activamos la protección*, *observación pasiva*, *empezamos de cero*. EN: *positions already open*, *we do not turn protection on*, *passive observation*, *we start from zero*. Misma lectura en Capital (ya aplicada), swing (*mismos % que aceptaste*, *«día nuevo = libre»*, la línea de pantalla, *el candado no se borra*, *mismos % del pacto*), panel adaptativo (*intradía*, *overnight*, *escenario*, *contrastable con MT5*), el puente de planes (*distinto reloj*) y las FAQ, cuyo cuerpo pasa de blanco a gris. La línea *En pantalla* de swing deja el dorado.
+- **Ámbar que se queda:** subrayados de título, enlaces, pestaña activa de intradía, puertas de plan.
+- **No tocado:** palabras del relato, intradía (ya estaba en esta lectura), Tu ID (joyas claras ya existentes), home, píldora de academias.
+- **Commit:** pendiente. Si se publica junto con la raya de Desde cero y el ámbar de Capital, mensaje: `web(tevsys): marca en gris claro las frases de regla en Cómo funciona`.
+
 ## Cómo funciona — raya de Desde cero y menos ámbar en Capital (22 dic 2026)
 
 - **Qué:** en `/como-funciona` y `/en/como-funciona`, la raya del título *Desde cero, siempre* / *From zero, always* deja de ser un guion bajo *cero* / *zero* y cubre *cero, siempre* / *zero, always*. *Desde* / *From* sigue sin raya. El párrafo de debajo se queda en gris. En Capital, las tres frases de énfasis (*depende del capital de la cuenta*, *no es trading*, *balance actual* y sus equivalentes EN) pasan de ámbar a gris claro en negrita, un peldaño más claras que el cuerpo. El ámbar se queda en la raya del título *capital real* / *real capital* y en el enlace *Caso en Evidencia* / *Case on Evidence*.

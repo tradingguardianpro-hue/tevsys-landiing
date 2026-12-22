@@ -730,7 +730,12 @@ const microclipBranches: MicroclipBranch[] = [
 					<h2 id="how-desde-cero-title">
 						From <span class="how-present-title__accent">{desdeCeroGuide.titleAccent}</span>
 					</h2>
-					<p class="how-section-sub">{desdeCeroGuide.blurb}</p>
+					<p class="how-section-sub">
+						If you load tevsys with <strong class="how-copy-em">positions already open</strong>,
+						<strong class="how-copy-em">we do not turn protection on</strong>. You enter
+						<strong class="how-copy-em">passive observation</strong>: we warn you and we do not intervene. When you
+						close them, <strong class="how-copy-em">we start from zero</strong>.
+					</p>
 				</header>
 				<article class="how-pair-cell how-desde-cero__cell">
 					<BrandStill
@@ -911,9 +916,18 @@ const microclipBranches: MicroclipBranch[] = [
 								</h2>
 								<p class="how-rama__announcement">{overnightLaborableGuide.announcement}</p>
 								<div class="how-rama__edge">
-									<p class="how-rama__edge-body">{overnightLaborableGuide.edge.body}</p>
-									<p class="how-rama__edge-screen">{overnightLaborableGuide.edge.screen}</p>
-									<p class="how-rama__edge-lock">{overnightLaborableGuide.edge.lockNote}</p>
+									<p class="how-rama__edge-body">
+										Day or weekend crossover with an open trade:
+										<strong class="how-copy-em">same % you accepted</strong>. No
+										<strong class="how-copy-em">“new day = free”</strong> mid-trade.
+									</p>
+									<p class="how-rama__edge-screen">
+										On screen: <strong class="how-copy-em">Trade in progress — you stay protected</strong>.
+									</p>
+									<p class="how-rama__edge-lock">
+										If you remove the EA from the chart, <strong class="how-copy-em">the lock is not wiped</strong>:
+										when you return, <strong class="how-copy-em">same pact percentages</strong>.
+									</p>
 									<p class="how-rama__edge-bridge">
 										{overnightLaborableGuide.edge.bridgeBefore}
 										<a href={overnightLaborableGuide.edge.bridgeHref}>{overnightLaborableGuide.edge.bridgeLabel}</a>.
@@ -961,7 +975,11 @@ const microclipBranches: MicroclipBranch[] = [
 							<span class="how-present-title__accent how-puesta-marcha__accent">{panelAdaptativo.titleAccent}</span>
 						</h2>
 					</header>
-					<p class="how-cashflow__body how-cashflow__body--lead tevsys-copy-muted">{panelAdaptativo.body}</p>
+					<p class="how-cashflow__body how-cashflow__body--lead tevsys-copy-muted">
+						In <strong class="how-copy-em">intraday</strong> you do not see the same as with an
+						<strong class="how-copy-em">overnight</strong> trade: the panel changes what it shows for each
+						<strong class="how-copy-em">scenario</strong>, so you know what you are looking at.
+					</p>
 					<EvidenceImageLightbox
 						src={panelAdaptativo.imgSrc}
 						alt={panelAdaptativo.imgAlt}
@@ -971,7 +989,11 @@ const microclipBranches: MicroclipBranch[] = [
 						imgClass="how-cashflow__img"
 						capClass="how-cashflow__cap"
 					/>
-					<p class="how-cashflow__body how-cashflow__body--follow tevsys-copy-muted">{panelAdaptativo.bodyFollow}</p>
+					<p class="how-cashflow__body how-cashflow__body--follow tevsys-copy-muted">
+						On click you can open the agreed limit, how much you have used and how much remains until STOP — and,
+						if a close drifts from the pact, the reason (for example a connection cut),
+						<strong class="how-copy-em">cross-checkable with MT5</strong>.
+					</p>
 					<p class="how-cashflow__cta">
 						<a class="how-puesta-marcha__link how-puesta-marcha__link--primary" href={panelAdaptativo.ctaHref}>
 							{panelAdaptativo.ctaLabel}
@@ -1085,7 +1107,9 @@ const microclipBranches: MicroclipBranch[] = [
 				<h2 id="how-plan-bridge-title" class="how-plan-bridge__title">
 					See <span class="how-present-title__accent">how we work</span>
 				</h2>
-				<p class="how-plan-bridge__lead tevsys-copy-muted">Same protection, different clock.</p>
+				<p class="how-plan-bridge__lead tevsys-copy-muted">
+					Same protection, <strong class="how-copy-em">different clock</strong>.
+				</p>
 			</header>
 			<p class="how-plan-bridge__motor" aria-hidden="true">Same engine · three plans</p>
 			<nav class="how-plan-bridge__doors" aria-label="Plans">
@@ -3769,11 +3793,13 @@ const microclipBranches: MicroclipBranch[] = [
 		color: #9a4a0e;
 	}
 
+	.how-copy-em,
 	.how-cashflow__em {
 		color: rgba(220, 228, 238, 0.98);
 		font-weight: 650;
 	}
 
+	html[data-theme='light'] .how-copy-em,
 	html[data-theme='light'] .how-cashflow__em {
 		color: rgba(35, 42, 55, 0.95);
 	}
@@ -5575,8 +5601,8 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 
 	.how-rama__edge-screen {
-		color: hsl(38 70% 72%);
-		font-weight: 500;
+		color: var(--tevsys-copy-muted);
+		font-weight: 400;
 	}
 
 	.how-rama__edge-lock {
@@ -5600,7 +5626,7 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 
 	html[data-theme='light'] .how-rama__edge-screen {
-		color: hsl(32 70% 38%);
+		color: var(--tevsys-copy-muted);
 	}
 
 	html[data-theme='light'] .how-rama__edge-bridge a {
@@ -7296,7 +7322,21 @@ const microclipBranches: MicroclipBranch[] = [
 		margin: 0 0 1.35rem;
 		font-size: clamp(1.02rem, 2.1vw, 1.12rem);
 		line-height: 1.55;
-		opacity: 0.96;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
+	}
+
+	.how-coverage__lead strong,
+	.how-coverage__closing strong,
+	.how-overnight-faq__body strong {
+		color: rgba(220, 228, 238, 0.98);
+		font-weight: 650;
+	}
+
+	html[data-theme='light'] .how-coverage__lead strong,
+	html[data-theme='light'] .how-coverage__closing strong,
+	html[data-theme='light'] .how-overnight-faq__body strong {
+		color: rgba(35, 42, 55, 0.95);
 	}
 
 	.how-coverage__modes {
@@ -7355,14 +7395,16 @@ const microclipBranches: MicroclipBranch[] = [
 		margin: 0;
 		font-size: 0.92rem;
 		line-height: 1.45;
-		opacity: 0.92;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
 	}
 
 	.how-coverage__closing {
 		margin: 0;
 		font-size: 0.95rem;
 		line-height: 1.5;
-		opacity: 0.88;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
 	}
 
 	@media (max-width: 640px) {
