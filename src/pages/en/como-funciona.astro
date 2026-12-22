@@ -101,7 +101,7 @@ const desdeCeroGuide = {
 	id: 'desde-cero',
 	eyebrow: 'Non-negotiable',
 	title: 'From zero, always',
-	titleAccent: 'zero',
+	titleAccent: 'zero, always',
 	blurb:
 		'If you load tevsys with positions already open, we do not turn protection on. You enter passive observation: we warn you and we do not intervene. When you close them, we start from zero.',
 	brandStillLabel: 'tevsys',
@@ -728,7 +728,7 @@ const microclipBranches: MicroclipBranch[] = [
 				<header class="how-section-head">
 					<p class="how-eyebrow how-eyebrow--center">{desdeCeroGuide.eyebrow}</p>
 					<h2 id="how-desde-cero-title">
-						From <span class="how-present-title__accent">{desdeCeroGuide.titleAccent}</span>, always
+						From <span class="how-present-title__accent">{desdeCeroGuide.titleAccent}</span>
 					</h2>
 					<p class="how-section-sub">{desdeCeroGuide.blurb}</p>
 				</header>
@@ -3313,6 +3313,12 @@ const microclipBranches: MicroclipBranch[] = [
 		margin: 0 auto;
 	}
 
+	/* The bar covers "zero, always"; "From" stays outside. */
+	#how-desde-cero-title .how-present-title__accent::after {
+		width: 100%;
+		margin-left: 0.12rem;
+	}
+
 	.how-desde-cero__cell {
 		margin-top: clamp(0.85rem, 2.5vw, 1.25rem);
 	}
@@ -3764,12 +3770,12 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 
 	.how-cashflow__em {
-		color: #f5b041;
-		font-weight: 600;
+		color: rgba(220, 228, 238, 0.98);
+		font-weight: 650;
 	}
 
 	html[data-theme='light'] .how-cashflow__em {
-		color: rgba(175, 118, 32, 0.98);
+		color: rgba(35, 42, 55, 0.95);
 	}
 
 	html[data-theme='light'] .how-cashflow__body {

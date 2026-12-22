@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — raya de Desde cero y menos ámbar en Capital (22 dic 2026)
+
+- **Qué:** en `/como-funciona` y `/en/como-funciona`, la raya del título *Desde cero, siempre* / *From zero, always* deja de ser un guion bajo *cero* / *zero* y cubre *cero, siempre* / *zero, always*. *Desde* / *From* sigue sin raya. El párrafo de debajo se queda en gris. En Capital, las tres frases de énfasis (*depende del capital de la cuenta*, *no es trading*, *balance actual* y sus equivalentes EN) pasan de ámbar a gris claro en negrita, un peldaño más claras que el cuerpo. El ámbar se queda en la raya del título *capital real* / *real capital* y en el enlace *Caso en Evidencia* / *Case on Evidence*.
+- **No tocado:** palabras del copy, captura del retiro, intradía, home, píldora de academias.
+- **Commit:** pendiente. Mensaje: `web(tevsys): alarga la raya de Desde cero y baja el ámbar del cuerpo de Capital`.
+
 ## Home — menos halo en Descargar demo del hero (22 dic 2026)
 
 - **Qué:** en `/` y `/en`, el botón *Descargar demo* / *Download demo* del hero, junto a Nasdaq ~3:47, baja el resplandor ámbar un tono. Sigue siendo el CTA principal; el relleno ámbar y el texto no cambian. En móvil el halo ya era más suave y se deja igual.
