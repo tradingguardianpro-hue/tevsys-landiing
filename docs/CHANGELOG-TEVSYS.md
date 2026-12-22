@@ -4,6 +4,12 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — quita nota interna + home Nasdaq ~3:47 (22 dic 2026)
+
+- **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, el acordeón «Compruébalo tú mismo» deja de mostrar *pendiente de cablear* / *pending wiring*. Queda el comentario interno `TODO(hyperclose-enlace-futuro)`. En home ES|EN, el lead de escenarios pasa de Nasdaq ~3:35 a ~3:47, igual que el botón del hero.
+- **No tocado:** `/videos-cierre-youtube` sigue con ~3:35 porque esa ficha describe la sesión anterior #6263709.
+- **Estado:** local, sin commit.
+
 ## Cómo funciona — Las cuatro piezas: vídeos de Precisión y HyperClose (22 dic 2026)
 
 - **Qué:** en `/como-funciona#cuatro-piezas` y `/en/como-funciona#cuatro-piezas`, Precisión y HyperClose dejan el still de marca y cuelgan los mismos vídeos que sus micros. El bloque pasa al look de intradía: sin cajas, vídeo sobre el fondo, reproducción en la misma página. Debajo, el enlace a la micro. SML y Evidencia siguen con still, hasta que tengan clip. Copy de títulos, frases y enlaces sin cambio.
