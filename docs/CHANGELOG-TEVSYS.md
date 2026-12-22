@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — Las cuatro piezas: vídeos de Precisión y HyperClose (22 dic 2026)
+
+- **Qué:** en `/como-funciona#cuatro-piezas` y `/en/como-funciona#cuatro-piezas`, Precisión y HyperClose dejan el still de marca y cuelgan los mismos vídeos que sus micros. El bloque pasa al look de intradía: sin cajas, vídeo sobre el fondo, reproducción en la misma página. Debajo, el enlace a la micro. SML y Evidencia siguen con still, hasta que tengan clip. Copy de títulos, frases y enlaces sin cambio.
+- **Vídeos:** Precisión `tevsys-precision-nasdaq-6288233-20261114.mp4` · HyperClose `tevsys-hyperclose-demo-20261221.mp4`.
+- **Commit:** `a473f25` `web(tevsys): cuelga vídeos de Precisión y HyperClose en Las cuatro piezas`.
+- **Siguiente acordado:** no hay grabaciones ahora. Acabar la micro de HyperClose con un hueco para HyperClose selectivo (overnight/swing), para dejar casi listas las micros de Precisión y HyperClose.
+
 ## Academias — micropágina propia; píldora deja de ir a Empresas (21 dic 2026)
 
 - **Qué:** `/company/academias` ES|EN, misma familia visual que Empresas, **sin formulario**. Titular *Academias · grupos · trato a medida* / *Academies · groups · tailored treatment*. La píldora y el chip Academias de la home apuntan aquí. Empresas B2B intacta (nav, formulario, canal corporativo). Local, sin commit.
