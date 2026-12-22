@@ -91,14 +91,14 @@ const seo = {
 			<figure class="hyperclose-semaphore-collage">
 				<a
 					class="hyperclose-semaphore-collage__zoom"
-					href="/images/evidence/hyperclose-semaforos-collage-panel-modales.png"
+					href="/images/evidence/hyperclose-semaforos-collage-panel-modales.png?v=20261222d"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Open STOP panel and three traffic lights collage full size"
 				>
 					<img
 						class="hyperclose-semaphore-collage__image"
-						src="/images/evidence/hyperclose-semaforos-collage-panel-modales.png"
+						src="/images/evidence/hyperclose-semaforos-collage-panel-modales.png?v=20261222d"
 						alt="HyperClose: panel in STOP and three traffic light alerts (1st system locked, 2nd warning, 3rd disclaimer) with arrows marking each level."
 						loading="lazy"
 						width="1920"
@@ -304,13 +304,13 @@ const seo = {
 	.hyperclose-hero-cases {
 		max-width: 72ch;
 		margin: 0 0 clamp(1.35rem, 3.2vw, 1.75rem);
-		padding: clamp(1rem, 2.5vw, 1.2rem) clamp(1.15rem, 2.5vw, 1.35rem);
+		padding: clamp(1.28rem, 3vw, 1.55rem) clamp(1.4rem, 3vw, 1.7rem);
 		display: flex;
 		flex-direction: column;
-		gap: 0.95rem;
+		gap: 1.25rem;
 	}
 	.hyperclose-hero-case__label {
-		margin: 0 0 0.28rem;
+		margin: 0 0 0.4rem;
 		font-weight: 700;
 		line-height: 1.35;
 		color: rgba(244, 246, 248, 0.98);
@@ -320,7 +320,7 @@ const seo = {
 	}
 	.hyperclose-hero-case__text {
 		margin: 0;
-		line-height: 1.55;
+		line-height: 1.62;
 		color: var(--tevsys-copy-muted);
 	}
 	.hyperclose-hero-case__jump {
@@ -566,6 +566,22 @@ const seo = {
 		box-shadow:
 			0 0 0 1px rgba(255, 255, 255, 0.05),
 			0 12px 36px rgba(0, 0, 0, 0.34);
+	}
+	/* Inner still painted black + amber frame; visible fill must match the demo above. */
+	html[data-theme='dark'] #hyperclose-selectivo-demo :global(.how-brand-still),
+	html[data-theme='dark'] #hyperclose-off-demo :global(.how-brand-still) {
+		background: linear-gradient(165deg, rgb(32, 34, 40) 0%, rgb(18, 19, 23) 100%);
+		border: none;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	html[data-theme='dark'] #hyperclose-selectivo-demo :global(.how-brand-still__glow),
+	html[data-theme='dark'] #hyperclose-off-demo :global(.how-brand-still__glow),
+	html[data-theme='dark'] #hyperclose-selectivo-demo :global(.how-brand-still__orb),
+	html[data-theme='dark'] #hyperclose-off-demo :global(.how-brand-still__orb),
+	html[data-theme='dark'] #hyperclose-selectivo-demo :global(.how-brand-still__frame),
+	html[data-theme='dark'] #hyperclose-off-demo :global(.how-brand-still__frame) {
+		display: none;
 	}
 	.demo-video video {
 		display: block;
