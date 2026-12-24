@@ -4,6 +4,13 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — píldora de Academias, entrada más calmada (24 dic 2026)
+
+- **Qué:** en la home ES|EN, la píldora de Academias deja la cadencia de una frase detrás de otra. Se abre desde el centro en torno a un segundo y medio. El título entra después. Las tres frases y *Academias →* aparecen juntas, con un fundido más largo. En escritorio el bloque queda leído en unos tres segundos. En móvil, el mismo gesto, un poco más corto. El fundador lo ve bien.
+- **No tocado:** copy, forma de la píldora, destino a Academias, hero.
+- **Mirada del fundador:** OK.
+- **Commit:** pendiente. Mensaje: `web(tevsys): calma la entrada de la píldora de Academias`.
+
 ## HyperClose — cuándo actúa el selectivo (22 dic 2026)
 
 - **Qué:** en `/features/hyperclose` y `/en/features/hyperclose`, la frase del HyperClose selectivo dice el momento. Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. Misma frase en la caja de arriba y en el bloque *HyperClose selectivo*. EN: *If a swing trade crosses the day with the limits already set and stays open, you cannot add to the position. If you try, HyperClose closes only the new trade and records it. The trade you already had open stays.*

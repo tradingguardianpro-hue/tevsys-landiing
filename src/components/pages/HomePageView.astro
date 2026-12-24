@@ -522,7 +522,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			const reveal = () => academy.classList.add('is-revealed');
 			if ('IntersectionObserver' in window) {
 				const mobileAcademy = window.matchMedia('(max-width: 768px)');
-				const revealAt = mobileAcademy.matches ? 0.28 : 0.62;
+				const revealAt = mobileAcademy.matches ? 0.22 : 0.38;
 				const observer = new IntersectionObserver(
 					(entries) => {
 						if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= revealAt)) {
@@ -532,7 +532,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 					},
 					{
 						threshold: [revealAt],
-						rootMargin: mobileAcademy.matches ? '0px 0px -6% 0px' : '0px 0px -28% 0px',
+						rootMargin: mobileAcademy.matches ? '0px 0px -4% 0px' : '0px 0px -10% 0px',
 					},
 				);
 				observer.observe(academy);
