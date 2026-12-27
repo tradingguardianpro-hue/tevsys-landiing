@@ -244,7 +244,7 @@
 		z-index: 20;
 		isolation: isolate;
 		margin: 0;
-		padding: calc(clamp(1.55rem, 3.4vw, 2.35rem) - 10px) clamp(0.65rem, 2.5vw, 1.25rem)
+		padding: calc(clamp(1.55rem, 3.4vw, 2.35rem) + 6px) clamp(0.65rem, 2.5vw, 1.25rem)
 			calc(clamp(1.35rem, 3.2vw, 2.15rem) - 10px);
 		/* Sin losa propia: el bloque continúa el negro de la home (una losa aquí crea banda visible
 		   contra la viñeta del hero). */
@@ -1129,7 +1129,7 @@
 	}
 	@media (max-width: 768px) {
 		.tevsys-home-definition {
-			padding-top: calc(clamp(1.15rem, 3.5vw, 1.65rem) - 10px);
+			padding-top: calc(clamp(1.15rem, 3.5vw, 1.65rem) + 2px);
 			padding-bottom: calc(clamp(1.35rem, 3.2vw, 2.15rem) - 10px);
 			padding-inline: clamp(0.55rem, 3vw, 0.85rem);
 		}
