@@ -106,6 +106,7 @@ const desdeCeroGuide = {
 	videoKicker: 'Vídeo central · unos 60 s',
 	pendingTitle: '¿Abres una operación con tevsys cargado y sin bloquear límites?',
 	pendingPosterSrc: '/videos/como-funciona/tevsys-pasiva-ya-cargado-poster.jpg?v=20261227',
+	pendingVideoSrc: '/videos/como-funciona/tevsys-pasiva-ya-cargado.mp4?v=20261227',
 	brandStillLabel: 'tevsys',
 	brandStillAria: 'Marca tevsys — empezar de cero',
 	brandStillTone: 'cool',
@@ -792,9 +793,10 @@ const microclipBranches: MicroclipBranch[] = [
 								class="how-intradia__thumb"
 								type="button"
 								data-desde-cero-clip
-								data-pending="1"
 								data-title={desdeCeroGuide.pendingTitle}
-								data-kicker="">
+								data-kicker={desdeCeroGuide.videoKicker}
+								data-poster={desdeCeroGuide.pendingPosterSrc}
+								data-video={desdeCeroGuide.pendingVideoSrc}>
 								<img
 									src={desdeCeroGuide.pendingPosterSrc}
 									alt=""

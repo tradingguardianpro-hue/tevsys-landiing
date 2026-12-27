@@ -110,6 +110,7 @@ const desdeCeroGuide = {
 	videoKicker: 'Main video · about 60 s',
 	pendingTitle: 'Did you open a trade with tevsys loaded and limits not locked?',
 	pendingPosterSrc: '/videos/como-funciona/tevsys-pasiva-ya-cargado-poster.jpg?v=20261227',
+	pendingVideoSrc: '/videos/como-funciona/tevsys-pasiva-ya-cargado.mp4?v=20261227',
 	brandStillLabel: 'tevsys',
 	brandStillAria: 'tevsys brand — start from zero',
 	brandStillTone: 'cool',
@@ -796,9 +797,10 @@ const microclipBranches: MicroclipBranch[] = [
 								class="how-intradia__thumb"
 								type="button"
 								data-desde-cero-clip
-								data-pending="1"
 								data-title={desdeCeroGuide.pendingTitle}
-								data-kicker="">
+								data-kicker={desdeCeroGuide.videoKicker}
+								data-poster={desdeCeroGuide.pendingPosterSrc}
+								data-video={desdeCeroGuide.pendingVideoSrc}>
 								<img
 									src={desdeCeroGuide.pendingPosterSrc}
 									alt=""
