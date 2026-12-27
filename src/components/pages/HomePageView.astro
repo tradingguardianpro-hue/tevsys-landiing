@@ -325,6 +325,47 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			</section>
 		</div>
 	</Container>
+	<section class="tevsys-home-panel-loop" aria-labelledby="home-panel-loop-title">
+		<h2 id="home-panel-loop-title" class="tevsys-home-panel-loop__title">{t.panelLoopTitle}</h2>
+		<button
+			type="button"
+			class="tevsys-home-panel-loop__stage"
+			data-panel-loop-open
+			aria-haspopup="dialog"
+			aria-controls="home-panel-loop-dialog"
+			aria-label={t.panelLoopOpenAria}
+		>
+			<video
+				class="tevsys-home-panel-loop__video"
+				data-panel-loop-inline
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261227"
+				aria-hidden="true"
+			>
+				<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
+			</video>
+		</button>
+	</section>
+	<dialog class="tevsys-home-panel-loop__dialog" id="home-panel-loop-dialog" aria-label={t.panelLoopVideoLabel}>
+		<button type="button" class="tevsys-home-panel-loop__close" data-panel-loop-close aria-label={t.panelLoopClose}>
+			{t.panelLoopClose}
+		</button>
+		<video
+			class="tevsys-home-panel-loop__video tevsys-home-panel-loop__video--modal"
+			data-panel-loop-modal
+			controls
+			muted
+			loop
+			playsinline
+			preload="metadata"
+			poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261227"
+		>
+			<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
+		</video>
+	</dialog>
 	<section class="tevsys-home-microclips-invite" aria-labelledby="home-microclips-invite-title">
 		<Container>
 			<div class="tevsys-home-microclips-invite__inner">
@@ -594,5 +635,44 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		});
 		mobile.addEventListener('change', sync);
 		sync();
+	}
+</script>
+<script>
+	const openBtn = document.querySelector('[data-panel-loop-open]');
+	const dialog = document.getElementById('home-panel-loop-dialog');
+	const inlineVideo = document.querySelector('[data-panel-loop-inline]');
+	const modalVideo = document.querySelector('[data-panel-loop-modal]');
+	const closeBtn = document.querySelector('[data-panel-loop-close]');
+	if (
+		openBtn instanceof HTMLButtonElement &&
+		dialog instanceof HTMLDialogElement &&
+		inlineVideo instanceof HTMLVideoElement &&
+		modalVideo instanceof HTMLVideoElement
+	) {
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduce) {
+			inlineVideo.play().catch(() => {});
+		}
+		const openModal = () => {
+			inlineVideo.pause();
+			if (typeof dialog.showModal === 'function') dialog.showModal();
+			else dialog.setAttribute('open', '');
+			modalVideo.currentTime = 0;
+			modalVideo.play().catch(() => {});
+		};
+		const closeModal = () => {
+			modalVideo.pause();
+			if (dialog.open) dialog.close();
+			if (!reduce) inlineVideo.play().catch(() => {});
+		};
+		openBtn.addEventListener('click', openModal);
+		closeBtn?.addEventListener('click', closeModal);
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) closeModal();
+		});
+		dialog.addEventListener('close', () => {
+			modalVideo.pause();
+			if (!reduce) inlineVideo.play().catch(() => {});
+		});
 	}
 </script>
