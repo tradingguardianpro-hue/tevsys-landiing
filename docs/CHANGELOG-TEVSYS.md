@@ -4,6 +4,48 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — Empezar de cero aterriza en Condición innegociable (27 dic 2026)
+
+- **Qué:** desde la home, *Empezar de cero →* / *Start from zero →* deja de caer a mitad de pantalla, sobre el vídeo. El aterrizaje queda en el título del bloque: *Condición innegociable* y *Desde cero, siempre*. EN: *Non-negotiable* y *From zero, always*. Español pasa por `/go/como-funciona-pasiva` y llega a `/como-funciona#desde-cero`. Inglés va directo a `/en/como-funciona#desde-cero`.
+- **Comprobado en vista previa:** escritorio y móvil en español; móvil en inglés. El título queda entero, arriba, con aire.
+- **No tocado:** copy de Desde cero, los dos vídeos, la home, el resto de anclas de Cómo funciona.
+- **Commit:** `83dbf28`. Mensaje: `web(tevsys): aterriza Empezar de cero en Condición innegociable`.
+- **Retomar:** *«aterrizaje desde cero»* · *«desdeCeroAterrizaje»*.
+
+## Home — un vídeo del panel; la baraja 3D queda aparcada (27 dic 2026)
+
+- **Qué:** bajo las cuatro cartas, la home ES|EN muestra el título *No es solo un EA* / *It’s not just an EA* y **un** vídeo del panel, en movimiento. Al pulsar el vídeo se abre ampliado. La baraja 3D no se borra: sigue en el código y solo se ve con `?baraja=1`. En la visita normal no salen las otras cartas (precisión, trazabilidad, HyperClose), que aún son huecos.
+- **Decisión:** el fundador ve bien la dirección de la baraja, pero no la quiere pública mientras tenga placeholders y la interacción no se entienda sola. La web sigue en construcción. El mecanismo se conserva.
+- **Debajo, sin cambio de copy:** *¿Quieres ver cómo reacciona en escenarios reales?* con *Operación abierta que cruza días — sigues protegido →*, *Empezar de cero →* y *Ver cómo funciona →*.
+- **No tocado:** las cuatro cartas, el invite, el hero. Los otros vídeos de la baraja no están colgados.
+- **Commit:** `587bf49`. El prototipo de la baraja quedó antes en `aab5207` (mensaje `BARAJA`). El primer cuelgue del bucle, con título y modal, en `89a3872`.
+- **Retomar:** *«baraja aparcada»* · *«No es solo un EA»* · *«homePanelSoloBarajaAparcada»*.
+
+## Home — más aire bajo el disclaimer del hero y la definición (27 dic 2026)
+
+- **Qué:** en `/` y `/en`, hay más aire vertical bajo *No damos señales ni promesas de beneficio.* y bajo el bloque de definición. El texto y el motion del hero no cambian.
+- **Commit:** `0fa4b30`.
+- **Retomar:** *«aire hero definición»*.
+
+## Home — chip Academias con raya al pasar, y la píldora se asienta (27 dic 2026)
+
+- **Qué:** en la home ES|EN, el chip *Academias* lleva una raya ámbar que se abre al pasar o al enfocar. La píldora de Academias deja de depender de la revelación para el subrayado de trazabilidad: el trazo queda en el gesto de asiento. El copy no cambia.
+- **Commit:** `8d3ba8d` (mensaje del commit: `dfdfdf`).
+- **Retomar:** *«raya chip academias»*.
+
+## Academias — tres frases de valor y formulario (27 dic 2026)
+
+- **Qué:** `/company/academias` y `/en/company/academias` dejan el solo correo. Quedan tres frases: seguimiento del alumno, panel y trazabilidad contrastable con MT5, trato a medida sin juzgar la estrategia. Debajo, formulario (nombre, academia, qué buscáis). Empresas sigue aparte.
+- **Commit:** `6ab33d4`.
+- **Retomar:** *«academias formulario»*.
+
+## Desde cero — 60 s y 63 s bajo cada vídeo (27 dic 2026)
+
+- **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, el vídeo central y cada miniatura dicen la duración: *60 s* en la primera carga con operación abierta, *63 s* en *¿Abres una operación con tevsys cargado y sin bloquear límites?*
+- **No tocado:** los MP4, el copy del bloque, la home.
+- **Commit:** miniaturas `a1ca0c3` (hubo un duplicado `df8a51f`); bajo el vídeo central `fc8bc32`.
+- **Retomar:** *«duración desde cero»*.
+
 ## Desde cero — vídeo 2 colgado; los dos vídeos operativos (27 dic 2026)
 
 - **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero` queda colgado el vídeo 2, *¿Abres una operación con tevsys cargado y sin bloquear límites?* / *Did you open a trade with tevsys loaded and limits not locked?* Archivo: `public/videos/como-funciona/tevsys-pasiva-ya-cargado.mp4?v=20261227`. Al pulsar la miniatura, en español y en inglés, el reproductor central carga ese MP4 y arranca. El still de marca ya no aparece.

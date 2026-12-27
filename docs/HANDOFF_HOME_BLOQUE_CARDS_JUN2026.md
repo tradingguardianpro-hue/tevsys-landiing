@@ -1,6 +1,8 @@
 # Handoff — Home + cierre visual (cohesión jun 2026)
 
-**Última actualización:** 25 jul 2026 — puentes + anti-disco + aire Precisión→titular (validado)  
+**Última actualización:** 27 dic 2026 — bajo las cuatro cartas: *No es solo un EA* + un vídeo del panel; baraja 3D aparcada (`?baraja=1`). Invite de escenarios debajo, sin cambio de copy. *Empezar de cero* aterriza en *Condición innegociable*. Detalle: CHANGELOG web 27 dic · V12 **(homePanelSoloBarajaAparcada)** · **(desdeCeroAterrizaje)**.
+
+**Actualización anterior:** 25 jul 2026 — puentes + anti-disco + aire Precisión→titular (validado)  
 **Archivos vivos:** `src/pages/index.astro` · `src/styles/global.css` · `src/components/core/Footer.astro`  
 **Hero (marca + pilares):** `HomeHeroSection.astro` — `HANDOFF_HOME_HERO_ESQUEMAS.md` § *Checkpoint 25 jul*  
 **Método:** repo TGP → `.cursor/rules/workflow-web-visual-tevsys.mdc`  

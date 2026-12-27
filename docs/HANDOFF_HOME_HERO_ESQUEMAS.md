@@ -1,6 +1,8 @@
 # Handoff — Hero home · esquemas de jerarquía (jun–jul 2026)
 
-**Última actualización:** 11 ago 2026 — CTA «Descargar demo» más contenido en móvil (≤768px)  
+**Última actualización:** 27 dic 2026 — más aire vertical bajo el disclaimer del hero y el bloque de definición. Copy y motion intactos. CHANGELOG web § *más aire vertical* · V12 **(homeHeroAireDefinicion)**.
+
+**Actualización anterior:** 11 ago 2026 — CTA «Descargar demo» más contenido en móvil (≤768px)  
 **Archivo vivo:** `src/components/sections/heros\HomeHeroSection.astro`  
 **Ambiente / header / KITT:** `src/styles/global.css`  
 **Activo en web:** **esquema 2m-E-column** + marca chevron + reinicio suave.
