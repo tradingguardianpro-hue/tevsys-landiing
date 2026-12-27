@@ -4,10 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Desde cero — vídeo 2 colgado; los dos vídeos operativos (27 dic 2026)
+
+- **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero` queda colgado el vídeo 2, *¿Abres una operación con tevsys cargado y sin bloquear límites?* / *Did you open a trade with tevsys loaded and limits not locked?* Archivo: `public/videos/como-funciona/tevsys-pasiva-ya-cargado.mp4?v=20261227`. Al pulsar la miniatura, en español y en inglés, el reproductor central carga ese MP4 y arranca. El still de marca ya no aparece.
+- **Revisión:** Gabi vio el vídeo entero y lo dio por bueno, pese al cronometraje de los overlays.
+- **Vídeo 1:** ya estaba colgado (`tevsys-pasiva-carga-inicial.mp4`, `?v=20261222`). Desde cero queda con sus dos vídeos operativos.
+- **No tocado:** copy de Desde cero, póster del vídeo 2, resto de Cómo funciona.
+- **Commit:** `862d165`. En `main` el mismo cuelgue quedó como `d3d35cf` tras rehacer ese commit.
+
 ## Desde cero — póster de la miniatura del vídeo 2 (27 dic 2026)
 
-- **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, la segunda miniatura deja el still de marca y muestra el póster `tevsys-pasiva-ya-cargado-poster.jpg?v=20261227`. El fotograma es el panel en observación pasiva, con operación abierta y sin aviso ni texto de overlay. El vídeo 2 sigue sin colgar: la miniatura permanece pendiente y no reproduce.
-- **No tocado:** vídeo 1, copy de Desde cero, reproductor central.
+- **Qué:** se generó y colgó el póster del vídeo 2, extraído del fotograma del segundo 24: panel en observación pasiva, sin avisos ni texto encima. Ruta: `public/videos/como-funciona/tevsys-pasiva-ya-cargado-poster.jpg?v=20261227`. En `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, la segunda miniatura deja el still de marca y muestra ese póster.
+- **No tocado:** vídeo 1, copy de Desde cero, reproductor central. En ese momento el vídeo 2 aún no estaba colgado.
 - **Commit:** `403328d`
 
 ## Para quién — caminos claros, documentado y no cerrado (26 dic 2026)
