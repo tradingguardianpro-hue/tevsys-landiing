@@ -1,12 +1,15 @@
 ---
 import { Container } from '@components/odyssey-theme';
 import Layout from '../../layouts/Page.astro';
+import { FormInput } from '@components/odyssey-theme';
 
 const seo = {
 	title: 'Academias | tevsys',
 	description:
 		'tevsys para academias, grupos y salas de formación: seguimiento del recorrido del alumno y trato a medida. Empresas B2B queda en su canal aparte.',
 };
+
+const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xzdjbenk';
 ---
 
 <Layout seo={seo}>
@@ -14,31 +17,87 @@ const seo = {
 		<section class="feature-hero academias-hero">
 			<p class="feature-kicker">Canal academias</p>
 			<h1>Academias · grupos · trato a medida</h1>
-			<p class="feature-hook academias-feature-hook">
-				<span class="feature-hook__dot" aria-hidden="true"></span>
-				Seguimiento de recorrido a cada alumno.
+			<p class="feature-lead">
+				Seguimiento del recorrido de cada alumno.
 			</p>
 			<p class="feature-lead">
-				Límites pactados, cierre al STOP y acta contrastable con MT5, cuenta a cuenta.
+				El panel en la operativa, trazabilidad completa y contrastable con MT5.
 			</p>
 			<p class="feature-lead">
-				Pensado para grupos y salas de formación: el mismo criterio para todos, sin software MAM/PAMM ni gestor multi-cuenta.
+				Trato a medida para grupos y salas. No juzgamos vuestra estrategia.
 			</p>
-			<p class="feature-lead">
-				No juzgamos vuestra estrategia. Vemos qué ocurre en cada cuenta bajo las reglas de la academia.
-			</p>
-			<p class="feature-trace-note">
-				Trato a medida para el público formativo: academias, grupos y salas. El canal Empresas queda para capital corporativo.
-			</p>
-			<p class="academias-contact">
-				Si formáis y os interesa, escribid a
-				<a href="mailto:info@tevsys.io" class="evidence-link">info@tevsys.io</a>.
-				Canal empresas:
-				<a href="/company/empresas" class="evidence-link">Empresas →</a>
+			<form id="academiasForm" class="academias-form" data-formspree-endpoint={formspreeEndpoint}>
+				<input type="hidden" name="_subject" value="[tevsys Academias] Nueva solicitud" />
+				<input type="hidden" name="Source" value="academias" />
+				<FormInput type="text" label="Nombre" name="Nombre" placeholder="Tu nombre" required />
+				<FormInput type="text" label="Nombre de la academia" name="Academia" placeholder="Nombre de la academia" required />
+				<FormInput type="text" label="Qué buscáis" name="Busqueda" placeholder="Cuéntanos sobre tu academia" required />
+				<p id="academiasFormMessage" class="academias-form__message" hidden></p>
+				<button type="submit" class="academias-write">Enviar</button>
+			</form>
+			<p class="academias-empresas">
+				Capital corporativo:
+				<a href="/company/empresas">Empresas →</a>
 			</p>
 		</section>
 	</Container>
 </Layout>
+
+<script is:inline>
+	(() => {
+		const form = document.getElementById('academiasForm');
+		if (!form) return;
+
+		const messageNode = document.getElementById('academiasFormMessage');
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const submitBtn = form.querySelector('button[type="submit"]');
+			const endpoint = form.dataset.formspreeEndpoint;
+			if (!endpoint) return;
+
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = 'Enviando…';
+			}
+			if (messageNode) {
+				messageNode.hidden = true;
+				messageNode.textContent = '';
+			}
+
+			try {
+				const formData = new FormData(form);
+				const response = await fetch(endpoint, {
+					method: 'POST',
+					body: formData,
+					headers: { Accept: 'application/json' },
+				});
+				if (response.ok) {
+					form.reset();
+					if (messageNode) {
+						messageNode.hidden = false;
+						messageNode.textContent = 'Recibido. Os escribimos.';
+					}
+					if (submitBtn) {
+						submitBtn.disabled = false;
+						submitBtn.textContent = 'Enviar';
+					}
+					return;
+				}
+				throw new Error('Error al enviar');
+			} catch (err) {
+				if (messageNode) {
+					messageNode.hidden = false;
+					messageNode.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a info@tevsys.io';
+				}
+				if (submitBtn) {
+					submitBtn.disabled = false;
+					submitBtn.textContent = 'Enviar';
+				}
+			}
+		});
+	})();
+</script>
 
 <style>
 	.academias-hero {
@@ -51,43 +110,94 @@ const seo = {
 		letter-spacing: 0.08em;
 		opacity: 0.8;
 		margin-bottom: 0.5rem;
+		color: var(--tevsys-copy-muted);
 	}
-	.academias-feature-hook {
+	.academias-hero h1 {
+		color: #ffffff;
+		margin: 0 0 1rem;
+	}
+	.feature-lead {
+		position: relative;
+		max-width: 42rem;
+		padding-left: 1.15rem;
+		line-height: 1.8;
+		color: var(--tevsys-copy-muted);
+		opacity: 1;
+		margin: 0.95rem 0 0;
+	}
+	.feature-lead::before {
+		content: "–";
+		position: absolute;
+		left: 0;
+		color: var(--tevsys-copy-muted);
+	}
+	.academias-form {
+		display: grid;
+		gap: 0.9rem;
+		max-width: 28rem;
+		margin: 1.45rem 0 0;
+	}
+	.academias-form :global(.form-field__container label) {
+		color: #ffffff;
+	}
+	.academias-form :global(.form-field__container input) {
+		background: rgba(255, 255, 255, 0.04);
+		border-color: rgba(245, 176, 65, 0.25);
+		color: var(--theme-on-bg);
+	}
+	.academias-form :global(.form-field__container input:focus) {
+		border-color: rgba(245, 176, 65, 0.6);
+	}
+	.academias-form :global(.form-field__container input::placeholder) {
+		color: var(--tevsys-copy-muted);
+		opacity: 0.8;
+	}
+	.academias-form__message {
+		margin: 0;
+		color: var(--tevsys-copy-muted);
+	}
+	.academias-write {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		font-style: italic;
-		font-weight: 600;
-		font-size: 1.15rem;
-		color: var(--tevsys-copy-muted);
-		opacity: 1;
-		margin: 0 0 0.7rem;
-	}
-	.feature-hook__dot {
-		width: 0.45rem;
-		height: 0.45rem;
-		border-radius: 50%;
+		justify-content: center;
+		justify-self: start;
+		border: 0;
+		border-radius: 999px;
+		padding: 0.7rem 1.35rem;
+		font-weight: 650;
+		font-size: 0.98rem;
+		line-height: 1.2;
+		color: #0a0c10;
 		background: #f5b041;
-		flex-shrink: 0;
+		cursor: pointer;
 	}
-	.feature-lead,
-	.feature-trace-note,
-	.academias-contact {
-		max-width: 72ch;
-		line-height: 1.55;
+	.academias-write:hover:not(:disabled) {
+		background: #f7c050;
+		color: #0a0c10;
+	}
+	.academias-write:focus-visible {
+		outline: 2px solid #f5b041;
+		outline-offset: 3px;
+	}
+	.academias-write:disabled {
+		opacity: 0.7;
+		cursor: not-allowed;
+	}
+	.academias-empresas {
+		margin: 1.15rem 0 0;
 		color: var(--tevsys-copy-muted);
-		opacity: 1;
-		margin: 0.5rem 0 0;
+		font-size: 0.92rem;
 	}
-	.academias-contact {
-		margin-top: 1.25rem;
-	}
-	.evidence-link {
-		color: #ffffff;
+	.academias-empresas a {
+		color: var(--tevsys-copy-muted);
 		text-decoration: underline;
 		text-underline-offset: 2px;
 	}
-	.evidence-link:hover {
+	.academias-empresas a:hover {
 		color: #f5b041;
+	}
+	html[data-theme='light'] .academias-hero h1,
+	html[data-theme='light'] .academias-form :global(.form-field__container label) {
+		color: rgba(28, 34, 45, 0.96);
 	}
 </style>
