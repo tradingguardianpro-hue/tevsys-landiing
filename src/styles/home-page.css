@@ -1600,12 +1600,8 @@
 	.audit-teaser-section {
 		margin: calc(var(--tevsys-lower-strip-h, 180px) * -0.965) auto clamp(2.35rem, 4.5vw, 3.1rem);
 	}
-	.tevsys-home-panel-loop {
-		padding: clamp(1.5rem, 3.4vw, 2.4rem) clamp(0.75rem, 3vw, 1.25rem) clamp(0.4rem, 1.4vw, 0.8rem);
-		text-align: center;
-	}
 	.tevsys-home-panel-loop__title {
-		margin: 0 0 clamp(0.7rem, 1.6vw, 1rem);
+		margin: 0 0 clamp(1.35rem, 2.4vw, 1.7rem);
 		font-family: 'DM Sans', system-ui, sans-serif;
 		font-size: clamp(1.05rem, 2.1vw, 1.28rem);
 		font-weight: 600;
@@ -1613,28 +1609,7 @@
 		letter-spacing: -0.015em;
 		color: rgba(236, 240, 246, 0.94);
 		white-space: nowrap;
-	}
-	.tevsys-home-panel-loop__stage {
-		display: block;
-		width: min(52rem, 100%);
-		margin: 0 auto;
-		padding: 0;
-		border: 1px solid rgba(156, 172, 196, 0.22);
-		border-radius: 0.85rem;
-		background: #05070b;
-		overflow: hidden;
-		cursor: pointer;
-	}
-	.tevsys-home-panel-loop__stage:focus-visible {
-		outline: 2px solid rgba(245, 176, 65, 0.85);
-		outline-offset: 3px;
-	}
-	.tevsys-home-panel-loop__video {
-		display: block;
-		width: 100%;
-		height: auto;
-		background: #000;
-		pointer-events: none;
+		text-align: center;
 	}
 	.tevsys-home-panel-loop__dialog {
 		width: min(72rem, 94vw);
@@ -1661,13 +1636,128 @@
 		cursor: pointer;
 	}
 	.tevsys-home-panel-loop__video--modal {
+		display: block;
+		width: 100%;
+		height: auto;
+		background: #000;
 		pointer-events: auto;
 		max-height: calc(92vh - 3.4rem);
 		object-fit: contain;
 	}
+	.tevsys-home-deck {
+		padding: clamp(1.5rem, 3.4vw, 2.4rem) clamp(0.75rem, 3vw, 1.25rem) clamp(1.2rem, 2.8vw, 1.9rem);
+		text-align: center;
+	}
+	.tevsys-home-deck__stage {
+		position: relative;
+		width: min(52rem, 100%);
+		margin: 0 auto;
+		aspect-ratio: 16 / 9;
+		perspective: 1400px;
+		perspective-origin: 12% -8%;
+		cursor: pointer;
+	}
+	.tevsys-home-deck__card {
+		position: absolute;
+		inset: 0 2.4rem 1.8rem 0;
+		border: 1px solid rgba(156, 172, 196, 0.28);
+		border-radius: 0.85rem;
+		background: #07090d;
+		overflow: hidden;
+		transform-origin: 18% 12%;
+		transform:
+			rotateX(9deg)
+			rotateY(-14deg)
+			translate3d(calc(var(--deck-order) * 16px), calc(var(--deck-order) * 14px), calc(var(--deck-order) * -28px));
+		transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.35s ease;
+		box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+	}
+	.tevsys-home-deck__card.is-active {
+		z-index: 4;
+	}
+	.tevsys-home-deck__video,
+	.tevsys-home-deck__placeholder {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: #05070b;
+	}
+	.tevsys-home-deck__video {
+		pointer-events: auto;
+		cursor: pointer;
+	}
+	.tevsys-home-deck__placeholder {
+		display: grid;
+		place-items: center;
+		color: rgba(190, 200, 214, 0.72);
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: 1.05rem;
+		letter-spacing: 0.04em;
+	}
+	.tevsys-home-deck__rim {
+		position: absolute;
+		z-index: 8;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+	.tevsys-home-deck__rim--right {
+		top: 0;
+		right: 0;
+		width: 2.6rem;
+		height: 100%;
+	}
+	.tevsys-home-deck__rim--bottom {
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 2.1rem;
+	}
+	.tevsys-home-deck__caption {
+		margin: 1.7rem 0 0;
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: 0.95rem;
+		letter-spacing: 0.06em;
+		color: rgba(220, 228, 238, 0.92);
+	}
 	@media (max-width: 768px) {
 		.tevsys-home-panel-loop__title {
 			font-size: 1.05rem;
+		}
+		.tevsys-home-deck__stage {
+			perspective: none;
+			aspect-ratio: auto;
+			height: auto;
+			cursor: pointer;
+		}
+		.tevsys-home-deck__card {
+			position: relative;
+			inset: auto;
+			display: none;
+			transform: none;
+			transition: none;
+			box-shadow: none;
+		}
+		.tevsys-home-deck__card.is-active {
+			display: block;
+		}
+		.tevsys-home-deck__video,
+		.tevsys-home-deck__placeholder {
+			aspect-ratio: 16 / 9;
+			height: auto;
+		}
+		.tevsys-home-deck__rim {
+			display: none;
+		}
+		.tevsys-home-deck__caption {
+			margin-top: 0.75rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tevsys-home-deck__card {
+			transition: none;
 		}
 	}
 	.tevsys-home-microclips-invite {

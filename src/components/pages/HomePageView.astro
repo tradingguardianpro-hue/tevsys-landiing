@@ -325,30 +325,6 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			</section>
 		</div>
 	</Container>
-	<section class="tevsys-home-panel-loop" aria-labelledby="home-panel-loop-title">
-		<h2 id="home-panel-loop-title" class="tevsys-home-panel-loop__title">{t.panelLoopTitle}</h2>
-		<button
-			type="button"
-			class="tevsys-home-panel-loop__stage"
-			data-panel-loop-open
-			aria-haspopup="dialog"
-			aria-controls="home-panel-loop-dialog"
-			aria-label={t.panelLoopOpenAria}
-		>
-			<video
-				class="tevsys-home-panel-loop__video"
-				data-panel-loop-inline
-				muted
-				loop
-				playsinline
-				preload="metadata"
-				poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261227"
-				aria-hidden="true"
-			>
-				<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
-			</video>
-		</button>
-	</section>
 	<dialog class="tevsys-home-panel-loop__dialog" id="home-panel-loop-dialog" aria-label={t.panelLoopVideoLabel}>
 		<button type="button" class="tevsys-home-panel-loop__close" data-panel-loop-close aria-label={t.panelLoopClose}>
 			{t.panelLoopClose}
@@ -366,6 +342,42 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
 		</video>
 	</dialog>
+	<section class="tevsys-home-deck" data-home-deck aria-labelledby="home-panel-loop-title">
+		<h2 id="home-panel-loop-title" class="tevsys-home-panel-loop__title">{t.panelLoopTitle}</h2>
+		<div class="tevsys-home-deck__stage" data-deck-stage>
+			<button type="button" class="tevsys-home-deck__rim tevsys-home-deck__rim--right" data-deck-next aria-label={t.deckNextAria}></button>
+			<button type="button" class="tevsys-home-deck__rim tevsys-home-deck__rim--bottom" data-deck-next aria-label={t.deckNextAria}></button>
+			{
+				t.deckCards.map((card, index) => (
+					<article
+						class:list={['tevsys-home-deck__card', index === 0 && 'is-active']}
+						data-deck-card
+						data-deck-label={card.label}
+						style={`--deck-order: ${index}`}
+					>
+						{card.kind === 'video' ? (
+							<video
+								class="tevsys-home-deck__video"
+								data-deck-video
+								data-panel-loop-open
+								muted
+								loop
+								playsinline
+								preload="metadata"
+								poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261227"
+								aria-label={t.panelLoopOpenAria}
+							>
+								<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
+							</video>
+						) : (
+							<div class="tevsys-home-deck__placeholder">{card.label}</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+		<p class="tevsys-home-deck__caption" data-deck-caption>{t.deckCards[0].label}</p>
+	</section>
 	<section class="tevsys-home-microclips-invite" aria-labelledby="home-microclips-invite-title">
 		<Container>
 			<div class="tevsys-home-microclips-invite__inner">
@@ -638,23 +650,15 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 	}
 </script>
 <script>
-	const openBtn = document.querySelector('[data-panel-loop-open]');
 	const dialog = document.getElementById('home-panel-loop-dialog');
-	const inlineVideo = document.querySelector('[data-panel-loop-inline]');
 	const modalVideo = document.querySelector('[data-panel-loop-modal]');
 	const closeBtn = document.querySelector('[data-panel-loop-close]');
-	if (
-		openBtn instanceof HTMLButtonElement &&
-		dialog instanceof HTMLDialogElement &&
-		inlineVideo instanceof HTMLVideoElement &&
-		modalVideo instanceof HTMLVideoElement
-	) {
+	const activeDeckVideo = () => document.querySelector('[data-deck-card].is-active [data-deck-video]');
+	if (dialog instanceof HTMLDialogElement && modalVideo instanceof HTMLVideoElement) {
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!reduce) {
-			inlineVideo.play().catch(() => {});
-		}
 		const openModal = () => {
-			inlineVideo.pause();
+			const inlineVideo = activeDeckVideo();
+			if (inlineVideo instanceof HTMLVideoElement) inlineVideo.pause();
 			if (typeof dialog.showModal === 'function') dialog.showModal();
 			else dialog.setAttribute('open', '');
 			modalVideo.currentTime = 0;
@@ -663,16 +667,85 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		const closeModal = () => {
 			modalVideo.pause();
 			if (dialog.open) dialog.close();
-			if (!reduce) inlineVideo.play().catch(() => {});
+			const inlineVideo = activeDeckVideo();
+			if (!reduce && inlineVideo instanceof HTMLVideoElement) inlineVideo.play().catch(() => {});
 		};
-		openBtn.addEventListener('click', openModal);
+		document.querySelectorAll('[data-panel-loop-open]').forEach((node) => {
+			node.addEventListener('click', (event) => {
+				event.stopPropagation();
+				openModal();
+			});
+		});
 		closeBtn?.addEventListener('click', closeModal);
 		dialog.addEventListener('click', (event) => {
 			if (event.target === dialog) closeModal();
 		});
 		dialog.addEventListener('close', () => {
 			modalVideo.pause();
-			if (!reduce) inlineVideo.play().catch(() => {});
+			const inlineVideo = activeDeckVideo();
+			if (!reduce && inlineVideo instanceof HTMLVideoElement) inlineVideo.play().catch(() => {});
 		});
+	}
+</script>
+<script>
+	const deck = document.querySelector('[data-home-deck]');
+	const stage = deck?.querySelector('[data-deck-stage]');
+	const caption = deck?.querySelector('[data-deck-caption]');
+	const cards = deck ? [...deck.querySelectorAll('[data-deck-card]')] : [];
+	if (deck instanceof HTMLElement && stage instanceof HTMLElement && caption instanceof HTMLElement && cards.length > 1) {
+		const mobile = window.matchMedia('(max-width: 768px)');
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let order = cards.map((_, index) => index);
+		const paint = () => {
+			order.forEach((cardIndex, depth) => {
+				const card = cards[cardIndex];
+				card.style.setProperty('--deck-order', String(depth));
+				card.classList.toggle('is-active', depth === 0);
+				card.style.zIndex = String(cards.length - depth);
+			});
+			const active = cards[order[0]];
+			caption.textContent = active.getAttribute('data-deck-label') || '';
+			const video = active.querySelector('[data-deck-video]');
+			cards.forEach((card) => {
+				const other = card.querySelector('[data-deck-video]');
+				if (other instanceof HTMLVideoElement && other !== video) other.pause();
+			});
+			if (video instanceof HTMLVideoElement && !reduce) video.play().catch(() => {});
+		};
+		const next = () => {
+			order.push(order.shift());
+			paint();
+		};
+		let startX = 0;
+		let swiped = false;
+		deck.querySelectorAll('[data-deck-next]').forEach((button) => {
+			button.addEventListener('click', (event) => {
+				event.stopPropagation();
+				next();
+			});
+		});
+		stage.addEventListener('click', (event) => {
+			if (swiped) {
+				swiped = false;
+				return;
+			}
+			if (event.target instanceof Element && event.target.closest('[data-deck-next]')) return;
+			const active = cards[order[0]];
+			const video = active.querySelector('[data-deck-video]');
+			if (video && event.target instanceof Node && video.contains(event.target)) return;
+			next();
+		});
+		stage.addEventListener('pointerdown', (event) => {
+			startX = event.clientX;
+			swiped = false;
+		});
+		stage.addEventListener('pointerup', (event) => {
+			if (!mobile.matches) return;
+			const delta = event.clientX - startX;
+			if (Math.abs(delta) < 40) return;
+			swiped = true;
+			next();
+		});
+		paint();
 	}
 </script>
