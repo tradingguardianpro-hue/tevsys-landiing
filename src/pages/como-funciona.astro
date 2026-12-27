@@ -105,6 +105,7 @@ const desdeCeroGuide = {
 	videoTitle: '¿Llegaste con una operación abierta?',
 	videoKicker: 'Vídeo central · unos 60 s',
 	pendingTitle: '¿Abres una operación con tevsys cargado y sin bloquear límites?',
+	pendingPosterSrc: '/videos/como-funciona/tevsys-pasiva-ya-cargado-poster.jpg?v=20261227',
 	brandStillLabel: 'tevsys',
 	brandStillAria: 'Marca tevsys — empezar de cero',
 	brandStillTone: 'cool',
@@ -794,14 +795,14 @@ const microclipBranches: MicroclipBranch[] = [
 								data-pending="1"
 								data-title={desdeCeroGuide.pendingTitle}
 								data-kicker="">
-								<span class="how-desde-cero__thumb-still" aria-hidden="true">
-									<BrandStill
-										tone={desdeCeroGuide.brandStillTone ?? 'cool'}
-										orb={desdeCeroGuide.brandStillOrb ?? 'tr'}
-										label={desdeCeroGuide.brandStillLabel}
-										clip={true}
-									/>
-								</span>
+								<img
+									src={desdeCeroGuide.pendingPosterSrc}
+									alt=""
+									width="112"
+									height="63"
+									loading="lazy"
+									decoding="async"
+								/>
 								<span>{desdeCeroGuide.pendingTitle}</span>
 							</button>
 						</li>
