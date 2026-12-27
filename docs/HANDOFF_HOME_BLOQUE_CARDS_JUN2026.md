@@ -1,6 +1,8 @@
 # Handoff — Home + cierre visual (cohesión jun 2026)
 
-**Última actualización:** 27 dic 2026 — bajo las cuatro cartas: *No es solo un EA* + un vídeo del panel; baraja 3D aparcada (`?baraja=1`). Invite de escenarios debajo, sin cambio de copy. *Empezar de cero* aterriza en *Condición innegociable*. Detalle: CHANGELOG web 27 dic · V12 **(homePanelSoloBarajaAparcada)** · **(desdeCeroAterrizaje)**.
+**Última actualización:** 27 dic 2026 noche — arranque mañana: *«línea de nombres»*. Con al menos dos vídeos reales, el vídeo sigue a todo el ancho y debajo va una línea de nombres. Hoy solo está el del panel: no montar la línea. No pila 3D. Detalle: CHANGELOG web § *línea de nombres* · V12 **(lineaNombresHome)**.
+
+**Antes, mismo día:** bajo las cuatro cartas: *No es solo un EA* + un vídeo del panel; baraja 3D aparcada (`?baraja=1`). Invite de escenarios debajo, sin cambio de copy. *Empezar de cero* aterriza en *Condición innegociable*. V12 **(homePanelSoloBarajaAparcada)** · **(desdeCeroAterrizaje)**.
 
 **Actualización anterior:** 25 jul 2026 — puentes + anti-disco + aire Precisión→titular (validado)  
 **Archivos vivos:** `src/pages/index.astro` · `src/styles/global.css` · `src/components/core/Footer.astro`  

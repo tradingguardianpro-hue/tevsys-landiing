@@ -4,6 +4,22 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — línea de nombres bajo el vídeo (27 dic 2026, noche · arranque mañana)
+
+- **Qué queda para arrancar:** cuando haya al menos dos vídeos reales, el de la home sigue a todo el ancho, bajo *No es solo un EA*, y debajo va una sola línea con los nombres. El activo, en blanco, con una raya fina. Los demás, en gris, y se pueden pulsar. El cambio de vídeo es seco. En móvil, los nombres se ven todos, en dos filas si hace falta, sin deslizar a ciegas. Sin cajas de consola, sin números de paso, sin *Próximamente*, sin icono de play.
+- **Nombres previstos, solo cuando exista el vídeo:** el panel · la precisión · la trazabilidad · HyperClose. No son la misma lista que las cuatro cartas de arriba (Precisión, HyperClose, SML, Evidencia).
+- **Visto en la home publicada y en la local:** el bloque actual es título, un vídeo ancho del panel, y debajo los enlaces de escenarios. El panel de MT5 se lee porque el vídeo es grande. No encogerlo en dos columnas.
+- **Descartado:** pila 3D. Índice numerado o hilo de pasos. Acordeón con el texto de lado. Barra tipo registro con `[01] ACTIVO`. Pestañas de expediente. Enseñar ya los nombres de vídeos que no existen.
+- **Hoy:** sigue un solo vídeo del panel. La línea de nombres no se monta mientras falte la segunda pieza real. La pila 3D sigue aparcada en el código (`?baraja=1`).
+- **Commit:** no hay cambio de página.
+- **Retomar mañana:** *«línea de nombres»*.
+
+## Home — no pila 3D; varios vídeos con el nombre a la vista (27 dic 2026, noche)
+
+- **Qué:** queda decidido que la home pública no usará la pila 3D. La forma concreta se cerró después, la misma noche: ver § *línea de nombres*.
+- **Sigue igual en pantalla:** un solo vídeo del panel bajo *No es solo un EA*. La pila sigue aparcada en el código (`?baraja=1`).
+- **Retomar:** *«no pila 3D»* · *«homeVideosNombreVisible»*.
+
 ## Cómo funciona — Empezar de cero aterriza en Condición innegociable (27 dic 2026)
 
 - **Qué:** desde la home, *Empezar de cero →* / *Start from zero →* deja de caer a mitad de pantalla, sobre el vídeo. El aterrizaje queda en el título del bloque: *Condición innegociable* y *Desde cero, siempre*. EN: *Non-negotiable* y *From zero, always*. Español pasa por `/go/como-funciona-pasiva` y llega a `/como-funciona#desde-cero`. Inglés va directo a `/en/como-funciona#desde-cero`.
