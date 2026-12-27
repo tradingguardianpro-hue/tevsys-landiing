@@ -120,7 +120,13 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 						{t.audienceProfiles.map((chip) => (
 							<li>
 								{chip.href ? (
-									<a class="tevsys-home-audience__chip" href={L(chip.href)}>
+									<a
+										class:list={[
+											'tevsys-home-audience__chip',
+											chip.href === '/company/academias' && 'tevsys-home-audience__chip--academy',
+										]}
+										href={L(chip.href)}
+									>
 										{chip.label}
 										{chip.arrow ? (
 											<span class="tevsys-home-audience__arrow" aria-hidden="true">→</span>
