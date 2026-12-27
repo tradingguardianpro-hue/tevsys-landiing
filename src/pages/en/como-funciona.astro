@@ -1822,6 +1822,26 @@ const microclipBranches: MicroclipBranch[] = [
 </script>
 <script is:inline data-astro-rerun>
 	(() => {
+		const landDesdeCero = () => {
+			if (window.location.hash !== '#desde-cero') return;
+			const head = document.querySelector('#desde-cero .how-section-head');
+			if (!(head instanceof HTMLElement)) return;
+			const header = document.getElementById('odysseyNavHeader');
+			const headerBox = header instanceof HTMLElement ? header.getBoundingClientRect() : null;
+			const cover = headerBox && headerBox.top <= 1 && headerBox.bottom > 0 ? headerBox.bottom : 0;
+			const gap = Math.round(cover + Math.min(84, Math.max(56, window.innerHeight * 0.08)));
+			const top = head.getBoundingClientRect().top + window.scrollY - gap;
+			window.scrollTo(0, Math.max(0, top));
+		};
+		landDesdeCero();
+		window.addEventListener('hashchange', landDesdeCero);
+		window.addEventListener('load', landDesdeCero);
+		window.setTimeout(landDesdeCero, 160);
+		window.setTimeout(landDesdeCero, 520);
+	})();
+</script>
+<script is:inline data-astro-rerun>
+	(() => {
 		const params = new URLSearchParams(window.location.search);
 		if (params.get('play') !== '1') return;
 
@@ -3398,6 +3418,9 @@ const microclipBranches: MicroclipBranch[] = [
 	}
 
 	/* Desde cero — misma tónica que intro (negro + halo al texto), halo GRIS (ámbar solo arriba). */
+	#desde-cero {
+		scroll-margin-top: clamp(3.5rem, 8vh, 5.25rem);
+	}
 	.how-desde-cero.how-desde-cero--stage {
 		position: relative;
 		isolation: isolate;
