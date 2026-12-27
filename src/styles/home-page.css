@@ -1755,6 +1755,35 @@
 			margin-top: 0.75rem;
 		}
 	}
+	.tevsys-home-deck.is-solo .tevsys-home-panel-loop__title {
+		margin-bottom: clamp(0.7rem, 1.6vw, 1rem);
+	}
+	.tevsys-home-deck.is-solo .tevsys-home-deck__stage {
+		perspective: none;
+		aspect-ratio: auto;
+		height: auto;
+		cursor: default;
+	}
+	.tevsys-home-deck.is-solo .tevsys-home-deck__card {
+		position: relative;
+		inset: auto;
+		display: none;
+		transform: none;
+		transition: none;
+		box-shadow: none;
+	}
+	.tevsys-home-deck.is-solo .tevsys-home-deck__card.is-active {
+		display: block;
+	}
+	.tevsys-home-deck.is-solo .tevsys-home-deck__video,
+	.tevsys-home-deck.is-solo .tevsys-home-deck__placeholder {
+		aspect-ratio: 16 / 9;
+		height: auto;
+	}
+	.tevsys-home-deck.is-solo .tevsys-home-deck__rim,
+	.tevsys-home-deck.is-solo .tevsys-home-deck__caption {
+		display: none;
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.tevsys-home-deck__card {
 			transition: none;

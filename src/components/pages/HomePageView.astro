@@ -342,7 +342,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261227" type="video/mp4" />
 		</video>
 	</dialog>
-	<section class="tevsys-home-deck" data-home-deck aria-labelledby="home-panel-loop-title">
+	<section class="tevsys-home-deck is-solo" data-home-deck data-deck-mode="0" aria-labelledby="home-panel-loop-title">
 		<h2 id="home-panel-loop-title" class="tevsys-home-panel-loop__title">{t.panelLoopTitle}</h2>
 		<div class="tevsys-home-deck__stage" data-deck-stage>
 			<button type="button" class="tevsys-home-deck__rim tevsys-home-deck__rim--right" data-deck-next aria-label={t.deckNextAria}></button>
@@ -378,6 +378,15 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		</div>
 		<p class="tevsys-home-deck__caption" data-deck-caption>{t.deckCards[0].label}</p>
 	</section>
+	<script is:inline>
+		if (new URLSearchParams(window.location.search).get('baraja') === '1') {
+			const deck = document.querySelector('[data-home-deck]');
+			if (deck) {
+				deck.classList.remove('is-solo');
+				deck.setAttribute('data-deck-mode', '1');
+			}
+		}
+	</script>
 	<section class="tevsys-home-microclips-invite" aria-labelledby="home-microclips-invite-title">
 		<Container>
 			<div class="tevsys-home-microclips-invite__inner">
@@ -692,7 +701,12 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 	const stage = deck?.querySelector('[data-deck-stage]');
 	const caption = deck?.querySelector('[data-deck-caption]');
 	const cards = deck ? [...deck.querySelectorAll('[data-deck-card]')] : [];
-	if (deck instanceof HTMLElement && stage instanceof HTMLElement && caption instanceof HTMLElement && cards.length > 1) {
+	const soloVideo = deck?.querySelector('[data-deck-video]');
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (deck instanceof HTMLElement && deck.getAttribute('data-deck-mode') !== '1' && soloVideo instanceof HTMLVideoElement && !reduceMotion) {
+		soloVideo.play().catch(() => {});
+	}
+	if (deck instanceof HTMLElement && deck.getAttribute('data-deck-mode') === '1' && stage instanceof HTMLElement && caption instanceof HTMLElement && cards.length > 1) {
 		const mobile = window.matchMedia('(max-width: 768px)');
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let order = cards.map((_, index) => index);
