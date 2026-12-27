@@ -585,6 +585,7 @@ Ver handoff hero.
 - **Visual:** Familia A lite (`tevsys-feature-micro-surface--para-quien`); padding-top hero para aire bajo header.
 - **Código:** `src/pages/para-quien.astro` · `nav.js` · `footer.js`.
 - **Trazabilidad:** `CHANGELOG-TEVSYS.md` entradas **28 jun 2026** (serie para-quien) + viñeta cierre abajo.
+- **Pendiente 26 dic 2026 (no cerrado, página sin tocar):** después de lo que pone ahora, caminos claros para pulsar (*Soy trader individual*, *Soy academia*, etc.). Destinos y frases por cerrar. Detalle: `docs/para-quien-caminos-decisiones.md`. Retomar: *«vamos a ver qué hacemos en la micro de para quien»*.
 
 ### Evidencia — contención bajo estrés (`#evidencia-contencion-489`) — **CERRADO 28 jun 2026**
 

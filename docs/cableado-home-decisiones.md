@@ -126,6 +126,8 @@ Pendiente de decidir: qué va arriba y cómo se presenta. No hay frase nueva cer
 
 Ahora *Trader individual* y *Fondeo* van los dos a `/para-quien`. *Empresas* tiene la flecha y el destino vacío. *Academias* sigue yendo a `/company/empresas`; este acuerdo no lo cambia.
 
+**Estado visto el 26 dic 2026, sin cambiar esta nota del 21 dic:** *Empresas* ya va a `/company/empresas`. *Academias* ya va a `/company/academias`. *Swing / overnight* sigue sin enlace. Lo pensado para después, dentro de la micro Para quién, está en `docs/para-quien-caminos-decisiones.md`. No está cerrado.
+
 ## 🔹 Qué no cierra este documento
 
 - No implementa el carril horizontal ni pone Lunes primero.

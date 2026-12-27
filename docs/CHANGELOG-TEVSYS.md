@@ -8,6 +8,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 - **Qué:** en `/como-funciona#desde-cero` y `/en/como-funciona#desde-cero`, la segunda miniatura deja el still de marca y muestra el póster `tevsys-pasiva-ya-cargado-poster.jpg?v=20261227`. El fotograma es el panel en observación pasiva, con operación abierta y sin aviso ni texto de overlay. El vídeo 2 sigue sin colgar: la miniatura permanece pendiente y no reproduce.
 - **No tocado:** vídeo 1, copy de Desde cero, reproductor central.
+- **Commit:** `403328d`
+
+## Para quién — caminos claros, documentado y no cerrado (26 dic 2026)
+
+- **Qué:** queda escrito lo pensado para la micro `/para-quien`: primero lo que pone ahora, después caminos para pulsar (*Soy trader individual*, *Soy academia*, etc.). Destinos y frases **no** cerrados. La página no se ha tocado.
+- **Dónde:** `docs/para-quien-caminos-decisiones.md`
+- **Retomar:** *«vamos a ver qué hacemos en la micro de para quien»*
+- **Commit:** no hay cambio de página.
 
 ## Home — píldora de Academias, entrada más calmada (24 dic 2026)
 
