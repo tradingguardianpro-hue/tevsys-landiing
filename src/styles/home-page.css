@@ -1784,6 +1784,72 @@
 	.tevsys-home-deck.is-solo .tevsys-home-deck__caption {
 		display: none;
 	}
+	.tevsys-home-video-names {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: baseline;
+		gap: 0.35rem 1.55rem;
+		margin: 0.95rem 0 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+	.tevsys-home-deck:not(.is-solo) .tevsys-home-video-names {
+		display: none;
+	}
+	.tevsys-home-video-names__btn {
+		appearance: none;
+		position: relative;
+		margin: 0;
+		padding: 0.42rem 0.1rem 0.55rem;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: var(--tevsys-copy-muted, rgba(190, 200, 214, 0.92));
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: 0.98rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.tevsys-home-video-names__btn:hover,
+	.tevsys-home-video-names__btn:focus-visible {
+		color: rgba(220, 228, 238, 0.98);
+	}
+	.tevsys-home-video-names__btn.is-active,
+	.tevsys-home-video-names__btn[aria-selected='true'] {
+		color: rgba(244, 247, 250, 0.98);
+		cursor: default;
+	}
+	.tevsys-home-video-names__btn.is-active::after,
+	.tevsys-home-video-names__btn[aria-selected='true']::after {
+		content: '';
+		position: absolute;
+		left: 0.1rem;
+		right: 0.1rem;
+		bottom: 0.18rem;
+		height: 1px;
+		background: currentColor;
+	}
+	@media (max-width: 768px) {
+		.tevsys-home-video-names {
+			gap: 0.15rem 1.7rem;
+			margin-top: 0.8rem;
+		}
+		.tevsys-home-video-names__btn {
+			min-height: 2.75rem;
+			padding: 0.7rem 0.2rem 0.85rem;
+			font-size: 1.02rem;
+		}
+		.tevsys-home-video-names__btn.is-active::after,
+		.tevsys-home-video-names__btn[aria-selected='true']::after {
+			bottom: 0.42rem;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.tevsys-home-deck__card {
 			transition: none;

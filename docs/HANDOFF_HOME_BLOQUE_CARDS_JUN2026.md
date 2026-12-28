@@ -1,6 +1,6 @@
 # Handoff — Home + cierre visual (cohesión jun 2026)
 
-**Última actualización:** 28 dic 2026 — el segundo vídeo real ya está en la home: el panel desde el onboarding, sin recorte. El de unos 30 s sigue llamándose **HyperClose** y queda guardado. El título del bloque sigue siendo *No es solo un EA*. La línea de nombres no se monta. Detalle: CHANGELOG web § *vídeo panel onboarding en home* · V12 **(homeVideoActualHyperClose)**.
+**Última actualización:** 28 dic 2026 — bajo el vídeo de *No es solo un EA*, **panel** va primero y es el que se ve al cargar; **HyperClose** va segundo. El activo lleva raya; el inactivo va en gris; al pulsar cambia el vídeo. En móvil no parece barra de navegación. El título y los enlaces de escenarios no cambian. Detalle: CHANGELOG web § *panel primero en la línea de nombres*.
 
 **Antes, mismo día:** bajo las cuatro cartas: *No es solo un EA* + un vídeo del panel; baraja 3D aparcada (`?baraja=1`). Invite de escenarios debajo, sin cambio de copy. *Empezar de cero* aterriza en *Condición innegociable*. V12 **(homePanelSoloBarajaAparcada)** · **(desdeCeroAterrizaje)**.
 

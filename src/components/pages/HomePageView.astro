@@ -377,6 +377,32 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			}
 		</div>
 		<p class="tevsys-home-deck__caption" data-deck-caption>{t.deckCards[0].label}</p>
+		<div class="tevsys-home-video-names" data-home-video-names role="tablist" aria-label={t.homeVideoNamesAria}>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn is-active"
+				role="tab"
+				data-home-video="panel"
+				data-video-src="/videos/home/tevsys-panel-loop-home.mp4?v=20261228"
+				data-video-poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261228"
+				aria-selected="true"
+				aria-label={t.homeVideoPanelAria}
+			>
+				{t.homeVideoPanel}
+			</button>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn"
+				role="tab"
+				data-home-video="hyperclose"
+				data-video-src="/videos/home/tevsys-hyperclose-home.mp4?v=20261228"
+				data-video-poster="/videos/home/tevsys-hyperclose-home-poster.jpg?v=20261228"
+				aria-selected="false"
+				aria-label={t.homeVideoHyperCloseAria}
+			>
+				{t.homeVideoHyperClose}
+			</button>
+		</div>
 	</section>
 	<script is:inline>
 		if (new URLSearchParams(window.location.search).get('baraja') === '1') {
@@ -705,6 +731,39 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	if (deck instanceof HTMLElement && deck.getAttribute('data-deck-mode') !== '1' && soloVideo instanceof HTMLVideoElement && !reduceMotion) {
 		soloVideo.play().catch(() => {});
+	}
+	const nameLine = document.querySelector('[data-home-video-names]');
+	const loopModalVideo = document.querySelector('[data-panel-loop-modal]');
+	if (deck instanceof HTMLElement && deck.classList.contains('is-solo') && nameLine instanceof HTMLElement && soloVideo instanceof HTMLVideoElement) {
+		const buttons = [...nameLine.querySelectorAll('[data-home-video]')];
+		const showVideo = (button) => {
+			if (!(button instanceof HTMLButtonElement)) return;
+			const src = button.getAttribute('data-video-src');
+			const poster = button.getAttribute('data-video-poster');
+			if (!src) return;
+			buttons.forEach((item) => {
+				const on = item === button;
+				item.classList.toggle('is-active', on);
+				item.setAttribute('aria-selected', on ? 'true' : 'false');
+			});
+			const source = soloVideo.querySelector('source');
+			if (source instanceof HTMLSourceElement) source.src = src;
+			soloVideo.poster = poster || '';
+			soloVideo.load();
+			if (!reduceMotion) soloVideo.play().catch(() => {});
+			if (loopModalVideo instanceof HTMLVideoElement) {
+				const modalSource = loopModalVideo.querySelector('source');
+				if (modalSource instanceof HTMLSourceElement) modalSource.src = src;
+				loopModalVideo.poster = poster || '';
+				loopModalVideo.load();
+			}
+		};
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				if (button.getAttribute('aria-selected') === 'true') return;
+				showVideo(button);
+			});
+		});
 	}
 	if (deck instanceof HTMLElement && deck.getAttribute('data-deck-mode') === '1' && stage instanceof HTMLElement && caption instanceof HTMLElement && cards.length > 1) {
 		const mobile = window.matchMedia('(max-width: 768px)');

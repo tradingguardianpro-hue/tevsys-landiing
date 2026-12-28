@@ -4,6 +4,21 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — panel primero en la línea de nombres (28 dic 2026)
+
+- **Orden:** debajo del vídeo, **panel** va primero y **HyperClose** segundo.
+- **Arranque:** al cargar la home, el reproductor muestra el vídeo del panel, el de unos 52 segundos. **panel** es el nombre principal: activo, en blanco, con la raya.
+- **Se queda:** el cambio al pulsar el otro nombre, el título del bloque y los enlaces de *escenarios reales*.
+- **Retomar:** *«panel primero»* · *«línea de nombres»*.
+
+## Home — línea de nombres HyperClose y panel (28 dic 2026)
+
+- **Qué:** debajo del vídeo de *No es solo un EA* van los dos nombres reales: **HyperClose** y **panel**. El activo, en blanco, con una raya del ancho de esa palabra, un poco separada para no chocar con la *p*. El inactivo, en gris. Al pulsar el inactivo, el bloque cambia de vídeo.
+- **Móvil:** los nombres son botones de texto, sin aspecto de barra de navegación ni de enlaces de menú. Toque amplio.
+- **Se queda:** el título del bloque y los enlaces de *escenarios reales*.
+- **Arranque:** la home abre en el vídeo del panel. El orden de la línea se corrigió después: ver § *panel primero en la línea de nombres*.
+- **Retomar:** *«línea de nombres»* · *«HyperClose y panel»*.
+
 ## Home — vídeo panel onboarding en home (28 dic 2026)
 
 - **Qué:** se añade el segundo vídeo real del bloque *No es solo un EA*. El bucle de `public/videos/home/tevsys-panel-loop-home.mp4` pasa a ser el corte del panel desde el onboarding: unos 52 s, sin recorte. Enseña Inputs, el panel, las tres guías que parpadean, compactar, el modal del ID y el estado protegido.
