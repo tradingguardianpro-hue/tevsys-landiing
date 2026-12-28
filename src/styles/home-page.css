@@ -1881,6 +1881,16 @@
 		line-height: 1.55;
 		color: var(--tevsys-copy-muted);
 	}
+	.tevsys-home-microclips-invite__lead-link {
+		color: inherit;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(180, 190, 205, 0.35);
+	}
+	.tevsys-home-microclips-invite__lead-link:hover,
+	.tevsys-home-microclips-invite__lead-link:focus-visible {
+		color: rgba(220, 230, 240, 0.96);
+		border-bottom-color: rgba(120, 160, 180, 0.55);
+	}
 	.tevsys-home-microclips-invite__links {
 		list-style: none;
 		margin: 0 0 1.15rem;
@@ -1889,6 +1899,17 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 0.4rem;
+	}
+	.tevsys-home-microclips-invite__guides-label {
+		margin: 0.15rem 0 0.4rem;
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--tevsys-copy-muted);
+	}
+	.tevsys-home-microclips-invite__links--guides {
+		margin-bottom: 1.15rem;
 	}
 	.tevsys-home-microclips-invite__link {
 		display: inline;

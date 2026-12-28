@@ -417,13 +417,21 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		<Container>
 			<div class="tevsys-home-microclips-invite__inner">
 				<h2 id="home-microclips-invite-title" class="tevsys-home-microclips-invite__title">{t.inviteTitle}</h2>
-				<p class="tevsys-home-microclips-invite__lead">{t.inviteLead}</p>
+				<p class="tevsys-home-microclips-invite__lead">
+					<a href={L(t.hrefInviteNasdaq)} class="tevsys-home-microclips-invite__lead-link">{t.inviteLead}</a>
+				</p>
 				<ul class="tevsys-home-microclips-invite__links" aria-label={t.inviteLinksAria}>
 					<li>
 						<a href={L(t.hrefInviteOp)} class="tevsys-home-microclips-invite__link">{t.inviteLinkOp}</a>
 					</li>
+				</ul>
+				<p class="tevsys-home-microclips-invite__guides-label">{t.inviteGuidesLabel}</p>
+				<ul class="tevsys-home-microclips-invite__links tevsys-home-microclips-invite__links--guides" aria-label={t.inviteGuidesAria}>
 					<li>
 						<a href={L(t.hrefInviteZero)} class="tevsys-home-microclips-invite__link">{t.inviteLinkZero}</a>
+					</li>
+					<li>
+						<a href={L(t.hrefInviteSetup)} class="tevsys-home-microclips-invite__link">{t.inviteLinkSetup}</a>
 					</li>
 				</ul>
 				<a href={L(t.hrefInviteCta)} class="tevsys-home-microclips-invite__cta">{t.inviteCta}</a>

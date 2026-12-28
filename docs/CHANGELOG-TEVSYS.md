@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — guías aparte y Nasdaq clicable en escenarios (28 dic 2026)
+
+- **Qué:** bajo *¿Quieres ver cómo reacciona en escenarios reales?*, la sesión Nasdaq deja de ser texto suelto y pasa a enlace: *Sesión Nasdaq real (~3:47) →*. Lleva a la evidencia de Cómo funciona y arranca el vídeo.
+- **Escenario:** en la lista de reacción queda solo *Operación abierta que cruza días — sigues protegido →*. No se añaden más escenarios.
+- **Guías:** *Empezar de cero* y *Puesta en marcha* salen de esa lista y van bajo la etiqueta **Guías**.
+- **Se queda:** el botón Nasdaq de arriba de la home, el título del bloque y el botón ámbar *Ver cómo funciona*.
+- **Retomar:** *«guías aparte»* · *«Nasdaq clicable escenarios»*.
+
 ## Home — panel primero en la línea de nombres (28 dic 2026)
 
 - **Orden:** debajo del vídeo, **panel** va primero y **HyperClose** segundo.
