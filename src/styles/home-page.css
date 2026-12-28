@@ -1855,6 +1855,80 @@
 			transition: none;
 		}
 	}
+	.tevsys-home-swing-world {
+		width: min(52rem, 92%);
+		margin: clamp(1.6rem, 3.4vw, 2.4rem) auto 0;
+		padding: 0;
+	}
+	.tevsys-home-swing-world__panel {
+		position: relative;
+		overflow: hidden;
+		padding: clamp(1.8rem, 4.2vw, 2.8rem) clamp(1.35rem, 4vw, 2.6rem) clamp(1.7rem, 3.6vw, 2.4rem);
+		border: 1px solid rgba(245, 176, 65, 0.28);
+		border-radius: 1.15rem;
+		background:
+			radial-gradient(120% 90% at 50% 0%, rgba(245, 176, 65, 0.12), transparent 58%),
+			linear-gradient(165deg, hsl(222, 16%, 9%), hsl(222, 14%, 5.5%));
+		box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+		text-align: center;
+	}
+	.tevsys-home-swing-world__panel::before {
+		content: '';
+		position: absolute;
+		left: 12%;
+		right: 12%;
+		top: 0;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, rgba(245, 176, 65, 0.85), transparent);
+	}
+	.tevsys-home-swing-world__title {
+		margin: 0 0 0.7rem;
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: clamp(2rem, 5.4vw, 3.15rem);
+		font-weight: 650;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		color: rgba(248, 250, 252, 0.98);
+	}
+	.tevsys-home-swing-world__lead {
+		margin: 0 auto 1.25rem;
+		max-width: 28rem;
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: clamp(1rem, 2vw, 1.15rem);
+		line-height: 1.45;
+		color: var(--tevsys-copy-muted);
+	}
+	.tevsys-home-swing-world__cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 0.62rem 1.45rem;
+		border-radius: 2rem;
+		font-family: 'Inter', system-ui, sans-serif;
+		font-size: 0.98rem;
+		font-weight: 600;
+		color: #0b0d10;
+		background: #f5b041;
+		cursor: default;
+	}
+	.tevsys-home-swing-world__soon {
+		margin: 0.7rem 0 0;
+		font-family: 'IBM Plex Mono', ui-monospace, monospace;
+		font-size: 0.74rem;
+		letter-spacing: 0.04em;
+		color: var(--tevsys-copy-muted);
+	}
+	html[data-theme='light'] .tevsys-home-swing-world__panel {
+		border-color: rgba(180, 120, 30, 0.28);
+		background:
+			radial-gradient(120% 90% at 50% 0%, rgba(245, 176, 65, 0.16), transparent 58%),
+			linear-gradient(165deg, #f7f4ee, #efeae2);
+		box-shadow: 0 12px 32px rgba(40, 32, 20, 0.08);
+	}
+	html[data-theme='light'] .tevsys-home-swing-world__title {
+		color: rgba(18, 22, 28, 0.96);
+	}
 	.tevsys-home-microclips-invite {
 		margin: clamp(0.35rem, 1.5vw, 0.85rem) auto 0;
 		padding: clamp(1.35rem, 3.2vw, 2.1rem) 0 clamp(0.35rem, 1.2vw, 0.75rem);
@@ -1945,6 +2019,13 @@
 		background: #ffc35a;
 	}
 	@media (max-width: 768px) {
+		.tevsys-home-swing-world {
+			width: min(52rem, 94%);
+			margin-top: 1.25rem;
+		}
+		.tevsys-home-swing-world__title {
+			font-size: clamp(1.85rem, 9vw, 2.35rem);
+		}
 		.tevsys-home-microclips-invite {
 			padding-top: 1.1rem;
 		}

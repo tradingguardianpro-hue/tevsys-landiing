@@ -437,6 +437,14 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			}
 		}
 	</script>
+	<section class="tevsys-home-swing-world" id="mundo-swing" aria-label={t.swingWorldAria} aria-labelledby="home-swing-world-title">
+		<div class="tevsys-home-swing-world__panel">
+			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">{t.swingWorldTitle}</h2>
+			<p class="tevsys-home-swing-world__lead">{t.swingWorldLead}</p>
+			<p class="tevsys-home-swing-world__cta" aria-disabled="true">{t.swingWorldCta}</p>
+			<p class="tevsys-home-swing-world__soon">{t.swingWorldSoon}</p>
+		</div>
+	</section>
 	<section class="tevsys-home-microclips-invite" aria-labelledby="home-microclips-invite-title">
 		<Container>
 			<div class="tevsys-home-microclips-invite__inner">
@@ -444,11 +452,6 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				<p class="tevsys-home-microclips-invite__lead">
 					<a href={L(t.hrefInviteNasdaq)} class="tevsys-home-microclips-invite__lead-link">{t.inviteLead}</a>
 				</p>
-				<ul class="tevsys-home-microclips-invite__links" aria-label={t.inviteLinksAria}>
-					<li>
-						<a href={L(t.hrefInviteOp)} class="tevsys-home-microclips-invite__link">{t.inviteLinkOp}</a>
-					</li>
-				</ul>
 				<p class="tevsys-home-microclips-invite__guides-label">{t.inviteGuidesLabel}</p>
 				<ul class="tevsys-home-microclips-invite__links tevsys-home-microclips-invite__links--guides" aria-label={t.inviteGuidesAria}>
 					<li>

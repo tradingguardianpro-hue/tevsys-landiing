@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — sección Mundo swing (28 dic 2026)
+
+- **Qué:** entre los cuatro vídeos y los escenarios, la home suma una sección propia, **Mundo swing**. Título grande. Texto: *Hay un caso que no cabe en una línea. Entra y míralo.* La micro propia aún no existe: el botón *Entrar* no lleva a ninguna página, y debajo dice *Página propia, en preparación*.
+- **Sale:** la línea pequeña *Operación abierta que cruza días — sigues protegido* deja el bloque de escenarios.
+- **No se toca:** los cuatro clips, sus nombres ni sus subtítulos.
+- **Sin commit** y sin subir a producción.
+- **Retomar:** *«mundo swing home»* · *«homeMundoSwing»*.
+
 ## Home — trazabilidad: segunda frase, variante 1 (28 dic 2026)
 
 - **Qué:** la segunda frase del clip de **trazabilidad** pasa a *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. La primera se queda: *Trazabilidad desde la instalación: límites pactados y cierres*. El cambio sigue en el segundo 15.
