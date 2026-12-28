@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — plan de cableado Mundo swing (28 dic 2026)
+
+Acuerdo de la llamada. Todavía no está cableado. Sin commit.
+
+- **Home:** **Mundo swing** es un bloque propio, con título, el microclip del cruce de día y un texto de enganche. El clip aún no está grabado: operación abierta a las **19:43** en **Infinox**, límites holgados, que se vea el reloj del PC cruzar a **00:00** y el panel gestionando solo.
+- **Al pinchar:** lleva a Cómo funciona, anclado en la sección swing. Lo primero que se enseña es el cruce de día, no la lista de funciones.
+- **Después, al bajar:** HyperClose selectivo y el resto de piezas de swing, como capas. No van de portada.
+- **Hoy en Cómo funciona:** `tevsys-mc-panel-te-habla-swing-70s.mp4` (unos 70 s) enseña el estado overnight, no el cruce. La guía `tevsys-guia-overnight-laborable-75s.mp4` sí enseña el cruce y puede servir de referencia.
+- **Pendiente:** repaso de la home para ser más escuetos en otros apartados y no repetir lo que ya cuentan los clips o las micros.
+- **Ahora en la home:** el bloque existe, pero el botón todavía no navega. El texto provisional sigue siendo *Hay un caso que no cabe en una línea. Entra y míralo.*
+- **Retomar:** *«plan mundo swing»* · *«cruce 00:00 home»*.
+
 ## Home — sección Mundo swing (28 dic 2026)
 
 - **Qué:** entre los cuatro vídeos y los escenarios, la home suma una sección propia, **Mundo swing**. Título grande. Texto: *Hay un caso que no cabe en una línea. Entra y míralo.* La micro propia aún no existe: el botón *Entrar* no lleva a ninguna página, y debajo dice *Página propia, en preparación*.
