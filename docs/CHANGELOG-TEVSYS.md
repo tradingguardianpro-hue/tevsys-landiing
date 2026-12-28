@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — clips con subtítulo: panel, HyperClose y precisión (28 dic 2026)
+
+- **Qué:** bajo *No es solo un EA*, la línea de nombres pasa a **panel**, **HyperClose** y **precisión**. Cada nombre abre su vídeo con el subtítulo fijo abajo a la izquierda. Trazabilidad sigue sin clip.
+- **Vídeos:** panel y HyperClose usan los cortes con subtítulo. Precisión es el cierre Nasdaq con *Margen aplicado en ganancias 0,01% para evitar cierres en un solo tick*. El montaje de precisión tapa la barra y el título de Windows; el subtítulo se volvió a grabar sobre ese corte.
+- **Pósters:** un fotograma de cada clip, con el subtítulo a la vista. Panel y HyperClose `?v=20261228s`. Precisión `?v=20261228t`.
+- **Se queda:** el título del bloque, panel como vídeo de arranque, y los cortes anteriores sin subtítulo en la carpeta de vídeos.
+- **Retomar:** *«clips con subtítulo home»* · *«precisión en la línea de nombres»*.
+
 ## Home — guías aparte y Nasdaq clicable en escenarios (28 dic 2026)
 
 - **Qué:** bajo *¿Quieres ver cómo reacciona en escenarios reales?*, la sesión Nasdaq deja de ser texto suelto y pasa a enlace: *Sesión Nasdaq real (~3:47) →*. Lleva a la evidencia de Cómo funciona y arranca el vídeo.

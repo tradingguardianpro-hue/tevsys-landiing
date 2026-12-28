@@ -337,9 +337,9 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			loop
 			playsinline
 			preload="metadata"
-			poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261228"
+			poster="/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s"
 		>
-			<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261228" type="video/mp4" />
+			<source src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s" type="video/mp4" />
 		</video>
 	</dialog>
 	<section class="tevsys-home-deck is-solo" data-home-deck data-deck-mode="0" aria-labelledby="home-panel-loop-title">
@@ -364,10 +364,10 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 								loop
 								playsinline
 								preload="metadata"
-								poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261228"
+								poster={card.posterSrc}
 								aria-label={t.panelLoopOpenAria}
 							>
-								<source src="/videos/home/tevsys-panel-loop-home.mp4?v=20261228" type="video/mp4" />
+								<source src={card.videoSrc} type="video/mp4" />
 							</video>
 						) : (
 							<div class="tevsys-home-deck__placeholder">{card.label}</div>
@@ -383,8 +383,8 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				class="tevsys-home-video-names__btn is-active"
 				role="tab"
 				data-home-video="panel"
-				data-video-src="/videos/home/tevsys-panel-loop-home.mp4?v=20261228"
-				data-video-poster="/videos/home/tevsys-panel-loop-home-poster.jpg?v=20261228"
+				data-video-src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s"
+				data-video-poster="/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s"
 				aria-selected="true"
 				aria-label={t.homeVideoPanelAria}
 			>
@@ -395,12 +395,24 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				class="tevsys-home-video-names__btn"
 				role="tab"
 				data-home-video="hyperclose"
-				data-video-src="/videos/home/tevsys-hyperclose-home.mp4?v=20261228"
-				data-video-poster="/videos/home/tevsys-hyperclose-home-poster.jpg?v=20261228"
+				data-video-src="/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s"
+				data-video-poster="/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s"
 				aria-selected="false"
 				aria-label={t.homeVideoHyperCloseAria}
 			>
 				{t.homeVideoHyperClose}
+			</button>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn"
+				role="tab"
+				data-home-video="precision"
+				data-video-src="/videos/home/tevsys-precision-home.mp4?v=20261228t"
+				data-video-poster="/videos/home/tevsys-precision-home-poster.jpg?v=20261228t"
+				aria-selected="false"
+				aria-label={t.homeVideoPrecisionAria}
+			>
+				{t.homeVideoPrecision}
 			</button>
 		</div>
 	</section>
