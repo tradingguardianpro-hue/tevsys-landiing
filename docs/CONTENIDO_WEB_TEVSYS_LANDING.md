@@ -4,6 +4,175 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Sesión web 28 dic 2026 noche — estado para retomar
+
+Si una línea más abajo contradice este bloque, manda este bloque. Detalle y porqué: `CHANGELOG-TEVSYS.md` § *Sesión web 28 dic 2026 noche*.
+
+**Cableado acordado, aún no publicado del todo.** Varios caminos de la home, un destino profundo por tema. Mundo swing abre con el clip del cruce de día; HyperClose selectivo va después, al bajar. No repetir entre home, clip y micro. El bloque Mundo swing existe; *Entrar* todavía no navega. El clip del cruce, grabado en Infinox con operación abierta a las 19:43 y reloj cruzando a 00:00, aún no está colgado.
+
+**Academias, home.** Sin enlace ámbar *Para quién →*. La línea gris original de *No opera por ti* se queda; la copia separa la lista —acaba en Empresas— de la píldora. No hay separador bajo *No es un solo perfil*. En móvil: título centrado con peso, subtítulo debajo con aire, píldora más ancha. Tercer punto restaurado: *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* Mismo formato que los otros puntos, una sola pieza. En móvil envuelve y no se corta; no se parte en dos bloques. Remate más pequeño: *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* El inglés del tercer punto no se alineó en esta pasada.
+
+**Micros.** HyperClose, Precisión y swing tienen microclips pendientes. Swing no tiene página propia: vive en Cómo funciona. El clip de 70 s no sustituye al del cruce.
+
+**Analytics.** Cómo funciona era el único destino profundo y el tráfico se concentraba ahí. Por eso el cableado reparte destinos y la home no debe repetir el relato.
+
+**Limpieza.** La web se está dejando mejor que antes. Cómo funciona sigue por pulir. Muchos MD están desactualizados por el cableado y por las micropáginas cambiadas: contrastar con el código vivo antes de retomar.
+
+**Color del panel.** Decisiones de esta noche, aún sin aplicar. La jerarquía visual queda como propuesta pendiente. El foco ahora es la web. Detalle: § *Decisiones de color del panel*.
+
+## Decisiones de color del panel
+
+Acuerdo de voz del 28 dic 2026, noche, matizado en la misma noche. Solo documentación. No se cambió el código del panel, ni la web, ni los clips, ni las imágenes de referencia. El foco de ahora es la web. El ajuste de jerarquía visual es una decisión de producto aparte y queda pendiente.
+
+### 1. Jerarquía visual, propuesta pendiente
+
+Hay una propuesta, todavía no aprobada: etiquetas y datos de relleno con menos luz, y el número del resultado con más peso. Misma estructura y mismas posiciones. Las imágenes de referencia están en `docs/assets/panel-clips/`.
+
+**No se aplica ahora.** No se toca el panel real ni el código MQL5. Ahora el trabajo está centrado en la web.
+
+**Si más adelante se aprueba**, el ajuste se aplica en todo Mundo Swing, no solo en el clip de precisión.
+
+**Por qué.** Precisión y swing enseñan el mismo panel. Si solo se retoca un clip, el visitante vería dos lecturas distintas del mismo producto. El alcance sería el panel de los clips de Mundo Swing, no un rediseño de la web. Hasta esa aprobación, la propuesta no entra en el panel.
+
+### 2. Rojo Crimson en el panel
+
+**Intención acordada, matizada.** El rojo Crimson del panel se usa donde sea una señal relevante. No queda reservado solo a los stops en pérdida. Los stops en pérdida son una de esas señales, no la única. Se localizó en el código vivo del EA qué sitios pintan hoy ese rojo. Esta lista describe el panel actual. No es un cambio ya hecho.
+
+En el panel, hoy, el rojo aparece en estos sitios:
+
+- **Stop en pérdida y stop de drawdown**, de día y de semana. La línea 1 y la esquina usan el crimson suavizado del panel, `205, 28, 52`, no el Crimson puro de MetaTrader. El stop de ganancia no va en rojo: va en teal.
+- **Flotante del día** por debajo de **−1 %**. Entre 0 y −1 % el flotante va en naranja tierra, no en rojo.
+- **Flotante de la semana** por debajo de **−2 %**. Por encima de ese umbral, si está en negativo, va en naranja tierra.
+- **Drawdown máximo**, solo Pro y Elite con el drawdown activo. Pasa a Crimson si el drawdown es negativo y el flotante del día ya no es positivo. Si el drawdown baja pero el día sigue en positivo, el drawdown va en naranja tierra.
+- **Tres fallos de sistema** en la línea 1 y en la esquina: trading algorítmico apagado, sin conexión, y error interno. Aquí el color es el Crimson fijo de error.
+- **Frase de noticia** dentro del panel: Crimson si faltan menos de 5 minutos o si la noticia está bloqueada. Entre 5 y 30 minutos va en naranja.
+- **Aviso de validación** del panel: con fondo claro el hint va en Crimson; con fondo negro el mismo aviso va en naranja.
+
+Los modales también usan Crimson: HyperClose, límites ya bloqueados, licencia crítica, auditoría SML. Eso no es la cara del panel. Queda fuera de esta decisión hasta hablarlo aparte.
+
+**Por qué dejarlo escrito.** El rojo no se recorta a los stops de pérdida. Donde el panel ya usa Crimson como señal relevante —pérdida dura, fallo de sistema, noticia inminente o bloqueada, aviso en fondo claro— ese uso se mantiene salvo decisión expresa. Un retoque de jerarquía no debe apagar esas señales.
+
+### 3. Naranja
+
+El naranja se mantiene como está. No entra en esta pasada.
+
+Hoy cubre, entre otros: pérdida flotante leve, drawdown con el día aún en positivo, aviso de noticia entre 5 y 30 minutos, configuración a corregir, y estados de alerta como mercado cerrado, fuera de horario o dato del broker viejo. En fondo negro, el hint de validación también es naranja.
+
+### 4. Dos temas: fondo blanco y fondo negro
+
+El panel tiene que funcionar en los dos temas. Ninguno puede quedar recargado y el otro plano.
+
+El código ya distingue claro y oscuro en algunos ecos y en el hint de validación. Eso no cierra la comparación. El código del panel no se toca en esta pasada.
+
+**Captura en blanco, 28 dic 2026 noche.** Gabi pasó el panel claro de la cuenta demo IC `90019214`. No es el mismo momento que el clip negro de precisión: aquí el estado es *STOP · Pérdida diaria alcanzada (−0,55 %)*. Sirve para leer el tema claro, no para comparar cifra a cifra.
+
+Lo que se ve en blanco:
+- El stop de pérdida va en rojo y se lee primero. El punto y la frase cortan el blanco.
+- El flotante de hoy y de la semana, −0,55 %, va en naranja tierra, no en rojo. Encaja con el umbral: por debajo de −1 % en el día pasaría a Crimson; aquí todavía no.
+- El botón *PROTEGIDO HASTA…* sigue siendo el bloque teal fuerte.
+- Etiquetas, límites y botones secundarios van en gris suave sobre blanco. Se leen, pero el panel queda más plano que el negro.
+- SML, noticias y horarios en OFF no pelean con el stop.
+
+**Comparación, sin decidir color.** El negro del clip se ve más denso: el mismo tipo de filas pesa más sobre el fondo oscuro. El blanco no va recargado; va más plano. El riesgo no es el mismo en los dos temas. La propuesta de jerarquía se miró sobre el clip negro. Si algún día se aprueba, no se puede apagar igual las etiquetas en blanco: ahí ya están suaves, y bajarlas más las dejaría planas. Hasta nueva decisión, no se retoca ningún tema.
+
+### 5. Verde del tema blanco
+
+Lectura de la misma captura clara. Sin cambio de código ni de imagen.
+
+En esta captura el verde que se ve es el botón *PROTEGIDO HASTA…*. No hay flotante positivo: el día va en −0,55 %, así que no se puede juzgar aquí el verde de un P&L en ganancia.
+
+- El relleno del botón es teal `0, 128, 128`, el mismo que en el tema negro. Sobre blanco el contraste del bloque es de unos 4,8 a 1. Se lee, y el texto claro del botón también.
+- No es chillón. Es un bloque firme, el único relleno fuerte del panel. Sobre blanco pesa más que sobre negro, porque el resto del tema claro es plano. Ese peso ayuda: si se apagara, el blanco quedaría todavía más liso.
+- Con el oro de los flotantes negativos no compite. El oro, núcleo cercano a `178, 140, 75`, contrasta menos sobre blanco, alrededor de 3 a 1. El flojo de esta captura es el oro, no el verde.
+- Con el Crimson del stop tampoco choca. Van en filas distintas y en papeles distintos: el rojo avisa del stop de pérdida; el teal dice que la protección sigue. Los dos contrastes sobre blanco son parecidos, cerca de 4,8 a 1.
+- En negro, el mismo botón usa el mismo teal. El verde más suave del clip negro es el texto del stop de ganancia y del P&L positivo, no el botón.
+
+**Conclusión de esta lectura:** dejar el verde. No tocarlo ahora. No forma parte de la propuesta de jerarquía. Falta una captura en blanco con el día en positivo para juzgar el verde de las cifras, no solo el del botón.
+
+**Retomar:** *«decisiones color panel»* · *«crimson panel»* · *«panel blanco y negro»*.
+
+## Impresión del panel en los clips
+
+Observación del 28 dic 2026, noche. Solo lectura. No se cambió la web.
+
+**Qué se miró.** Home local `http://localhost:4321/`, bloque *No es solo un EA*, pestaña **precisión**. Archivo `tevsys-precision-home.mp4`, unos 28 segundos. El clip de swing no está colgado en la home: Mundo swing sigue en *Página propia, en preparación*. Por eso esta impresión sale del clip de precisión, no de un clip de swing.
+
+**Cómo se miró.** Primero en el reproductor de la home, a tamaño de página. Después ampliado, en varios momentos: arranque, mitad, y el cierre por ganancia. Lo que sigue describe el panel de tevsys dentro de MetaTrader 5, no el marco de la web.
+
+### Qué se ve
+
+El gráfico manda. Ocupa casi todo el cuadro: velas rojas y verdeazuladas de UsaTec en M1, precios de compra y venta arriba a la izquierda, una línea horizontal y, al final, el aviso del propio gráfico.
+
+El panel va a la derecha, estrecho, encima del gráfico. De arriba abajo:
+
+- Marca **TEVsys**.
+- Estado: *Límites activos — Operando protegido*.
+- Límites de pérdida: hoy −0,60 %, semana −2,50 %.
+- Límites de ganancia: hoy 1,20 %, semana 7,50 %.
+- P&L flotante de hoy y de la semana. En la revisión se vio moverse: cerca de −0,30 %, luego +0,20 %, y al cierre el stop de ganancia.
+- Drawdown: *DD máximo OFF*.
+- Botón turquesa: *PROTEGIDO HASTA 01/01/2027 · 23:59 h*.
+- *SMART MONEY LOCK (OFF)* y *SML 1-CLICK*.
+- *NOTICIAS OFF* y *HORARIOS OFF*.
+- Candados pequeños en las esquinas del panel.
+
+Debajo del vídeo, en la home, la línea de nombres: panel, HyperClose, precisión, trazabilidad. Dentro del clip, abajo a la izquierda, el subtítulo fijo: *Margen aplicado en ganancias 0,01% para evitar cierres en un solo tick*, junto a un candado.
+
+Al cierre, hacia el segundo 25, el gráfico escribe *Ganancia diaria alcanzada (+0,71%)* y *Objetivo alcanzado. No reabras en caliente.* El panel repite el stop: *STOP · Ganancia diaria alcanzada (+0,71%)*. El último fotograma se oscurece; el aviso sigue, pero se lee peor.
+
+### Jerarquía visual
+
+Lo primero que ve un visitante es el gráfico, no el panel. El panel es una losa oscura, compacta, con muchas líneas del mismo tamaño. El único golpe de color fuerte es el botón turquesa de protegido. Los límites van en gris; el flotante es el número que cambia.
+
+Eso tiene sentido para quien ya opera: el gráfico cuenta el mercado y el panel cuenta el pacto. Para quien llega por primera vez, el orden se invierte mal. El ojo entra por las velas, y el panel queda como un cuadro de mandos pequeño al margen. El estado protegido se entiende antes que el motivo del cierre, porque el botón turquesa destaca más que las cifras.
+
+### Profesional o cargado
+
+Parece herramienta de terminal, no folleto. Fondo negro, tipografía de panel, datos de cuenta, sin adorno. Esa sobriedad es la parte profesional.
+
+A la vez va cargado. En el mismo cuadro conviven la barra de MetaTrader, las velas, el panel entero, el subtítulo, el candado y, al ampliar, los controles del reproductor. No es ruido de marketing. Es densidad de puesto de trading. Quien conoce MT5 lo reconoce. Quien no, puede sentir que hay demasiada información antes de saber qué mirar.
+
+En el reproductor de la home, sin ampliar, el panel se lee mal. Las cifras caben, pero no se leen de un vistazo. Ampliado, sí se distinguen límites, flotante y botones. La home enseña el clip a un tamaño en el que el panel pierde jerarquía.
+
+### Números y gráfico
+
+El gráfico se entiende rápido: cae, rebota, vuelve a moverse. Las velas tienen contraste suficiente sobre el negro.
+
+Los números del panel son legibles solo si el clip está ampliado o si el visitante se acerca. Hoy y semana, pérdida y ganancia, van en columnas cortas. El flotante cambia y por eso atrae. El 0,71 % del cierre sí se ve, porque aparece como frase de stop, no solo como dígito pequeño.
+
+El subtítulo del margen de 0,01 % ayuda, pero habla de una regla fina antes de que el visitante haya entendido el panel. Está bien para quien ya sabe que hubo un cierre. Para el primerizo, llega pronto y en letra pequeña.
+
+### Qué transmite a un visitante primerizo
+
+Transmite control y cuenta real. No parece un indicador de colores ni una promesa. Se ve un terminal trabajando: límites puestos, protección con hora de fin, flotante vivo.
+
+No se entiende del todo rápido. En los primeros segundos el panel dice *operando protegido*, pero no dice todavía qué va a pasar. El cierre se entiende al final, cuando coinciden tres cosas: el aviso del gráfico, la frase de stop del panel y el +0,71 %. Si el visitante no amplía, puede quedarse con la impresión de un gráfico oscuro y un recuadro de texto a la derecha.
+
+La frase del gráfico, *No reabras en caliente*, es clara y humana. El botón de protegido también. SML, noticias y horarios en OFF añaden seriedad, y también preguntas: el primerizo no sabe si eso está apagado porque no aplica o porque falta algo.
+
+### Positivo
+
+- Cuenta y terminal reales, no una maqueta.
+- El estado protegido tiene color propio y fecha.
+- El cierre deja rastro visible en gráfico y en panel, con el mismo 0,71 %.
+- El tono es de herramienta seria. Encaja con una web que no vende señales.
+
+### Negativo
+
+- En la home, sin ampliar, el panel es demasiado pequeño para leer límites y flotante.
+- La jerarquía favorece el gráfico; el panel, que es el producto, queda secundario.
+- Muchas líneas del mismo peso: límites, flotante, drawdown, SML, noticias y horarios compiten.
+- El final del clip se oscurece justo cuando el cierre debería leerse mejor.
+- Noticias y horarios en OFF pueden leerse como hueco, no como función aparcada.
+
+### Para qué sirve esta nota
+
+No es un encargo de rediseño. Es la impresión de un primer vistazo, para no discutir el panel de memoria. Si más adelante se retoca un clip, conviene mirar tres cosas: que el panel se lea en el tamaño de la home, que el cierre no se apague en el último segundo, y que un visitante nuevo entienda el stop sin tener que descifrar todas las filas.
+
+**Retomar:** *«impresión del panel en los clips»* · *«panel clip precisión»*.
+
+---
+
 ## Instalación — dos canales (25 ago 2026)
 
 **No mezclar:**
@@ -115,14 +284,14 @@ Documento de contenido/copy actual para revisión de equipo.
 **Trazabilidad, segundo 15:** la frase cambia a mitad de vídeo. Desde el segundo 15: *Atribución clara en tus cierres: tevsys lo mandó, MT5 lo cerró*. Sin commit. Retomar: *«trazabilidad segundo 15»*.
 **Trazabilidad, variante 1:** desde el segundo 15: *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. La primera frase no cambia. Sin commit. Retomar: *«trazabilidad variante 1»*.
 **Mundo swing, 28 dic:** sección propia entre los cuatro vídeos y los escenarios. Título *Mundo swing*. Texto: *Hay un caso que no cabe en una línea. Entra y míralo.* La micro propia no existe aún: *Entrar* no abre página; debajo, *Página propia, en preparación*. Sale la línea pequeña de la operación que cruza días. Sin commit. Retomar: *«mundo swing home»*.
-**Plan Mundo swing, 28 dic noche:** todavía no cableado. En la home el bloque lleva título, el microclip del cruce de día y un texto de enganche. El clip está por grabar: operación abierta a las 19:43 en Infinox, límites holgados, reloj del PC cruzando a 00:00 y el panel gestionando solo. Al pinchar se entra en Cómo funciona, anclado en swing, y lo primero es el cruce de día, no la lista de funciones. HyperClose selectivo y el resto de piezas de swing van después, al bajar. El vídeo actual de Cómo funciona, `tevsys-mc-panel-te-habla-swing-70s.mp4`, enseña el overnight pero no el cruce. La guía de 75 s sí lo enseña y sirve de referencia. Pendiente: dejar la home más escueta y no repetir lo que ya cuentan los clips o las micros. Sin commit. Retomar: *«plan mundo swing»*.
+**Plan Mundo swing, 28 dic noche — actualizado al cierre de la sesión:** el cableado sigue sin publicarse. *Entrar* no navega. El destino acordado es Cómo funciona, anclado en swing, con el cruce de día primero y HyperClose selectivo después. El fundador da por grabado el clip en Infinox (19:43, reloj a 00:00); al cerrar la sesión no estaba colgado. El clip de 70 s no lo sustituye. Estado vigente: § *Sesión web 28 dic 2026 noche*. Retomar: *«plan mundo swing»* · *«varios caminos un destino»*.
 - **Escenarios de la home, 28 dic:** el título sigue. Debajo, *Sesión Nasdaq real (~3:47) →* es enlace a la evidencia y arranca el vídeo. La operación que cruza días ya no va en esta lista: pasó al bloque Mundo swing. **Guías** agrupa *Empezar de cero* y *Puesta en marcha*. El botón Nasdaq de arriba no cambia. El CTA ámbar sigue. Retomar: *«guías aparte»* · *«Nasdaq clicable escenarios»*. V12 **(guiasAparteNasdaqInvite)**.
 - **Mid-home microclips (29 ago noche · aterrizaje 27 dic):** el aterrizaje de *Empezar de cero* en *Condición innegociable* se mantiene. El reparto entre escenario y guías queda en la viñeta del 28 dic. V12 **(desdeCeroAterrizaje)**.
 - **Guía Desde cero (22 dic 2026 · cierre 27 dic):** `/como-funciona#desde-cero` ES|EN · eyebrow **Condición innegociable** · título *Desde cero, siempre* · lead igual · escenario tipo Intradía, con los dos vídeos operativos. Centro + miniatura 1 = vídeo *60 s* de primera carga con operación abierta (`tevsys-pasiva-carga-inicial.mp4`, `?v=20261222`). Miniatura 2 = *¿Abres una operación con tevsys cargado y sin bloquear límites?* · *63 s*. Póster del segundo 24: panel en observación pasiva (`tevsys-pasiva-ya-cargado-poster.jpg`, `?v=20261227`). Vídeo 2: `tevsys-pasiva-ya-cargado.mp4` (`?v=20261227`); Gabi lo revisó entero y lo dio por bueno. `#videoclip-pasiva` sigue en still. V12 **(desdeCeroCargaInicialWeb)** · **(desdeCeroVideo2)** · **(desdeCeroDuraciones)**.
 - **Puesta en marcha (21 ago):** `/como-funciona#puesta-en-marcha` · *Instalar y fijar límites* · enlace primario al minuto de config + instalar. Tras Desde cero / antes de clips.
 - **Tu ID tevsys (21 oct 2026):** `/como-funciona#tu-id-tevsys` ES|EN — remake ~37 s + Penguin · overlays identificador personal (no gancho “TVS”) · copy sección: instalas→último cierre. V12 **(mcTuIdRemake)**.
 - **Home definición (9 sep · lead 15 dic · atribución 18 dic noche):** apertura *tevsys es un software de gobernanza para la cuenta del trader en MetaTrader 5* · 3.º beat *acta desde la instalación* · diagrama simétrico: convergencia en *Atribución clara en tus cierres* · *¿Cuánto fue decisión de TEVSYS?* · *¿Cuánta ejecución en MT5?* · convergencia en *Todo en acta, cada día.* · subrayado *lo demuestra, operativa a operativa*. V12 **(homeLeadGobernanza)** · **(homeAttributionCopySlim)**.
-- **Home «para quién» + academias (14–15 dic 2026 · cierre 18 dic):** tras definición: *No es un solo perfil.* · chips **clicables**, en este orden: Trader individual → Para quién · Academias → `/company/academias` (desde 21 dic; el destino Empresas quedó atrás) · Swing → overnight · Fondeo → Para quién · *Para quién →* · mini-caja *¿Formáis bien?* · cierre *Con todo el proceso demostrable. Curva de aprendizaje real.* · *Empresas →*. Título y líneas anteriores de la caja, de momento, intactos. Inglés sin este cierre. V12 **(homeAudienceChipsDoors)** · **(homeAudienceAcademyFold)** · **(homeAcademiaCierre)**.
+- **Home «para quién» + academias (14–15 dic 2026 · cierre 18 dic; píldora 28 dic noche):** el histórico de diciembre queda debajo. Estado vivo al 28 dic noche: lista de perfiles, sin el enlace ámbar *Para quién →*. La píldora va después de la lista, separada por una línea gris. Título *Academias. El alumno lo demuestra, vosotros también.* Tres puntos, el tercero otra vez *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* Remate más pequeño: *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* Detalle: § *Sesión web 28 dic 2026 noche*. Las menciones antiguas de *Para quién →* y de la mini-caja *¿Formáis bien?* son historia, no el copy actual. V12 **(homeAudienceChipsDoors)** · **(homeAudienceAcademyFold)** · **(homeAcademiaCierre)**.
 - **Actos post-Capital (30 ago · update 11 sep):** … → auditoría → ~~*De cero a protegido* placeholder~~ **retirado de la web** (concepto en `zeroToProtected` para guión futuro) → Vigilancia / FAQ… Guía **Desde cero** sigue. V12 **(cfZeroProtectedOff)**.
 - **Configurar límites 1 min (20–21 ago):** casa `/configuracion#configurar-limites` · MC-CF-026 · ~1:15 · **Advanced/Pro (semana)** · Essential = guía larga debajo · footer Guías (**21 ago:** minuto bajo Adv/Pro, no Essential) · `?v=20260820c`.
 - **Fin de semana guía (21 ago):** `/configuracion-fin-de-semana` — MP4 2:01 retirado (cara vieja); hueco *Vídeo en preparación* + pasos escritos.
@@ -434,7 +603,7 @@ Ver handoff hero.
 - **Tres frases:** seguimiento del recorrido de cada alumno · el panel en la operativa, trazabilidad completa y contrastable con MT5 · trato a medida para grupos y salas; no juzgamos vuestra estrategia. EN alineado.
 - **Formulario:** nombre, nombre de la academia, qué buscáis. Empresas sigue aparte, con enlace *Empresas →*.
 - **Home:** píldora Academias y chip Academias → esta URL. Chip Empresas sigue a `/company/empresas`. V12 **(academiasFormularioTresFrases)**.
-- **Home, remate de la píldora (28 dic 2026, local sin commit):** debajo de los tres puntos, *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* EN: *For your academy: demo version and support throughout the process. Tell us what you are looking for.* V12 **(homeAcademiaOferta)**.
+- **Home, remate de la píldora (28 dic 2026):** debajo de los tres puntos, *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* EN: *For your academy: demo version and support throughout the process. Tell us what you are looking for.* Al cierre de la sesión el remate va un peldaño más pequeño que los tres puntos. El commit `aa7f531` dejó el texto; el tamaño menor y el tercer punto restaurado pueden seguir sin commit. V12 **(homeAcademiaOferta)**. Estado vivo: § *Sesión web 28 dic 2026 noche*.
 
 ## Micro-página Empresas (`/company/empresas`)
 

@@ -4,6 +4,82 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Sesión web 28 dic 2026 noche — cableado, academias, micros y lectura de tráfico
+
+Documento de retoma. El detalle de cada paso anterior del mismo día sigue en las entradas de debajo. Esta entrada manda si una línea vieja contradice el estado de ahora. Sin commit de esta documentación. La home local no está subida a producción en estos últimos ajustes de la píldora.
+
+**Retomar:** *«sesión web 28 dic noche»* · *«varios caminos un destino»* · *«academias tercer punto restaurado»*.
+
+## Decisiones de color del panel (28 dic 2026)
+
+Solo documentación. Sin cambio de código, clips ni imágenes.
+
+- **Jerarquía visual.** Queda como propuesta pendiente. No se aplica ahora: el foco es la web, y no se toca el código del panel. Si más adelante se aprueba, iría a todo Mundo Swing, no solo al clip de precisión.
+- **Crimson.** Matiz: en el panel, el rojo se usa donde sea una señal relevante, no solo en stops de pérdida. Inventario del código de hoy, sin tocar: stop de pérdida y de drawdown en línea 1 y esquina, con crimson suavizado `205, 28, 52`; flotante del día por debajo de −1 %; flotante de la semana por debajo de −2 %; drawdown negativo con el día ya no positivo; trading algorítmico apagado, sin conexión y error interno; frase de noticia a menos de 5 minutos o bloqueada; hint de validación en fondo claro. Los modales usan Crimson aparte y no entran en esta decisión.
+- **Naranja.** Se mantiene como está.
+- **Dos temas.** El panel debe leerse en fondo blanco y en fondo negro, sin que uno quede recargado y el otro plano. Llegó la captura clara de la demo IC `90019214`: stop de pérdida en rojo, flotante −0,55 % en naranja, protegido en teal. El blanco se lee y queda más plano; el negro del clip se ve más denso. Sin tocar el panel.
+- **Verde.** En la captura clara, el verde visible es el botón protegido, teal `0, 128, 128`, el mismo que en negro. No es chillón: es el bloque firme del panel. Contrasta bien con el oro del flotante y con el Crimson del stop. Conclusión: dejarlo. Falta ver el verde de un P&L positivo en fondo blanco.
+- **Panel.** No se modificó `TGP_MODULAR_SKELETON_V11.mq5` ni ningún archivo MQL5.
+- **Dónde:** `CONTENIDO_WEB_TEVSYS_LANDING.md` § *Decisiones de color del panel*.
+- **Retomar:** *«decisiones color panel»* · *«crimson panel»* · *«panel blanco y negro»*.
+
+## Impresión del panel en los clips (28 dic 2026)
+
+- **Qué:** nota de lectura, sin cambio de web. En la home local se revisó el clip de precisión. El de swing no está colgado. El panel se ve profesional y de terminal, pero denso; en la home sin ampliar las cifras se leen mal; el cierre se entiende al final, cuando gráfico y panel dicen +0,71 %.
+- **Dónde:** `CONTENIDO_WEB_TEVSYS_LANDING.md` § *Impresión del panel en los clips*.
+- **Retomar:** *«impresión del panel en los clips»*.
+
+### 1. Cableado de la home: varios caminos, un destino
+
+**Qué se acordó.** La home no tiene que contar otra vez lo que ya vive en una página profunda. Cada puerta de la home lleva a un solo sitio, y ese sitio enseña la pieza de verdad.
+
+- **Mundo swing.** La entrada principal es el clip del cruce de día, no la lista de funciones. Al pinchar se entra en Cómo funciona, anclado en swing, y lo primero es el cruce. HyperClose selectivo y el resto de piezas de swing van después, al bajar, como capas.
+- **Regla de no repetir.** Si el clip o la micro ya lo cuentan, la home no lo vuelve a explicar. Por eso el bloque de escenarios soltó la línea de la operación que cruza días: esa historia pasa a Mundo swing.
+- **Por qué.** Cómo funciona era el único destino profundo, y el tráfico se concentraba ahí. Si la home repite el relato, la página profunda deja de hacer falta y el visitante no llega al caso que demuestra el producto.
+
+**Qué está hecho y qué no.** El bloque **Mundo swing** existe en la home, entre los cuatro vídeos y los escenarios. El botón *Entrar* todavía no navega: debajo sigue *Página propia, en preparación*. El clip del cruce aún no está colgado. No tratar el cableado como publicado.
+
+**Clip.** El fundador da por grabado el cruce en Infinox: operación abierta a las 19:43, límites holgados, reloj del PC cruzando a 00:00 y el panel gestionando solo. Al documentar esta noche, ese archivo no está en `public/videos` ni colgado. El vídeo actual de Cómo funciona, `tevsys-mc-panel-te-habla-swing-70s.mp4`, enseña el overnight, no el cruce. La guía overnight de 75 s sí enseña el cruce y sirve de referencia de montaje, no de sustituto del clip nuevo.
+
+### 2. Bloque de academias
+
+Orden de lectura que quedó: título centrado, subtítulo debajo, tres puntos, remate más pequeño, *Academias →*. La píldora entera sigue llevando a `/company/academias`.
+
+- **Sale el enlace ámbar *Para quién →*.** Estaba debajo de la lista de perfiles, justo antes de la píldora. Competía con las puertas de la lista y con el bloque de academias. La lista ya nombra los perfiles; el enlace extra no añadía un destino nuevo y ensuciaba el paso a la píldora.
+- **La línea gris se duplica, no se mueve la original.** La línea de *No opera por ti, cumple lo que tú decides* se queda donde está. Debajo del título *No es un solo perfil* no va separador: ese título abre la lista, no la cierra. La copia va entre la lista —el último perfil es Empresas— y la píldora de academias. Así Empresas y Academias no se leen como el mismo bloque, y la píldora no queda pegada a la lista.
+- **Móvil, título con peso.** *Academias.* centrado y con peso. Debajo, *El alumno lo demuestra, vosotros también.*, también centrado y con aire. La píldora se ensancha. El subtítulo pegado al título no se leía, y una etiqueta pequeña en una esquina se rechazó: parecía un parche, no un título.
+- **Tercer punto, frase restaurada.** Queda otra vez: *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* La versión corta, *Te mostramos qué ocurre en la cuenta bajo vuestras reglas*, se probó para no repetir la palabra academia y se retiró en escritorio: perdía el *no juzgamos*, que es el golpe del punto. El formato es el mismo que los otros dos puntos: una sola pieza, cabeza marcada y remate subrayado. No se parte en dos bloques. En escritorio cabe en una línea. En móvil la frase no cabe en una línea; envuelve dentro de la misma pieza y se lee entera, sin cortarse.
+- **Remate más pequeño.** *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* El texto no cambia. Baja un peldaño de tamaño para que cierre el bloque sin pesar más que los tres puntos. En escritorio va a `0.9rem`; en móvil, a `0.82rem`.
+- **Inglés, no alineado en esta pasada.** El tercer punto inglés sigue en *We don’t judge the strategy. We see what they do under your academy rules.* No se tocó porque el pedido era la frase española. Al retomar, decidir si el inglés recupera la frase larga.
+
+**No reabrir sin pedido:** partir el tercer punto en dos bloques; volver a la frase corta; poner *Academias* pequeño en una esquina; devolver el enlace ámbar *Para quién →*; poner un separador bajo *No es un solo perfil*.
+
+### 3. Micropáginas: clips pendientes
+
+No hay página propia `/features/swing`. Swing vive dentro de Cómo funciona, en la sección de operación swing.
+
+- **HyperClose** (`/features/hyperclose`). El copy del selectivo ya está: si la operación swing cruza el día, no se puede ampliar; HyperClose cierra solo la nueva y la abierta sigue. El hueco del vídeo selectivo sigue en marca, sin microclip. El de día OFF, igual. El vídeo central de HyperClose sí está.
+- **Precisión** (`/features/precision`). El vídeo héroe Nasdaq sigue. El clip corto de la home, con el margen de 0,01 %, no sustituye a la micro. Faltan microclips propios de la página donde el relato pide pieza corta y hoy hay vídeo largo, captura o hueco.
+- **Swing.** Falta el microclip del cruce para la home y para abrir la sección swing. Hasta colgarlo, no rellenar el hueco con el clip de 70 s: ese clip cuenta el estado overnight, no el momento en que el día cambia.
+
+**Por qué queda pendiente y no se finge cerrado.** El visitante que entra por una puerta tiene que ver el hecho, no un still de marca. Colgar un clip que enseña otra cosa repetiría el error de mandar todo a Cómo funciona sin enseñar el cruce.
+
+### 4. Analytics
+
+La medición es Vercel Web Analytics. En esta sesión se miró el tráfico publicado, no la vista previa.
+
+- **Lectura.** Cómo funciona era el único destino profundo. El tráfico se concentraba ahí porque las demás puertas de la home no llevaban a una página con pieza propia, o llevaban y el relato ya estaba repetido antes de llegar.
+- **Por qué importa para el cableado.** Si cada camino de la home aterriza en un destino con su clip, el tráfico puede repartirse. Si se sigue mandando todo a Cómo funciona y además se repite el texto en la home, el dato de visitas no dice qué pieza interesó.
+- **Vista previa.** `localhost:4321` entra en modo desarrollo y no envía visitas a la propiedad de producción. Abrir la web publicada sí cuenta, salvo el opt-out `va-disable` de ese navegador. Esta sesión no cambió el código de analytics.
+
+### 5. Limpieza en curso y docs que ya no cuadran
+
+Se está haciendo una limpieza importante de la web, y el conjunto queda mejor que antes: menos repetición, puertas más claras, píldora de academias más legible. **Cómo funciona sigue por pulir.** No dar esa página por cerrada al retomar el cableado de swing.
+
+Hay muchos MD desactualizados por este cableado y por las micropáginas cambiadas. Antes de opinar o de implementar, contrastar con el código vivo y con esta entrada. No fiarse solo de un handoff viejo, de `academias-home-decisiones.md` (pasada del 20 dic) ni de párrafos anteriores de `CONTENIDO_WEB_TEVSYS_LANDING.md` que aún digan que el clip está por grabar, que el remate no está, o que la home sigue mostrando *Para quién →*.
+
+**También en la misma sesión, ya documentado debajo y en parte commitado:** cuatro clips en la home (panel, precisión, trazabilidad, HyperClose) con subtítulo; guías separadas de los escenarios; Nasdaq clicable; sección Mundo swing aún sin destino.
+
 ## Home — remate de academias: demo y acompañamiento (28 dic 2026)
 
 - **Qué:** en la píldora de academias de la home, debajo de los tres puntos y encima de *Academias →*, entra un cierre propio: *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.*

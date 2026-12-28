@@ -861,7 +861,7 @@
 		position: relative;
 		isolation: isolate;
 		margin: 0;
-		padding: 1.2rem 6.42rem 1.3rem 5.22rem;
+		padding: 1.7rem 6.42rem 1.8rem 5.22rem;
 		border: 0;
 		border-radius: 0;
 		background: transparent;
@@ -924,12 +924,23 @@
 		filter: drop-shadow(0 14px 26px rgba(40, 48, 62, 0.16));
 	}
 	.tevsys-home-audience__academy-title {
-		margin: 0 0 calc(1.05rem - 8px) 1.2rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.78rem;
+		margin: 0 -6.42rem 1.55rem -5.22rem;
+		padding: 0 1.4rem;
 		font-size: clamp(1.14rem, 1.25vw + 0.38rem, 1.3rem);
 		font-weight: 650;
 		line-height: 1.3;
 		letter-spacing: -0.015em;
+		text-align: center;
 		color: rgba(246, 248, 252, 0.98);
+	}
+	.tevsys-home-audience__academy-title-link {
+		font-size: 1em;
+		font-weight: 700;
+		letter-spacing: -0.015em;
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-title {
 		color: rgba(28, 34, 45, 0.96);
@@ -956,7 +967,7 @@
 		position: relative;
 		z-index: 1;
 		/* Anula el padding asimétrico de la píldora; el eje fino se iguala en escritorio al puente. */
-		margin: 0.95rem -6.42rem 0 -5.22rem;
+		margin: 1.2rem -6.42rem 0 -5.22rem;
 		text-align: center;
 	}
 	@media (min-width: 769px) {
@@ -967,13 +978,13 @@
 	}
 	@media (max-width: 768px) {
 		.tevsys-home-audience__academy-cta {
-			margin: 0.95rem 0 0;
+			margin: 1.15rem 0 0;
 			transform: none;
 		}
 		.tevsys-home-audience__academy-offer {
-			margin-top: 1rem;
-			padding-top: 0.8rem;
-			font-size: 0.9rem;
+			margin-top: 1.2rem;
+			padding-top: 0.95rem;
+			font-size: 0.82rem;
 			text-align: center;
 		}
 	}
@@ -981,16 +992,20 @@
 		cursor: pointer;
 	}
 	.tevsys-home-audience__academy-title-accent {
-		display: inline-block;
+		display: block;
 		position: relative;
 		max-width: 100%;
+		font-size: 0.92em;
+		font-weight: 550;
+		letter-spacing: -0.01em;
+		text-align: center;
 	}
 	.tevsys-home-audience__academy-title-accent::after {
 		content: '';
 		display: block;
 		height: 3px;
-		margin: 0.16rem 0 0 0.72em;
-		width: calc(100% - 0.72em);
+		margin: 0.28rem auto 0;
+		width: min(100%, 14.5rem);
 		border-radius: 999px;
 		background: linear-gradient(
 			90deg,
@@ -1010,9 +1025,9 @@
 	.tevsys-home-audience__academy-hook,
 	.tevsys-home-audience__academy-line,
 	.tevsys-home-audience__academy-close {
-		margin: 0 0 0.72rem;
+		margin: 0 0 0.95rem;
 		font-size: inherit;
-		line-height: 1.45;
+		line-height: 1.5;
 	}
 	.tevsys-home-audience__academy-item {
 		position: relative;
@@ -1064,16 +1079,17 @@
 	}
 	/* Tras el reorden, la tercera frase es academy-line: el mismo aire que hay entre la 1 y la 2. */
 	.tevsys-home-audience__academy-line {
-		margin-top: 0.72rem;
+		margin-top: 0.95rem;
+		white-space: nowrap;
 	}
 	.tevsys-home-audience__academy-offer {
 		position: relative;
 		z-index: 1;
-		margin: 1.15rem 0 0;
-		padding: 0.85rem 0 0;
+		margin: 1.45rem 0 0;
+		padding: 1.05rem 0 0;
 		border-top: 1px solid rgba(148, 163, 184, 0.18);
-		font-size: 0.98rem;
-		font-weight: 550;
+		font-size: 0.9rem;
+		font-weight: 500;
 		line-height: 1.45;
 		letter-spacing: -0.01em;
 		color: rgba(236, 240, 246, 0.96);
@@ -1274,25 +1290,34 @@
 			clip-path: inset(0 round 1.7rem);
 		}
 		.tevsys-home-audience__academy {
-			width: 100%;
-			max-width: 100%;
-			padding-left: 0.85rem;
-			padding-right: 0.85rem;
+			width: calc(100vw - 1.35rem);
+			max-width: calc(100vw - 1.35rem);
+			margin-inline: 0;
+			margin-left: calc((100% - (100vw - 1.35rem)) / 2 - 0.6rem);
+			padding: 1.35rem 0.5rem 1.45rem;
+			box-sizing: border-box;
 		}
 		.tevsys-home-audience__academy-title {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			gap: 0.48rem;
-			margin: 0.1rem 0 1.15rem;
-			font-size: 1.02rem;
+			gap: 0.62rem;
+			margin: 0.15rem 0 1.4rem;
+			padding: 0;
+			font-size: 1.08rem;
 			text-align: center;
+		}
+		.tevsys-home-audience__academy-title-link {
+			font-size: 1em;
+			font-weight: 700;
+			letter-spacing: -0.015em;
 		}
 		.tevsys-home-audience__academy-title-accent {
 			display: block;
 			white-space: normal;
 			max-width: 100%;
-			font-size: 0.78rem;
+			font-size: 0.9rem;
+			font-weight: 550;
 			letter-spacing: -0.02em;
 			line-height: 1.35;
 			text-align: center;
@@ -1317,6 +1342,15 @@
 		}
 		.tevsys-home-audience__academy-item {
 			white-space: normal;
+		}
+		.tevsys-home-audience__academy-line {
+			white-space: normal;
+			font-size: inherit;
+			letter-spacing: normal;
+		}
+		.tevsys-home-audience__academy-offer {
+			font-size: 0.82rem;
+			font-weight: 500;
 		}
 		.tevsys-home-audience__academy-item::after {
 			content: none;
@@ -1429,6 +1463,20 @@
 		margin: calc(clamp(3.4rem, 7vw, 4.6rem) - 10px) 0 0;
 		padding: 0.35rem 0 calc(clamp(2.35rem, 5vw, 3.5rem) - 10px);
 		background: transparent;
+	}
+	/* Móvil: el aire de Empresas → línea → píldora iguala el de arriba (frase → línea → título). Escritorio no se toca. */
+	@media (max-width: 768px) {
+		.tevsys-home-hero-bridge.tevsys-home-bridge--audience-after {
+			padding-top: calc(clamp(1.15rem, 2.6vw, 1.85rem) + 14px);
+			/* Línea → píldora = frase de cierre → línea de arriba (57,48 px en 390). */
+			padding-bottom: calc(clamp(0.7rem, 1.6vw, 1rem) + 44.89px);
+		}
+	}
+	/* Escritorio: línea → píldora = frase de cierre → línea de arriba. Móvil intacto. */
+	@media (min-width: 769px) {
+		.tevsys-home-hero-bridge.tevsys-home-bridge--audience-after {
+			padding-bottom: calc(clamp(3.4rem, 7vw, 4.6rem) - 10px + 0.35rem);
+		}
 	}
 	.tevsys-home-band--cards > .feature-card__section {
 		margin-top: clamp(0.55rem, 1.6vw, 1.05rem);
@@ -1887,14 +1935,22 @@
 		background: currentColor;
 	}
 	@media (max-width: 768px) {
+		/* Móvil: el wrap libre dejaba tres nombres arriba y trazabilidad sola. Dos columnas fijas. Escritorio intacto. */
 		.tevsys-home-video-names {
-			gap: 0.15rem 1.7rem;
-			margin-top: 0.8rem;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			justify-items: center;
+			align-items: center;
+			gap: 0.05rem 0.4rem;
+			width: min(20.5rem, 100%);
+			margin: 0.8rem auto 0;
 		}
 		.tevsys-home-video-names__btn {
+			width: auto;
 			min-height: 2.75rem;
 			padding: 0.7rem 0.2rem 0.85rem;
 			font-size: 1.02rem;
+			text-align: center;
 		}
 		.tevsys-home-video-names__btn.is-active::after,
 		.tevsys-home-video-names__btn[aria-selected='true']::after {

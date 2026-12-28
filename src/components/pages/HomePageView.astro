@@ -193,9 +193,13 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 							)
 						}
 						<p class="tevsys-home-audience__academy-line tevsys-home-audience__academy-item">
-							{t.academyBlockLine2Lead ? (
+							{t.academyBlockLine2Rest ? (
 								<>
-									<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
+									{t.academyBlockLine2Lead ? (
+										<>
+											<strong class="tevsys-home-audience__academy-lead">{t.academyBlockLine2Lead}</strong>{' '}
+										</>
+									) : null}
 									<span class="tevsys-home-audience__academy-rest tevsys-home-audience__academy-rest--trace">{t.academyBlockLine2Rest}</span>
 								</>
 							) : (
