@@ -434,6 +434,7 @@ Ver handoff hero.
 - **Tres frases:** seguimiento del recorrido de cada alumno · el panel en la operativa, trazabilidad completa y contrastable con MT5 · trato a medida para grupos y salas; no juzgamos vuestra estrategia. EN alineado.
 - **Formulario:** nombre, nombre de la academia, qué buscáis. Empresas sigue aparte, con enlace *Empresas →*.
 - **Home:** píldora Academias y chip Academias → esta URL. Chip Empresas sigue a `/company/empresas`. V12 **(academiasFormularioTresFrases)**.
+- **Home, remate de la píldora (28 dic 2026, local sin commit):** debajo de los tres puntos, *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* EN: *For your academy: demo version and support throughout the process. Tell us what you are looking for.* V12 **(homeAcademiaOferta)**.
 
 ## Micro-página Empresas (`/company/empresas`)
 

@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — remate de academias: demo y acompañamiento (28 dic 2026)
+
+- **Qué:** en la píldora de academias de la home, debajo de los tres puntos y encima de *Academias →*, entra un cierre propio: *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.*
+- **Inglés:** *For your academy: demo version and support throughout the process. Tell us what you are looking for.*
+- **No se toca:** el título ni los tres puntos. El resto de la home tampoco.
+- **Sin commit** y sin subir a producción.
+- **Retomar:** *«remate academias demo»* · *«homeAcademiaOferta»*.
+
 ## Home — plan de cableado Mundo swing (28 dic 2026)
 
 Acuerdo de la llamada. Todavía no está cableado. Sin commit.

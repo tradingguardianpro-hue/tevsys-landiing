@@ -64,6 +64,8 @@ export const homeCopy = {
 		academyBlockClose: 'Una oportunidad que ninguna academia había tenido: demostrar su calidad con datos reales.',
 		academyBlockCloseLead: 'Una oportunidad que ninguna academia había tenido:',
 		academyBlockCloseRest: 'demostrar su calidad con datos reales.',
+		academyBlockOffer:
+			'Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.',
 		academyBlockLink: 'Academias →',
 		academyBlockHref: '/company/academias',
 		/* Postura home (14 nov 2026): gancho anti-dopamina + filtro — debajo del hero. */
@@ -341,6 +343,8 @@ export const homeCopy = {
 		academyBlockClose: 'An opportunity no academy had before: proving its quality with real data.',
 		academyBlockCloseLead: 'An opportunity no academy had before:',
 		academyBlockCloseRest: 'proving its quality with real data.',
+		academyBlockOffer:
+			'For your academy: demo version and support throughout the process. Tell us what you are looking for.',
 		academyBlockLink: 'Academies →',
 		academyBlockHref: '/company/academias',
 		/* Home stance (14 Nov 2026): anti-dopamine hook + filter — under hero. */

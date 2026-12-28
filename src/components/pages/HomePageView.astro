@@ -202,6 +202,11 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 								t.academyBlockLine2
 							)}
 						</p>
+						{
+							t.academyBlockOffer && (
+								<p class="tevsys-home-audience__academy-offer">{t.academyBlockOffer}</p>
+							)
+						}
 						<p class="tevsys-home-audience__academy-cta">
 							<a class="tevsys-home-audience__empresas" href={L(t.academyBlockHref)}>{t.academyBlockLink}</a>
 						</p>
