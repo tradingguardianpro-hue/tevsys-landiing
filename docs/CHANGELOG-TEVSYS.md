@@ -4,6 +4,37 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — trazabilidad: segunda frase, variante 1 (28 dic 2026)
+
+- **Qué:** la segunda frase del clip de **trazabilidad** pasa a *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. La primera se queda: *Trazabilidad desde la instalación: límites pactados y cierres*. El cambio sigue en el segundo 15.
+- **Póster:** `?v=20261228y`. Sin commit y sin subir a producción.
+- **Retomar:** *«trazabilidad variante 1»* · *«tevsys manda la orden»*.
+
+## Home — trazabilidad: subtítulo a mitad y atribución más clara (28 dic 2026)
+
+- **Qué:** en el clip de **trazabilidad**, la frase cambia en el segundo 15, no en el corte a blanco. Hasta entonces: *Trazabilidad desde la instalación: límites pactados y cierres*. Desde el segundo 15: *Atribución clara en tus cierres: tevsys lo mandó, MT5 lo cerró*.
+- **Por qué:** a mitad de vídeo se entiende antes quién mandó el cierre y quién lo ejecutó. En el segundo 15 la pantalla sigue en MT5; el informe blanco llega después.
+- **Póster:** `?v=20261228x`. Sin commit y sin subir a producción.
+- **Retomar:** *«trazabilidad segundo 15»* · *«tevsys lo mandó MT5 lo cerró»*.
+
+## Home — trazabilidad con subtítulo que cambia en el corte a blanco (28 dic 2026)
+
+- **Qué:** el clip de **trazabilidad** deja las dos opciones intercambiables. Lleva una sola pista. Hasta el fotograma en que la pantalla pasa a blanco, abajo a la izquierda: *Trazabilidad desde la instalación: límites pactados y cierres*. Desde ese fotograma, a los 22,47 s: *Atribución clara en tus cierres: tevsys y MT5*.
+- **Ajuste de frase:** el dictado traía *TEPSIS*; en el vídeo queda **tevsys**. Las dos opciones *opción 1* y *opción 2* salen de la home.
+- **Lectura:** sobre el informe blanco el subtítulo lleva fondo oscuro suave.
+- **Póster:** `?v=20261228w`. El original de Descargas no se modifica. Sin commit y sin subir a producción.
+- **Retomar:** *«trazabilidad subtítulo al corte»* · *«homeTrazabilidadCorteBlanco»*.
+
+## Home — clip de trazabilidad para elegir subtítulo (28 dic 2026)
+
+- **Qué:** bajo *No es solo un EA*, la línea de nombres suma **trazabilidad** como cuarto vídeo, después de panel, HyperClose y precisión. Al abrirlo aparecen **opción 1** y **opción 2** para comparar el subtítulo. La frase todavía no está cerrada.
+- **Opción 1:** *Trazabilidad desde la instalación: lo registrado y contrastado*.
+- **Opción 2:** *Cada cierre, atribuido y verificable en MT5*.
+- **Lectura:** el subtítulo va abajo a la izquierda. Sobre el informe blanco de MT5 lleva un fondo oscuro suave, porque el texto blanco solo no se leía.
+- **Pósters:** un fotograma de cada opción, `?v=20261228u`. El original de Descargas no se modifica.
+- **Se queda:** panel como vídeo de arranque. Sin commit y sin subir a producción.
+- **Retomar:** *«trazabilidad en la home»* · *«opción 1 o 2 subtítulo»*.
+
 ## Home — clips con subtítulo: panel, HyperClose y precisión (28 dic 2026)
 
 - **Qué:** bajo *No es solo un EA*, la línea de nombres pasa a **panel**, **HyperClose** y **precisión**. Cada nombre abre su vídeo con el subtítulo fijo abajo a la izquierda. Trazabilidad sigue sin clip.
