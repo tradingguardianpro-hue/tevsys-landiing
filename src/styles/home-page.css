@@ -2407,7 +2407,8 @@
 	/* Mismo negro que la pÃ¡gina: la viÃ±eta del PNG + filtro integran con el scroll */
 	.tevsys-card__image {
 		flex-shrink: 0;
-		aspect-ratio: 16/10;
+		/* Un peldaño más bajo que 16/10: la carta pesaba casi una pantalla. Móvil sigue con su tope. */
+		aspect-ratio: 16/9;
 		overflow: hidden;
 		background-color: var(--theme-bg);
 		line-height: 0;
@@ -2815,6 +2816,28 @@
 			box-shadow:
 				inset 0 1px 0 rgba(255, 255, 255, 0.06),
 				inset 0 -16px 32px rgba(0, 0, 0, 0.22);
+			/* Móvil: la imagen ya es corta. Se baja el alto apretando el aire del texto, no la foto. */
+			padding: 1.05rem 2.35rem 1.2rem 1.15rem;
+		}
+		.tevsys-card__title-row {
+			margin-bottom: 0.55rem;
+		}
+		.tevsys-card__content p {
+			margin-bottom: 0.62rem;
+			line-height: 1.48;
+		}
+		.tevsys-card__content p.feature-card__hook {
+			margin-bottom: 0.7rem;
+			line-height: 1.42;
+		}
+		.tevsys-card__content .feature-card__evidence-case,
+		.tevsys-card__content .feature-card__evidence-stat,
+		.tevsys-card__content .feature-card__evidence-proofline {
+			margin-bottom: 0.4rem;
+			line-height: 1.42;
+		}
+		.tevsys-card__content .feature-card__evidence-stat {
+			margin-bottom: 0.48rem;
 		}
 
 		.plans-grid {
