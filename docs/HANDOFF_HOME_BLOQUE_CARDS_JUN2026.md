@@ -1,6 +1,6 @@
 # Handoff — Home + cierre visual (cohesión jun 2026)
 
-**Última actualización:** 27 dic 2026 noche — arranque mañana: *«línea de nombres»*. Con al menos dos vídeos reales, el vídeo sigue a todo el ancho y debajo va una línea de nombres. Hoy solo está el del panel: no montar la línea. No pila 3D. Detalle: CHANGELOG web § *línea de nombres* · V12 **(lineaNombresHome)**.
+**Última actualización:** 28 dic 2026 — el segundo vídeo real ya está en la home: el panel desde el onboarding, sin recorte. El de unos 30 s sigue llamándose **HyperClose** y queda guardado. El título del bloque sigue siendo *No es solo un EA*. La línea de nombres no se monta. Detalle: CHANGELOG web § *vídeo panel onboarding en home* · V12 **(homeVideoActualHyperClose)**.
 
 **Antes, mismo día:** bajo las cuatro cartas: *No es solo un EA* + un vídeo del panel; baraja 3D aparcada (`?baraja=1`). Invite de escenarios debajo, sin cambio de copy. *Empezar de cero* aterriza en *Condición innegociable*. V12 **(homePanelSoloBarajaAparcada)** · **(desdeCeroAterrizaje)**.
 

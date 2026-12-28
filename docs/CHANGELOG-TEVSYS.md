@@ -4,13 +4,33 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — vídeo panel onboarding en home (28 dic 2026)
+
+- **Qué:** se añade el segundo vídeo real del bloque *No es solo un EA*. El bucle de `public/videos/home/tevsys-panel-loop-home.mp4` pasa a ser el corte del panel desde el onboarding: unos 52 s, sin recorte. Enseña Inputs, el panel, las tres guías que parpadean, compactar, el modal del ID y el estado protegido.
+- **HyperClose:** el vídeo de unos 30 s que ya estaba no se borra. Queda guardado como `tevsys-hyperclose-home.mp4` y sigue llamándose **HyperClose**.
+- **Título:** el bloque sigue diciendo *No es solo un EA*.
+- **No se monta** la línea de nombres. La home sigue mostrando un solo vídeo, ahora el del panel.
+- **Póster:** fotograma del panel con las tres guías. `?v=20261228`.
+- **Retomar:** *«vídeo panel onboarding»* · *«línea de nombres»*.
+
+## Home — el vídeo actual se llama HyperClose, no panel (28 dic 2026)
+
+- **Qué:** el fundador corrige el criterio. El vídeo actual bajo *No es solo un EA* dura unos 30 segundos y enseña el stop y el flujo de HyperClose con los tres semáforos. No se nombrará *panel*.
+- **Secuencia:** *No es solo un EA* sigue siendo el título del bloque. El vídeo actual pasa a llamarse **HyperClose**. El segundo vídeo, cuando se grabe, enseñará el panel en sí —desde el onboarding, con las tres esquinas parpadeando— y se llamará **panel**. Después se decide el flujo de los otros dos vídeos.
+- **No montar** la línea de nombres hasta que exista ese segundo vídeo real. Se conserva: raya del nombre activo del ancho de la palabra; nombres inactivos en gris; en móvil que no parezca barra de navegación.
+- **Hoy:** la página no cambia.
+- **Commit:** no hay cambio de página.
+- **Retomar:** *«vídeo actual HyperClose»* · *«línea de nombres»*.
+
 ## Home — línea de nombres bajo el vídeo (27 dic 2026, noche · arranque mañana)
 
 - **Qué queda para arrancar:** cuando haya al menos dos vídeos reales, el de la home sigue a todo el ancho, bajo *No es solo un EA*, y debajo va una sola línea con los nombres. El activo, en blanco, con una raya fina. Los demás, en gris, y se pueden pulsar. El cambio de vídeo es seco. En móvil, los nombres se ven todos, en dos filas si hace falta, sin deslizar a ciegas. Sin cajas de consola, sin números de paso, sin *Próximamente*, sin icono de play.
-- **Nombres previstos, solo cuando exista el vídeo:** el panel · la precisión · la trazabilidad · HyperClose. No son la misma lista que las cuatro cartas de arriba (Precisión, HyperClose, SML, Evidencia).
-- **Visto en la home publicada y en la local:** el bloque actual es título, un vídeo ancho del panel, y debajo los enlaces de escenarios. El panel de MT5 se lee porque el vídeo es grande. No encogerlo en dos columnas.
+- **Nombres, corregidos el 28 dic:** el vídeo actual se llama **HyperClose**. El segundo, cuando exista, se llamará **panel**. Los otros dos se deciden después. No confundir con las cuatro cartas de arriba (Precisión, HyperClose, SML, Evidencia). Ver § *vídeo actual HyperClose*.
+- **Visto en la home publicada y en la local:** el bloque actual es título, un vídeo ancho, y debajo los enlaces de escenarios. El vídeo se lee porque es grande. No encogerlo en dos columnas.
 - **Descartado:** pila 3D. Índice numerado o hilo de pasos. Acordeón con el texto de lado. Barra tipo registro con `[01] ACTIVO`. Pestañas de expediente. Enseñar ya los nombres de vídeos que no existen.
-- **Hoy:** sigue un solo vídeo del panel. La línea de nombres no se monta mientras falte la segunda pieza real. La pila 3D sigue aparcada en el código (`?baraja=1`).
+- **Hoy:** sigue un solo vídeo, el actual. El 28 dic el fundador precisó que ese vídeo enseña HyperClose, no el panel. La línea de nombres no se monta mientras falte la segunda pieza real. La pila 3D sigue aparcada en el código (`?baraja=1`).
+- **Ajustes guardados para aplicar, cuando toque montar la línea:** la raya del activo, del ancho de esa palabra y un poco separada de las letras. Los nombres en gris se leen, sin parecer apagados. Al pasar el ratón, el nombre se aclara. En el móvil, cada nombre tiene un toque amplio. Si no caben en una fila, van en dos: no se deslizan y no se deja el cuarto cortado. No pedir el código a Gemini.
+- **Sin cerrar:** si la línea va centrada, como el resto de este bloque, o empieza en el borde izquierdo del vídeo. Se mira en pantalla.
 - **Commit:** no hay cambio de página.
 - **Retomar mañana:** *«línea de nombres»*.
 
