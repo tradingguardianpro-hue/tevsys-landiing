@@ -4,9 +4,15 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
+
+Si una línea más abajo dice *Mundo swing*, *Hay un caso que no cabe en una línea*, o que el botón *Entrar* sigue en esta vista, manda este bloque. Home local, sin commit de esta pasada.
+
+**Qué hay ahora.** Título *Operación swing*. Debajo, *Medianoche no te desprotege. Si dejas la operación abierta, sigues con los mismos límites que aceptaste.* Después, el corte de 41 s. *Entrar* y *Página propia, en preparación* ya no se muestran. El cableado de *Entrar* sigue pendiente. Frases quemadas: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 19,5, *Pulsa el panel: te explica el avance de tu operativa.* Inglés: *Swing trade* y *Midnight does not drop your protection. If you leave the trade open, you keep the same limits you accepted.* Detalle: `CHANGELOG-TEVSYS.md` § *Home — Operación swing: título, texto y vídeo*.
+
 ## Home — clip del cruce en Mundo swing (29 dic 2026)
 
-Si una línea más abajo dice que el clip del cruce no está colgado, manda este bloque. Home local, sin commit.
+Si una línea más abajo dice que el clip del cruce no está colgado, manda este bloque. El copy del bloque de esa mañana lo sustituye la pasada de la tarde.
 
 **Qué hay ahora.** Mundo swing abre con el corte de 41 s. Título, vídeo, texto, *Entrar* todavía sin navegar, y *Página propia, en preparación*. Frases quemadas: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 20,5, *Pulsa el panel: te explica el avance de tu operativa.* El clip de 70 s no lo sustituye. Detalle: `CHANGELOG-TEVSYS.md` § *Home — clip del cruce en Mundo swing*.
 

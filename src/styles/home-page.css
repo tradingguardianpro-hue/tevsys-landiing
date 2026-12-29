@@ -1992,7 +1992,7 @@
 		display: block;
 		width: 100%;
 		aspect-ratio: 16 / 9;
-		margin: 0 0 1.15rem;
+		margin: 0;
 		border: 0;
 		border-radius: 0.7rem;
 		background: #05070b;
@@ -2008,8 +2008,8 @@
 		color: rgba(248, 250, 252, 0.98);
 	}
 	.tevsys-home-swing-world__lead {
-		margin: 0 auto 1.25rem;
-		max-width: 28rem;
+		margin: 0 auto 1.15rem;
+		max-width: 36rem;
 		font-family: 'DM Sans', system-ui, sans-serif;
 		font-size: clamp(1rem, 2vw, 1.15rem);
 		line-height: 1.45;

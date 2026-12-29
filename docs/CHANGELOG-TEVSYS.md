@@ -4,6 +4,17 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
+
+Home local, sin commit de esta pasada. El bloque del cruce deja de llamarse *Mundo swing* y de venderse con el eslogan *Hay un caso que no cabe en una línea*.
+
+**Retomar:** *«operación swing home»* · *«texto encima del vídeo swing»*.
+
+- **Qué se ve.** Título *Operación swing*. Debajo, el texto *Medianoche no te desprotege. Si dejas la operación abierta, sigues con los mismos límites que aceptaste.* Después, el vídeo del cruce. Salen de esta vista el botón *Entrar*, que no navegaba, y *Página propia, en preparación*. El cableado de *Entrar* a Cómo funciona sigue pendiente.
+- **Inglés.** Título *Swing trade*, el mismo de Cómo funciona. Texto: *Midnight does not drop your protection. If you leave the trade open, you keep the same limits you accepted.* Las frases quemadas del clip siguen en español.
+- **Qué no se tocó.** El color de la caja, el vídeo, el candado, las frases quemadas y el sitio del bloque en la home.
+- **Dónde:** `src/components/pages/HomePageView.astro` · `src/i18n/home.js` · `src/styles/home-page.css`.
+
 ## Home — clip del cruce en Mundo swing (29 dic 2026)
 
 Home local, sin commit. El bloque Mundo swing abre con el corte de 41 s del cruce de día. *Entrar* sigue sin navegar. No se colgó la grabación cruda de 1:46 ni el archivo de Clipchamp de 49 s.
