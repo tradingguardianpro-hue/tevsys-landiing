@@ -4,6 +4,24 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — aire y letra en el título de swing (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Aire.** Entre **Operación swing** y *Medianoche no te desprotege.* queda el mismo hueco que en intradía entre el título y las pestañas: 52 px en escritorio y 47 px en móvil.
+- **Letra.** *Preparar la protección*, *Ya estás protegido* y *Operación en curso* usan IBM Plex Mono. **Mundo swing** y **Operación swing** pasan a esa misma letra. El tamaño y el peso del título no cambian. *Medianoche no te desprotege.* sigue en IBM Plex Sans.
+- **Qué no cambia.** El título de intradía sigue en IBM Plex Sans. La página en inglés no se toca.
+- **Dónde:** `src/pages/como-funciona.astro`.
+
+## Cómo funciona — rótulo Mundo swing y título Operación swing (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Qué se ve.** En la sección de swing, arriba, el rótulo gris **Mundo swing**, en el mismo tamaño, peso, espaciado y mayúsculas que **Intradía**. Debajo, el título **Operación swing**, con el mismo tamaño y peso que el título de intradía. La raya bajo el título y la frase *Medianoche no te desprotege.* se quedan.
+- **Antes.** Solo estaba **Operación swing**, más grande y más pesado, sin rótulo de familia.
+- **Qué no cambia.** El título de intradía. La página en inglés.
+- **Dónde:** `src/pages/como-funciona.astro`.
+
 ## Cómo funciona — hover de miniaturas en intradía y swing (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.

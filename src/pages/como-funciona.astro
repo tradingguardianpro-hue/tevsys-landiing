@@ -980,6 +980,7 @@ const microclipBranches: MicroclipBranch[] = [
 						<div class="how-overnight__halo" aria-hidden="true"></div>
 						<div class="how-overnight__stage-inner">
 							<header class="how-overnight__head">
+								<p class="how-overnight__kicker">Mundo swing</p>
 								<h2 id="how-overnight-laborable-title" class="how-rama__title">
 									<span class="how-present-title__accent">{overnightLaborableGuide.title}</span>
 								</h2>
@@ -2011,7 +2012,8 @@ const microclipBranches: MicroclipBranch[] = [
 		font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	}
 
-	/* Mono solo en metadatos técnicos; eyebrows/FAQ van en Plex (misma familia que el copy). */
+	/* Mono solo en metadatos técnicos; eyebrows/FAQ van en Plex (misma familia que el copy).
+	   Rótulo y título de swing: misma mono que las pestañas de intradía (29 dic 2026). */
 	:global(body.page-como-funciona #page) :is(
 		.how-rama__group-title,
 		.how-rama__soon,
@@ -2019,7 +2021,10 @@ const microclipBranches: MicroclipBranch[] = [
 		.how-doc-session__step-time,
 		.how-act-cut__label,
 		.how-intradia__tab,
-		.how-intradia__tab-arrow
+		.how-intradia__tab-arrow,
+		.how-overnight__kicker,
+		#how-overnight-laborable-title,
+		#how-overnight-laborable-title span
 	) {
 		font-family: 'IBM Plex Mono', ui-monospace, monospace;
 	}
@@ -3846,6 +3851,27 @@ const microclipBranches: MicroclipBranch[] = [
 		flex-direction: column;
 		align-items: center;
 		gap: 0.55rem;
+	}
+	.how-overnight__kicker {
+		margin: 0 0 calc(0.5rem - 0.55rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		text-align: center;
+		opacity: 0.65;
+	}
+	#how-overnight-laborable-title {
+		margin: 0;
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(1.28rem, 3vw, 1.55rem);
+		line-height: 1.15;
+		font-weight: 650;
+		color: var(--theme-on-bg, #fff);
+	}
+	#overnight-laborable .how-rama__announcement {
+		margin-top: calc(2.6rem - 0.55rem);
 	}
 
 	.how-overnight__video-lead {
