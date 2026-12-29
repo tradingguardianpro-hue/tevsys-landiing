@@ -4,6 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — miniatura del vídeo central de Operación swing (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Vídeo central.** Sigue el clip actual de `#overnight-laborable`: `tevsys-mc-panel-te-habla-swing-70s.mp4` (unos 70 s). No se ha grabado ni generado vídeo nuevo.
+- **Miniatura.** Pasa a ser la misma imagen que la home usa en Operación swing: `/videos/home/tevsys-mundo-swing-home-poster.jpg?v=20261229d`. Antes era el póster propio del clip de 70 s.
+- **Qué no hay todavía.** La sección sigue con un solo vídeo, sin carril de miniaturas como Desde cero o Intradía.
+- **Dónde:** `src/pages/como-funciona.astro`. La página en inglés no se toca.
+
 ## Home — enlace «Ver el mundo swing» (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la home en español.

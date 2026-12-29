@@ -14,6 +14,8 @@ Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja
 
 **Tu ID, Cómo funciona.** El corte cian dice *Identidad de cada caso*. Debajo, *Tu ID tevsys*. Ya no dice *Aquí comienza la fase de auditoría*. Inglés: *Identity of each case*. El bloque *Hechos que se pueden cruzar* sigue diciendo que la recepción pública no está abierta.
 
+**Cómo funciona, Operación swing.** El vídeo central sigue siendo el clip de unos 70 s del panel en swing. La imagen que se ve antes de darle al play es la misma miniatura de Operación swing en la home. La página en inglés no cambia.
+
 **Subtítulos de los clips de la home.** Panel, HyperClose, precisión, trazabilidad y Operación swing llevan la frase de abajo a la izquierda en el mismo gris. Precisión y trazabilidad eran los que seguían en blanco. Las frases no cambian.
 
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
