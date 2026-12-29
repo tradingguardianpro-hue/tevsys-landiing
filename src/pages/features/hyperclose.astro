@@ -112,17 +112,18 @@ const seo = {
 			</figure>
 		</section>
 
-		<section id="hyperclose-selectivo" class="feature-proof-detail">
-			<h3>HyperClose selectivo · operación swing</h3>
-			<p class="feature-proof-lead">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.</p>
-			<div id="hyperclose-selectivo-demo" class="demo-video demo-video--compact hyperclose-off-demo" tabindex="-1">
+		<section id="hyperclose-selectivo" class="feature-demo feature-demo--hero">
+			<h2>HyperClose selectivo, operación swing</h2>
+			<p class="feature-demo-hook">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida.</p>
+			<p class="feature-demo-hook">Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.</p>
+			<div id="hyperclose-selectivo-demo" class="demo-video demo-video--hero demo-video--hero-elegant" tabindex="-1">
 				<video
 					id="hyperclose-selectivo-demo-video"
 					controls
 					preload="metadata"
 					playsinline
 					poster="/videos/features/tevsys-hyperclose-selectivo-demo-20261229-poster.jpg?v=20261229"
-					title="tevsys — HyperClose selectivo · operación swing">
+					title="tevsys — HyperClose selectivo, operación swing">
 					<source
 						src="/videos/features/tevsys-hyperclose-selectivo-demo-20261229.mp4?v=20261229"
 						type="video/mp4"
@@ -421,8 +422,12 @@ const seo = {
 		z-index: 0;
 	}
 	/* Primer bloque: acabado global (--micro-demo-bg); sin halo ::before */
-	#hyperclose-demo.feature-demo--hero::before {
+	#hyperclose-demo.feature-demo--hero::before,
+	#hyperclose-selectivo.feature-demo--hero::before {
 		display: none;
+	}
+	#hyperclose-selectivo .feature-demo-hook + .feature-demo-hook {
+		margin-top: 0.35rem;
 	}
 	.feature-demo--hero > * {
 		position: relative;
@@ -442,7 +447,7 @@ const seo = {
 		transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 	}
 	#hyperclose-selectivo-demo {
-		scroll-margin-top: 12rem;
+		scroll-margin-top: 8.5rem;
 	}
 	.demo-video--hero {
 		max-width: min(100%, 52rem);
@@ -599,7 +604,8 @@ const seo = {
 		overflow: hidden;
 		margin-bottom: 0.75rem;
 	}
-	#hyperclose-demo-container.demo-video {
+	#hyperclose-demo-container.demo-video,
+	#hyperclose-selectivo-demo.demo-video {
 		border-color: rgba(255, 255, 255, 0.14);
 		box-shadow:
 			0 0 0 1px rgba(255, 255, 255, 0.05),

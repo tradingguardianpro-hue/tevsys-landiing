@@ -4,6 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose selectivo — mismo peso que la demo de arriba (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Título.** Pasa a *HyperClose selectivo, operación swing*, con el mismo tamaño y peso que *Demo · Precisión de cierre · HyperClose*.
+- **Copy.** Las mismas frases, en dos líneas: *Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida.* / *Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.*
+- **Vídeo.** Deja el ancho compacto de 31 rem y usa el mismo de la demo de arriba, hasta 52 rem. En escritorio ambos miden igual; en móvil también.
+- **Dónde:** `src/pages/features/hyperclose.astro`.
+
 ## HyperClose — «ver selectivo» baja al vídeo nuevo (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.
