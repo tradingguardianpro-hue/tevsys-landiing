@@ -4,7 +4,53 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home y Tu ID — estado local 29 dic 2026, tarde
+
+Home y Cómo funciona en la vista previa local. Sin commit de estas pasadas. Si una entrada de debajo de este mismo día dice otra cosa, manda este bloque.
+
+**Retomar:** *«home tarde 29 dic»* · *«operación swing sin caja»* · *«acordeón auditoría home»* · *«corte identidad de cada caso»* · *«subtítulos home en gris»*.
+
+### Subtítulos de la home: precisión y trazabilidad, el mismo gris
+
+- **Qué se ve.** Abajo a la izquierda, las frases de **precisión** y **trazabilidad** pasan del blanco al mismo gris azulado que ya llevaban panel, HyperClose y Operación swing. Las frases no cambian. En trazabilidad, la segunda frase sigue cambiando en el segundo 15, y sobre el informe blanco se queda la barra oscura suave.
+- **Por qué.** El fundador vio blanco en esos clips y pidió igualarlos antes del push.
+- **Caché.** Precisión y trazabilidad, póster y vídeo: `?v=20261229e`.
+- **Qué ya estaba en gris.** Panel, HyperClose y el clip de swing. No se han vuelto a quemar.
+- **Dónde:** `public/videos/home/tevsys-precision-home.mp4` · `tevsys-precision-home-poster.jpg` · `tevsys-trazabilidad-home.mp4` · `tevsys-trazabilidad-home-poster.jpg` · `HomePageView.astro` · `home.js`.
+
+### Clip de Operación swing: frases en gris
+
+- **Qué se ve.** Las dos frases quemadas del clip de 41 s pasan del blanco al gris azulado del clip de arriba, *No es solo un EA*. El candado se queda. Primera frase hasta el segundo 19,5: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* Desde el 19,5: *Pulsa el panel: te explica el avance de tu operativa.*
+- **Por qué.** El fundador vio que arriba las frases iban en gris y aquí en blanco.
+- **Caché.** Póster y vídeo: `?v=20261229d`.
+- **Qué no se tocó entonces.** En esa pasada, precisión y trazabilidad seguían en blanco. El gris de esos dos clips lo cierra el apartado de arriba.
+- **Dónde:** `public/videos/home/tevsys-mundo-swing-home.mp4` · `tevsys-mundo-swing-home-poster.jpg`.
+
+### Bloque Operación swing: sin caja, rayas y una frase
+
+- **Qué se ve.** El bloque deja la caja ámbar. Título, texto y vídeo quedan sobre el fondo, al estilo del resto de la home. El título pesa como *No es solo un EA*. En español, *swing* lleva la raya ámbar que pasa a gris; *Operación* no. En inglés, la raya va en *Swing* y *trade* queda al lado.
+- **Texto, una sola frase.** *A medianoche el panel se adapta solo y te muestra cómo va tu operativa con los límites que aceptaste.* Inglés: *At midnight the panel adapts on its own and shows you how your trade is going, with the limits you accepted.* Sustituye *Medianoche no te desprotege…*
+- **Rayas.** Tres, de la misma familia que el puente del hero: encima de *No es solo un EA*, entre ese bloque y Operación swing, y debajo de Operación swing. La de encima de *No es solo un EA* la pidió el fundador después; al principio no estaba.
+- **Sigue fuera de la vista.** *Entrar* y *Página propia, en preparación*. El cableado de *Entrar* sigue pendiente.
+- **Dónde:** `src/components/pages/HomePageView.astro` · `src/i18n/home.js` · `src/styles/home-page.css`.
+
+### Auditoría en la home: corto, y el detalle se abre
+
+- **Qué se ve.** Kicker *Revisión asistida · próximamente*. Título *¿Quieres auditar tu operativa?* Lead: *No juzgamos tu estrategia. Verificamos y te mostramos lo que pasó en la cuenta frente a MT5.* Debajo, *Qué verificamos*, cerrado. Al abrirlo sale el texto largo de antes, los dos puntos y la nota. El botón *Próximamente — qué estamos preparando* no cambia.
+- **Inglés.** *We do not judge your strategy. We verify and show you what happened in the account, against MT5.* Pliegue: *What we verify*.
+- **Por qué.** El bloque entero era demasiado alto, sobre todo en móvil. Cerrado, baja de unos 822 px a unos 402 px en móvil, y a unos 348 px en escritorio.
+- **Dónde:** `HomePageView.astro` · `home.js` · `home-page.css` (`.audit-teaser-fold`).
+
+### Tu ID: el corte ya no dice que empieza la auditoría
+
+- **Qué se ve.** Al pulsar en la home *¿Cómo sabemos qué pasó en tu operativa? — tu ID tevsys*, Cómo funciona aterriza en el corte cian. El azul dice *Identidad de cada caso*, con las dos rayas. Debajo, *Tu ID tevsys*, el texto y el vídeo, como estaban. El rótulo interior *Identidad de cada caso* se quita, para no repetirlo.
+- **Inglés.** *Identity of each case*, en lugar de *Audit phase starts here*.
+- **Por qué.** *Aquí comienza la fase de auditoría* mezclaba el ID, que ya existe, con la revisión asistida, que en la home sigue en *próximamente*. El bloque de debajo, *Hechos que se pueden cruzar*, no se toca: ahí sigue *Recepción pública aún no abierta*.
+- **Dónde:** `src/pages/como-funciona.astro` · `src/pages/en/como-funciona.astro`.
+
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
+
+Historia de esa primera pasada. El estado actual, sin caja, con una sola frase y frases grises en el clip, está en § *Home y Tu ID — estado local 29 dic 2026, tarde*.
 
 Home local, sin commit de esta pasada. El bloque del cruce deja de llamarse *Mundo swing* y de venderse con el eslogan *Hay un caso que no cabe en una línea*.
 
@@ -16,6 +62,8 @@ Home local, sin commit de esta pasada. El bloque del cruce deja de llamarse *Mun
 - **Dónde:** `src/components/pages/HomePageView.astro` · `src/i18n/home.js` · `src/styles/home-page.css`.
 
 ## Home — clip del cruce en Mundo swing (29 dic 2026)
+
+Historia del primer colgado. El nombre del bloque, el copy y el color de las frases los cierra § *Home y Tu ID — estado local 29 dic 2026, tarde*. El archivo de vídeo y el póster siguen siendo estos, con las frases ya en gris.
 
 Home local, sin commit. El bloque Mundo swing abre con el corte de 41 s del cruce de día. *Entrar* sigue sin navegar. No se colgó la grabación cruda de 1:46 ni el archivo de Clipchamp de 49 s.
 

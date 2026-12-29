@@ -206,8 +206,8 @@ export const homeCopy = {
 		deckNextAria: 'Pasar a la siguiente carta',
 		deckCards: [
 			{ id: 'panel', label: 'panel', kind: 'video', videoSrc: '/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s' },
-			{ id: 'precision', label: 'precisión', kind: 'video', videoSrc: '/videos/home/tevsys-precision-home.mp4?v=20261228t', posterSrc: '/videos/home/tevsys-precision-home-poster.jpg?v=20261228t' },
-			{ id: 'trace', label: 'trazabilidad', kind: 'video', videoSrc: '/videos/home/tevsys-trazabilidad-home.mp4?v=20261228y', posterSrc: '/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261228y' },
+			{ id: 'precision', label: 'precisión', kind: 'video', videoSrc: '/videos/home/tevsys-precision-home.mp4?v=20261229e', posterSrc: '/videos/home/tevsys-precision-home-poster.jpg?v=20261229e' },
+			{ id: 'trace', label: 'trazabilidad', kind: 'video', videoSrc: '/videos/home/tevsys-trazabilidad-home.mp4?v=20261229e', posterSrc: '/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261229e' },
 			{ id: 'hyperclose', label: 'HyperClose', kind: 'video', videoSrc: '/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s' },
 		],
 		swingWorldTitle: 'Operación swing',
@@ -485,8 +485,8 @@ export const homeCopy = {
 		deckNextAria: 'Show the next card',
 		deckCards: [
 			{ id: 'panel', label: 'panel', kind: 'video', videoSrc: '/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s' },
-			{ id: 'precision', label: 'precision', kind: 'video', videoSrc: '/videos/home/tevsys-precision-home.mp4?v=20261228t', posterSrc: '/videos/home/tevsys-precision-home-poster.jpg?v=20261228t' },
-			{ id: 'trace', label: 'traceability', kind: 'video', videoSrc: '/videos/home/tevsys-trazabilidad-home.mp4?v=20261228y', posterSrc: '/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261228y' },
+			{ id: 'precision', label: 'precision', kind: 'video', videoSrc: '/videos/home/tevsys-precision-home.mp4?v=20261229e', posterSrc: '/videos/home/tevsys-precision-home-poster.jpg?v=20261229e' },
+			{ id: 'trace', label: 'traceability', kind: 'video', videoSrc: '/videos/home/tevsys-trazabilidad-home.mp4?v=20261229e', posterSrc: '/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261229e' },
 			{ id: 'hyperclose', label: 'HyperClose', kind: 'video', videoSrc: '/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s' },
 		],
 		swingWorldTitle: 'Swing trade',

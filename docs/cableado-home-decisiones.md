@@ -102,7 +102,7 @@ Estado: hecho en español y en inglés.
 
 Misma imagen que intradía: limpio, minimalista, elegante, sin cajas, transiciones limpias, anclas, letra de máquina con flecha ámbar al pasar el ratón.
 
-Nada de esta sección está hecho. No se ha cambiado ninguna página.
+Swing y los clics de la home siguen abiertos. El corte de Tu ID se cambió el 29 dic 2026, tarde: ver el punto 2. Sin commit.
 
 ### 1. Swing
 
@@ -114,9 +114,7 @@ Ahora el clic *swing* de la home lleva a `/como-funciona#overnight-laborable`. E
 
 En el dictado llegó como «tu idea de tevsys». El bloque de la página es **Tu ID tevsys**.
 
-Ahora arranca con *Aquí comienza la fase de auditoría* y el rótulo *Identidad de cada caso*. El tono tiene que ir más hacia el azul, porque el ID es soporte y trazabilidad, no el mismo papel que el bloque de límites.
-
-Pendiente de decidir: qué va arriba y cómo se presenta. No hay frase nueva cerrada.
+Desde el 29 dic 2026, tarde, el corte cian dice *Identidad de cada caso*, con las dos rayas. Debajo queda *Tu ID tevsys*. Ya no dice *Aquí comienza la fase de auditoría*, y el rótulo interior se quitó para no repetirlo. Vista previa local, sin commit. El bloque de hechos, debajo, sigue aparte: la recepción pública no está abierta.
 
 ### 3. Clics de la home
 

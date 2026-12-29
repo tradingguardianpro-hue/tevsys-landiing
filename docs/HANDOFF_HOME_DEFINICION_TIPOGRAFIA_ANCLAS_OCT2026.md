@@ -116,7 +116,7 @@
 
 - Clic en home → **Tu ID tevsys** (`/como-funciona#tu-id-tevsys`).
 - Mal: aterrizaje **demasiado abajo** (título a media pantalla / sin el corte cian).
-- Bien: ver **«Aquí comienza la fase de auditoría»** + Identidad + **Tu ID tevsys** + copy (como 2.ª captura fundador).
+- Bien, desde el 29 dic 2026: ver **«Identidad de cada caso»** + **Tu ID tevsys** + copy. Ya no se usa *Aquí comienza la fase de auditoría*.
 
 #### Tu ID — hecho 23 oct (encuadre)
 

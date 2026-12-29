@@ -4,11 +4,23 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Home y Tu ID — estado local 29 dic 2026, tarde
+
+Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja ámbar, frases blancas en el clip de swing, o *Aquí comienza la fase de auditoría*, manda este bloque. Vista previa local. Sin commit de estas pasadas. Detalle: `CHANGELOG-TEVSYS.md` § *Home y Tu ID — estado local 29 dic 2026, tarde*.
+
+**Operación swing.** Sin caja. Orden: título *Operación swing*, con raya bajo *swing*; una frase, *A medianoche el panel se adapta solo y te muestra cómo va tu operativa con los límites que aceptaste.*; después el corte de 41 s. Rayas encima de *No es solo un EA*, entre ese bloque y swing, y debajo de swing. *Entrar* y *Página propia, en preparación* no se muestran. Frases del clip, en gris: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 19,5, *Pulsa el panel: te explica el avance de tu operativa.* Inglés: *Swing trade*, raya en *Swing*, y *At midnight the panel adapts on its own and shows you how your trade is going, with the limits you accepted.*
+
+**Auditoría, home.** Lead corto: *No juzgamos tu estrategia. Verificamos y te mostramos lo que pasó en la cuenta frente a MT5.* El detalle largo va dentro de *Qué verificamos*, cerrado. El botón de próximamente no cambia. Inglés: *What we verify*.
+
+**Tu ID, Cómo funciona.** El corte cian dice *Identidad de cada caso*. Debajo, *Tu ID tevsys*. Ya no dice *Aquí comienza la fase de auditoría*. Inglés: *Identity of each case*. El bloque *Hechos que se pueden cruzar* sigue diciendo que la recepción pública no está abierta.
+
+**Subtítulos de los clips de la home.** Panel, HyperClose, precisión, trazabilidad y Operación swing llevan la frase de abajo a la izquierda en el mismo gris. Precisión y trazabilidad eran los que seguían en blanco. Las frases no cambian.
+
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
 
-Si una línea más abajo dice *Mundo swing*, *Hay un caso que no cabe en una línea*, o que el botón *Entrar* sigue en esta vista, manda este bloque. Home local, sin commit de esta pasada.
+Historia de la primera pasada de esa tarde. El estado actual lo cierra el bloque de arriba.
 
-**Qué hay ahora.** Título *Operación swing*. Debajo, *Medianoche no te desprotege. Si dejas la operación abierta, sigues con los mismos límites que aceptaste.* Después, el corte de 41 s. *Entrar* y *Página propia, en preparación* ya no se muestran. El cableado de *Entrar* sigue pendiente. Frases quemadas: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 19,5, *Pulsa el panel: te explica el avance de tu operativa.* Inglés: *Swing trade* y *Midnight does not drop your protection. If you leave the trade open, you keep the same limits you accepted.* Detalle: `CHANGELOG-TEVSYS.md` § *Home — Operación swing: título, texto y vídeo*.
+**Qué había entonces.** Título *Operación swing*. Debajo, *Medianoche no te desprotege. Si dejas la operación abierta, sigues con los mismos límites que aceptaste.* Después, el corte de 41 s. *Entrar* y *Página propia, en preparación* ya no se muestran. El cableado de *Entrar* sigue pendiente. Frases quemadas: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 19,5, *Pulsa el panel: te explica el avance de tu operativa.* Inglés: *Swing trade* y *Midnight does not drop your protection. If you leave the trade open, you keep the same limits you accepted.* Detalle: `CHANGELOG-TEVSYS.md` § *Home — Operación swing: título, texto y vídeo*.
 
 ## Home — clip del cruce en Mundo swing (29 dic 2026)
 
