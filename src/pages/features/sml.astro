@@ -13,9 +13,9 @@ const seo = {
 	<div class="tevsys-feature-micro-surface tevsys-feature-micro-surface--sml">
 	<Container>
 		<section class="feature-hero">
-			<p class="feature-kicker">Bonus opcional · Advanced / Pro</p>
-			<h1>SML: no es obligatorio. Es una <span class="feature-title__accent">recompensa</span>.</h1>
-			<p class="feature-hook"><span class="feature-hook__dot" aria-hidden="true"></span>Cuando ayer cerraste en verde, puedes ampliar margen — y dejar protegido al menos el <span class="feature-hook__accent">75&nbsp;%</span>.</p>
+			<p class="feature-kicker">¿Ayer ganaste? · Date un respiro · Advanced Pro.</p>
+			<h1>SML. La <span class="feature-title__accent">recompensa</span> de un buen día, solo <span class="feature-title__accent">con tu clic</span>.</h1>
+			<p class="sml-hero-lead">Cuando rindes, el margen crece contigo.</p>
 			<p class="feature-lead">
 				<strong>SML = Smart Money Lock</strong> (no “Smart Margin Limit”). Del <span class="feature-title__accent">5&nbsp;%</span> al <span class="feature-title__accent">25&nbsp;%</span> de ampliación, solo con tu clic; convive con límites diarios y semanales.
 			</p>
@@ -243,6 +243,15 @@ const seo = {
 	.feature-title__accent {
 		color: #f5b041;
 		font-weight: 700;
+	}
+	.sml-hero-lead {
+		margin: clamp(0.65rem, 2vw, 0.85rem) 0 clamp(1.35rem, 3.5vw, 1.75rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
 	}
 	.feature-hook {
 		display: inline-flex;

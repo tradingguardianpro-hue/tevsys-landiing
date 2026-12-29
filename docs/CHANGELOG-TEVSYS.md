@@ -4,6 +4,70 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## SML — rótulo y frase mono del hero (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Título.** Sigue *SML. La recompensa de un buen día, solo con tu clic.* *recompensa* y *con tu clic* van en ámbar, clase `feature-title__accent` (`#f5b041`). El punto final se queda blanco.
+- **Rótulo.** *¿Ayer ganaste? · Date un respiro · Advanced Pro.*
+- **Tercera frase.** *Cuando rindes, el margen crece contigo.* IBM Plex Mono, clase `sml-hero-lead`. Aire inferior alineado con Precisión.
+- **No tocado.** Inglés, vídeo, resto de la página.
+
+## SML — título y rótulo del hero (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Título.** *SML. La recompensa de un buen día, solo con tu clic.*
+- **Rótulo.** *¿Ayer ganaste? · Advanced / Pro*
+- **Pendiente.** La frase en mono, tercera línea, aún no está elegida. Sigue *Cuando ayer cerraste en verde…*
+- **No tocado.** Inglés, vídeo, resto de la página.
+- **Después.** Rótulo y tipografía de la tercera frase: ver entrada de arriba.
+
+## Sesión 29 dic 2026 — resumen del día
+
+Vista previa local. Sin commit y sin push. Lo público sigue en local. El detalle de cada pasada está en las entradas de debajo de este mismo día. Este bloque cierra el día.
+
+### Vídeo HyperClose selectivo
+
+- **Título del corte.** *HyperClose selectivo. En operaciones swing, solo cerramos la ampliación*, en Dark Box Text, con las dos barritas.
+- **Overlays dictados.** Fade On. Random Write On *Trading Edge Verification System*. Dark Box. Operación del 28/12 protegida, pacto −2 / +2,50. El intento de nueva posición se cierra al instante. El modal se cierra antes del siguiente tick. La posición del 28/12 sigue intacta. Nuevo intento neutralizado, penúltimo overlay. Overlay de cierre a los 58 s, aceptado: *Solo se cierra la ampliación. La del 28/12 sigue abierta.*
+- **Tramo omitido.** El de los 48 segundos no entra.
+- **Export.** `tevsys-hyperclose-selectivo-demo-20261229.mov`, 61,5 s, 1080p, 12,4 MB. Validado. Cierre aprobado.
+- **Web local.** Colgado en `/features/hyperclose` en español, como `tevsys-hyperclose-selectivo-demo-20261229.mp4` más póster. La página en inglés no lleva este corte.
+- **Falta.** El push a tevsys.io.
+
+### Micropágina HyperClose
+
+- **ver selectivo** llega al vídeo nuevo. Antes bajaba al bloque de semáforos.
+- El vídeo selectivo usa el mismo ancho que la demo de precisión, hasta 52 rem.
+- Título del bloque en la página: *HyperClose selectivo. Operación swing*, con el mismo peso que la demo de arriba. La coma pasó a punto.
+- El copy queda en dos líneas cortas. En móvil van en ámbar *no puedes ampliar la partida* y *La que ya tenías abierta sigue*.
+- Validación de las dos micros: ancla unificada, y el copy de la demo de precisión en tres líneas.
+
+### Cómo funciona y home
+
+- Debajo del vídeo de Tu ID se quitaron *Sigue: hechos que se pueden cruzar* y las dos frases de auditoría. El vídeo queda solo.
+- En la home española, debajo del vídeo de Operación swing, el enlace definitivo **Ver el mundo swing →** abre Cómo funciona en el bloque swing.
+- En Cómo funciona, el vídeo central de swing sigue siendo el de unos 70 s, con la miniatura de la home. Debajo hay tres miniaturas: la del vídeo y dos *Próximamente*.
+- El hover discreto, elevación y play, está en el carril de intradía y en el de swing.
+- Jerarquía final de swing: rótulo gris **Mundo swing** arriba. Título **Operación swing** con la misma letra que el título de intradía, IBM Plex Sans, peso 650. Debajo, *Medianoche no te desprotege.*, con la letra y el formato de las pestañas de intradía. El rótulo gris sigue en esa letra de pestañas.
+
+### SML
+
+- Nombre real: Smart Money Lock. El 15 % es el valor por defecto. El botón **SML 1-CLICK** muestra el porcentaje cuando hay bonus.
+- La micropágina `sml.astro` sigue sin vídeo.
+- Plan de dos vídeos: configuración, abriendo entradas, rango 5–25 % y 15 % marcado; activación, tooltip, clic, lectura del modal y activar. Abrir una operación después es opcional.
+- El fundador grabó los dos vídeos y tiene un panel con SML. Falta editarlos con overlays y renovar la micropágina con la estructura de HyperClose y del selectivo.
+
+### Pendiente
+
+- Push a tevsys.io del vídeo HyperClose selectivo y del resto de cambios locales del día.
+- Renombrar el título de la home *Operación swing* a *Mundo swing*: no confirmado.
+- Cuatro vídeos de swing planificados, Advance/Pro tocando stop y Essential tocando stop: sin grabar.
+- Títulos de las miniaturas de swing: por decidir.
+- SML: edición de los dos vídeos y renovación de la micropágina.
+- Mostrar SML sigue abierto por operativa, web, tevsys y labs. El día de lab tiene que acabar en positivo.
+
 ## Cómo funciona — título de swing igual que intradía y frase como las pestañas (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.

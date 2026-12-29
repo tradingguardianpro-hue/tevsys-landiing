@@ -2254,6 +2254,7 @@ html[data-theme='light'] .tevsys-shell-punch::before {
 
 /* Canon tipográfico micros (10–11 sep): títulos blancos · cuerpo muted. */
 .tevsys-feature-micro-surface .precision-hero-lead,
+.tevsys-feature-micro-surface .sml-hero-lead,
 .tevsys-feature-micro-surface .precision-hero-stat,
 .tevsys-feature-micro-surface .precision-hero-secondary,
 .tevsys-feature-micro-surface .precision-hero-geopolitical,

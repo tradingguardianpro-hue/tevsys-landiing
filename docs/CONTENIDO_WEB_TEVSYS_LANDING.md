@@ -693,9 +693,9 @@ Ver handoff hero.
   - Hook: `• 111 operativas documentadas. 0,06% de error medio en condiciones normales.`
   - Transparencia: párrafo bajo intro — desviación máxima documentada **−0,39%** (signo negativo + cursiva en el %, alineado al estilo del hook).
 - `SML`:
-  - Título: `SML: no es obligatorio. Es una recompensa.` (11 sep 2026 · hero micro)
-  - Kicker: `Bonus opcional · Advanced / Pro`
-  - Hook: *Cuando ayer cerraste en verde… al menos el 75 %.* Lead: acrónimo + 5–25 % + límites.
+  - Título (29 dic 2026, local, solo ES): `SML. La recompensa de un buen día, solo con tu clic.` *recompensa* y *con tu clic* en ámbar (`feature-title__accent`).
+  - Kicker (29 dic 2026, local, solo ES): `¿Ayer ganaste? · Date un respiro · Advanced Pro.`
+  - Tercera frase (clase `sml-hero-lead`, IBM Plex Mono): *Cuando rindes, el margen crece contigo.* Lead: acrónimo + 5–25 % + límites.
   - Disponibilidad actual: validación para Advanced/Pro (lista de espera).
 - `Evidencia`:
   - Kicker (11 sep 2026): `Lo demostrable · no “creemos”`
