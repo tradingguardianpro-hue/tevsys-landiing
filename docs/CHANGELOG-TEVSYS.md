@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — enlace «Ver el mundo swing» (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la home en español.
+
+- **Qué se ve.** Debajo del vídeo de **Operación swing**, centrado, el texto ámbar **Ver el mundo swing →**. Mismo color, peso y raya que el enlace de tu ID. Queda entre el vídeo y la raya que baja a **¿Quieres ver cómo reacciona en escenarios reales?**
+- **Destino.** `/como-funciona#overnight-laborable`, el bloque **Operación swing**.
+- **Dónde:** `src/components/pages/HomePageView.astro`, `src/i18n/home.js`, `src/styles/home-page.css`. La home en inglés no se toca.
+
 ## Cómo funciona — Tu ID sin el bloque de debajo (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.

@@ -494,6 +494,16 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			>
 				<source src="/videos/home/tevsys-mundo-swing-home.mp4?v=20261229d" type="video/mp4" />
 			</video>
+			{t.swingWorldBridgeLabel ? (
+				<p class="tevsys-home-swing-world__bridge">
+					<a
+						class="tevsys-home-definition__id-bridge-link"
+						href={L(t.swingWorldBridgeHref)}
+						aria-label={t.swingWorldBridgeAria}
+						>{t.swingWorldBridgeLabel}</a
+					>
+				</p>
+			) : null}
 		</div>
 	</section>
 	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--swing" aria-hidden="true">

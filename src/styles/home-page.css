@@ -2068,6 +2068,14 @@
 		line-height: 1.45;
 		color: var(--tevsys-copy-muted);
 	}
+	/* Mismo ámbar, peso y raya que el puente de tu ID. */
+	.tevsys-home-swing-world__bridge {
+		margin: 1.05rem 0 0;
+		text-align: center;
+		font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: clamp(0.9375rem, 1.05vw + 0.28rem, 1.0625rem);
+		line-height: 1.45;
+	}
 	.tevsys-home-swing-world__cta {
 		display: inline-flex;
 		align-items: center;
@@ -2188,6 +2196,10 @@
 		}
 		.tevsys-home-swing-world__title {
 			font-size: 1.12rem;
+		}
+		.tevsys-home-swing-world__bridge {
+			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
+			line-height: 1.58;
 		}
 		.tevsys-home-microclips-invite {
 			padding-top: 1.1rem;
