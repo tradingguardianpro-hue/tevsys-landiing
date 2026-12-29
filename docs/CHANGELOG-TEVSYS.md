@@ -4,6 +4,16 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — título de swing igual que intradía y frase como las pestañas (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Título.** **Operación swing** vuelve a la misma letra que *¿Cómo se ve tevsys cuando el mercado se mueve?*: IBM Plex Sans, peso 650, mismo tamaño. Deja la letra mono de la pasada anterior.
+- **Frase.** *Medianoche no te desprotege.* sigue justo debajo del título. Pasa al formato de *Preparar la protección*, *Ya estás protegido* y *Operación en curso*: IBM Plex Mono, tamaño pequeño, peso 500. No es un botón y no lleva flecha.
+- **Rótulo.** **Mundo swing** se queda arriba.
+- **Qué no cambia.** La página en inglés.
+- **Dónde:** `src/pages/como-funciona.astro`.
+
 ## Cómo funciona — aire y letra en el título de swing (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.
