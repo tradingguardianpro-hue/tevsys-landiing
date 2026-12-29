@@ -85,11 +85,6 @@ const tuIdTevsysBlock = {
 	videoSrc: '/videos/como-funciona/tevsys-mc-tu-id-tevsys-40s.mp4?v=20261021',
 	posterSrc: '/videos/como-funciona/tevsys-mc-tu-id-tevsys-40s-poster.jpg?v=20261021',
 	videoLabel: 'Así sabemos qué pasó en tu operativa — identificador personal',
-	/** Bajo el vídeo: invita a bajar al bloque «Hechos…» (misma página). Micropágina auditoría = enlace dentro de ese bloque. */
-	ctaHref: '#hechos-cruzar',
-	ctaLabel: 'Sigue: hechos que se pueden cruzar',
-	auditPageHref: '/auditoria-ia',
-	auditPageLabel: 'Auditoría',
 };
 
 /** Guía política «Desde cero». Vídeo 1 (primera carga) colgado 22 dic 2026. Vídeo 2 pendiente. */
@@ -1329,41 +1324,7 @@ const microclipBranches: MicroclipBranch[] = [
 								Tu navegador no soporta reproducción de video HTML5.
 							</video>
 						</div>
-						<p class="how-id-tevsys__cta">
-							<a class="how-puesta-marcha__link how-puesta-marcha__link--primary" href={tuIdTevsysBlock.ctaHref}>
-								{tuIdTevsysBlock.ctaLabel}
-								<span class="how-puesta-marcha__arrow" aria-hidden="true">→</span>
-							</a>
-						</p>
 					</section>
-
-					<header
-						class="how-section-head how-chapter__head how-chapter__head--audit how-id-tevsys__audit-follow"
-						id="hechos-cruzar">
-						<p class="how-eyebrow how-eyebrow--center how-eyebrow--chapter-kicker how-eyebrow--audit-kicker">
-							Auditoría
-						</p>
-						<h3 id="how-audit-chapter-title">
-							Hechos que <span class="how-present-title__accent">se pueden cruzar</span>
-						</h3>
-						<p class="how-audit-chapter__hook">
-							Que informe, panel y registros cuenten la misma historia: criterio claro y sin humo.
-						</p>
-						<div class="how-audit-chapter__pitch" role="region" aria-label="Cómo encaja la auditoría">
-							<p class="how-audit-chapter__pitch-lead">
-								Cruzas informe MT5, panel y registros del mismo periodo. Misma historia, fechas y versiones
-								alineadas.
-							</p>
-							<p class="how-audit-chapter__pitch-page">
-								<a class="how-audit-chapter__page-link" href={tuIdTevsysBlock.auditPageHref}
-									>{tuIdTevsysBlock.auditPageLabel} →</a
-								>
-							</p>
-							<p class="how-audit-chapter__pitch-closing">
-								Recepción pública aún no abierta. No damos señales ni qué operar.
-							</p>
-						</div>
-					</header>
 			</div>
 				</section>
 
@@ -1825,7 +1786,6 @@ const microclipBranches: MicroclipBranch[] = [
 			});
 		};
 
-		bindGentle('.how-id-tevsys__cta a[href="#hechos-cruzar"]', 'hechos-cruzar', 820);
 		bindGentle(
 			'.how-doc-session-jump__link[href="#documentacion-sesion-nasdaq"]',
 			'documentacion-sesion-nasdaq',

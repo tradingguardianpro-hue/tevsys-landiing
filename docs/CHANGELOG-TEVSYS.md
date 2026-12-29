@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — Tu ID sin el bloque de debajo (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Qué se ve.** En `/como-funciona#tu-id-tevsys` el corte **Identidad de cada caso**, el título **Tu ID tevsys**, el texto y el vídeo. Debajo del vídeo no queda enlace ni texto. Sigue **Preguntas frecuentes**.
+- **Quitado.** El enlace *Sigue: hechos que se pueden cruzar*. El kicker *Auditoría* y el título *Hechos que se pueden cruzar*. Las frases *Que informe, panel y registros cuenten la misma historia: criterio claro y sin humo* y *Cruzas informe MT5, panel y registros del mismo periodo. Misma historia, fechas y versiones alineadas.* También el enlace *Auditoría →* y el cierre *Recepción pública aún no abierta. No damos señales ni qué operar.*
+- **Dónde:** `src/pages/como-funciona.astro`. La página en inglés no se toca.
+
 ## HyperClose — ancla de «ver selectivo» y copy de la demo en líneas (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.
