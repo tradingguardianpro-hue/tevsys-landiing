@@ -4,6 +4,27 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cómo funciona — hover de miniaturas en intradía y swing (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Dónde.** Carril de intradía, pestaña *Preparar la protección*, y carril de *Operación swing*. El mismo gesto en los dos.
+- **Qué se ve al pasar el ratón.** La miniatura sube 2 px y gana una sombra suave. Encima de la imagen aparece un play pequeño, centrado: círculo oscuro, borde ámbar fino y triángulo blanco.
+- **Seleccionada.** El borde ámbar y la raya inferior de la miniatura activa no cambian. Si pasas el ratón por ella, también sube y muestra el play.
+- **Qué no cambia.** Títulos de sección. Carril de *Desde cero*, que reutiliza el estilo de intradía pero no lleva este hover. Página en inglés.
+- **Pendiente, sin aplicar.** Se está considerando el nombre de un título de sección. No se ha tocado ningún título.
+- **Dónde:** `src/pages/como-funciona.astro`.
+
+## Cómo funciona — carril de miniaturas en Operación swing (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español. Maqueta: los títulos definitivos quedan pendientes.
+
+- **Carril.** Debajo del vídeo central hay tres miniaturas. En escritorio van en fila. En móvil se apilan.
+- **Primera.** El vídeo de unos 70 s. La portada es la misma imagen que la home usa en Operación swing: `tevsys-mundo-swing-home-poster.jpg`. Sin título debajo.
+- **Segunda y tercera.** Huecos con la marca tevsys y el texto provisional *Próximamente*. Al pulsarlas, el centro muestra la marca y *Próximamente*. No hay vídeo real.
+- **Título de sección.** Sigue *Operación swing*.
+- **Dónde:** `src/pages/como-funciona.astro`. La página en inglés no se toca.
+
 ## Cómo funciona — miniatura del vídeo central de Operación swing (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.
