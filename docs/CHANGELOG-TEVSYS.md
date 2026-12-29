@@ -12,7 +12,7 @@ Home local, sin commit. El bloque Mundo swing abre con el corte de 41 s del cruc
 
 - **Qué se ve.** Título *Mundo swing*. Debajo, el vídeo a ancho del panel. Después el texto *Hay un caso que no cabe en una línea. Entra y míralo.* El botón *Entrar* y *Página propia, en preparación* se quedan.
 - **Vídeo.** `public/videos/home/tevsys-mundo-swing-home.mp4` · póster `tevsys-mundo-swing-home-poster.jpg` · `?v=20261229a`. Mudo, en bucle. Al pulsar se amplía en su propia ventana, distinta de la de *No es solo un EA*.
-- **Frases quemadas, abajo a la izquierda, con el candado.** Hasta el cambio de escena: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* Desde el segundo 20,5: *Pulsa el panel: te explica el avance de tu operativa.* En `/en/` las frases siguen en español, igual que los otros clips de la home.
+- **Frases quemadas, abajo a la izquierda, con el candado.** El primer colgado dejó el candado y no el texto. Rehecho el 29 dic: mismo tamaño que el clip de precisión. Hasta el segundo 19,5: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* Desde el 19,5, cuando el modal de Avance ya está abierto: *Pulsa el panel: te explica el avance de tu operativa.* En `/en/` las frases siguen en español, igual que los otros clips de la home. El copy del bloque no cambia en esta pasada.
 - **Póster.** Segundo 29,2: panel overnight limpio, segunda frase y candado. El reloj de Windows se deja ver: es la prueba del cruce.
 - **Dónde:** `src/components/pages/HomePageView.astro` · `src/i18n/home.js` · `src/styles/home-page.css`.
 
