@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — ancla de «ver selectivo» y copy de la demo en líneas (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Ancla.** **ver selectivo** llega a `#hyperclose-selectivo`, el bloque entero, no al vídeo. En móvil y en escritorio el título *HyperClose selectivo. Operación swing* queda a la vista. La demo de precisión, al llegar por su enlace, deja el título a la misma altura. Las dos tarjetas conservan el relleno y el borde al aterrizar.
+- **Copy de la demo.** Las mismas palabras, en tres líneas: *3 lotes · UsaTec · STOP −1,01 % ·* / *desviación 3,36 € ·* / *HyperClose en 3 niveles.* El ámbar sigue en las dos últimas.
+- **Dónde:** `src/pages/features/hyperclose.astro`.
+
 ## HyperClose selectivo — punto en el título (29 dic 2026)
 
 Vista previa local. Sin commit. Solo la página en español.

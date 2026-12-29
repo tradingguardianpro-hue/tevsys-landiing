@@ -30,7 +30,7 @@ const seo = {
 				</div>
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose selectivo · operación swing</p>
-					<p class="hyperclose-hero-case__text">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. <a class="hyperclose-hero-case__jump" href="#hyperclose-selectivo-demo">ver selectivo <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
+					<p class="hyperclose-hero-case__text">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. <a class="hyperclose-hero-case__jump" href="#hyperclose-selectivo">ver selectivo <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
 				</div>
 			</div>
 			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, <span class="hyperclose-hero-scope__accent">netting y hedging</span>.</p>
@@ -38,9 +38,9 @@ const seo = {
 
 		<section id="hyperclose-demo" class="feature-demo feature-demo--hero">
 			<h2>Demo · Precisión de cierre · HyperClose</h2>
-			<p class="feature-demo-hook">
-				3 lotes · UsaTec · STOP −1,01 % · <strong class="feature-title__accent">desviación 3,36 €</strong> · <strong class="feature-title__accent">HyperClose en 3 niveles</strong>.
-			</p>
+			<p class="feature-demo-hook">3 lotes · UsaTec · STOP −1,01 % ·</p>
+			<p class="feature-demo-hook"><strong class="feature-title__accent">desviación 3,36 €</strong> ·</p>
+			<p class="feature-demo-hook"><strong class="feature-title__accent">HyperClose en 3 niveles</strong>.</p>
 			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="hyperclose-demo-container">
 				<video
 					id="hyperclose-demo-video"
@@ -252,7 +252,7 @@ const seo = {
 	function alignSelectivoHash() {
 		const hash = window.location.hash;
 		if (hash !== '#hyperclose-selectivo' && hash !== '#hyperclose-selectivo-demo') return;
-		const target = document.getElementById(hash.slice(1));
+		const target = document.getElementById('hyperclose-selectivo');
 		if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
 	}
 	document.addEventListener('DOMContentLoaded', () => {
@@ -426,6 +426,7 @@ const seo = {
 	#hyperclose-selectivo.feature-demo--hero::before {
 		display: none;
 	}
+	#hyperclose-demo .feature-demo-hook + .feature-demo-hook,
 	#hyperclose-selectivo .feature-demo-hook + .feature-demo-hook {
 		margin-top: 0.35rem;
 	}
@@ -447,7 +448,7 @@ const seo = {
 		transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 	}
 	#hyperclose-selectivo-demo {
-		scroll-margin-top: 8.5rem;
+		scroll-margin-top: 5.5rem;
 	}
 	.demo-video--hero {
 		max-width: min(100%, 52rem);
@@ -532,11 +533,12 @@ const seo = {
 		color: #f7c050;
 		line-height: 1.2;
 	}
-	#hyperclose-demo:target {
-		border: none;
-		background: transparent;
+	#hyperclose-demo:target,
+	#hyperclose-selectivo:target {
+		padding: clamp(0.65rem, 1.8vw, 1rem);
+		background: var(--micro-demo-bg);
+		border: 1px solid var(--micro-demo-border);
 		box-shadow: none;
-		padding: 0;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 	}
 	#hyperclose-off-demo:target {
@@ -550,7 +552,6 @@ const seo = {
 		animation: hyperclose-target-flash 1.35s ease-out 1;
 	}
 	#hyperclose-semaphore:target,
-	#hyperclose-selectivo:target,
 	#hyperclose-off:target {
 		border-color: rgba(245, 176, 65, 0.42);
 		background: linear-gradient(148deg, rgba(245, 176, 65, 0.06), rgba(255, 255, 255, 0.02));

@@ -257,6 +257,7 @@ No es un encargo de rediseño. Es la impresión de un primer vistazo, para no di
 - **Lead:** cierre al instante si operas en bloqueo; constancia trazable para comprobar.
 - **Selectivo (22 dic 2026):** *Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.* EN: *If a swing trade crosses the day with the limits already set and stays open, you cannot add to the position. If you try, HyperClose closes only the new trade and records it. The trade you already had open stays.*
 - **Vídeo selectivo (29 dic 2026, local, solo ES):** `tevsys-hyperclose-selectivo-demo-20261229.mp4` · 1:01 · póster de los 36 s. Sustituye el still de marca en `/features/hyperclose#hyperclose-selectivo`. La página en inglés sigue con el still. Sin commit.
+- **Ancla y gancho (29 dic 2026, local, solo ES):** **ver selectivo** llega a `#hyperclose-selectivo` y el título queda a la vista. Gancho de la demo, mismas palabras: *3 lotes · UsaTec · STOP −1,01 % ·* / *desviación 3,36 € ·* / *HyperClose en 3 niveles.*
 
 ### Poda de densidad y otras iteraciones el mismo día
 - **Home** (`index.astro`): bajo **Elige tu cuenta** — *No vendemos señales. Vendemos reglas que se ejecutan y se pueden contrastar en MT5.* (30 ago 2026; micros HyperClose/SML sin duplicar).
