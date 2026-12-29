@@ -469,7 +469,11 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 	</dialog>
 	<section class="tevsys-home-swing-world" id="mundo-swing" aria-label={t.swingWorldAria} aria-labelledby="home-swing-world-title">
 		<div class="tevsys-home-swing-world__panel">
-			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">{t.swingWorldTitle}</h2>
+			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">
+				{t.swingWorldTitleBefore ? <>{t.swingWorldTitleBefore}{' '}</> : null}
+				<span class="tevsys-brand-accent-underline">{t.swingWorldTitleAccent}</span>
+				{t.swingWorldTitleAfter ? <>{' '}{t.swingWorldTitleAfter}</> : null}
+			</h2>
 			<p class="tevsys-home-swing-world__lead">{t.swingWorldLead}</p>
 			<video
 				class="tevsys-home-swing-world__video"
@@ -541,12 +545,17 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 					<p class="audit-teaser-kicker">{t.auditKicker}</p>
 					<h2 id="audit-teaser-title">{t.auditTitle}</h2>
 					<p class="audit-teaser-lead">{t.auditLead}</p>
-					<p class="audit-teaser-bridge">{t.auditBridge}</p>
-					<ul class="audit-teaser-points" aria-label={t.auditPointsAria}>
-						<li>{t.auditLi1}</li>
-						<li>{t.auditLi2}</li>
-					</ul>
-					<p class="audit-teaser-note">{t.auditNote}</p>
+					<details class="audit-teaser-fold">
+						<summary class="audit-teaser-fold__summary">{t.auditFold}</summary>
+						<div class="audit-teaser-fold__body">
+							<p class="audit-teaser-bridge">{t.auditBridge}</p>
+							<ul class="audit-teaser-points" aria-label={t.auditPointsAria}>
+								<li>{t.auditLi1}</li>
+								<li>{t.auditLi2}</li>
+							</ul>
+							<p class="audit-teaser-note">{t.auditNote}</p>
+						</div>
+					</details>
 					<a href={L(t.hrefAudit)} class="audit-teaser-cta">{t.auditCta}</a>
 				</div>
 			</div>

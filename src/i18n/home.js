@@ -211,7 +211,10 @@ export const homeCopy = {
 			{ id: 'hyperclose', label: 'HyperClose', kind: 'video', videoSrc: '/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s' },
 		],
 		swingWorldTitle: 'Operación swing',
-		swingWorldLead: 'Medianoche no te desprotege. Si dejas la operación abierta, sigues con los mismos límites que aceptaste.',
+		swingWorldTitleBefore: 'Operación',
+		swingWorldTitleAccent: 'swing',
+		swingWorldTitleAfter: '',
+		swingWorldLead: 'A medianoche el panel se adapta solo y te muestra cómo va tu operativa con los límites que aceptaste.',
 		swingWorldCta: 'Entrar →',
 		swingWorldSoon: 'Página propia, en preparación',
 		swingWorldAria: 'Operación swing',
@@ -231,7 +234,8 @@ export const homeCopy = {
 		auditKicker: 'Revisión asistida · próximamente',
 		auditTitle: '¿Quieres auditar tu operativa?',
 		auditLead:
-			'No auditamos tu estrategia: verificamos ejecución, precisión de cierre, cumplimiento de límites y la evidencia que deja tevsys frente a MT5 — el mismo rigor con el que medimos cada capa del producto.',
+			'No juzgamos tu estrategia. Verificamos y te mostramos lo que pasó en la cuenta frente a MT5.',
+		auditFold: 'Qué verificamos',
 		auditBridge:
 			'Hoy ya puedes contrastar MT5 y los registros de tevsys por tu cuenta. Estamos preparando una revisión asistida con dictamen estructurado — para cuando el producto y el flujo estén listos al nivel que exigimos.',
 		auditPointsAria: 'Qué revisamos en la auditoría',
@@ -486,7 +490,10 @@ export const homeCopy = {
 			{ id: 'hyperclose', label: 'HyperClose', kind: 'video', videoSrc: '/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s', posterSrc: '/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s' },
 		],
 		swingWorldTitle: 'Swing trade',
-		swingWorldLead: 'Midnight does not drop your protection. If you leave the trade open, you keep the same limits you accepted.',
+		swingWorldTitleBefore: '',
+		swingWorldTitleAccent: 'Swing',
+		swingWorldTitleAfter: 'trade',
+		swingWorldLead: 'At midnight the panel adapts on its own and shows you how your trade is going, with the limits you accepted.',
 		swingWorldCta: 'Enter →',
 		swingWorldSoon: 'Its own page is being prepared',
 		swingWorldAria: 'Swing trade',
@@ -506,7 +513,8 @@ export const homeCopy = {
 		auditKicker: 'Assisted review · coming soon',
 		auditTitle: 'Want to audit your trading?',
 		auditLead:
-			'We do not audit your strategy: we verify execution, close precision, limit compliance and the evidence tevsys leaves against MT5 — the same rigor we use to measure every layer of the product.',
+			'We do not judge your strategy. We verify and show you what happened in the account, against MT5.',
+		auditFold: 'What we verify',
 		auditBridge:
 			'Today you can already cross-check MT5 and tevsys records yourself. We are preparing an assisted review with a structured finding — when the product and the flow are ready at the standard we require.',
 		auditPointsAria: 'What we review in the audit',
