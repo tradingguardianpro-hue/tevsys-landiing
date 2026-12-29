@@ -1099,6 +1099,57 @@
 		border-top-color: rgba(70, 82, 100, 0.16);
 		color: rgba(28, 34, 45, 0.94);
 	}
+	.tevsys-home-audience__academy-offer {
+		container-type: inline-size;
+	}
+	/* Misma raya que el cierre de la definición: ámbar → gris, del ancho de cada frase. */
+	.tevsys-home-audience__academy-offer .tevsys-home-audience__academy-offer-accent {
+		font-weight: inherit;
+		color: inherit;
+		max-width: 100%;
+	}
+	.tevsys-home-audience__academy-offer .tevsys-home-audience__academy-offer-accent::after {
+		width: 100%;
+		margin-top: 0.22rem;
+	}
+	.tevsys-home-audience__academy-offer-chunk {
+		white-space: nowrap;
+	}
+	/* Una sola raya, de «versión» / «demo version» hasta el final, solo si cabe en una línea.
+	   Si el remate envuelve, se quedan las dos rayas de cada frase. */
+	@container (min-width: 35rem) {
+		.tevsys-home-audience__academy-offer-run {
+			display: inline-block;
+			position: relative;
+			max-width: 100%;
+		}
+		.tevsys-home-audience__academy-offer-run::after {
+			content: '';
+			display: block;
+			width: 100%;
+			height: 3px;
+			margin: 0.22rem 0 0 0.04rem;
+			border-radius: 999px;
+			background: linear-gradient(
+				90deg,
+				rgba(245, 176, 65, 0.95) 0%,
+				rgba(148, 154, 168, 0.62) 72%,
+				rgba(110, 116, 128, 0.35) 100%
+			);
+		}
+		html[data-theme='light'] .tevsys-home-audience__academy-offer-run::after {
+			background: linear-gradient(
+				90deg,
+				rgba(218, 155, 48, 0.9) 0%,
+				rgba(120, 125, 138, 0.5) 75%,
+				rgba(90, 95, 108, 0.28) 100%
+			);
+		}
+		.tevsys-home-audience__academy-offer-run .tevsys-home-audience__academy-offer-accent::after {
+			content: none;
+			display: none;
+		}
+	}
 	.tevsys-home-audience__academy-rest--trace {
 		position: relative;
 		display: inline;
