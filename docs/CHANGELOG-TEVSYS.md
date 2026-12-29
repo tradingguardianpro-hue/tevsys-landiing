@@ -4,6 +4,81 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## SML — sesión de la micropágina (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español. Nada publicado. El detalle de cada pasada sigue en las entradas de debajo.
+
+### Hero
+
+- **Rótulo verificado.** *¿Ayer ganaste? · Date un respiro · Advanced Pro.* Con punto final.
+- **Título verificado.** *SML. La recompensa de un buen día, solo con tu clic.* *recompensa* y *con tu clic* en ámbar, clase `feature-title__accent`, color `#f5b041`.
+- **Frase mono verificada.** *Cuando rindes, el margen crece contigo.* IBM Plex Mono, clase `sml-hero-lead`. Aire inferior 35 px, igual que Precisión.
+- **Frase de capa verificada.** *Otra de las capas de tevsys, que solo aparece si tú la enciendes.* *tevsys* en minúsculas. Se descartó *única*: las reglas dicen que lo único es el conjunto, no cada pieza.
+
+### Caja
+
+- **Verificado.** Tras el hero, `sml-hero-evidence tevsys-shell-punch`. Tres frases: *SML · Smart Money Lock.* / *Amplía del 5 % al 25 % de la ganancia de ayer, en tu stop del día.* / *No se activa cualquier día: solo si ayer cerraste con al menos un 0,5 %. Con tu configuración y aceptación.* El *5 %*, el *25 %* y el *0,5 %* en ámbar.
+- **Dictado y aplicado.** El *0,5 %* volvió a la caja después de haberlo sacado. Salió el texto *no Smart Margin Limit*.
+
+### Vídeos
+
+- **Verificado.** Tres bloques con la cáscara de Precisión y HyperClose: título, frase y hueco. *Demo · Configuración · SML* / *Cómo configurar SML.* *Demo · Activación · SML* / *Cómo activar SML.* *Demo · Límite de pérdida · SML* / *Límite de pérdida con SML incluido.* Los títulos no llevan punto final.
+- **Verificado.** En `public/videos/features` no hay MP4 de estos tres cortes. Los huecos siguen vacíos.
+- **Dictado.** El fundador grabó configuración y activación, y tiene un panel con SML. Mañana edita los tres vídeos con overlays.
+
+### Cierre y fuera
+
+- **Verificado.** Se queda *¿Quieres validar SML para Advanced/Pro?* Salió el relleno: panel, validación, qué puedes comprobar, evidencia, *Validado al cerrar en pérdida ampliada* y flujo demo.
+
+### Contexto de operativa
+
+- **Verificado en acta y HTML.** ActivTrades, cuenta 6301836, UsaTec, 29/12/2026. SML activado al 25 % a las 20:09:09; límite diario de −0,50 % a −0,6783 %. A las 20:27:26, `LIMIT_LOSS_DAILY_HIT`, flotante −0,6821 %, STOP *Límite de pérdida diario (−0,68 % | Límite −0,68 %)*. El HTML `ReportHistory-6301836.html` cierra el deal 365799405 en −137,40.
+- **No publicado.** Inglés intacto.
+
+### Pendiente
+
+- Editar los tres vídeos con overlays, colgarlos con póster, pulir el copy del cierre Advanced/Pro. No publicar de momento.
+
+## SML — tres bloques de vídeo (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Bloques.** Tres, misma cáscara que Precisión y HyperClose. Títulos: *Demo · Configuración · SML* / *Demo · Activación · SML* / *Demo · Límite de pérdida · SML*. Frases: *Cómo configurar SML.* / *Cómo activar SML.* / *Límite de pérdida con SML incluido.*
+- **Huecos.** Siguen sin MP4. El reproductor real entra cuando existan los archivos y su poster.
+- **No tocado.** Hero, caja ámbar, cierre Advanced/Pro, inglés.
+
+## SML — frase de capa con tevsys (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Frase.** Debajo de la línea en mono: *Otra de las capas de tevsys, que solo aparece si tú la enciendes.* Misma clase `sml-hero-layer`. Marca en minúsculas, como HyperClose y Precisión.
+- **No tocado.** Título, rótulo, caja, vídeos placeholder, inglés.
+
+## SML — relleno fuera y dos huecos de vídeo (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Fuera.** Debajo de la caja ámbar salió el relleno: panel, validación, qué puedes comprobar, evidencia, pérdida ampliada y flujo demo.
+- **Vídeos.** Dos bloques con la misma cáscara que Precisión y HyperClose: `feature-demo feature-demo--hero`, título, frase y marco `demo-video demo-video--hero demo-video--hero-elegant`. Títulos placeholder: *Vídeo 1: configuración* y *Vídeo 2: activación*. Aún no hay MP4.
+- **Cierre.** Se queda *¿Quieres validar SML para Advanced/Pro?*
+- **No tocado.** Hero, caja ámbar, inglés.
+
+## SML — caja con barra ámbar en el hero (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Caja.** Después del hero, clase `sml-hero-evidence tevsys-shell-punch`, misma cáscara que Precisión y HyperClose. `tevsys-shell-punch` ya estaba en `global.css`.
+- **Dentro.** Tres frases: *SML · Smart Money Lock.* / *Amplía del 5 % al 25 % de la ganancia de ayer, en tu stop del día.* / *No se activa cualquier día: solo si ayer cerraste con al menos un 0,5 %. Con tu configuración y aceptación.* El *5 %*, el *25 %* y el *0,5 %* en ámbar.
+- **Hero.** Se queda *Una capa que solo aparece si tú la enciendes.* El texto del rango salió del párrafo suelto y pasó a la caja, para no repetirlo.
+- **No tocado.** Inglés, vídeos.
+
+## SML — frase de capa en el hero (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Solo español.
+
+- **Zona explicativa.** Primero *Una capa que solo aparece si tú la enciendes.* Debajo, *SML = Smart Money Lock*. Rango *5 %* al *25 %* de la ganancia de ayer, en ámbar. Solo si ayer cerraste con al menos un 0,5 %. Se quitó *(no “Smart Margin Limit”)*.
+- **No tocado.** Título, rótulo, frase en mono, inglés, vídeo.
+
 ## SML — rótulo y frase mono del hero (29 dic 2026, noche)
 
 Vista previa local. Sin commit y sin push. Solo español.

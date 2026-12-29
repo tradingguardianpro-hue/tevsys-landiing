@@ -695,7 +695,8 @@ Ver handoff hero.
 - `SML`:
   - Título (29 dic 2026, local, solo ES): `SML. La recompensa de un buen día, solo con tu clic.` *recompensa* y *con tu clic* en ámbar (`feature-title__accent`).
   - Kicker (29 dic 2026, local, solo ES): `¿Ayer ganaste? · Date un respiro · Advanced Pro.`
-  - Tercera frase (clase `sml-hero-lead`, IBM Plex Mono): *Cuando rindes, el margen crece contigo.* Lead: acrónimo + 5–25 % + límites.
+  - Tercera frase (clase `sml-hero-lead`, IBM Plex Mono): *Cuando rindes, el margen crece contigo.* Debajo: *Otra de las capas de tevsys, que solo aparece si tú la enciendes.* Caja `tevsys-shell-punch`, tres frases: *SML · Smart Money Lock.* / *Amplía del 5 % al 25 % de la ganancia de ayer, en tu stop del día.* / *No se activa cualquier día: solo si ayer cerraste con al menos un 0,5 %. Con tu configuración y aceptación.*
+  - Debajo (29 dic 2026, local, solo ES): tres bloques de vídeo, *Demo · Configuración · SML* / *Cómo configurar SML.*; *Demo · Activación · SML* / *Cómo activar SML.*; *Demo · Límite de pérdida · SML* / *Límite de pérdida con SML incluido.* Huecos sin MP4. Salió el relleno de capturas. Cierre: *¿Quieres validar SML para Advanced/Pro?* Sin publicar.
   - Disponibilidad actual: validación para Advanced/Pro (lista de espera).
 - `Evidencia`:
   - Kicker (11 sep 2026): `Lo demostrable · no “creemos”`
