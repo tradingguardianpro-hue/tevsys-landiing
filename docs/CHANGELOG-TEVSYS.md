@@ -4,6 +4,16 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose selectivo — vídeo colgado en la micropágina ES (29 dic 2026)
+
+Vista previa local. Sin commit ni push. La página en inglés no se toca.
+
+- **Qué se ve.** En `/features/hyperclose#hyperclose-selectivo` el still de marca pasa a reproductor. El corte dura 1:01. Póster: fotograma de los 36 s, aviso *No puedes añadir operaciones* y overlay *Se cierra antes del siguiente tick*.
+- **Archivo.** El export venía en `.mov`. En la web queda `tevsys-hyperclose-selectivo-demo-20261229.mp4` + `tevsys-hyperclose-selectivo-demo-20261229-poster.jpg`. Caché `?v=20261229`.
+- **Cierre aprobado.** Overlay de los 58 s: *Solo se cierra la ampliación. La del 28/12 sigue abierta.*
+- **Qué no cambia.** Demo UsaTec de arriba, semáforos, día OFF y el texto del bloque selectivo.
+- **Dónde:** `src/pages/features/hyperclose.astro` · `public/videos/features/`.
+
 ## Home y Tu ID — estado local 29 dic 2026, tarde
 
 Home y Cómo funciona en la vista previa local. Sin commit de estas pasadas. Si una entrada de debajo de este mismo día dice otra cosa, manda este bloque.

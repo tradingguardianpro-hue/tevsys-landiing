@@ -116,7 +116,19 @@ const seo = {
 			<h3>HyperClose selectivo · operación swing</h3>
 			<p class="feature-proof-lead">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue.</p>
 			<div id="hyperclose-selectivo-demo" class="demo-video demo-video--compact hyperclose-off-demo" tabindex="-1">
-				<BrandStill tone="steel" orb="bl" aria="Marca tevsys — HyperClose selectivo" />
+				<video
+					id="hyperclose-selectivo-demo-video"
+					controls
+					preload="metadata"
+					playsinline
+					poster="/videos/features/tevsys-hyperclose-selectivo-demo-20261229-poster.jpg?v=20261229"
+					title="tevsys — HyperClose selectivo · operación swing">
+					<source
+						src="/videos/features/tevsys-hyperclose-selectivo-demo-20261229.mp4?v=20261229"
+						type="video/mp4"
+					/>
+					Tu navegador no soporta reproducción de video HTML5.
+				</video>
 			</div>
 		</section>
 
@@ -203,13 +215,16 @@ const seo = {
 		if (hash === '#hyperclose-demo') {
 			const video = document.getElementById('hyperclose-demo-video');
 			if (video && !fromHero) video.play().catch(() => {});
+		} else if (hash === '#hyperclose-selectivo' || hash === '#hyperclose-selectivo-demo') {
+			const video = document.getElementById('hyperclose-selectivo-demo-video');
+			if (video) video.play().catch(() => {});
 		} else if (hash === '#hyperclose-off-demo') {
 			const video = document.getElementById('hyperclose-off-demo-video');
 			if (video) video.play().catch(() => {});
 		}
 	}
 	function initDemoExpand() {
-		[['hyperclose-demo-video', 'hyperclose-demo-container'], ['hyperclose-off-demo-video', 'hyperclose-off-demo']].forEach(([vidId, ctnId]) => {
+		[['hyperclose-demo-video', 'hyperclose-demo-container'], ['hyperclose-selectivo-demo-video', 'hyperclose-selectivo-demo'], ['hyperclose-off-demo-video', 'hyperclose-off-demo']].forEach(([vidId, ctnId]) => {
 			const video = document.getElementById(vidId);
 			const container = document.getElementById(ctnId);
 			if (video && container) {
