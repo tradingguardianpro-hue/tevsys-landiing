@@ -16,7 +16,11 @@ Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja
 
 **Cómo funciona, Operación swing.** Arriba, el rótulo gris *Mundo swing*. Debajo, el título *Operación swing*, con la misma letra, peso y tamaño que el título de intradía. Debajo del título, *Medianoche no te desprotege.*, con la misma letra y formato que las pestañas de intradía. El vídeo central sigue siendo el clip de unos 70 s del panel en swing. La imagen que se ve antes de darle al play es la misma miniatura de Operación swing en la home. Debajo hay tres miniaturas: la del vídeo y dos *Próximamente*. Al pasar el ratón, la miniatura sube un poco y aparece un play centrado; el borde ámbar de la elegida se mantiene. El mismo hover está en el carril de intradía. La página en inglés no cambia.
 
+**Pendiente, 29 dic 2026 noche. Página sin tocar.** En esa misma sección, las tres miniaturas de abajo no llevan título de clip visible. La primera no muestra texto. Las otras dos solo dicen *Próximamente*. Gabi propone ponerles título, como las miniaturas de *Desde cero* e intradía, más arriba en la misma página. Mañana se decide si se añaden y cómo. Detalle: `CHANGELOG-TEVSYS.md` § *Cómo funciona — títulos de las miniaturas de Operación swing*.
+
 **Subtítulos de los clips de la home.** Panel, HyperClose, precisión, trazabilidad y Operación swing llevan la frase de abajo a la izquierda en el mismo gris. Precisión y trazabilidad eran los que seguían en blanco. Las frases no cambian.
+
+**Lápiz de academias, remates (29 dic 2026, noche, local).** Los tres remates dejan el subrayado gris. Pasan al mismo degradado ámbar → gris que hay bajo *El alumno lo demuestra, vosotros también.*, pero fino, de 1 px. Remates: *con todo el recorrido consultable.* / *demostrar su calidad con datos reales.* / *te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* El texto no cambia. La home en inglés usa el mismo trazo. Detalle: `CHANGELOG-TEVSYS.md` § *Home — subrayado ámbar fino en los tres remates del lápiz de academias*.
 
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
 

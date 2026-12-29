@@ -4,6 +4,34 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — subrayado ámbar fino en los tres remates del lápiz de academias (29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. El texto no cambia.
+
+- **Qué:** en la home, dentro del lápiz de academias, los tres remates dejan el subrayado gris y pasan al mismo degradado ámbar → gris que hay bajo *El alumno lo demuestra, vosotros también.* El trazo se queda fino, de 1 px. La raya del título sigue en 3 px.
+- **Frases, remate subrayado.** *con todo el recorrido consultable.* / *demostrar su calidad con datos reales.* / *te mostramos qué ocurre en la cuenta bajo las reglas de la academia.*
+- **Estilo de referencia.** `.tevsys-home-audience__academy-title-accent::after`: degradado `rgba(245, 176, 65, 0.95)` → gris. En tema claro, el mismo degradado claro del título.
+- **Dónde:** `src/styles/home-page.css`, clase `tevsys-home-audience__academy-rest--trace`. La home en inglés usa la misma clase, así que el trazo también cambia allí. El copy no se toca.
+
+## Cómo funciona — títulos de las miniaturas de Operación swing (pendiente, 29 dic 2026, noche)
+
+Vista previa local. Sin commit y sin push. Página y vídeos sin tocar. Solo se deja constancia.
+
+### Hallazgo
+
+- En `/como-funciona#overnight-laborable`, debajo del vídeo central de Operación swing, hay tres miniaturas. Se pulsan y cambian el reproductor.
+- **Verificado en local.** La primera, la del clip de swing, no muestra ningún título debajo. Solo el nombre accesible *Vídeo de operación swing*.
+- **Verificado en local.** La segunda y la tercera muestran *Próximamente*. Eso no es el título del corte.
+- Más arriba, en la misma página, las miniaturas de *Desde cero* y de intradía sí llevan título visible. En las micros, los bloques de vídeo de HyperClose y SML también tienen título.
+
+### Propuesta de Gabi, sin decidir
+
+- Ponerles título a esas tres miniaturas de Operación swing, al estilo de las miniaturas con título de la parte de arriba de la página.
+
+### Tarea para mañana
+
+- Decidir si se añaden títulos a esas miniaturas y cómo. No implementar hasta esa decisión.
+
 ## SML — sesión de la micropágina (29 dic 2026, noche)
 
 Vista previa local. Sin commit y sin push. Solo español. Nada publicado. El detalle de cada pasada sigue en las entradas de debajo.

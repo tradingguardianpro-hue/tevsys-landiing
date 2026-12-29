@@ -1165,7 +1165,12 @@
 		bottom: -0.12em;
 		height: 1px;
 		border-radius: 999px;
-		background: rgba(156, 172, 196, 0.62);
+		background: linear-gradient(
+			90deg,
+			rgba(245, 176, 65, 0.95) 0%,
+			rgba(148, 154, 168, 0.62) 72%,
+			rgba(110, 116, 128, 0.35) 100%
+		);
 		transform: scaleX(1);
 		transform-origin: left center;
 		pointer-events: none;
@@ -1183,7 +1188,12 @@
 		}
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy-rest--trace::after {
-		background: rgba(90, 108, 132, 0.55);
+		background: linear-gradient(
+			90deg,
+			rgba(218, 155, 48, 0.9) 0%,
+			rgba(120, 125, 138, 0.5) 75%,
+			rgba(90, 95, 108, 0.28) 100%
+		);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.tevsys-home-audience__academy--motion::before,
@@ -1414,17 +1424,17 @@
 			text-decoration-line: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.16em;
-			text-decoration-color: rgba(156, 172, 196, 0.62);
+			text-decoration-color: rgba(245, 176, 65, 0.82);
 		}
 		.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace {
 			text-decoration-color: transparent;
 		}
 		.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace {
-			text-decoration-color: rgba(156, 172, 196, 0.62);
+			text-decoration-color: rgba(245, 176, 65, 0.82);
 			transition: text-decoration-color 1s cubic-bezier(0.22, 0.61, 0.36, 1);
 		}
 		html[data-theme='light'] .tevsys-home-audience__academy-rest--trace {
-			text-decoration-color: rgba(90, 108, 132, 0.55);
+			text-decoration-color: rgba(218, 155, 48, 0.82);
 		}
 		html[data-theme='light'] .tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace {
 			text-decoration-color: transparent;
@@ -1435,7 +1445,7 @@
 		@media (prefers-reduced-motion: reduce) {
 			.tevsys-home-audience__academy--motion .tevsys-home-audience__academy-rest--trace,
 			.tevsys-home-audience__academy--motion.is-revealed .tevsys-home-audience__academy-rest--trace {
-				text-decoration-color: rgba(156, 172, 196, 0.62);
+				text-decoration-color: rgba(245, 176, 65, 0.82);
 				transition: none;
 			}
 		}
