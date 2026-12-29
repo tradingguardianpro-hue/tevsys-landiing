@@ -30,7 +30,7 @@ const seo = {
 				</div>
 				<div class="hyperclose-hero-case">
 					<p class="hyperclose-hero-case__label">HyperClose selectivo · operación swing</p>
-					<p class="hyperclose-hero-case__text">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. <a class="hyperclose-hero-case__jump" href="#hyperclose-selectivo">ver selectivo <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
+					<p class="hyperclose-hero-case__text">Si una operación swing cruza el día con los límites pactados y sigue abierta, no puedes ampliar la partida. Si lo intentas, HyperClose cierra solo la operación nueva y la deja trazada. La que ya tenías abierta sigue. <a class="hyperclose-hero-case__jump" href="#hyperclose-selectivo-demo">ver selectivo <span class="hyperclose-hero-case__jump-arrow" aria-hidden="true">→</span></a></p>
 				</div>
 			</div>
 			<p class="hyperclose-hero-scope">Todas las versiones de HyperClose, en todas las cuentas y en brokers, <span class="hyperclose-hero-scope__accent">netting y hedging</span>.</p>
@@ -233,23 +233,40 @@ const seo = {
 			}
 		});
 	}
-	function jumpToSemaphores(event) {
+	function jumpToHashTarget(event) {
 		const link = event.currentTarget;
-		const target = document.getElementById('hyperclose-semaphore');
+		const href = link.getAttribute('href') || '';
+		if (!href.startsWith('#')) return;
+		const target = document.getElementById(href.slice(1));
 		if (!target) return;
 		event.preventDefault();
 		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-		history.replaceState(null, '', link.getAttribute('href'));
+		history.replaceState(null, '', href);
+		if (href === '#hyperclose-selectivo-demo' || href === '#hyperclose-selectivo') {
+			const video = document.getElementById('hyperclose-selectivo-demo-video');
+			if (video) video.play().catch(() => {});
+		}
+	}
+	function alignSelectivoHash() {
+		const hash = window.location.hash;
+		if (hash !== '#hyperclose-selectivo' && hash !== '#hyperclose-selectivo-demo') return;
+		const target = document.getElementById(hash.slice(1));
+		if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
 	}
 	document.addEventListener('DOMContentLoaded', () => {
 		playDemoIfTarget();
 		initDemoExpand();
 		document.querySelectorAll('a.hyperclose-hero-case__jump').forEach((link) => {
-			link.addEventListener('click', jumpToSemaphores);
+			link.addEventListener('click', jumpToHashTarget);
 		});
+		alignSelectivoHash();
+		window.addEventListener('load', alignSelectivoHash);
 	});
-	window.addEventListener('hashchange', playDemoIfTarget);
+	window.addEventListener('hashchange', () => {
+		playDemoIfTarget();
+		alignSelectivoHash();
+	});
 </script>
 
 <style>
@@ -418,10 +435,14 @@ const seo = {
 	}
 	#hyperclose-semaphore,
 	#hyperclose-selectivo,
+	#hyperclose-selectivo-demo,
 	#hyperclose-off-demo {
 		scroll-margin-top: 5.5rem;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 		transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+	}
+	#hyperclose-selectivo-demo {
+		scroll-margin-top: 12rem;
 	}
 	.demo-video--hero {
 		max-width: min(100%, 52rem);

@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## HyperClose — «ver selectivo» baja al vídeo nuevo (29 dic 2026)
+
+Vista previa local. Sin commit. Solo la página en español.
+
+- **Qué pasaba.** El enlace **ver selectivo** cambiaba la dirección, pero el clic bajaba al bloque de semáforos, debajo de la demo de precisión de cierre.
+- **Qué se ve ahora.** **ver selectivo** llega al vídeo `tevsys-hyperclose-selectivo-demo-20261229.mp4`. En escritorio se ven el título del bloque y el vídeo. La demo de arriba no se mueve. **ver semáforos** sigue yendo a los semáforos.
+- **Dónde:** `src/pages/features/hyperclose.astro`.
+
 ## HyperClose selectivo — vídeo colgado en la micropágina ES (29 dic 2026)
 
 Vista previa local. Sin commit ni push. La página en inglés no se toca.
