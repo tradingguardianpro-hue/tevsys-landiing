@@ -4,11 +4,17 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Home — clip del cruce en Mundo swing (29 dic 2026)
+
+Si una línea más abajo dice que el clip del cruce no está colgado, manda este bloque. Home local, sin commit.
+
+**Qué hay ahora.** Mundo swing abre con el corte de 41 s. Título, vídeo, texto, *Entrar* todavía sin navegar, y *Página propia, en preparación*. Frases quemadas: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* y, desde el segundo 20,5, *Pulsa el panel: te explica el avance de tu operativa.* El clip de 70 s no lo sustituye. Detalle: `CHANGELOG-TEVSYS.md` § *Home — clip del cruce en Mundo swing*.
+
 ## Sesión web 28 dic 2026 noche — estado para retomar
 
-Si una línea más abajo contradice este bloque, manda este bloque. Detalle y porqué: `CHANGELOG-TEVSYS.md` § *Sesión web 28 dic 2026 noche*.
+Si una línea más abajo contradice este bloque, manda este bloque, salvo el colgado del clip del cruce: eso lo cierra el bloque del 29 dic. Detalle y porqué: `CHANGELOG-TEVSYS.md` § *Sesión web 28 dic 2026 noche*.
 
-**Cableado acordado, aún no publicado del todo.** Varios caminos de la home, un destino profundo por tema. Mundo swing abre con el clip del cruce de día; HyperClose selectivo va después, al bajar. No repetir entre home, clip y micro. El bloque Mundo swing existe; *Entrar* todavía no navega. El clip del cruce, grabado en Infinox con operación abierta a las 19:43 y reloj cruzando a 00:00, aún no está colgado.
+**Cableado acordado, aún no publicado del todo.** Varios caminos de la home, un destino profundo por tema. Mundo swing abre con el clip del cruce de día; HyperClose selectivo va después, al bajar. No repetir entre home, clip y micro. El bloque Mundo swing existe; *Entrar* todavía no navega. El clip del cruce, grabado en Infinox, quedó colgado el 29 dic en la home local. El estado de esa noche era: aún no colgado.
 
 **Academias, home.** Sin enlace ámbar *Para quién →*. La línea gris original de *No opera por ti* se queda; la copia separa la lista —acaba en Empresas— de la píldora. No hay separador bajo *No es un solo perfil*. En móvil: título centrado con peso, subtítulo debajo con aire, píldora más ancha. Tercer punto restaurado: *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* Mismo formato que los otros puntos, una sola pieza. En móvil envuelve y no se corta; no se parte en dos bloques. Remate más pequeño: *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* El inglés del tercer punto no se alineó en esta pasada.
 
@@ -17,6 +23,8 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle y po
 **Analytics.** Cómo funciona era el único destino profundo y el tráfico se concentraba ahí. Por eso el cableado reparte destinos y la home no debe repetir el relato.
 
 **Limpieza.** La web se está dejando mejor que antes. Cómo funciona sigue por pulir. Muchos MD están desactualizados por el cableado y por las micropáginas cambiadas: contrastar con el código vivo antes de retomar.
+
+**Home, aire y alto (28 dic noche, después).** El bloque de perfiles y la píldora quedó dado por bueno. El aire entre la línea gris de debajo de Empresas y la píldora copia el de la frase *No opera por ti* hasta la línea de arriba: 57,48 px en móvil y 86,59 px en escritorio, a 1280. Los nombres bajo el vídeo, en móvil, van en dos columnas. Las cuatro cartas bajan un poco de alto: en escritorio la imagen pasa a 16/9; en móvil se aprieta el aire del texto y la imagen no se toca. Sin commit. Detalle: `CHANGELOG-TEVSYS.md` § *Home — cartas más bajas, aire de la píldora y nombres en móvil*.
 
 **Color del panel.** Decisiones de esta noche, aún sin aplicar. La jerarquía visual queda como propuesta pendiente. El foco ahora es la web. Detalle: § *Decisiones de color del panel*.
 
@@ -95,7 +103,7 @@ En esta captura el verde que se ve es el botón *PROTEGIDO HASTA…*. No hay flo
 
 Observación del 28 dic 2026, noche. Solo lectura. No se cambió la web.
 
-**Qué se miró.** Home local `http://localhost:4321/`, bloque *No es solo un EA*, pestaña **precisión**. Archivo `tevsys-precision-home.mp4`, unos 28 segundos. El clip de swing no está colgado en la home: Mundo swing sigue en *Página propia, en preparación*. Por eso esta impresión sale del clip de precisión, no de un clip de swing.
+**Qué se miró.** Home local `http://localhost:4321/`, bloque *No es solo un EA*, pestaña **precisión**. Archivo `tevsys-precision-home.mp4`, unos 28 segundos. Esa noche el clip de swing aún no estaba colgado: Mundo swing seguía en *Página propia, en preparación*. Por eso esta impresión sale del clip de precisión, no de un clip de swing. El 29 dic el corte del cruce quedó colgado en Mundo swing; esta impresión no se rehízo sobre ese clip.
 
 **Cómo se miró.** Primero en el reproductor de la home, a tamaño de página. Después ampliado, en varios momentos: arranque, mitad, y el cierre por ganancia. Lo que sigue describe el panel de tevsys dentro de MetaTrader 5, no el marco de la web.
 
@@ -284,7 +292,8 @@ No es un encargo de rediseño. Es la impresión de un primer vistazo, para no di
 **Trazabilidad, segundo 15:** la frase cambia a mitad de vídeo. Desde el segundo 15: *Atribución clara en tus cierres: tevsys lo mandó, MT5 lo cerró*. Sin commit. Retomar: *«trazabilidad segundo 15»*.
 **Trazabilidad, variante 1:** desde el segundo 15: *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. La primera frase no cambia. Sin commit. Retomar: *«trazabilidad variante 1»*.
 **Mundo swing, 28 dic:** sección propia entre los cuatro vídeos y los escenarios. Título *Mundo swing*. Texto: *Hay un caso que no cabe en una línea. Entra y míralo.* La micro propia no existe aún: *Entrar* no abre página; debajo, *Página propia, en preparación*. Sale la línea pequeña de la operación que cruza días. Sin commit. Retomar: *«mundo swing home»*.
-**Plan Mundo swing, 28 dic noche — actualizado al cierre de la sesión:** el cableado sigue sin publicarse. *Entrar* no navega. El destino acordado es Cómo funciona, anclado en swing, con el cruce de día primero y HyperClose selectivo después. El fundador da por grabado el clip en Infinox (19:43, reloj a 00:00); al cerrar la sesión no estaba colgado. El clip de 70 s no lo sustituye. Estado vigente: § *Sesión web 28 dic 2026 noche*. Retomar: *«plan mundo swing»* · *«varios caminos un destino»*.
+**Plan Mundo swing, 28 dic noche — actualizado al cierre de la sesión:** el cableado sigue sin publicarse. *Entrar* no navega. El destino acordado es Cómo funciona, anclado en swing, con el cruce de día primero y HyperClose selectivo después. El fundador da por grabado el clip en Infinox (19:43, reloj a 00:00); al cerrar la sesión no estaba colgado. El clip de 70 s no lo sustituye. Estado vigente del colgado: § *Home — clip del cruce en Mundo swing* (29 dic). Retomar: *«plan mundo swing»* · *«varios caminos un destino»*.
+**Clip del cruce, 29 dic:** colgado en Mundo swing, home local. Corte de 41 s, frases quemadas y póster. *Entrar* sigue sin navegar. Sin commit. Retomar: *«clip cruce mundo swing»*.
 - **Escenarios de la home, 28 dic:** el título sigue. Debajo, *Sesión Nasdaq real (~3:47) →* es enlace a la evidencia y arranca el vídeo. La operación que cruza días ya no va en esta lista: pasó al bloque Mundo swing. **Guías** agrupa *Empezar de cero* y *Puesta en marcha*. El botón Nasdaq de arriba no cambia. El CTA ámbar sigue. Retomar: *«guías aparte»* · *«Nasdaq clicable escenarios»*. V12 **(guiasAparteNasdaqInvite)**.
 - **Mid-home microclips (29 ago noche · aterrizaje 27 dic):** el aterrizaje de *Empezar de cero* en *Condición innegociable* se mantiene. El reparto entre escenario y guías queda en la viñeta del 28 dic. V12 **(desdeCeroAterrizaje)**.
 - **Guía Desde cero (22 dic 2026 · cierre 27 dic):** `/como-funciona#desde-cero` ES|EN · eyebrow **Condición innegociable** · título *Desde cero, siempre* · lead igual · escenario tipo Intradía, con los dos vídeos operativos. Centro + miniatura 1 = vídeo *60 s* de primera carga con operación abierta (`tevsys-pasiva-carga-inicial.mp4`, `?v=20261222`). Miniatura 2 = *¿Abres una operación con tevsys cargado y sin bloquear límites?* · *63 s*. Póster del segundo 24: panel en observación pasiva (`tevsys-pasiva-ya-cargado-poster.jpg`, `?v=20261227`). Vídeo 2: `tevsys-pasiva-ya-cargado.mp4` (`?v=20261227`); Gabi lo revisó entero y lo dio por bueno. `#videoclip-pasiva` sigue en still. V12 **(desdeCeroCargaInicialWeb)** · **(desdeCeroVideo2)** · **(desdeCeroDuraciones)**.

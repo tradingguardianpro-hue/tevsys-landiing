@@ -444,9 +444,39 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			}
 		}
 	</script>
+	<dialog class="tevsys-home-panel-loop__dialog" id="home-swing-dialog" aria-label={t.swingWorldVideoLabel}>
+		<button type="button" class="tevsys-home-panel-loop__close" data-swing-close aria-label={t.panelLoopClose}>
+			{t.panelLoopClose}
+		</button>
+		<video
+			class="tevsys-home-panel-loop__video tevsys-home-panel-loop__video--modal"
+			data-swing-modal
+			controls
+			muted
+			loop
+			playsinline
+			preload="metadata"
+			poster="/videos/home/tevsys-mundo-swing-home-poster.jpg?v=20261229a"
+		>
+			<source src="/videos/home/tevsys-mundo-swing-home.mp4?v=20261229a" type="video/mp4" />
+		</video>
+	</dialog>
 	<section class="tevsys-home-swing-world" id="mundo-swing" aria-label={t.swingWorldAria} aria-labelledby="home-swing-world-title">
 		<div class="tevsys-home-swing-world__panel">
 			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">{t.swingWorldTitle}</h2>
+			<video
+				class="tevsys-home-swing-world__video"
+				data-swing-video
+				data-swing-open
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster="/videos/home/tevsys-mundo-swing-home-poster.jpg?v=20261229a"
+				aria-label={t.swingWorldOpenAria}
+			>
+				<source src="/videos/home/tevsys-mundo-swing-home.mp4?v=20261229a" type="video/mp4" />
+			</video>
 			<p class="tevsys-home-swing-world__lead">{t.swingWorldLead}</p>
 			<p class="tevsys-home-swing-world__cta" aria-disabled="true">{t.swingWorldCta}</p>
 			<p class="tevsys-home-swing-world__soon">{t.swingWorldSoon}</p>
@@ -761,6 +791,38 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			modalVideo.pause();
 			const inlineVideo = activeDeckVideo();
 			if (!reduce && inlineVideo instanceof HTMLVideoElement) inlineVideo.play().catch(() => {});
+		});
+	}
+	const swingDialog = document.getElementById('home-swing-dialog');
+	const swingModalVideo = document.querySelector('[data-swing-modal]');
+	const swingCloseBtn = document.querySelector('[data-swing-close]');
+	const swingInlineVideo = document.querySelector('[data-swing-video]');
+	if (swingDialog instanceof HTMLDialogElement && swingModalVideo instanceof HTMLVideoElement && swingInlineVideo instanceof HTMLVideoElement) {
+		const reduceSwing = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduceSwing) swingInlineVideo.play().catch(() => {});
+		const openSwing = () => {
+			swingInlineVideo.pause();
+			if (typeof swingDialog.showModal === 'function') swingDialog.showModal();
+			else swingDialog.setAttribute('open', '');
+			swingModalVideo.currentTime = swingInlineVideo.currentTime || 0;
+			swingModalVideo.play().catch(() => {});
+		};
+		const closeSwing = () => {
+			swingModalVideo.pause();
+			if (swingDialog.open) swingDialog.close();
+			if (!reduceSwing) swingInlineVideo.play().catch(() => {});
+		};
+		swingInlineVideo.addEventListener('click', (event) => {
+			event.stopPropagation();
+			openSwing();
+		});
+		swingCloseBtn?.addEventListener('click', closeSwing);
+		swingDialog.addEventListener('click', (event) => {
+			if (event.target === swingDialog) closeSwing();
+		});
+		swingDialog.addEventListener('close', () => {
+			swingModalVideo.pause();
+			if (!reduceSwing) swingInlineVideo.play().catch(() => {});
 		});
 	}
 </script>

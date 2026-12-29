@@ -4,6 +4,43 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — clip del cruce en Mundo swing (29 dic 2026)
+
+Home local, sin commit. El bloque Mundo swing abre con el corte de 41 s del cruce de día. *Entrar* sigue sin navegar. No se colgó la grabación cruda de 1:46 ni el archivo de Clipchamp de 49 s.
+
+**Retomar:** *«clip cruce mundo swing»* · *«mundo swing home vídeo»*.
+
+- **Qué se ve.** Título *Mundo swing*. Debajo, el vídeo a ancho del panel. Después el texto *Hay un caso que no cabe en una línea. Entra y míralo.* El botón *Entrar* y *Página propia, en preparación* se quedan.
+- **Vídeo.** `public/videos/home/tevsys-mundo-swing-home.mp4` · póster `tevsys-mundo-swing-home-poster.jpg` · `?v=20261229a`. Mudo, en bucle. Al pulsar se amplía en su propia ventana, distinta de la de *No es solo un EA*.
+- **Frases quemadas, abajo a la izquierda, con el candado.** Hasta el cambio de escena: *A las 00:00 el panel se adapta a tu operación swing. Sigues protegido.* Desde el segundo 20,5: *Pulsa el panel: te explica el avance de tu operativa.* En `/en/` las frases siguen en español, igual que los otros clips de la home.
+- **Póster.** Segundo 29,2: panel overnight limpio, segunda frase y candado. El reloj de Windows se deja ver: es la prueba del cruce.
+- **Dónde:** `src/components/pages/HomePageView.astro` · `src/i18n/home.js` · `src/styles/home-page.css`.
+
+## Home — cartas más bajas, aire de la píldora y nombres en móvil (28 dic 2026, noche)
+
+Pasada de lectura de la home. El bloque de perfiles y la píldora de academias quedó dado por bueno. Esta entrada cierra tres ajustes de alto y de aire. Sin commit. No toca textos, cableado ni el panel de MT5.
+
+**Retomar:** *«cartas más bajas»* · *«aire píldora home»* · *«nombres vídeo dos columnas»*.
+
+### Cartas de Precisión, HyperClose, SML y Evidencia
+
+- **Qué se veía.** Al bajar, el título *¿Has perdido dinero por no parar a tiempo…?* abría cuatro cartas muy altas. En escritorio cada una medía unos 806 px a 1280 de ancho: la imagen sola, unos 372. En móvil la imagen ya iba corta, unos 187 px, pero el texto alargaba la carta. Precisión medía 716 px y las cuatro juntas, unos 2565.
+- **Qué se cambió.** Solo el alto. En escritorio la imagen pasa de proporción 16/10 a 16/9. En móvil la imagen no se toca; se aprieta el aire del bloque de texto.
+- **Cómo quedó.** Escritorio, 1280: carta de unos 769 px, imagen de unos 334. Las figuras se siguen leyendo. Móvil: precisión 653 px; las cuatro juntas, unos 2324. El texto sigue entero y la flecha no pisa la última línea.
+- **Límite.** En escritorio HyperClose sigue con hueco abajo, porque la fila iguala el alto de la carta más larga. No se baja otro peldaño en esta pasada.
+- **Dónde:** `src/styles/home-page.css`.
+
+### Aire de la línea gris y la píldora
+
+- **Qué.** El hueco entre la línea gris de debajo de Empresas y la píldora de academias copia el aire que hay entre la frase *No opera por ti: cumple lo que tú decides* y la línea de arriba.
+- **Medida vista.** Móvil, 390: 57,48 px. Escritorio, 1280: 86,59 px. El padding de esa línea inferior quedó en 57,49 px y 86,6 px.
+- **No se tocó:** el texto, ni el aire de Empresas hasta la línea, ni el resto de espacios.
+
+### Nombres bajo el vídeo, en móvil
+
+- **Qué.** *panel*, *HyperClose*, *precisión* y *trazabilidad* pasan a dos columnas. Antes el salto libre dejaba tres arriba y *trazabilidad* sola.
+- **Escritorio:** sigue en una sola fila. Los textos no cambian. La raya del activo sigue el ancho de la palabra.
+
 ## Sesión web 28 dic 2026 noche — cableado, academias, micros y lectura de tráfico
 
 Documento de retoma. El detalle de cada paso anterior del mismo día sigue en las entradas de debajo. Esta entrada manda si una línea vieja contradice el estado de ahora. Sin commit de esta documentación. La home local no está subida a producción en estos últimos ajustes de la píldora.

@@ -1988,6 +1988,16 @@
 		height: 1px;
 		background: linear-gradient(90deg, transparent, rgba(245, 176, 65, 0.85), transparent);
 	}
+	.tevsys-home-swing-world__video {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		margin: 0 0 1.15rem;
+		border: 0;
+		border-radius: 0.7rem;
+		background: #05070b;
+		cursor: pointer;
+	}
 	.tevsys-home-swing-world__title {
 		margin: 0 0 0.7rem;
 		font-family: 'DM Sans', system-ui, sans-serif;
