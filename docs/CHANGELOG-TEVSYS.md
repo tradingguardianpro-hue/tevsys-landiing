@@ -4,6 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Vista previa local — Precisión: ámbar en límite y medido (30 dic 2026, noche)
+
+Sin publicar. El texto del H1 no cambia. Solo el color de dos palabras, para la misma imagen de familia que HyperClose, SML y Evidencia.
+
+- **ES** `/features/precision`: *Precisión de cierre. El **límite**, **medido** en MT5.*
+- **EN** `/en/features/precision`: *Close precision. The **limit**, **measured** in MT5.*
+- **MT5** sigue en blanco. Rótulo, lead, demos y overlay: sin tocar.
+- H1 de Evidencia: sigue provisional. Decisión aparte.
+
 ## Cierre noche 30 dic 2026 — estado para retomar
 
 **Manda este bloque** si una línea más abajo, o la constancia de la tarde, dice otra cosa. Chat de origen: web. No mezclar con labs EA.

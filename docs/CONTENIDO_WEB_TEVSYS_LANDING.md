@@ -14,7 +14,7 @@ Documento de contenido/copy actual para revisión de equipo.
 
 **SML ES|EN.** Trilogía colgada: configuración, activación, límite de pérdida.
 
-**Precisión ES|EN.** Tres demos. Tercer título: *Demo · Precisión en ganancias · trazabilidad*. Pastilla del clip de trazabilidad publicada. Pantalla completa: overlay pendiente.
+**Precisión ES|EN.** Tres demos. Tercer título: *Demo · Precisión en ganancias · trazabilidad*. Pastilla del clip de trazabilidad publicada. Pantalla completa: overlay pendiente. H1: texto igual; ámbar en *límite* / *medido* (ES) y *limit* / *measured* (EN). *MT5* en blanco. Vista previa local 30 dic noche; sin publicar.
 
 **Evidencia ES|EN.** Primera pasada usable. H1 provisional *Evidencia verificable. Contrastable con MT5.* Vídeo en preparación. Caso: *Precisión cuando puede — contención cuando toca — trazabilidad siempre*. Cifras +0,50 % / +0,65 % / +1,04 %; el +0,65 % no es el día. Seis operaciones, 2,5 lotes cada una. Nota del panel antiguo: en móvil bajo el panel; en escritorio bajo el sweep. Gráfico no fijo. Panel sin recortar. Logs y capital siguen. H1, títulos de los tres pasos, logs y capital: pendientes de hablar. No reabrir gráfico fijo ni recortar el panel.
 
