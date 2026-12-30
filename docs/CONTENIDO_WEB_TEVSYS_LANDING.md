@@ -4,9 +4,25 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre noche 30 dic 2026 — estado para retomar
+
+**Manda este bloque.** Comprobado en `www.tevsys.io` hacia las 20:00. El trabajo de la noche ya está publicado (commit de las 19:56). Esta constancia de cierre se escribe después, solo en docs. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre noche 30 dic 2026 — estado para retomar*.
+
+**Home ES.** 113 operativas. SML sin el 75 %. Evidencia: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.*
+
+**Home EN.** SML sigue con *min. 75 % protected*. Evidencia a la par.
+
+**SML ES|EN.** Trilogía colgada: configuración, activación, límite de pérdida.
+
+**Precisión ES|EN.** Tres demos. Tercer título: *Demo · Precisión en ganancias · trazabilidad*. Pastilla del clip de trazabilidad publicada. Pantalla completa: overlay pendiente.
+
+**Evidencia ES|EN.** Primera pasada usable. H1 provisional *Evidencia verificable. Contrastable con MT5.* Vídeo en preparación. Caso: *Precisión cuando puede — contención cuando toca — trazabilidad siempre*. Cifras +0,50 % / +0,65 % / +1,04 %; el +0,65 % no es el día. Seis operaciones, 2,5 lotes cada una. Nota del panel antiguo: en móvil bajo el panel; en escritorio bajo el sweep. Gráfico no fijo. Panel sin recortar. Logs y capital siguen. H1, títulos de los tres pasos, logs y capital: pendientes de hablar. No reabrir gráfico fijo ni recortar el panel.
+
+La constancia de la tarde, justo debajo, queda como historia del día. Si contradice este cierre, no manda.
+
 ## Sesión web 30 dic 2026 — constancia completa
 
-Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CHANGELOG-TEVSYS.md` § *Sesión web 30 dic 2026 — constancia completa*.
+Constancia de la **tarde**. Si choca con el cierre de la noche de arriba, manda el cierre. Detalle: `CHANGELOG-TEVSYS.md` § *Sesión web 30 dic 2026 — constancia completa*.
 
 **Home, tarjeta SML, solo español.** *No es obligatorio. Es una recompensa.* / *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* Ámbar: *desde 0,5%*. / *Conserva lo ganado y convive con tus límites y días OFF.* El 75 % no aparece. Se quitó *mín. 75% protegido*. Se descartó *blindado* y *protegido*. *Stop de pérdida* aclara qué se amplía. La home inglesa sigue con *min. 75 % protected*.
 

@@ -4,6 +4,54 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre noche 30 dic 2026 — estado para retomar
+
+**Manda este bloque** si una línea más abajo, o la constancia de la tarde, dice otra cosa. Chat de origen: web. No mezclar con labs EA.
+
+### Qué hay ahora en `www.tevsys.io` (comprobado 30 dic ~20:00)
+
+El código de la noche ya está en `origin/main` (commit de las 19:56, `79aed18`) y en `www.tevsys.io`. Las pasadas que más abajo dicen *vista previa local* o *sin publicar* **ya están en la web pública**. Esta constancia de cierre se escribe después, solo en docs.
+
+**Home ES.** Contador **113**. Tarjeta SML: *No es obligatorio. Es una recompensa.* / *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* / *Conserva lo ganado y convive con tus límites y días OFF.* Tarjeta Evidencia: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.*
+
+**Home EN.** La tarjeta SML sigue con *min. 75 % protected*. La de Evidencia ya va a la par: *Don’t trust — verify.* / *Video in preparation.* / *Extreme cases.* / *Our engine. Pushed to the limit.*
+
+**SML ES|EN.** Trilogía colgada: configuración ~58 s · activación ~58 s con audio · límite de pérdida 63,9 s. Subtítulo del tercero: *Límite de pérdida y evidencia.* / *Loss limit and evidence.* Héroe ES: *SML. La recompensa de un buen día, solo con tu clic.*
+
+**Precisión ES|EN.** Tres bloques: *Demo · Precisión en pérdidas* / *en ganancias* / *en ganancias · trazabilidad*. EN a la par. Pastilla del tercer vídeo: *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*; desde el segundo 22; se oculta al acabar; en pausa móvil sube arriba. Pantalla completa nativa: el overlay no se ve. Pendiente.
+
+**Evidencia ES|EN.** Primera pasada dada por usable el 30 dic noche.
+
+- Rótulo: *Casos extremos · motor exigido* / *Extreme cases · engine pushed*.
+- H1 **provisional:** *Evidencia verificable. Contrastable con MT5.* / *Verifiable evidence. Checkable against MT5.* El fundador lo mira más adelante.
+- Mono: *Nuestro motor, a máximas revoluciones.* / *Our engine, at full revs.*
+- Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.* EN a la par.
+- Hueco de vídeo: *Vídeo en preparación* + marca. Sin cifras 100k, sin informe ni historial de esa sesión.
+- Contención `#evidencia-contencion-489`. Titular: *Precisión cuando puede — contención cuando toca — trazabilidad siempre*. En móvil, tres líneas sin rayas. Tres números: límite **+0,50 %** · lectura al disparar **+0,65 %** en **~111 ms** · cierre del día **+1,04 %**. El +0,65 % no es el resultado del día. KPI: *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*. En móvil la tira va en tres líneas, sin punto suelto delante de GER40.
+- Capturas: panel a la izquierda, gráfico M2 a la derecha. Panel **sin recortar** (se ve la fecha). Pie: *Panel tras el cierre — +1,04 %.* Nota: *Captura del 8 de junio de 2026. El panel es una versión antigua, de cuando aún estaba en desarrollo.* En móvil la nota va **bajo el panel y antes del gráfico**. En escritorio va **bajo el sweep**, letra más pequeña. El gráfico **no** se queda fijo al hacer scroll.
+- Tres pasos debajo: *Límite pactado / +0,50 %* · *Lectura al disparar / +0,65 %* · *Cierre del día / +1,04 %*. Barras grises, cifras en blanco. Títulos de los pasos siguen en gris muted; se propuso pasarlos a blanco, **sin OK todavía**.
+- Siguen visibles: capital y riesgo; guía de logs (hablar después; no olvidarla).
+- Ocultos, HTML conservado: informe 100k, historial, *Qué puedes comprobar*, *Dos capas que se cruzan*, Essential 100 lotes.
+
+### Cómo se llegó (noche, no reabrir)
+
+Orden real: limpieza Evidencia → motor exigido → recorte de página → claridad del caso 4.89 → panel y sweep juntos → tamaños → se intentó gráfico fijo → el fundador lo rechazó (tapaba pasos / columna rara) → nota bajo el sweep → móvil: nota bajo el panel, título en tres líneas, más aire → cifras del caso en tres líneas. Fundador: *Está perfecto.*
+
+No volver a: gráfico sticky · recortar el panel · nota del 8 de junio bajo el sweep en móvil · desplegable para esa nota · copy *todavía en desarrollo*.
+
+### Pendiente al retomar (web)
+
+1. Hablar de la guía de logs de Evidencia.
+2. H1 provisional de Evidencia.
+3. Títulos de los tres pasos (blanco vs muted).
+4. Recorte de capital y riesgo, más adelante.
+5. Overlay de Precisión en pantalla completa.
+6. Home EN: tarjeta SML aún con *75 %*.
+7. Vídeo 100k de Evidencia, cuando se pueda grabar.
+8. Miniaturas de swing en Cómo funciona, sin título: pendiente del 29 dic.
+
+Vista previa local: `http://127.0.0.1:4321/`. No cerrarla salvo que el fundador lo pida. Commit: solo cuando él lo pida; él pasa el nombre.
+
 ## Vista previa local — Evidencia: cifras del caso en tres líneas en el móvil (30 dic 2026, noche)
 
 Sin publicar.
@@ -131,7 +179,7 @@ Solo cambian los títulos. Copy ámbar, pastilla y héroe intactos.
 
 ## Sesión web 30 dic 2026 — constancia completa
 
-Cierre de lo hecho hoy. Si una línea más abajo contradice este bloque, manda este bloque. Solo documentación en esta pasada: no se toca código.
+Constancia de la **tarde**. Si choca con el bloque **Cierre noche 30 dic 2026** de arriba, manda el cierre de la noche. Solo documentación en esta pasada: no se toca código.
 
 ### 1) Home — tarjeta SML
 
