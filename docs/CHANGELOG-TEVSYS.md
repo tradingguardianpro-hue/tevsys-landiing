@@ -4,6 +4,16 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## SML — vídeo de límite de pérdida y evidencia colgado (30 dic 2026, tarde)
+
+Vista previa local. Sin commit y sin push. Lo público sigue sin este corte.
+
+- **Qué:** el tercer hueco de SML deja de estar vacío. En `/features/sml` y `/en/features/sml` entra el corte corto de límite de pérdida, unos 64 s. Con esto quedan los tres vídeos de la trilogía en local.
+- **Título.** El encabezado sigue *Demo · Límite de pérdida · SML* / *Demo · Loss limit · SML*. Debajo cambia *Límite de pérdida con SML incluido.* / *Loss limit with SML included.* por **Límite de pérdida y evidencia.** / **Loss limit and evidence.**
+- **Export validado.** `tevsys-sml-perdida-demo-20261230 . definitivo . + corto.mov`, 63,9 s, 1080p. Cierre con SML, tope −0,68 %, STOP, evidencia, −137,40 en el HTML y fórmula −0,50 % − 0,18 % = −0,68 %. El negro del final ya no se alarga.
+- **Web local.** `tevsys-sml-perdida-demo-20261230.mp4` más póster del STOP *Pérdida diaria (SML ON) (−0,68 %)*. `?v=20261230c` en el MP4 y en el póster. Overlays en español, también en la página inglesa. La frase de capa del héroe no cambia en esta pasada.
+- **Dónde:** `src/pages/features/sml.astro`, `src/pages/en/features/sml.astro`, `public/videos/features/`.
+
 ## SML — vídeo de activación colgado (30 dic 2026, mediodía)
 
 Vista previa local. Sin commit y sin push. Lo público sigue sin este corte.
