@@ -134,6 +134,14 @@ const seo = {
 					/>
 					Tu navegador no soporta reproducción de video HTML5.
 				</video>
+				<div
+					class="precision-trace-overlay"
+					id="precision-demo-trazabilidad-overlay"
+					hidden
+					aria-hidden="true">
+					<p>0,71% de 20.000 = 142</p>
+					<p>+$0,60 de desviación del broker</p>
+				</div>
 			</div>
 		</section>
 
@@ -233,6 +241,21 @@ const seo = {
 			container.classList.remove('demo-video--playing');
 		});
 	});
+
+	const traceVideo = document.getElementById('precision-demo-trazabilidad-video');
+	const traceOverlay = document.getElementById('precision-demo-trazabilidad-overlay');
+	const syncTraceOverlay = () => {
+		if (!(traceVideo instanceof HTMLVideoElement) || !(traceOverlay instanceof HTMLElement)) return;
+		const show = traceVideo.currentTime >= 22;
+		traceOverlay.hidden = !show;
+		traceOverlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+	};
+	if (traceVideo instanceof HTMLVideoElement) {
+		['timeupdate', 'seeked', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((eventName) => {
+			traceVideo.addEventListener(eventName, syncTraceOverlay);
+		});
+		syncTraceOverlay();
+	}
 </script>
 
 <style>
@@ -782,6 +805,71 @@ const seo = {
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+	#precision-demo-trazabilidad-container {
+		position: relative;
+	}
+	.precision-trace-overlay {
+		position: absolute;
+		right: 0.7rem;
+		bottom: 3.15rem;
+		left: auto;
+		top: auto;
+		transform: none;
+		z-index: 2;
+		pointer-events: none;
+		max-width: min(92%, 22rem);
+		padding: 0.3rem 0.55rem 0.32rem;
+		border-radius: 0.45rem;
+		background: #606060;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+		color: #fff;
+		text-align: center;
+		line-height: 1.25;
+	}
+	.precision-trace-overlay[hidden] {
+		display: none;
+	}
+	.precision-trace-overlay p {
+		margin: 0;
+		color: #fff;
+		font-size: clamp(0.7rem, 1.25vw, 0.84rem);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		white-space: nowrap;
+	}
+	.precision-trace-overlay p + p {
+		margin-top: 0.1rem;
+		font-weight: 600;
+	}
+	@media (max-width: 640px) {
+		.precision-trace-overlay {
+			right: 0.4rem;
+			bottom: 2.55rem;
+			max-width: 82%;
+			padding: 0.24rem 0.44rem 0.26rem;
+		}
+		.precision-trace-overlay p {
+			font-size: 0.7rem;
+		}
+	}
+	@media (max-width: 420px) {
+		.precision-trace-overlay {
+			right: 0.28rem;
+			bottom: 2.28rem;
+			max-width: 68%;
+			padding: 0.14rem 0.3rem 0.16rem;
+			border-radius: 0.3rem;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+		}
+		.precision-trace-overlay p {
+			font-size: clamp(0.58rem, 2.7vw, 0.66rem);
+			letter-spacing: 0;
+			line-height: 1.2;
+		}
+		.precision-trace-overlay p + p {
+			margin-top: 0.04rem;
+		}
 	}
 	.demo-placeholder p {
 		margin: 0 0 0.45rem;

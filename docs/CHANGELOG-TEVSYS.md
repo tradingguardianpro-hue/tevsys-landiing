@@ -4,6 +4,17 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Precisión — pastilla de cifras en el clip de trazabilidad (30 dic 2026, tarde)
+
+Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.
+
+- **Qué:** en el tercer vídeo, el de trazabilidad, a partir del segundo 22 aparece una pastilla gris pequeña, con texto blanco. El fondo usa el mismo gris que el subtítulo grabado del clip: `#606060`. No va dentro del MP4. El clip de la home no cambia.
+- **Frase, en dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
+- **Sitio:** esquina inferior derecha del vídeo, por encima de los controles. Deja libre la izquierda, donde están los números del informe y el subtítulo grabado *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*.
+- **Móvil:** por debajo de 420 px de ancho la pastilla baja de tamaño: letra que escala con la pantalla, padding más corto y un tope de ancho del 68 %. A 375 px queda en unos 174 × 31 px, dos líneas, sin partir el texto.
+- **Qué no cambia:** home, página inglesa de Precisión, los otros dos vídeos, el MP4 y el póster.
+- **Dónde:** `src/pages/features/precision.astro`.
+
 ## Precisión — mercado lento y clip de trazabilidad (30 dic 2026, tarde)
 
 Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.

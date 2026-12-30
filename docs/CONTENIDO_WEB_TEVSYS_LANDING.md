@@ -4,6 +4,10 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Precisión — pastilla de cifras en trazabilidad (30 dic 2026, tarde, local, solo ES)
+
+En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla pequeña en la esquina inferior derecha, fondo `#606060` (mismo gris que el subtítulo grabado) y texto blanco: *0,71% de 20.000 = 142* y, debajo, *+$0,60 de desviación del broker*. En móvil estrecho la pastilla se reduce más. Overlay de la página, no del MP4. Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — pastilla de cifras en el clip de trazabilidad*.
+
 ## Precisión — mercado lento y trazabilidad (30 dic 2026, tarde, local, solo ES)
 
 En `/features/precision` hay tres bloques. Los tres títulos: *Demo · Precisión*. Bloque 1, mismo vídeo de Nasdaq apertura. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras y la atribución. Bloque 2, debajo: el clip de la home de precisión, cierre en ganancia +0,71 %. Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Bloque 3: el clip de la home *trazabilidad*, historial de esa misma sesión. Apoyo: *La prueba que lo sostiene.* Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — mercado lento y clip de trazabilidad*.
