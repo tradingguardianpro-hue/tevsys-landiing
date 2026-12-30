@@ -4,6 +4,14 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Vista previa local — Evidencia: capa corta, lo que el motor hizo (30 dic 2026, noche)
+
+Sin publicar. La capa ya no repite *contrastable con MT5*: eso lo dice el H1.
+
+- **ES** `/features/evidencia`: *La evidencia es una de las capas de tevsys: lo que el motor hizo.*
+- **EN** `/en/features/evidencia`: *Evidence is one of the layers of tevsys: what the engine did.*
+- Rótulo, H1 y línea de motor: sin tocar.
+
 ## Vista previa local — Evidencia: H1 lo que ocurrió en la cuenta (30 dic 2026, noche)
 
 Sin publicar. Sustituye el H1 provisional *Evidencia verificable. Contrastable con MT5.*
@@ -11,7 +19,7 @@ Sin publicar. Sustituye el H1 provisional *Evidencia verificable. Contrastable c
 - **ES** `/features/evidencia`: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.*
 - **EN** `/en/features/evidencia`: ***What happened** on the account, **checkable** against MT5.*
 - Ámbar en *Lo que ocurrió* / *contrastable* y *What happened* / *checkable*. *MT5* en blanco.
-- Rótulo, línea de motor, capa, caso y logs: sin tocar.
+- Rótulo, línea de motor, caso y logs: sin tocar. La capa se recortó después; ver § *capa corta*.
 - Título de la pestaña: sigue *Evidencia verificable* / *Verifiable evidence*.
 
 ## Vista previa local — Precisión: ámbar en límite y medido (30 dic 2026, noche)
