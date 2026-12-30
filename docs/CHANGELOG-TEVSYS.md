@@ -4,6 +4,53 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Vista previa local — Evidencia: cifras del caso en tres líneas en el móvil (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Móvil.** La tira de cifras queda en tres líneas, sin puntos sueltos al empezar: *111 ms · +0,46 p.p. en un tick* / *6 operaciones abiertas, 2,5 lotes cada una* / *GER40 · junio 2026*. EN a la par.
+- **Escritorio.** Sigue en una sola línea, con los mismos puntos.
+
+## Vista previa local — Evidencia: móvil más claro y nota del panel (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Móvil.** Título en tres líneas: *Precisión cuando puede* / *contención cuando toca* / *trazabilidad siempre*. Más aire. La nota del 8 de junio va justo debajo del panel; después el gráfico M2.
+- **Escritorio.** La nota sigue bajo el sweep, con letra un poco más pequeña. Panel a la izquierda, gráfico a la derecha, tres pasos debajo.
+- **Copy.** *Captura del 8 de junio de 2026. El panel es una versión antigua, de cuando aún estaba en desarrollo.* EN a la par.
+
+## Vista previa local — Evidencia: nota del panel antiguo bajo el sweep (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Sitio.** La frase ya no va debajo del panel. Queda bajo el gráfico M2, en el hueco de la derecha.
+- **Copy.** *Captura del 8 de junio de 2026. El panel es una versión antigua, de cuando aún estaba en desarrollo.* EN: *Capture of 8 June 2026. The panel is an old version, from when it was still in development.*
+- **Bloque.** Panel a la izquierda, sweep a la derecha, tres pasos debajo. El gráfico se mueve con la página.
+
+## Vista previa local — Evidencia: el gráfico ya no tapa los tres pasos (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Fallo.** El gráfico se quedaba fijo y, al seguir el scroll, tapaba *Límite pactado*, *Lectura al disparar* y *Cierre del día*.
+- **Arreglo.** El gráfico solo se queda arriba mientras se lee el panel. Los tres pasos van debajo, enteros, sin quedar debajo de la captura.
+
+## Vista previa local — Evidencia: capturas más contenidas y gráfico fijo (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Tamaño.** En pantallas anchas el gráfico ya no se estira a todo el bloque. Panel y barrido quedan más compensados. El panel no se recorta: se ve la fecha.
+- **Gráfico fijo.** Al hacer scroll, el gráfico M2 se queda arriba mientras se lee el panel.
+- **Pasos.** Siguen en tres columnas, en gris. El toque de los títulos queda pendiente de criterio del fundador.
+
+## Vista previa local — Evidencia: panel y barrido juntos (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Capturas.** Panel a la izquierda, gráfico M2 del barrido a su lado. El gráfico ya no va pequeño junto a los tres pasos. La captura del panel no se recorta: se ve la fecha.
+- **Pie del panel.** *Panel tras el cierre — +1,04 %.* Sale *bloqueo hasta rotación*. Debajo sigue la nota del 8 de junio.
+- **Tres pasos.** Los tres en gris, cifras en blanco. Ya no hay un paso en ámbar ni el +1,04 % en ámbar. En escritorio van en tres columnas; en móvil, uno debajo de otro.
+- **Se queda:** titular, cifras del KPI, nota del panel antiguo, gráfico clicable.
+
 ## Vista previa local — Evidencia: contención más clara y misma familia visual (30 dic 2026, noche)
 
 Sin publicar.

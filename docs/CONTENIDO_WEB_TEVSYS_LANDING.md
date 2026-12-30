@@ -20,7 +20,19 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 **Vista previa local, Evidencia limpia (30 dic noche).** Tarjeta: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.* Rótulo: *Casos extremos · motor exigido*. H1 provisional: *Evidencia verificable. Contrastable con MT5.* Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.* Ocultos: *Qué puedes comprobar*, dos capas, Essential 100 lotes. Se quedan vídeo en preparación, contención 111 ms, capital y logs. Logs: hablar después. Sin publicar.
 
-**Vista previa local, contención Evidencia (30 dic noche).** Titular intacto. KPI: *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*. Bajo el panel: *Captura del 8 de junio de 2026. El panel es de aquella versión; el caso se documentó entonces.* Pasos más cortos; +0,65 % no es el resultado del día. Bloque en la misma familia visual que el resto de micros. Gráfico del barrido sigue pegado al scroll. Capital y logs sin tocar. Sin publicar.
+**Vista previa local, contención Evidencia (30 dic noche).** Titular intacto. KPI: *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*. Bajo el panel: *Captura del 8 de junio de 2026. El panel es de aquella versión; el caso se documentó entonces.* Pasos más cortos; +0,65 % no es el resultado del día. Bloque en la misma familia visual que el resto de micros. Capital y logs sin tocar. Sin publicar.
+
+**Vista previa local, panel y barrido juntos (30 dic noche).** Panel a la izquierda, gráfico M2 a su lado, ligado a los 111 ms. Pie: *Panel tras el cierre — +1,04 %.* Sin *bloqueo hasta rotación*. Tres pasos en gris, cifras en blanco. Panel sin recortar. Sin publicar.
+
+**Vista previa local, capturas contenidas (30 dic noche).** En pantalla ancha el gráfico ya no se estira. Al hacer scroll se queda arriba. Títulos de los tres pasos: sin ámbar; toque pendiente. Sin publicar.
+
+**Vista previa local, gráfico sin tapar pasos (30 dic noche).** El gráfico se queda arriba solo mientras se lee el panel. Los tres pasos quedan debajo, enteros. Sin publicar.
+
+**Vista previa local, nota bajo el sweep (30 dic noche).** Bajo el gráfico M2: *Captura del 8 de junio de 2026. El panel es una versión antigua, de cuando aún estaba en desarrollo.* EN: *Capture of 8 June 2026. The panel is an old version, from when it was still in development.* El panel ya no lleva esa frase debajo. Sin publicar.
+
+**Vista previa local, móvil Evidencia (30 dic noche).** Título en tres líneas. Más aire. En móvil la nota del 8 de junio va bajo el panel y después el gráfico. En escritorio la nota sigue bajo el sweep, letra más pequeña. Sin publicar.
+
+**Vista previa local, cifras Evidencia en el móvil (30 dic noche).** En móvil la tira queda en tres líneas: *111 ms · +0,46 p.p. en un tick* / *6 operaciones abiertas, 2,5 lotes cada una* / *GER40 · junio 2026*. Sin punto suelto delante de GER40. Escritorio sigue en una línea. EN a la par. Sin publicar.
 
 **Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22. Al terminar, se oculta. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
 

@@ -184,7 +184,7 @@ const seo = {
 		<section class="feature-proof-detail feature-proof-detail--contencion tevsys-shell-punch">
 			<div class="evidencia-contencion-head">
 				<h3 id="evidencia-contencion-489" class="evidencia-contencion-title">
-					Precisión cuando puede — contención cuando toca — trazabilidad siempre
+					<span class="evidencia-contencion-title__part">Precisión cuando puede</span><span class="evidencia-contencion-title__sep" aria-hidden="true"> — </span><span class="evidencia-contencion-title__part">contención cuando toca</span><span class="evidencia-contencion-title__sep" aria-hidden="true"> — </span><span class="evidencia-contencion-title__part">trazabilidad siempre</span>
 				</h3>
 				<p class="evidencia-contencion-bridge" aria-label="Contexto del caso documentado">
 					<span class="evidencia-contencion-bridge__text">tevsys bajo estrés extremo</span>
@@ -197,9 +197,11 @@ const seo = {
 			</p>
 
 			<p class="evidencia-contencion-kpi" aria-label="Calibre del movimiento documentado">
-				<span class="evidencia-contencion-kpi__ms">111 ms</span>
-				<span class="evidencia-contencion-kpi__sep" aria-hidden="true">·</span>
-				<span>+0,46 p.p. en un tick</span>
+				<span class="evidencia-contencion-kpi__group">
+					<span class="evidencia-contencion-kpi__ms">111 ms</span>
+					<span class="evidencia-contencion-kpi__sep" aria-hidden="true">·</span>
+					<span>+0,46 p.p. en un tick</span>
+				</span>
 				<span class="evidencia-contencion-kpi__sep" aria-hidden="true">·</span>
 				<span>6 operaciones abiertas, 2,5 lotes cada una</span>
 				<span class="evidencia-contencion-kpi__sep" aria-hidden="true">·</span>
@@ -209,76 +211,78 @@ const seo = {
 				Caso extremo documentado aparte — no entra en el error medio ≈ 0,06 %.
 			</p>
 
-			<figure class="evidencia-contencion-figure evidencia-contencion-figure--panel">
-				<figcaption class="evidencia-contencion-figure__cap">
-					Panel tras el cierre — resultado del día <strong>+1,04 %</strong> y bloqueo hasta rotación.
-				</figcaption>
-				<a
-					class="evidencia-contencion-figure__zoom"
-					href="/images/evidence/evidencia-489-panel-stop.png"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="Abrir captura del panel en tamaño completo"
-				>
-					<img
-						class="evidencia-contencion-figure__img"
-						src="/images/evidence/evidencia-489-panel-stop.png"
-						alt="Panel tevsys en STOP: ganancia diaria +1,04 % tras cierre automático multiposición."
-						loading="lazy"
-						width="411"
-						height="697"
-						decoding="async"
-					/>
-				</a>
-				<p class="evidencia-contencion-panel-note">
-					Captura del 8 de junio de 2026. El panel es de aquella versión; el caso se documentó entonces.
-				</p>
-			</figure>
-
-			<div class="evidencia-contencion-split" aria-label="Secuencia del episodio">
-				<div class="evidencia-contencion-steps">
-					<article class="evidencia-contencion-step">
-						<p class="evidencia-contencion-step__label">Límite pactado</p>
-						<p class="evidencia-contencion-step__value">+0,50 %</p>
-						<p class="evidencia-contencion-step__detail">Ganancia diaria que configuraste antes de operar.</p>
-					</article>
-					<article class="evidencia-contencion-step evidencia-contencion-step--accent">
-						<p class="evidencia-contencion-step__label">Lectura al disparar</p>
-						<p class="evidencia-contencion-step__value">+0,65 %</p>
-						<p class="evidencia-contencion-step__detail">
-							En ~111 ms el mercado saltó de +0,19 % a +0,65 %. tevsys leyó el cruce y cerró las seis operaciones. Ese +0,65 % no es el resultado del día.
-						</p>
-					</article>
-					<article class="evidencia-contencion-step">
-						<p class="evidencia-contencion-step__label">Cierre del día</p>
-						<p class="evidencia-contencion-step__value evidencia-contencion-highlight">+1,04 %</p>
-						<p class="evidencia-contencion-step__detail">
-							Mientras el precio seguía corriendo, las seis órdenes se ejecutaron en el mismo segundo. El día quedó en +1,04 % en panel e informe MT5. Bloqueo hasta rotación.
-						</p>
-					</article>
-				</div>
-				<figure class="evidencia-contencion-figure evidencia-contencion-figure--side">
+			<div class="evidencia-contencion-pair" aria-label="Panel tras el cierre y gráfico del barrido">
+				<figure class="evidencia-contencion-figure evidencia-contencion-figure--panel">
 					<figcaption class="evidencia-contencion-figure__cap">
-						Gráfico M2 — barrido hacia <strong>MAX ASIA</strong> (~111 ms). Anotación para lectura del sweep.
+						Panel tras el cierre — <strong>+1,04 %</strong>.
 					</figcaption>
 					<a
-						class="evidencia-contencion-figure__zoom evidencia-contencion-figure__zoom--chart"
-						href="/images/evidence/evidencia-489-sweep-web.png"
+						class="evidencia-contencion-figure__zoom"
+						href="/images/evidence/evidencia-489-panel-stop.png"
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="Abrir captura del barrido en tamaño completo"
+						aria-label="Abrir captura del panel en tamaño completo"
 					>
 						<img
-							class="evidencia-contencion-figure__img evidencia-contencion-figure__img--chart"
-							src="/images/evidence/evidencia-489-sweep-web.png"
-							alt="Gráfico GER40 M2: mecha de barrido de liquidez por encima de MAX ASIA, etiquetada sweep."
+							class="evidencia-contencion-figure__img"
+							src="/images/evidence/evidencia-489-panel-stop.png"
+							alt="Panel tevsys en STOP: ganancia diaria +1,04 % tras cierre automático multiposición."
 							loading="lazy"
-							width="493"
-							height="256"
+							width="411"
+							height="697"
 							decoding="async"
 						/>
 					</a>
 				</figure>
+				<div class="evidencia-contencion-aside">
+					<figure class="evidencia-contencion-figure evidencia-contencion-figure--side">
+						<figcaption class="evidencia-contencion-figure__cap">
+							Gráfico M2 — barrido hacia <strong>MAX ASIA</strong> (~111 ms).
+						</figcaption>
+						<a
+							class="evidencia-contencion-figure__zoom evidencia-contencion-figure__zoom--chart"
+							href="/images/evidence/evidencia-489-sweep-web.png"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Abrir captura del barrido en tamaño completo"
+						>
+							<img
+								class="evidencia-contencion-figure__img evidencia-contencion-figure__img--chart"
+								src="/images/evidence/evidencia-489-sweep-web.png"
+								alt="Gráfico GER40 M2: mecha de barrido de liquidez por encima de MAX ASIA, etiquetada sweep."
+								loading="lazy"
+								width="493"
+								height="256"
+								decoding="async"
+							/>
+						</a>
+					</figure>
+					<p class="evidencia-contencion-panel-note">
+						Captura del 8 de junio de 2026. El panel es una versión antigua, de cuando aún estaba en desarrollo.
+					</p>
+				</div>
+			</div>
+
+			<div class="evidencia-contencion-steps" aria-label="Secuencia del episodio">
+				<article class="evidencia-contencion-step">
+					<p class="evidencia-contencion-step__label">Límite pactado</p>
+					<p class="evidencia-contencion-step__value">+0,50 %</p>
+					<p class="evidencia-contencion-step__detail">Ganancia diaria que configuraste antes de operar.</p>
+				</article>
+				<article class="evidencia-contencion-step">
+					<p class="evidencia-contencion-step__label">Lectura al disparar</p>
+					<p class="evidencia-contencion-step__value">+0,65 %</p>
+					<p class="evidencia-contencion-step__detail">
+						En ~111 ms el mercado saltó de +0,19 % a +0,65 %. tevsys leyó el cruce y cerró las seis operaciones. Ese +0,65 % no es el resultado del día.
+					</p>
+				</article>
+				<article class="evidencia-contencion-step">
+					<p class="evidencia-contencion-step__label">Cierre del día</p>
+					<p class="evidencia-contencion-step__value">+1,04 %</p>
+					<p class="evidencia-contencion-step__detail">
+						Mientras el precio seguía corriendo, las seis órdenes se ejecutaron en el mismo segundo. El día quedó en +1,04 % en panel e informe MT5.
+					</p>
+				</article>
 			</div>
 
 			<p class="evidencia-contencion-cta">
@@ -781,6 +785,52 @@ const seo = {
 		letter-spacing: -0.03em;
 		text-wrap: balance;
 	}
+	.evidencia-contencion-title__part,
+	.evidencia-contencion-title__sep {
+		display: inline;
+	}
+	@media (max-width: 55.99rem) {
+		.feature-proof-detail--contencion {
+			gap: 1.25rem;
+		}
+		.feature-proof-detail--contencion h3.evidencia-contencion-title {
+			display: flex;
+			flex-direction: column;
+			gap: 0.18rem;
+			font-size: 1.28rem;
+			line-height: 1.32;
+			text-wrap: unset;
+		}
+		.evidencia-contencion-title__part {
+			display: block;
+		}
+		.evidencia-contencion-title__sep {
+			display: none;
+		}
+		.evidencia-contencion-pair {
+			display: flex;
+			flex-direction: column;
+			gap: 1.35rem;
+		}
+		.evidencia-contencion-figure--panel {
+			order: 1;
+		}
+		.evidencia-contencion-aside {
+			display: contents;
+		}
+		.evidencia-contencion-panel-note {
+			order: 2;
+			max-width: min(320px, 100%);
+			margin: 0.15rem 0 0.2rem;
+		}
+		.evidencia-contencion-figure--side {
+			order: 3;
+		}
+		.evidencia-contencion-steps {
+			margin-top: 0.35rem;
+			gap: 1.25rem;
+		}
+	}
 	.feature-proof-detail--contencion h3.evidencia-contencion-title::before {
 		display: none;
 	}
@@ -854,6 +904,25 @@ const seo = {
 	.evidencia-contencion-kpi__sep {
 		opacity: 0.55;
 	}
+	.evidencia-contencion-kpi__group {
+		display: contents;
+	}
+	@media (max-width: 55.99rem) {
+		.evidencia-contencion-kpi {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.28rem;
+		}
+		.evidencia-contencion-kpi__group {
+			display: inline-flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.35rem 0.5rem;
+		}
+		.evidencia-contencion-kpi > .evidencia-contencion-kpi__sep {
+			display: none;
+		}
+	}
 	.evidencia-contencion-outlier-note {
 		margin: 0.15rem 0 0;
 		max-width: 62ch;
@@ -863,26 +932,41 @@ const seo = {
 		opacity: 1;
 		font-style: normal;
 	}
+	.evidencia-contencion-aside {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		max-width: min(560px, 100%);
+	}
+	@media (max-width: 55.99rem) {
+		.evidencia-contencion-aside {
+			display: contents;
+		}
+	}
 	.evidencia-contencion-panel-note {
-		margin: 0.45rem auto 0;
-		max-width: min(420px, 100%);
-		font-size: 0.84rem;
+		margin: 0.65rem 0 0;
+		max-width: min(560px, 100%);
+		font-size: 0.7rem;
 		line-height: 1.45;
 		color: var(--tevsys-copy-muted);
-		text-align: center;
+		text-align: left;
 	}
 	.evidencia-contencion-figure {
 		margin: 0;
 	}
+	.evidencia-contencion-pair {
+		display: grid;
+		gap: clamp(1rem, 3vw, 1.75rem);
+		align-items: start;
+	}
 	.evidencia-contencion-figure--panel .evidencia-contencion-figure__zoom {
-		max-width: min(420px, 100%);
-		margin: 0 auto;
+		max-width: min(320px, 100%);
+		margin: 0;
 	}
 	.evidencia-contencion-figure--panel .evidencia-contencion-figure__cap {
-		max-width: min(420px, 100%);
-		margin-left: auto;
-		margin-right: auto;
-		text-align: center;
+		max-width: min(320px, 100%);
+		text-align: left;
 	}
 	.evidencia-contencion-figure__cap {
 		margin: 0 0 0.5rem;
@@ -911,40 +995,56 @@ const seo = {
 	}
 	.evidencia-contencion-figure--side {
 		margin: 0;
+		max-width: min(560px, 100%);
 	}
 	.evidencia-contencion-figure--side .evidencia-contencion-figure__cap {
 		max-width: none;
 	}
 	.evidencia-contencion-figure__zoom--chart {
-		padding: 0.45rem;
+		padding: 0.4rem;
 		background: #0a0d13;
 		border-color: rgba(255, 255, 255, 0.1);
 	}
 	.evidencia-contencion-figure__img--chart {
 		border-radius: 0.35rem;
-		max-height: min(220px, 42vw);
+		width: 100%;
+		height: auto;
+		max-height: none;
 		object-fit: contain;
 		object-position: center;
 		margin: 0 auto;
 	}
-	.evidencia-contencion-split {
-		display: grid;
-		gap: clamp(1rem, 3vw, 1.75rem);
-		align-items: start;
-	}
 	@media (min-width: 56rem) {
-		.evidencia-contencion-split:has(.evidencia-contencion-figure--side) {
-			grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+		.evidencia-contencion-pair {
+			grid-template-columns: minmax(260px, 340px) minmax(300px, 560px);
+			justify-content: start;
+			column-gap: clamp(1.25rem, 2.4vw, 1.85rem);
+			row-gap: 1.25rem;
+		}
+		.evidencia-contencion-figure--panel {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.evidencia-contencion-aside {
+			grid-column: 2;
+			grid-row: 1;
 		}
 		.evidencia-contencion-figure--side {
-			position: sticky;
-			top: clamp(5.5rem, 12vh, 7rem);
+			align-self: start;
+		}
+		.evidencia-contencion-steps {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.15rem 1.35rem;
+			margin-top: 0.55rem;
 		}
 	}
 	.evidencia-contencion-steps {
 		display: grid;
 		gap: 1.05rem;
 		max-width: none;
+		position: relative;
+		z-index: 2;
+		background: transparent;
 	}
 	.evidencia-contencion-step {
 		margin: 0;
@@ -954,15 +1054,8 @@ const seo = {
 		background: transparent;
 		border-radius: 0;
 	}
-	.evidencia-contencion-step--accent {
-		border-left-color: rgba(245, 176, 65, 0.7);
-		background: transparent;
-	}
 	html[data-theme='light'] .evidencia-contencion-step {
 		border-left-color: rgba(28, 36, 48, 0.14);
-	}
-	html[data-theme='light'] .evidencia-contencion-step--accent {
-		border-left-color: rgba(200, 135, 26, 0.75);
 	}
 	.evidencia-contencion-step__label {
 		margin: 0 0 0.2rem;
