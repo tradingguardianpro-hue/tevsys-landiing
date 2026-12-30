@@ -6,7 +6,7 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ## Precisión — pastilla de cifras en trazabilidad (30 dic 2026, tarde, local, solo ES)
 
-En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla pequeña en la esquina inferior derecha, fondo `#606060` (mismo gris que el subtítulo grabado) y texto blanco: *0,71% de 20.000 = 142* y, debajo, *+$0,60 de desviación del broker*. En móvil estrecho la pastilla se reduce más. Overlay de la página, no del MP4. Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — pastilla de cifras en el clip de trazabilidad*.
+En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla pequeña en la esquina inferior derecha, fondo `#606060` (mismo gris que el subtítulo grabado) y texto blanco: *0,71% de 20.000 = 142* y, debajo, *+$0,60 de desviación del broker*. En móvil estrecho la pastilla se reduce más. Si el vídeo se pausa o acaba en móvil, la pastilla sube arriba a la derecha para dejar libre el play. Overlay de la página, no del MP4. Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — pastilla de cifras en el clip de trazabilidad*.
 
 ## Precisión — mercado lento y trazabilidad (30 dic 2026, tarde, local, solo ES)
 

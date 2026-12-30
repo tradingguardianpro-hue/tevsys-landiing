@@ -12,6 +12,7 @@ Vista previa local. Sin commit y sin push. Solo `/features/precision` en españo
 - **Frase, en dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
 - **Sitio:** esquina inferior derecha del vídeo, por encima de los controles. Deja libre la izquierda, donde están los números del informe y el subtítulo grabado *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*.
 - **Móvil:** por debajo de 420 px de ancho la pastilla baja de tamaño: letra que escala con la pantalla, padding más corto y un tope de ancho del 68 %. A 375 px queda en unos 174 × 31 px, dos líneas, sin partir el texto.
+- **Móvil en pausa o al acabar:** por debajo de 640 px, si el vídeo se pausa o termina, la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Mientras corre, sigue abajo a la derecha.
 - **Qué no cambia:** home, página inglesa de Precisión, los otros dos vídeos, el MP4 y el póster.
 - **Dónde:** `src/pages/features/precision.astro`.
 

@@ -249,6 +249,8 @@ const seo = {
 		const show = traceVideo.currentTime >= 22;
 		traceOverlay.hidden = !show;
 		traceOverlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+		const parked = show && (traceVideo.paused || traceVideo.ended);
+		traceOverlay.classList.toggle('precision-trace-overlay--parked', parked);
 	};
 	if (traceVideo instanceof HTMLVideoElement) {
 		['timeupdate', 'seeked', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((eventName) => {
@@ -852,6 +854,10 @@ const seo = {
 		.precision-trace-overlay p {
 			font-size: 0.7rem;
 		}
+		.precision-trace-overlay--parked {
+			top: 0.4rem;
+			bottom: auto;
+		}
 	}
 	@media (max-width: 420px) {
 		.precision-trace-overlay {
@@ -869,6 +875,10 @@ const seo = {
 		}
 		.precision-trace-overlay p + p {
 			margin-top: 0.04rem;
+		}
+		.precision-trace-overlay--parked {
+			top: 0.32rem;
+			bottom: auto;
 		}
 	}
 	.demo-placeholder p {
