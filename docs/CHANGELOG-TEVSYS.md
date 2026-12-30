@@ -4,6 +4,31 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Precisión — títulos ES y página inglesa (30 dic 2026, tarde)
+
+Vista previa local. Este bloque cierra títulos en español y la traducción de `/en/features/precision`.
+
+### Español
+
+Solo cambian los títulos. Copy ámbar, pastilla y héroe intactos.
+
+- **Bloque 1:** *Demo · Precisión en pérdidas*
+- **Bloque 2:** *Demo · Precisión en ganancias*
+- **Bloque 3:** *Demo · Precisión* — debajo se mantiene *La prueba que lo sostiene.*
+- **Dónde:** `src/pages/features/precision.astro`.
+
+### Inglés
+
+`/en/features/precision` queda con la misma estructura que la española: tres demos, residual, capturas y CTA.
+
+- **Bloque 1:** *Demo · Precision in losses*
+- **Bloque 2:** *Demo · Precision in gains*
+- **Bloque 3:** *Demo · Precision* — debajo, *The proof that backs it.*
+- **Pastilla:** *0.71% of 20,000 = 142* y *+$0.60 broker deviation*. Mismo comportamiento: segundo 22, se oculta al terminar, reglas de móvil, aparcada al pausar.
+- **Héroe:** alineado al español actual: *Close precision. The limit, measured in MT5.* Error medio 0.06 % en condiciones normales, sobre operativas documentadas.
+- **Nota EN:** se mantiene el aviso de que la UI del EA en el vídeo puede verse en español.
+- **Dónde:** `src/pages/en/features/precision.astro`.
+
 ## Sesión web 30 dic 2026 — constancia completa
 
 Cierre de lo hecho hoy. Si una línea más abajo contradice este bloque, manda este bloque. Solo documentación en esta pasada: no se toca código.
@@ -21,9 +46,9 @@ Solo la home en español. La inglesa sigue con el texto viejo, incluido *min. 75
 
 ### 2) Micropágina de Precisión — tres bloques
 
-Solo `/features/precision` en español. `/en/features/precision` no se ha tocado: sigue con un solo demo, *Demo — Nasdaq 100 · open*.
+La española ya tenía los tres bloques. La inglesa se cerró después, con la misma estructura. Detalle: § *Precisión — títulos ES y página inglesa*.
 
-Los tres títulos dicen *Demo · Precisión*.
+Títulos actuales (después de la pasada de títulos de esta tarde): *Demo · Precisión en pérdidas* · *Demo · Precisión en ganancias* · *Demo · Precisión*. El tercer bloque mantiene debajo *La prueba que lo sostiene.*
 
 - **Bloque 1.** Demo Nasdaq apertura. Stop en pérdidas, alta volatilidad. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras del cierre y la atribución.
 - **Bloque 2.** Clip de la home de cierre en ganancia al +0,71 %, unos 28 s (`tevsys-precision-home.mp4`, 28,4 s). Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Se cambió *mercado quieto* por *mercado lento* a petición.
@@ -31,7 +56,7 @@ Los tres títulos dicen *Demo · Precisión*.
 
 ### 3) Pastilla sobre el tercer vídeo de Precisión
 
-Overlay HTML sobre el reproductor. El MP4 no se reexportó. Home e inglés sin pastilla.
+Overlay HTML sobre el reproductor. El MP4 no se reexportó. La home sigue sin pastilla. La inglesa la lleva después, con el mismo comportamiento.
 
 - **Dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
 - **Cuentas:** 0,71 % de 20.000 = 142 exactos, no 142,60. El cierre real fue 142,60. Los +0,60 son la desviación del broker.
@@ -105,7 +130,7 @@ Vista previa local. Sin commit y sin push. Solo `/features/precision` en españo
 Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.
 
 - **Qué:** el apoyo del segundo vídeo deja *Mercado quieto* y pasa a *Mercado lento*. Debajo entra un tercer bloque con el clip de la home *trazabilidad* (`tevsys-trazabilidad-home.mp4`), el mismo que está en la home bajo las cuatro cartas. Póster: historial de la misma sesión, con el cierre a **142,60**.
-- **Títulos:** los tres bloques siguen diciendo *Demo · Precisión*.
+- **Títulos:** entonces los tres decían *Demo · Precisión*. Hoy: *Demo · Precisión en pérdidas*, *Demo · Precisión en ganancias*, y el tercero de nuevo *Demo · Precisión*.
 - **Apoyo del tercer bloque:** *La prueba que lo sostiene.*
 - **Reproductor:** mismo patrón que los otros dos: clic, póster y acabado gris.
 - **Qué no cambia:** home, página inglesa de Precisión, héroe y el resto de la micropágina.

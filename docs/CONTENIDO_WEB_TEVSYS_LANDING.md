@@ -10,7 +10,7 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 **Home, tarjeta SML, solo español.** *No es obligatorio. Es una recompensa.* / *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* Ámbar: *desde 0,5%*. / *Conserva lo ganado y convive con tus límites y días OFF.* El 75 % no aparece. Se quitó *mín. 75% protegido*. Se descartó *blindado* y *protegido*. *Stop de pérdida* aclara qué se amplía. La home inglesa sigue con *min. 75 % protected*.
 
-**Precisión, tres bloques, solo español.** Títulos: *Demo · Precisión*. Bloque 1: Nasdaq apertura, stop en pérdidas, alta volatilidad. Bloque 2: clip de la home, ganancia +0,71 %, unos 28 s; *mercado lento*, ya no *mercado quieto*. Bloque 3: clip de trazabilidad de la home; *La prueba que lo sostiene.* Inglés sin tocar.
+**Precisión, tres bloques, ES y EN.** ES: *Demo · Precisión en pérdidas* · *Demo · Precisión en ganancias* · *Demo · Precisión*. EN: *Demo · Precision in losses* · *Demo · Precision in gains* · *Demo · Precision*, con *The proof that backs it.* Bloque 1: Nasdaq apertura, stop en pérdidas. Bloque 2: clip de la home, ganancia +0,71 %. Bloque 3: clip de trazabilidad. Pastilla EN: *0.71% of 20,000 = 142* y *+$0.60 broker deviation*.
 
 **Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22. Al terminar, se oculta. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
 
@@ -30,7 +30,7 @@ En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla 
 
 ## Precisión — mercado lento y trazabilidad (30 dic 2026, tarde, local, solo ES)
 
-En `/features/precision` hay tres bloques. Los tres títulos: *Demo · Precisión*. Bloque 1, mismo vídeo de Nasdaq apertura. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras y la atribución. Bloque 2, debajo: el clip de la home de precisión, cierre en ganancia +0,71 %. Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Bloque 3: el clip de la home *trazabilidad*, historial de esa misma sesión. Apoyo: *La prueba que lo sostiene.* Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — mercado lento y clip de trazabilidad*.
+En `/features/precision` hay tres bloques. Títulos actuales: *Demo · Precisión en pérdidas*, *Demo · Precisión en ganancias*, *Demo · Precisión*. Inglés, `/en/features/precision`: *Demo · Precision in losses*, *Demo · Precision in gains*, *Demo · Precision*, con *The proof that backs it.* Bloque 1, mismo vídeo de Nasdaq apertura. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras y la atribución. Bloque 2, debajo: el clip de la home de precisión, cierre en ganancia +0,71 %. Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Bloque 3: el clip de la home *trazabilidad*, historial de esa misma sesión. Apoyo: *La prueba que lo sostiene.* Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — mercado lento y clip de trazabilidad*.
 
 ## Precisión — dos demos (30 dic 2026, tarde, local, solo ES)
 

@@ -1,12 +1,10 @@
 ---
 import { Container } from '@components/odyssey-theme';
 import Layout from '../../../layouts/Page.astro';
-import settings from '../../../config/settings.js';
 
 const seo = {
 	title: 'Close precision | tevsys',
-	description:
-		'How tevsys keeps validated close precision on real trades — mean error ≈ 0.06% under normal conditions.',
+	description: 'See how tevsys keeps validated close precision on real trades.',
 };
 ---
 
@@ -16,7 +14,7 @@ const seo = {
 		<section class="feature-hero">
 			<p class="feature-kicker">Measurable close · not “almost”</p>
 			<h1>
-				Close precision. Less "<span class="feature-title__accent">almost</span>": more close where it should be.
+				Close precision. The limit, measured in MT5.
 			</h1>
 			<p class="feature-intro precision-hero-lead">
 				The market always finds a way to charge you extra. Until now.
@@ -28,8 +26,7 @@ const seo = {
 
 			<div class="precision-hero-evidence tevsys-shell-punch">
 				<p class="precision-hero-stat">
-					<strong>{settings.documentedOperatives} documented trades</strong>
-					· mean error <span class="precision-hero-stat__accent">0.06%</span> under normal conditions
+					<span class="precision-hero-stat__accent">Mean error 0.06%</span> under normal conditions, on documented trades.
 				</p>
 				<p class="precision-hero-secondary">
 					On every close we measure tevsys’s decision and the broker’s MT5 execution separately — without
@@ -72,9 +69,9 @@ const seo = {
 		</section>
 
 		<section id="precision-demo" class="feature-demo feature-demo--hero">
-			<h2>Demo — Nasdaq 100 · open</h2>
+			<h2>Demo · Precision in losses</h2>
 			<p class="feature-demo-hook">
-				UsaTec · 10 lots · netting · −1.50% limit · close <strong class="feature-title__accent">−€1,521.71 · −1.5064%</strong> · deviation ≈ <strong class="feature-title__accent">€6.50</strong> · high volatility.
+				Stop on losses · Nasdaq 100 · open. UsaTec · 10 lots · netting · −1.50% limit · close <strong class="feature-title__accent">−€1,521.71 · −1.5064%</strong> · deviation ≈ <strong class="feature-title__accent">€6.50</strong> · high volatility.
 			</p>
 			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="precision-demo-container">
 				<video
@@ -97,6 +94,58 @@ const seo = {
 			<p class="demo-edit-note demo-edit-note--slim">
 				On-screen EA UI may still appear in Spanish. Live ActivTrades demo #6288233 · 12 Nov 2026 · base ≈ €101,013.73.
 			</p>
+		</section>
+
+		<section id="precision-demo-ganancia" class="feature-demo feature-demo--hero">
+			<h2>Demo · Precision in gains</h2>
+			<p class="feature-demo-hook">
+				Tick-by-tick close in profit, with traceability. Slow market · daily gain <strong class="feature-title__accent">+0.71%</strong>.
+			</p>
+			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="precision-demo-ganancia-container">
+				<video
+					id="precision-demo-ganancia-video"
+					controls
+					preload="metadata"
+					playsinline
+					poster="/videos/home/tevsys-precision-home-poster.jpg?v=20261229e"
+					title="tevsys — precision · close in profit">
+					<source
+						src="/videos/home/tevsys-precision-home.mp4?v=20261229e"
+						type="video/mp4"
+					/>
+					Your browser does not support HTML5 video.
+				</video>
+			</div>
+		</section>
+
+		<section id="precision-demo-trazabilidad" class="feature-demo feature-demo--hero">
+			<h2>Demo · Precision</h2>
+			<p class="feature-demo-hook">
+				The proof that backs it.
+			</p>
+			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="precision-demo-trazabilidad-container">
+				<video
+					id="precision-demo-trazabilidad-video"
+					controls
+					preload="metadata"
+					playsinline
+					poster="/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261229e"
+					title="tevsys — precision · the proof that backs it">
+					<source
+						src="/videos/home/tevsys-trazabilidad-home.mp4?v=20261229e"
+						type="video/mp4"
+					/>
+					Your browser does not support HTML5 video.
+				</video>
+				<div
+					class="precision-trace-overlay"
+					id="precision-demo-trazabilidad-overlay"
+					hidden
+					aria-hidden="true">
+					<p>0.71% of 20,000 = 142</p>
+					<p>+$0.60 broker deviation</p>
+				</div>
+			</div>
 		</section>
 
 		<section id="precision-mas" class="precision-after-demo" aria-labelledby="precision-mas-title">
@@ -172,8 +221,7 @@ const seo = {
 		</section>
 
 		<section class="feature-cta">
-			<h2>Want to try it on your own trading?</h2>
-			<p class="tevsys-copy-muted">We’ll help you check real fit with your style — no friction, no empty promises.</p>
+			<h2>Try it on your own trading.</h2>
 			<a href="/en/company/contact?feature=precision&flow=demo" class="feature-cta__button">Try precision in demo</a>
 		</section>
 	</Container>
@@ -181,15 +229,37 @@ const seo = {
 </Layout>
 
 <script>
-	const precisionDemoVideo = document.getElementById('precision-demo-video');
-	const precisionDemoContainer = document.getElementById('precision-demo-container');
-	if (precisionDemoVideo && precisionDemoContainer) {
-		precisionDemoVideo.addEventListener('play', () => precisionDemoContainer.classList.add('demo-video--playing'));
-		precisionDemoVideo.addEventListener('ended', () => precisionDemoContainer.classList.remove('demo-video--playing'));
-		precisionDemoVideo.addEventListener('pause', () => {
-			if (precisionDemoVideo.ended) return;
-			precisionDemoContainer.classList.remove('demo-video--playing');
+	[
+		['precision-demo-video', 'precision-demo-container'],
+		['precision-demo-ganancia-video', 'precision-demo-ganancia-container'],
+		['precision-demo-trazabilidad-video', 'precision-demo-trazabilidad-container'],
+	].forEach(([videoId, containerId]) => {
+		const video = document.getElementById(videoId);
+		const container = document.getElementById(containerId);
+		if (!video || !container) return;
+		video.addEventListener('play', () => container.classList.add('demo-video--playing'));
+		video.addEventListener('ended', () => container.classList.remove('demo-video--playing'));
+		video.addEventListener('pause', () => {
+			if (video.ended) return;
+			container.classList.remove('demo-video--playing');
 		});
+	});
+
+	const traceVideo = document.getElementById('precision-demo-trazabilidad-video');
+	const traceOverlay = document.getElementById('precision-demo-trazabilidad-overlay');
+	const syncTraceOverlay = () => {
+		if (!(traceVideo instanceof HTMLVideoElement) || !(traceOverlay instanceof HTMLElement)) return;
+		const show = !traceVideo.ended && traceVideo.currentTime >= 22;
+		traceOverlay.hidden = !show;
+		traceOverlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+		const parked = show && traceVideo.paused;
+		traceOverlay.classList.toggle('precision-trace-overlay--parked', parked);
+	};
+	if (traceVideo instanceof HTMLVideoElement) {
+		['timeupdate', 'seeked', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((eventName) => {
+			traceVideo.addEventListener(eventName, syncTraceOverlay);
+		});
+		syncTraceOverlay();
 	}
 </script>
 
@@ -218,13 +288,16 @@ const seo = {
 
 	.precision-hero-lead {
 		margin: clamp(0.65rem, 2vw, 0.85rem) 0 clamp(1.35rem, 3.5vw, 1.75rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
 		font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
 		color: var(--tevsys-copy-muted);
 		opacity: 1;
 		max-width: none;
 	}
 
-	@media (min-width: 640px) {
+	@media (min-width: 980px) {
 		.precision-hero-lead {
 			white-space: nowrap;
 		}
@@ -514,6 +587,8 @@ const seo = {
 		margin-bottom: 0.75rem;
 	}
 	#precision-demo > h2,
+	#precision-demo-ganancia > h2,
+	#precision-demo-trazabilidad > h2,
 	#precision-volatilidad > h2 {
 		margin: 0 0 0.65rem;
 		font-size: 1.35rem;
@@ -550,7 +625,9 @@ const seo = {
 		z-index: 0;
 	}
 	/* Hero: acabado global (--micro-demo-bg); sin halo ::before */
-	#precision-demo.feature-demo--hero::before {
+	#precision-demo.feature-demo--hero::before,
+	#precision-demo-ganancia.feature-demo--hero::before,
+	#precision-demo-trazabilidad.feature-demo--hero::before {
 		display: none;
 	}
 	.feature-demo--hero > * {
@@ -582,6 +659,8 @@ const seo = {
 			0 16px 46px rgba(0, 0, 0, 0.4);
 	}
 	#precision-demo,
+	#precision-demo-ganancia,
+	#precision-demo-trazabilidad,
 	#precision-volatilidad,
 	#precision-cuenta-pequena,
 	#precision-nasdaq,
@@ -590,6 +669,8 @@ const seo = {
 		scroll-margin-top: 5.5rem;
 	}
 	#precision-demo:target,
+	#precision-demo-ganancia:target,
+	#precision-demo-trazabilidad:target,
 	#precision-volatilidad:target {
 		border: 1px solid rgba(245, 176, 65, 0.55);
 		background: rgba(245, 176, 65, 0.08);
@@ -729,6 +810,79 @@ const seo = {
 		display: block;
 		width: 100%;
 		height: auto;
+	}
+	#precision-demo-trazabilidad-container {
+		position: relative;
+	}
+	.precision-trace-overlay {
+		position: absolute;
+		right: 0.7rem;
+		bottom: 3.15rem;
+		left: auto;
+		top: auto;
+		transform: none;
+		z-index: 2;
+		pointer-events: none;
+		max-width: min(92%, 22rem);
+		padding: 0.3rem 0.55rem 0.32rem;
+		border-radius: 0.45rem;
+		background: #606060;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+		color: #fff;
+		text-align: center;
+		line-height: 1.25;
+	}
+	.precision-trace-overlay[hidden] {
+		display: none;
+	}
+	.precision-trace-overlay p {
+		margin: 0;
+		color: #fff;
+		font-size: clamp(0.7rem, 1.25vw, 0.84rem);
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		white-space: nowrap;
+	}
+	.precision-trace-overlay p + p {
+		margin-top: 0.1rem;
+		font-weight: 600;
+	}
+	@media (max-width: 640px) {
+		.precision-trace-overlay {
+			right: 0.4rem;
+			bottom: 2.55rem;
+			max-width: 82%;
+			padding: 0.24rem 0.44rem 0.26rem;
+		}
+		.precision-trace-overlay p {
+			font-size: 0.7rem;
+		}
+		.precision-trace-overlay--parked {
+			top: 0.4rem;
+			bottom: auto;
+		}
+	}
+	@media (max-width: 420px) {
+		.precision-trace-overlay {
+			right: 0.28rem;
+			bottom: 2.28rem;
+			max-width: 68%;
+			padding: 0.14rem 0.3rem 0.16rem;
+			border-radius: 0.3rem;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+		}
+		.precision-trace-overlay p {
+			font-size: clamp(0.58rem, 2.7vw, 0.66rem);
+			letter-spacing: 0;
+			line-height: 1.2;
+		}
+		.precision-trace-overlay p + p {
+			margin-top: 0.04rem;
+		}
+		.precision-trace-overlay--parked {
+			top: 0.32rem;
+			bottom: auto;
+		}
 	}
 	.demo-placeholder p {
 		margin: 0 0 0.45rem;
@@ -1020,6 +1174,9 @@ const seo = {
 		outline-offset: 3px;
 	}
 	@media (max-width: 768px) {
+		.precision-hero-evidence .precision-hero-stat {
+			margin-bottom: 1.15rem;
+		}
 		.feature-hook {
 			display: block;
 			line-height: 1.45;
