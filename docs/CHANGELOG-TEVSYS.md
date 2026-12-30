@@ -4,6 +4,48 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Vista previa local — Evidencia: tarjeta corta, H1 provisional y página limpia (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Tarjeta home ES|EN.** Queda *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.* Salen *Puedes entrar…*, *Trazabilidad y capital, a la vista.* y el susurro. EN a la par.
+- **Rótulo.** *Casos extremos · motor exigido* / *Extreme cases · engine pushed*.
+- **H1 provisional.** *Evidencia verificable. Contrastable con MT5.* / *Verifiable evidence. Checkable against MT5.* El fundador lo mira y puede cambiarlo.
+- **Tercera frase.** Sigue *Nuestro motor, a máximas revoluciones.* / *Our engine, at full revs.*
+- **Frase de capa.** *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.* / *Evidence is one of the layers of tevsys: what the engine did, checkable against MT5.*
+- **Se ocultan, HTML conservado:** *Qué puedes comprobar*, *Dos capas que se cruzan*, Essential 100 lotes.
+- **Se quedan:** vídeo en preparación, contención 111 ms, capital y riesgo, guía de logs (hablar después).
+- **No se toca:** hero home.
+
+## Vista previa local — Evidencia: motor exigido, tarjeta y héroe (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Tarjeta home ES.** *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.* Se queda *Puedes entrar…*, *Trazabilidad y capital, a la vista.* y el susurro.
+- **Tarjeta home EN.** *Extreme cases.* / *Our engine. Pushed to the limit.*
+- **Héroe Evidencia ES|EN.** La tercera frase pasa a IBM Plex Mono, sin cursiva ni punto ámbar: *Nuestro motor, a máximas revoluciones.* / *Our engine, at full revs.* Sustituye *Lo que no se puede demostrar, no cuenta.* / *If it cannot be shown, it does not count.*
+- **Se queda:** H1, *Doble trazabilidad*, vídeo en preparación, Essential, logs standby.
+- **No se toca:** hero home.
+
+## Vista previa local — Evidencia limpia el 100k y deja casos extremos (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Hueco vídeo, ES y EN.** Solo *Vídeo en preparación* / *Video in preparation* y **tevsys**. Sin cifras 100k, sin informe de cinco pestañas, sin historial de esa sesión. El HTML de informe e historial queda en el archivo, oculto, para cuando vuelva el vídeo.
+- **Recuadro al seleccionar.** El hash del demo ya no pinta ámbar: cromo gris, igual que el resto de vídeos. Mismo criterio en Precisión ES|EN.
+- **Tarjeta home.** Sigue clicable. *Vídeo en preparación.* / *Casos extremos: el motor, exigido al máximo.* / *Puedes entrar: el resto de la evidencia sigue comprobable.*
+- **Se quedan:** dos capas, contención 111 ms, capital y riesgo, Essential 100 lotes, guía de logs (standby).
+- **No se toca:** hero home.
+
+## Vista previa local — Evidencia en preparación, título trazabilidad, 113 (30 dic 2026, noche)
+
+Sin publicar. Para mirar en el navegador.
+
+- **Evidencia 100k, ES y EN.** Imagen de marca con *Vídeo en preparación* / *Video in preparation*. Debajo: *Informe MT5 de esta sesión, listo para contrastar. El vídeo de esta cuenta se está preparando.* / *MT5 report for this session, ready to check. The video for this account is being prepared.* Se quitan *sesión del vídeo* y la nota inglesa de vídeo editado. Tarjeta de home sigue clicable. Copy de la tarjeta ya no promete el vídeo: *Informe MT5 e historial de transacciones. El vídeo se está preparando.*
+- **Precisión bloque 3.** ES: *Demo · Precisión en ganancias · trazabilidad*. EN: *Demo · Precision in gains · traceability*. Se mantiene *La prueba que lo sostiene.* / *The proof that backs it.*
+- **Contador público:** **113** (`settings.js`, SEO, Para quién, Evidencia capas, `llms.txt`). Fuente: `PRECISION_*` §3, fichas con cuerpo 4.1–4.9 + 4.40–4.143. No se publica el ID 143. Market 116 no se mezcla. El 111 ms de contención no se toca.
+- **Hero home:** sin cambio.
+
 ## Precisión — títulos ES y página inglesa (30 dic 2026, tarde)
 
 Vista previa local. Este bloque cierra títulos en español y la traducción de `/en/features/precision`.

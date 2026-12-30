@@ -8,7 +8,7 @@ import EvidenceImageLightbox from '../../components/core/EvidenceImageLightbox.a
 const seo = {
 	title: 'Evidencia verificable | tevsys',
 	description:
-		'MT5 certifica la ejecución; tevsys documenta la lógica. Demo, informe oficial, historial exportable y guía de logs para comprobarlo.',
+		'MT5 certifica la ejecución; tevsys documenta la lógica. Casos extremos, dos capas y capital comprobable.',
 };
 ---
 
@@ -16,31 +16,29 @@ const seo = {
 	<div class="tevsys-feature-micro-surface tevsys-feature-micro-surface--evidencia">
 	<Container>
 		<section class="feature-hero">
-			<p class="feature-kicker">Lo demostrable · no “creemos”</p>
-			<h1>Evidencia verificable: aquí no hay "<span class="feature-title__accent">creemos</span>".</h1>
-			<p class="feature-hook"><span class="feature-hook__dot" aria-hidden="true"></span>Lo que no se puede demostrar, no cuenta.</p>
-			<p class="feature-lead">
-				<span class="feature-title__accent">Doble trazabilidad</span> real: tevsys registra la lógica interna y MT5 certifica la ejecución oficial.
+			<p class="feature-kicker">Casos extremos · motor exigido</p>
+			<h1>Evidencia verificable. Contrastable con <span class="feature-title__accent">MT5</span>.</h1>
+			<p class="evidencia-hero-lead">Nuestro motor, a máximas revoluciones.</p>
+			<p class="tevsys-page-definition">
+				La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.
 			</p>
 		</section>
 
 		<section id="evidencia-demo" class="feature-demo feature-demo--hero">
-			<h2>Demo rápida — Cuenta 100k</h2>
-			<p class="feature-demo-hook">
-				100.000 € · GER40 · 10 lotes · límite −1 % · <strong class="feature-title__accent">desviación 2,28 € (0,0023 %)</strong> · apertura Londres.
-			</p>
 			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="evidencia-demo-container">
-				<BrandStill tone="amber" orb="tr" aria="Marca tevsys — evidencia 100k" />
+				<BrandStill
+					tone="amber"
+					orb="tr"
+					kicker="Vídeo en preparación"
+					aria="Marca tevsys — vídeo en preparación"
+				/>
 			</div>
-			<p class="feature-demo-attrib">
-				Atribución · tevsys −1,0023 % · ejecución 0,00 p.p. · 34 ms
-			</p>
-
+			{false && (
 			<div id="evidencia-informe-mt5" class="evidencia-demo-informe">
 				<h3 class="evidencia-demo-informe__title">Informe oficial MT5 — comprueba la operativa tú mismo</h3>
 				<p class="evidencia-demo-informe__subtitle">Generado por MetaTrader 5, no por tevsys · Infinox demo #100129406</p>
 				<p class="evidencia-demo-informe__lead">
-					Misma sesión del vídeo · 100.000 € · GER40 · 10 lotes · límite −1 % · pérdida documentada{' '}
+					Misma sesión · 100.000 € · GER40 · 10 lotes · límite −1 % · pérdida documentada{' '}
 					<strong class="feature-title__accent">−1.002,28 € (−1,01 %)</strong> · cinco pestañas sin editar.
 				</p>
 				<details class="proof-accordion">
@@ -75,7 +73,7 @@ const seo = {
 							<article class="proof-gallery__item">
 								<p class="proof-gallery__step">Symbols</p>
 								<p class="proof-gallery__title">Activo operado</p>
-								<p class="proof-gallery__desc">GER40 como único símbolo (CFD). Toda la pérdida del periodo en esa sesión — apertura Londres del vídeo.</p>
+								<p class="proof-gallery__desc">GER40 como único símbolo (CFD). Toda la pérdida del periodo en esa sesión — apertura Londres.</p>
 								<a class="proof-gallery__zoom" href="/images/evidence/evidencia-100k-informe-symbols.png?v=20260828hd" target="_blank" rel="noopener noreferrer" aria-label="Abrir captura Symbols en tamaño completo">
 									<img class="proof-gallery__image" src="/images/evidence/evidencia-100k-informe-symbols.png?v=20260828hd" alt="Informe MT5 100k Londres: Symbols — GER40, −1.002,28 €." loading="lazy" width="800" height="600" decoding="async" />
 								</a>
@@ -92,13 +90,15 @@ const seo = {
 					</div>
 				</details>
 			</div>
+			)}
 		</section>
 
+		{false && (
 		<section class="feature-proof">
 			<h2>Qué puedes comprobar</h2>
 			<ul class="feature-proof-list">
 				<li>
-					<span class="feature-proof-list__text">Demo 100k + informe MT5 de la misma operativa.</span>
+					<span class="feature-proof-list__text">Vídeo en preparación.</span>
 					<a class="evidence-link evidence-link--short" href="#evidencia-demo">ver →</a>
 				</li>
 				<li>
@@ -118,16 +118,14 @@ const seo = {
 					<a class="evidence-link evidence-link--short" href="#evidencia-4-56">ver →</a>
 				</li>
 				<li>
-					<span class="feature-proof-list__text">Historial exportable desde MT5 (posiciones, órdenes, resultado).</span>
-					<a class="evidence-link evidence-link--short" href="#evidencia-html-transacciones">ver →</a>
-				</li>
-				<li>
 					<span class="feature-proof-list__text">Guía logs MT5 — sesión cuenta pequeña (contexto en Precisión).</span>
 					<a class="evidence-link evidence-link--short" href="#evidencia-logs">ver →</a>
 				</li>
 			</ul>
 		</section>
+		)}
 
+		{false && (
 		<section id="evidence-audit" class="feature-proof-detail evidencia-dos-capas">
 			<h3>Dos capas que se cruzan</h3>
 			<p class="feature-proof-subtitle">MT5 certifica · tevsys documenta</p>
@@ -181,6 +179,7 @@ const seo = {
 				</p>
 			</div>
 		</section>
+		)}
 
 		<section class="feature-proof-detail feature-proof-detail--contencion">
 			<div class="evidencia-contencion-head">
@@ -324,6 +323,7 @@ const seo = {
 			</p>
 		</section>
 
+		{false && (
 		<section id="evidencia-4-56" class="feature-proof-detail">
 			<h3>Nuestra versión Essential — caso extremo: 100 lotes</h3>
 			<p class="feature-proof-subtitle">Evidencia por capturas, informe MT5 y panel</p>
@@ -395,12 +395,14 @@ const seo = {
 				</div>
 			</details>
 		</section>
+		)}
 
+		{false && (
 		<section id="evidencia-html-transacciones" class="feature-proof-detail">
 			<h3>Historial de transacciones — detalle por operación</h3>
 			<p class="feature-proof-subtitle">Exportado desde MetaTrader 5</p>
 			<p class="feature-proof-lead">
-				Posiciones, órdenes, balance y resultados en un solo documento HTML — misma operativa 100k que el vídeo hero.
+				Posiciones, órdenes, balance y resultados en un solo documento HTML — misma operativa 100k de esta sesión.
 			</p>
 			<details class="proof-accordion">
 				<summary class="proof-capture-link">Ver captura del historial</summary>
@@ -425,6 +427,7 @@ const seo = {
 				<a class="proof-capture-link" href="/features/hyperclose#hyperclose-demo">volver al vídeo</a>
 			</p>
 		</section>
+		)}
 
 		<section id="evidencia-logs" class="feature-proof-detail">
 			<h3>Guía visual de logs</h3>
@@ -474,25 +477,27 @@ const seo = {
 		color: #f5b041;
 		font-weight: 700;
 	}
-	.feature-hook {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-style: italic;
-		font-weight: 600;
-		opacity: 0.9;
-		margin: 0 0 0.7rem;
+	.evidencia-hero-lead {
+		margin: clamp(0.65rem, 2vw, 0.85rem) 0 clamp(0.85rem, 2vw, 1.1rem);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
+		line-height: 1.55;
+		color: var(--tevsys-copy-muted);
 	}
-	.feature-hook__dot {
-		width: 0.45rem;
-		height: 0.45rem;
-		border-radius: 50%;
-		background: #f5b041;
-		flex-shrink: 0;
+	@media (min-width: 980px) {
+		.evidencia-hero-lead {
+			white-space: nowrap;
+		}
 	}
 	.feature-lead {
 		max-width: 70ch;
+		margin: 0;
 		line-height: 1.55;
+	}
+	.feature-hero .tevsys-page-definition {
+		margin: 0 0 clamp(2rem, 5vw, 2.75rem);
 	}
 	.feature-trace-note {
 		max-width: 72ch;
@@ -506,9 +511,11 @@ const seo = {
 		transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 	}
 	#evidencia-demo:target {
-		border: 1px solid rgba(245, 176, 65, 0.55);
-		background: rgba(245, 176, 65, 0.08);
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.25);
+		border: 1px solid var(--theme-embed-chrome-border);
+		background: var(--theme-embed-chrome);
+		box-shadow:
+			0 0 0 1px rgba(255, 255, 255, 0.05),
+			0 12px 36px rgba(0, 0, 0, 0.34);
 		padding: 1rem;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 	}

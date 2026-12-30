@@ -2650,6 +2650,7 @@
 	/* Card Evidencia â€” jerarquÃ­a (caso / dato / medios / cierre) */
 	.tevsys-card__content .feature-card__evidence-case,
 	.tevsys-card__content .feature-card__evidence-stat,
+	.tevsys-card__content .feature-card__evidence-engine,
 	.tevsys-card__content .feature-card__evidence-proofline {
 		margin-bottom: 0.55rem;
 		line-height: 1.52;
@@ -2658,6 +2659,11 @@
 		opacity: 0.9;
 	}
 	.tevsys-card__content .feature-card__evidence-stat {
+		margin-bottom: 0.35rem;
+		font-weight: 600;
+		color: rgba(244, 246, 248, 0.92);
+	}
+	.tevsys-card__content .feature-card__evidence-engine {
 		margin-bottom: 0.65rem;
 		font-weight: 600;
 		color: rgba(244, 246, 248, 0.92);
@@ -2947,11 +2953,15 @@
 		}
 		.tevsys-card__content .feature-card__evidence-case,
 		.tevsys-card__content .feature-card__evidence-stat,
+		.tevsys-card__content .feature-card__evidence-engine,
 		.tevsys-card__content .feature-card__evidence-proofline {
 			margin-bottom: 0.4rem;
 			line-height: 1.42;
 		}
 		.tevsys-card__content .feature-card__evidence-stat {
+			margin-bottom: 0.28rem;
+		}
+		.tevsys-card__content .feature-card__evidence-engine {
 			margin-bottom: 0.48rem;
 		}
 

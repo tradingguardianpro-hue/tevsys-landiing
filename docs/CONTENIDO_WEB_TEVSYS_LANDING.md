@@ -10,7 +10,15 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 **Home, tarjeta SML, solo español.** *No es obligatorio. Es una recompensa.* / *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* Ámbar: *desde 0,5%*. / *Conserva lo ganado y convive con tus límites y días OFF.* El 75 % no aparece. Se quitó *mín. 75% protegido*. Se descartó *blindado* y *protegido*. *Stop de pérdida* aclara qué se amplía. La home inglesa sigue con *min. 75 % protected*.
 
-**Precisión, tres bloques, ES y EN.** ES: *Demo · Precisión en pérdidas* · *Demo · Precisión en ganancias* · *Demo · Precisión*. EN: *Demo · Precision in losses* · *Demo · Precision in gains* · *Demo · Precision*, con *The proof that backs it.* Bloque 1: Nasdaq apertura, stop en pérdidas. Bloque 2: clip de la home, ganancia +0,71 %. Bloque 3: clip de trazabilidad. Pastilla EN: *0.71% of 20,000 = 142* y *+$0.60 broker deviation*.
+**Precisión, tres bloques, ES y EN.** ES: *Demo · Precisión en pérdidas* · *Demo · Precisión en ganancias* · *Demo · Precisión en ganancias · trazabilidad*. EN: *Demo · Precision in losses* · *Demo · Precision in gains* · *Demo · Precision in gains · traceability*, con *The proof that backs it.* Bloque 1: Nasdaq apertura, stop en pérdidas. Bloque 2: clip de la home, ganancia +0,71 %. Bloque 3: clip de trazabilidad. Pastilla EN: *0.71% of 20,000 = 142* y *+$0.60 broker deviation*. (Título del bloque 3: vista previa local 30 dic noche; no publicado.)
+
+**Vista previa local 30 dic noche, sin publicar.** Evidencia 100k: marca con *Vídeo en preparación*; debajo *Informe MT5 de esta sesión, listo para contrastar. El vídeo de esta cuenta se está preparando.* Tarjeta home sigue clicable; ya no dice *Vídeo del cierre*. Contador público **113**. Hero home sin cambio. Market 116 aparte.
+
+**Vista previa local, limpieza Evidencia.** Hueco del vídeo: solo *Vídeo en preparación* y **tevsys**. Sin cifras 100k, sin informe ni historial de esa sesión. Recuadro al seleccionar: gris. Tarjeta: *Vídeo en preparación.* / *Casos extremos: el motor, exigido al máximo.* / *Puedes entrar: el resto de la evidencia sigue comprobable.* Se quedan dos capas, 111 ms, capital y riesgo, Essential 100 lotes. Logs en standby.
+
+**Vista previa local, motor exigido (30 dic noche).** Tarjeta home Evidencia, ES: *Casos extremos.* / *Nuestro motor. Exigido al máximo.* EN: *Extreme cases.* / *Our engine. Pushed to the limit.* Héroe micropágina, IBM Plex Mono, ES: *Nuestro motor, a máximas revoluciones.* EN: *Our engine, at full revs.* Sustituye el gancho en cursiva. *Doble trazabilidad* se queda. Sin publicar.
+
+**Vista previa local, Evidencia limpia (30 dic noche).** Tarjeta: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.* Rótulo: *Casos extremos · motor exigido*. H1 provisional: *Evidencia verificable. Contrastable con MT5.* Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.* Ocultos: *Qué puedes comprobar*, dos capas, Essential 100 lotes. Se quedan vídeo en preparación, contención 111 ms, capital y logs. Logs: hablar después. Sin publicar.
 
 **Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22. Al terminar, se oculta. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
 
@@ -595,14 +603,13 @@ Ver handoff hero.
 - Texto 2: `Conserva lo ganado y convive con tus límites y días OFF.`
 - Texto previo (referencia): `Lo activas cuando quieras: amplías margen entre 5 % y 25 % (mín. 75 % protegido).`
 
-#### 4) Evidencia verificable (home card — jerarquía abr 2026)
+#### 4) Evidencia verificable (home card — vista previa local 30 dic 2026)
 - Hook: `No confíes: Comprueba.`
-- Caso: `Caso real: 100.000 € · 20 lotes · Apertura Wall Street.`
-- Dato: `Error al cierre: 0,0072 %` (accent amarillo en el número, clase `feature-card__evidence-stat-value`)
-- Medios: `Vídeo del cierre · Informe MT5 · Historial de transacciones.`
-- Cierre: `Todo descargable. Todo verificable.`
-- Whisper: `El desafío está servido. Para ti o para quien te audite.`
-- Micropágina `/features/evidencia` mantiene su propio hero y listas; esta es solo la card home (`index.astro`).
+- Vídeo: `Vídeo en preparación.`
+- Casos: `Casos extremos.`
+- Motor: `Nuestro motor. Exigido al máximo.` (ámbar)
+- Inglés: `Extreme cases.` / `Our engine. Pushed to the limit.`
+- Micropágina: rótulo `Casos extremos · motor exigido` · H1 provisional `Evidencia verificable. Contrastable con MT5.` · tercera frase `Nuestro motor, a máximas revoluciones.` · capa `La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.`
 
 ---
 
@@ -746,9 +753,10 @@ Ver handoff hero.
   - Inglés (30 dic 2026, local): misma estructura. *Did you win yesterday? · Take a breather · Advanced Pro.* / *SML. The reward of a good day, only with your click.* / *When you perform, the margin grows with you.* / *Another of the layers of tevsys, which only appears if you switch it on.* Caja a la par. Los tres vídeos están colgados en local. Tercer gancho: *Loss limit and evidence.*
   - Disponibilidad actual: validación para Advanced/Pro (lista de espera).
 - `Evidencia`:
-  - Kicker (11 sep 2026): `Lo demostrable · no “creemos”`
-  - Título: `Evidencia verificable: aquí no hay "creemos".`
-  - Hook: `• Lo que no se puede demostrar, no cuenta.`
+  - Kicker (30 dic 2026, local): `Casos extremos · motor exigido`
+  - Título provisional: `Evidencia verificable. Contrastable con MT5.`
+  - Tercera frase (clase `evidencia-hero-lead`, IBM Plex Mono): *Nuestro motor, a máximas revoluciones.* Inglés: *Our engine, at full revs.*
+  - Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.*
   - Lead (micropágina): **«Doble trazabilidad»** en acento + frase MT5/tevsys ya acordada.
   - Hook demo (20 abr 2026): `Caso real 100k: apertura Wall Street, 20 lotes, cierre automático con desviación documentada (0,0072%).`
   - Soporte: vídeo demo 1 min 41 s (con audio), informe MT5 (5 capturas), HTML transacciones descargable; CTA “validar evidencia en tu operativa”.
@@ -905,7 +913,7 @@ Ver handoff hero.
 - **Precisión** (`/features/precision`). Referencia. Primera frase: *El mercado siempre encuentra la forma de cobrarte de más. Hasta ahora.* Inter, recta, gris. El ámbar queda en *casi* del título y en las cifras *0,06 %* y *−0,39 %*. Falta: pasar esa primera frase a IBM Plex Mono. El resto de la apertura ya es el modelo.
 - **HyperClose** (`/features/hyperclose`). Primera frase: *Cierre en milisegundos. Hasta la siguiente ventana (día o semana), sin atajos.* Va en cursiva, con punto ámbar, e *Cierre en milisegundos* ya está en ámbar. Precisión no pinta así su primera frase. Falta: quitar el ámbar de *Cierre en milisegundos* para dejarla igual o muy similar a Precisión, y pasar la frase a IBM Plex Mono. El ámbar del título, *no.*, puede quedarse como el *casi* de Precisión.
 - **SML** (`/features/sml`). Primera frase: *Cuando ayer cerraste en verde, puedes ampliar margen — y dejar protegido al menos el 75 %.* Cursiva, punto ámbar, e *75 %* en ámbar. Debajo, *5 %* y *25 %* también en ámbar. Falta: pasar la primera frase a IBM Plex Mono y acercar el arranque a Precisión: sin cursiva de gancho y sin punto ámbar. Las cifras pueden seguir en ámbar, como *0,06 %* en Precisión.
-- **Evidencia** (`/features/evidencia`). Primera frase: *Lo que no se puede demostrar, no cuenta.* Cursiva y punto ámbar, sin ámbar en la frase. La línea siguiente, *Doble trazabilidad*, sí va en ámbar. Falta: pasar la primera frase a IBM Plex Mono y acercar el arranque a Precisión: sin cursiva de gancho y sin punto ámbar. *creemos* del título puede seguir en ámbar.
+- **Evidencia** (`/features/evidencia`). Rótulo local: *Casos extremos · motor exigido*. H1 provisional: *Evidencia verificable. Contrastable con MT5.* Tercera frase: *Nuestro motor, a máximas revoluciones.* Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.*
 
 ---
 

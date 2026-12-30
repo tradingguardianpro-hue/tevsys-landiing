@@ -116,7 +116,7 @@ const seo = {
 		</section>
 
 		<section id="precision-demo-trazabilidad" class="feature-demo feature-demo--hero">
-			<h2>Demo · Precisión</h2>
+			<h2>Demo · Precisión en ganancias · trazabilidad</h2>
 			<p class="feature-demo-hook">
 				La prueba que lo sostiene.
 			</p>
@@ -669,9 +669,11 @@ const seo = {
 	#precision-demo-ganancia:target,
 	#precision-demo-trazabilidad:target,
 	#precision-volatilidad:target {
-		border: 1px solid rgba(245, 176, 65, 0.55);
-		background: rgba(245, 176, 65, 0.08);
-		box-shadow: 0 0 0 1px rgba(245, 176, 65, 0.25);
+		border: 1px solid var(--theme-embed-chrome-border);
+		background: var(--theme-embed-chrome);
+		box-shadow:
+			0 0 0 1px rgba(255, 255, 255, 0.05),
+			0 12px 36px rgba(0, 0, 0, 0.34);
 		padding: 1rem;
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 	}
