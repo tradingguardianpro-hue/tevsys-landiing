@@ -28,6 +28,8 @@ Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja
 
 **SML, vídeo de configuración (30 dic 2026, mañana, local).** El primer bloque, *Cómo configurar SML.*, ya no está vacío. En `/features/sml` y `/en/features/sml` entra el corte de unos 58 s: hover, 15 % por defecto, F7 al 25 %, segundo hover. Póster incluido. El de activación quedó colgado el mismo día, a mediodía. El de límite de pérdida quedó colgado por la tarde. Overlays en español, también en inglés. Detalle: `CHANGELOG-TEVSYS.md` § *SML — vídeo de configuración colgado*.
 
+**SML, tarjeta de la home (30 dic 2026, tarde, local, solo ES).** Gancho intacto: *No es obligatorio. Es una recompensa.* Línea 2: *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* Ámbar: *desde 0,5%*. Línea 3: *Conserva lo ganado y convive con tus límites y días OFF.* Sale el 75 %. Inglés, micropágina y vídeos sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Home — tarjeta SML: stop de pérdida, sin el 75 %*.
+
 **SML inglés (30 dic 2026, mañana, local).** `/en/features/sml` queda a la par de la española. Rótulo: *Did you win yesterday? · Take a breather · Advanced Pro.* Título: *SML. The reward of a good day, only with your click.* *reward* y *with your click* en ámbar. Mono: *When you perform, the margin grows with you.* Capa: *Another of the layers of tevsys, which only appears if you switch it on.* Caja: *SML · Smart Money Lock.* / *It widens from 5% to 25% of yesterday’s profit, on your daily stop.* / *It does not switch on every day: only if yesterday you closed with at least 0.5%. With your settings and acceptance.* Tres huecos sin MP4. Cierre: *Want to validate SML for Advanced/Pro?* La española no cambia. Detalle: `CHANGELOG-TEVSYS.md` § *SML inglés — misma página que la española*.
 
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
@@ -557,9 +559,9 @@ Ver handoff hero.
 
 #### 3) SML — Smart Money Lock
 - Hook: `No es obligatorio. Es una recompensa.`
-- Texto 1: `Lo activas cuando tú quieras. Amplía el margen entre un 5% y un 25% (mínimo 75% protegido).`
-- Texto 2: `Mantienes tu operativa diaria, pero con una capa extra para conservar mejor lo ganado.`
-- Cierre actual: `Además, convive con tus límites diarios/semanales y con días OFF.`
+- Texto 1 (30 dic 2026, local, solo ES): `Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.` Ámbar: `desde 0,5%`.
+- Texto 2: `Conserva lo ganado y convive con tus límites y días OFF.`
+- Texto previo (referencia): `Lo activas cuando quieras: amplías margen entre 5 % y 25 % (mín. 75 % protegido).`
 
 #### 4) Evidencia verificable (home card — jerarquía abr 2026)
 - Hook: `No confíes: Comprueba.`

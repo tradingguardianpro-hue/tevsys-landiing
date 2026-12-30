@@ -4,6 +4,16 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Home — tarjeta SML: stop de pérdida, sin el 75 % (30 dic 2026, tarde)
+
+Vista previa local. Sin commit y sin push. Solo la home en español.
+
+- **Qué:** la tarjeta SML de la home deja de decir *amplías margen* y *mín. 75 % protegido*. El gancho no cambia: *No es obligatorio. Es una recompensa.*
+- **Línea 2:** *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* El ámbar pasa a *desde 0,5%*.
+- **Línea 3:** *Conserva lo ganado y convive con tus límites y días OFF.*
+- **Qué no cambia:** micropágina SML, vídeos, otras tarjetas y la home en inglés.
+- **Dónde:** `src/i18n/home.js` (la tarjeta se pinta en `HomePageView.astro`).
+
 ## SML — vídeo de límite de pérdida y evidencia colgado (30 dic 2026, tarde)
 
 Vista previa local. Sin commit y sin push. Lo público sigue sin este corte.
