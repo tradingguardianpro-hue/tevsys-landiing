@@ -4,6 +4,16 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## SML inglés — misma página que la española (30 dic 2026, mañana)
+
+Vista previa local. Sin commit y sin push. La española no cambia.
+
+- **Qué:** `/en/features/sml` deja la página antigua de capturas, lista de comprobación y *75%*. Pasa a la misma estructura que la española del 29 dic: rótulo, título con ámbar, frase mono, frase de capa, caja, tres huecos de vídeo y cierre Advanced/Pro.
+- **Copy inglés.** Rótulo: *Did you win yesterday? · Take a breather · Advanced Pro.* Título: *SML. The reward of a good day, only with your click.* *reward* y *with your click* en ámbar. Mono: *When you perform, the margin grows with you.* Capa: *Another of the layers of tevsys, which only appears if you switch it on.* Caja: *SML · Smart Money Lock.* / *It widens from 5% to 25% of yesterday’s profit, on your daily stop.* / *It does not switch on every day: only if yesterday you closed with at least 0.5%. With your settings and acceptance.* Vídeos: *Demo · Configuration · SML* / *How to configure SML.*; *Demo · Activation · SML* / *How to activate SML.*; *Demo · Loss limit · SML* / *Loss limit with SML included.* Hueco: *Player slot. File pending.* Cierre: *Want to validate SML for Advanced/Pro?* El botón sigue en `/en/company/contact?feature=sml&flow=demo`.
+- **Huecos.** Siguen sin MP4, igual que en español.
+- **Verificado en local.** Escritorio y móvil EN: misma lectura que ES. El contacto EN abre. Español intacto.
+- **Dónde:** `src/pages/en/features/sml.astro`.
+
 ## Home — subrayado ámbar fino en los tres remates del lápiz de academias (29 dic 2026, noche)
 
 Vista previa local. Sin commit y sin push. El texto no cambia.
@@ -61,7 +71,7 @@ Vista previa local. Sin commit y sin push. Solo español. Nada publicado. El det
 ### Contexto de operativa
 
 - **Verificado en acta y HTML.** ActivTrades, cuenta 6301836, UsaTec, 29/12/2026. SML activado al 25 % a las 20:09:09; límite diario de −0,50 % a −0,6783 %. A las 20:27:26, `LIMIT_LOSS_DAILY_HIT`, flotante −0,6821 %, STOP *Límite de pérdida diario (−0,68 % | Límite −0,68 %)*. El HTML `ReportHistory-6301836.html` cierra el deal 365799405 en −137,40.
-- **No publicado.** Inglés intacto.
+- **No publicado.** Inglés intacto en aquella noche. El 30 dic mañana se puso a la par; ver § *SML inglés — misma página que la española*.
 
 ### Pendiente
 

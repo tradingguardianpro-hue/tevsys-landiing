@@ -22,6 +22,8 @@ Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja
 
 **Lápiz de academias, remates (29 dic 2026, noche, local).** Los tres remates dejan el subrayado gris. Pasan al mismo degradado ámbar → gris que hay bajo *El alumno lo demuestra, vosotros también.*, pero fino, de 1 px. Remates: *con todo el recorrido consultable.* / *demostrar su calidad con datos reales.* / *te mostramos qué ocurre en la cuenta bajo las reglas de la academia.* El texto no cambia. La home en inglés usa el mismo trazo. Detalle: `CHANGELOG-TEVSYS.md` § *Home — subrayado ámbar fino en los tres remates del lápiz de academias*.
 
+**SML inglés (30 dic 2026, mañana, local).** `/en/features/sml` queda a la par de la española. Rótulo: *Did you win yesterday? · Take a breather · Advanced Pro.* Título: *SML. The reward of a good day, only with your click.* *reward* y *with your click* en ámbar. Mono: *When you perform, the margin grows with you.* Capa: *Another of the layers of tevsys, which only appears if you switch it on.* Caja: *SML · Smart Money Lock.* / *It widens from 5% to 25% of yesterday’s profit, on your daily stop.* / *It does not switch on every day: only if yesterday you closed with at least 0.5%. With your settings and acceptance.* Tres huecos sin MP4. Cierre: *Want to validate SML for Advanced/Pro?* La española no cambia. Detalle: `CHANGELOG-TEVSYS.md` § *SML inglés — misma página que la española*.
+
 ## Home — Operación swing: título, texto y vídeo (29 dic 2026, tarde)
 
 Historia de la primera pasada de esa tarde. El estado actual lo cierra el bloque de arriba.
@@ -701,6 +703,7 @@ Ver handoff hero.
   - Kicker (29 dic 2026, local, solo ES): `¿Ayer ganaste? · Date un respiro · Advanced Pro.`
   - Tercera frase (clase `sml-hero-lead`, IBM Plex Mono): *Cuando rindes, el margen crece contigo.* Debajo: *Otra de las capas de tevsys, que solo aparece si tú la enciendes.* Caja `tevsys-shell-punch`, tres frases: *SML · Smart Money Lock.* / *Amplía del 5 % al 25 % de la ganancia de ayer, en tu stop del día.* / *No se activa cualquier día: solo si ayer cerraste con al menos un 0,5 %. Con tu configuración y aceptación.*
   - Debajo (29 dic 2026, local, solo ES): tres bloques de vídeo, *Demo · Configuración · SML* / *Cómo configurar SML.*; *Demo · Activación · SML* / *Cómo activar SML.*; *Demo · Límite de pérdida · SML* / *Límite de pérdida con SML incluido.* Huecos sin MP4. Salió el relleno de capturas. Cierre: *¿Quieres validar SML para Advanced/Pro?* Sin publicar.
+  - Inglés (30 dic 2026, local): misma estructura. *Did you win yesterday? · Take a breather · Advanced Pro.* / *SML. The reward of a good day, only with your click.* / *When you perform, the margin grows with you.* / *Another of the layers of tevsys, which only appears if you switch it on.* Caja y tres huecos a la par.
   - Disponibilidad actual: validación para Advanced/Pro (lista de espera).
 - `Evidencia`:
   - Kicker (11 sep 2026): `Lo demostrable · no “creemos”`
