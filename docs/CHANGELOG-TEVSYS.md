@@ -4,9 +4,45 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 30 dic 2026, 23:13 — H1 Precisión y Evidencia · estado para retomar
+
+**Manda este bloque** si una línea más abajo, o el cierre de las 20:00, dice otra cosa. Chat de origen: web. No mezclar con labs EA.
+
+### Qué hay ahora en `www.tevsys.io` (comprobado 30 dic ~23:13)
+
+El fundador subió esta pasada. Código en `origin/main`: `f338222` (ámbar Precisión) · `ab22e20` (H1 Evidencia) · `0fff87d` (capa corta). Las tres entradas de más abajo que dicen *vista previa local* o *sin publicar* **ya están en la web pública**. Esta constancia se escribe después, solo en docs.
+
+**Precisión ES|EN.** El texto del H1 no cambia. Ámbar en *límite* / *medido* y *limit* / *measured*. *MT5* en blanco. ES: *Precisión de cierre. El límite, medido en MT5.* EN: *Close precision. The limit, measured in MT5.*
+
+**Evidencia ES|EN.** El H1 provisional *Evidencia verificable. Contrastable con MT5.* queda atrás.
+
+- ES: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.*
+- EN: ***What happened** on the account, **checkable** against MT5.*
+- Ámbar en *Lo que ocurrió* / *contrastable* y *What happened* / *checkable*. *MT5* en blanco.
+- Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo.* EN: *Evidence is one of the layers of tevsys: what the engine did.* Ya no repite *contrastable con MT5*.
+- Rótulo y línea de motor: sin cambio. *Casos extremos · motor exigido* / *Nuestro motor, a máximas revoluciones.*
+- Título de pestaña: sigue *Evidencia verificable* / *Verifiable evidence*.
+- En inglés de escritorio, **MT5** puede caer solo a la segunda línea del H1. Observado; no se tocó.
+
+### Cómo se decidió (no reabrir sin pedido)
+
+El fundador pidió otro estilo, no las dos opciones de H1 de las 22:30. Se descartó *Datos reales* (cualquiera lo dice). Se descartó *introspección* e *introspección máxima* (palabra de casa; no está en la web pública). Se descartó *de punta a punta* (esta página aún no enseña el expediente entero: vídeo en preparación, bloques ocultos). Quedó la frase del fundador, con coma, y la capa corta.
+
+### Pendiente al retomar (web)
+
+1. Hablar de la guía de logs de Evidencia.
+2. Títulos de los tres pasos (blanco vs muted).
+3. Recorte de capital y riesgo, más adelante.
+4. Overlay de Precisión en pantalla completa.
+5. Home EN: tarjeta SML aún con *75 %*.
+6. Vídeo 100k de Evidencia, cuando se pueda grabar.
+7. Miniaturas de swing en Cómo funciona, sin título: pendiente del 29 dic.
+
+H1 de Evidencia: cerrado en esta pasada, salvo que el fundador lo reabra. Vista previa local: `http://127.0.0.1:4321/`. No cerrarla salvo que él lo pida.
+
 ## Vista previa local — Evidencia: capa corta, lo que el motor hizo (30 dic 2026, noche)
 
-Sin publicar. La capa ya no repite *contrastable con MT5*: eso lo dice el H1.
+Historia de la pasada. Si dice *sin publicar*, manda el cierre de las 23:13: ya está en `www.tevsys.io`. La capa ya no repite *contrastable con MT5*: eso lo dice el H1.
 
 - **ES** `/features/evidencia`: *La evidencia es una de las capas de tevsys: lo que el motor hizo.*
 - **EN** `/en/features/evidencia`: *Evidence is one of the layers of tevsys: what the engine did.*
@@ -14,7 +50,7 @@ Sin publicar. La capa ya no repite *contrastable con MT5*: eso lo dice el H1.
 
 ## Vista previa local — Evidencia: H1 lo que ocurrió en la cuenta (30 dic 2026, noche)
 
-Sin publicar. Sustituye el H1 provisional *Evidencia verificable. Contrastable con MT5.*
+Historia de la pasada. Si dice *sin publicar*, manda el cierre de las 23:13: ya está en `www.tevsys.io`. Sustituye el H1 provisional *Evidencia verificable. Contrastable con MT5.*
 
 - **ES** `/features/evidencia`: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.*
 - **EN** `/en/features/evidencia`: ***What happened** on the account, **checkable** against MT5.*
@@ -24,12 +60,12 @@ Sin publicar. Sustituye el H1 provisional *Evidencia verificable. Contrastable c
 
 ## Vista previa local — Precisión: ámbar en límite y medido (30 dic 2026, noche)
 
-Sin publicar. El texto del H1 no cambia. Solo el color de dos palabras, para la misma imagen de familia que HyperClose, SML y Evidencia.
+Historia de la pasada. Si dice *sin publicar*, manda el cierre de las 23:13: ya está en `www.tevsys.io`. El texto del H1 no cambia. Solo el color de dos palabras, para la misma imagen de familia que HyperClose, SML y Evidencia.
 
 - **ES** `/features/precision`: *Precisión de cierre. El **límite**, **medido** en MT5.*
 - **EN** `/en/features/precision`: *Close precision. The **limit**, **measured** in MT5.*
 - **MT5** sigue en blanco. Rótulo, lead, demos y overlay: sin tocar.
-- H1 de Evidencia: sigue provisional. Decisión aparte.
+- H1 de Evidencia: en ese momento seguía provisional. Quedó cerrado después; ver cierre 23:13.
 
 ## Cierre noche 30 dic 2026 — estado para retomar
 

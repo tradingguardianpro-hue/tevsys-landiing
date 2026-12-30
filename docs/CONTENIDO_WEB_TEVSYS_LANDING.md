@@ -4,9 +4,17 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 30 dic 2026, 23:13 — H1 Precisión y Evidencia · estado para retomar
+
+**Manda este bloque** si choca con el cierre de las 20:00 de abajo. Comprobado en `www.tevsys.io` hacia las 23:13. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 30 dic 2026, 23:13*.
+
+**Precisión ES|EN.** H1 mismo texto. Ámbar en *límite* / *medido* y *limit* / *measured*. *MT5* en blanco.
+
+**Evidencia ES|EN.** H1: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.* EN: ***What happened** on the account, **checkable** against MT5.* Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo.* EN a la par. El H1 provisional *Evidencia verificable…* queda atrás. Pendiente: logs, títulos de los tres pasos, capital más adelante. No reabrir gráfico fijo ni recortar el panel.
+
 ## Cierre noche 30 dic 2026 — estado para retomar
 
-**Manda este bloque.** Comprobado en `www.tevsys.io` hacia las 20:00. El trabajo de la noche ya está publicado (commit de las 19:56). Esta constancia de cierre se escribe después, solo en docs. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre noche 30 dic 2026 — estado para retomar*.
+Constancia de las **20:00**. Si choca con el cierre de las 23:13 de arriba, manda el de las 23:13. Comprobado entonces en `www.tevsys.io`. El trabajo de esa noche ya estaba publicado (commit de las 19:56). Detalle: `CHANGELOG-TEVSYS.md` § *Cierre noche 30 dic 2026 — estado para retomar*.
 
 **Home ES.** 113 operativas. SML sin el 75 %. Evidencia: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.*
 
@@ -14,9 +22,9 @@ Documento de contenido/copy actual para revisión de equipo.
 
 **SML ES|EN.** Trilogía colgada: configuración, activación, límite de pérdida.
 
-**Precisión ES|EN.** Tres demos. Tercer título: *Demo · Precisión en ganancias · trazabilidad*. Pastilla del clip de trazabilidad publicada. Pantalla completa: overlay pendiente. H1: texto igual; ámbar en *límite* / *medido* (ES) y *limit* / *measured* (EN). *MT5* en blanco. Vista previa local 30 dic noche; sin publicar.
+**Precisión ES|EN.** Tres demos. Tercer título: *Demo · Precisión en ganancias · trazabilidad*. Pastilla del clip de trazabilidad publicada. Pantalla completa: overlay pendiente. H1: texto igual; ámbar en *límite* / *medido* (ES) y *limit* / *measured* (EN). *MT5* en blanco. Publicado; ver cierre 23:13.
 
-**Evidencia ES|EN.** Primera pasada usable. H1 en vista previa local 30 dic noche, sin publicar: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.* EN: ***What happened** on the account, **checkable** against MT5.* Ámbar en *Lo que ocurrió* / *contrastable* y *What happened* / *checkable*. Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo.* EN: *Evidence is one of the layers of tevsys: what the engine did.* Vídeo en preparación. Caso: *Precisión cuando puede — contención cuando toca — trazabilidad siempre*. Cifras +0,50 % / +0,65 % / +1,04 %; el +0,65 % no es el día. Seis operaciones, 2,5 lotes cada una. Nota del panel antiguo: en móvil bajo el panel; en escritorio bajo el sweep. Gráfico no fijo. Panel sin recortar. Logs y capital siguen. Títulos de los tres pasos, logs y capital: pendientes de hablar. No reabrir gráfico fijo ni recortar el panel.
+**Evidencia ES|EN.** Primera pasada usable. H1: ***Lo que ocurrió** en la cuenta, **contrastable** con MT5.* EN: ***What happened** on the account, **checkable** against MT5.* Ámbar en *Lo que ocurrió* / *contrastable* y *What happened* / *checkable*. Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo.* EN: *Evidence is one of the layers of tevsys: what the engine did.* Publicado; ver cierre 23:13. Vídeo en preparación. Caso: *Precisión cuando puede — contención cuando toca — trazabilidad siempre*. Cifras +0,50 % / +0,65 % / +1,04 %; el +0,65 % no es el día. Seis operaciones, 2,5 lotes cada una. Nota del panel antiguo: en móvil bajo el panel; en escritorio bajo el sweep. Gráfico no fijo. Panel sin recortar. Logs y capital siguen. Títulos de los tres pasos, logs y capital: pendientes de hablar. No reabrir gráfico fijo ni recortar el panel.
 
 La constancia de la tarde, justo debajo, queda como historia del día. Si contradice este cierre, no manda.
 
