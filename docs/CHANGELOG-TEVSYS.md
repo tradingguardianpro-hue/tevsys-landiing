@@ -4,6 +4,15 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## SML — vídeo de configuración colgado (30 dic 2026, mañana)
+
+Vista previa local. Sin commit y sin push. Lo público sigue sin este corte.
+
+- **Qué:** el primer hueco de SML deja de estar vacío. En `/features/sml` y `/en/features/sml` entra el corte de configuración, unos 58 s. Activación y límite de pérdida siguen en *Hueco del reproductor. Archivo pendiente.* / *Player slot. File pending.*
+- **Export validado.** `tevsys-sml-configuracion-demo-20261230.mov`, 58,1 s, 1080p. Pasa el ratón por SML y se ve la ganancia de ayer, el bonus y el 15 %. Luego 1-CLICK. Si vale el 15 %, no hace falta cambiar. F7, de 15 % a 25 %. Segundo hover: ya se ve el 25 % y el bonus +0,18 %. No activa SML.
+- **Web local.** `tevsys-sml-configuracion-demo-20261230.mp4` más póster del segundo 52, con el overlay *Pasa otra vez el ratón: ya ves el 25 %*. `?v=20261230` en el MP4 y `?v=20261230b` en el póster. Overlays en español, también en la página inglesa.
+- **Dónde:** `src/pages/features/sml.astro`, `src/pages/en/features/sml.astro`, `public/videos/features/`.
+
 ## SML inglés — misma página que la española (30 dic 2026, mañana)
 
 Vista previa local. Sin commit y sin push. La española no cambia.

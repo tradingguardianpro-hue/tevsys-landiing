@@ -34,8 +34,20 @@ const seo = {
 		<section id="sml-config-demo" class="feature-demo feature-demo--hero">
 			<h2>Demo · Configuración · SML</h2>
 			<p class="feature-demo-hook">Cómo configurar SML.</p>
-			<div class="demo-video demo-video--hero demo-video--hero-elegant sml-demo-slot" id="sml-config-demo-container" aria-label="Hueco del vídeo de configuración">
-				<p class="sml-demo-slot__label">Hueco del reproductor. Archivo pendiente.</p>
+			<div class="demo-video demo-video--hero demo-video--hero-elegant" id="sml-config-demo-container" aria-label="Vídeo de configuración de SML">
+				<video
+					id="sml-config-demo-video"
+					controls
+					preload="metadata"
+					playsinline
+					poster="/videos/features/tevsys-sml-configuracion-demo-20261230-poster.jpg?v=20261230b"
+					title="tevsys — Cómo configurar SML">
+					<source
+						src="/videos/features/tevsys-sml-configuracion-demo-20261230.mp4?v=20261230"
+						type="video/mp4"
+					/>
+					Tu navegador no soporta reproducción de video HTML5.
+				</video>
 			</div>
 		</section>
 
@@ -201,6 +213,11 @@ const seo = {
 		border-radius: var(--feature-micro-radius, clamp(0.85rem, 1.5vw, 1.15rem));
 		overflow: hidden;
 		margin-bottom: 0.75rem;
+	}
+	.demo-video video {
+		display: block;
+		width: 100%;
+		height: auto;
 	}
 	.sml-demo-slot {
 		aspect-ratio: 16 / 9;
