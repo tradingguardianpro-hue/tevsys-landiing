@@ -4,6 +4,90 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Sesión web 30 dic 2026 — constancia completa
+
+Cierre de lo hecho hoy. Si una línea más abajo contradice este bloque, manda este bloque. Solo documentación en esta pasada: no se toca código.
+
+### 1) Home — tarjeta SML
+
+Solo la home en español. La inglesa sigue con el texto viejo, incluido *min. 75 % protected*.
+
+- **Línea 1, intacta:** *No es obligatorio. Es una recompensa.*
+- **Línea 2:** *Si acabas el día en ganancias, desde 0,5%, puedes ampliar el stop de pérdida al día siguiente.* El ámbar va en *desde 0,5%*.
+- **Línea 3:** *Conserva lo ganado y convive con tus límites y días OFF.*
+- **Qué sale:** el 75 % no aparece en la tarjeta. Se eliminó *mín. 75% protegido*.
+- **Por qué estas palabras:** se descartó *blindado* y *protegido* por choque de sentido con el resto de tevsys. *Stop de pérdida* es la palabra que aclara qué se amplía.
+- **Dónde:** `src/i18n/home.js`. Detalle de la pasada: § *Home — tarjeta SML: stop de pérdida, sin el 75 %*.
+
+### 2) Micropágina de Precisión — tres bloques
+
+Solo `/features/precision` en español. `/en/features/precision` no se ha tocado: sigue con un solo demo, *Demo — Nasdaq 100 · open*.
+
+Los tres títulos dicen *Demo · Precisión*.
+
+- **Bloque 1.** Demo Nasdaq apertura. Stop en pérdidas, alta volatilidad. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras del cierre y la atribución.
+- **Bloque 2.** Clip de la home de cierre en ganancia al +0,71 %, unos 28 s (`tevsys-precision-home.mp4`, 28,4 s). Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Se cambió *mercado quieto* por *mercado lento* a petición.
+- **Bloque 3.** Clip de trazabilidad e historial de la home (`tevsys-trazabilidad-home.mp4`, 29,4 s). Apoyo: *La prueba que lo sostiene.*
+
+### 3) Pastilla sobre el tercer vídeo de Precisión
+
+Overlay HTML sobre el reproductor. El MP4 no se reexportó. Home e inglés sin pastilla.
+
+- **Dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
+- **Cuentas:** 0,71 % de 20.000 = 142 exactos, no 142,60. El cierre real fue 142,60. Los +0,60 son la desviación del broker.
+- **Cuándo:** desde el segundo 22 hasta el final.
+- **Dónde, mientras corre:** esquina inferior derecha, por encima de los controles.
+- **Aspecto:** fondo `#606060`, el mismo gris 96-96-96 de la frase grabada *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. Texto blanco. Tamaño pequeño.
+- **Móvil, hasta 420 px:** unos 174 × 31 px, letra 10,4 px, dos líneas sin partirse.
+- **Móvil, pausa o final:** por debajo de 640 px la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Al seguir, vuelve abajo a la derecha. En ordenador, en pausa, sigue abajo.
+- **Pendiente:** en pantalla completa nativa el overlay no se ve, porque el navegador agranda solo el vídeo. Queda por resolver.
+
+### 4) Operación de esa sesión, 28 dic
+
+Lectura de logs e informe. No se tocó código ni el expediente de operativas.
+
+- ActivTrades **6301836**, UsaTec, 28 de diciembre, 17:32, 5 lotes.
+- Límite pactado 0,70. Disparo a 0,7130. Fill 27762,98.
+- La cuenta está en **dólares**, no en euros. Comisión y swap a cero.
+- No hay volcado tick a tick. Hay marcas al milisegundo.
+- El MD de operativas **no tiene ficha** de esta cuenta y este cierre. La última ficha es del 22 de diciembre, IC Funded. La 6301836 solo aparece el 29, en el cierre SML de −137,40.
+
+### 5) Recorrido de la web
+
+Home, las cuatro micropáginas (SML, Precisión, HyperClose, Evidencia) y el enlace al mundo swing (Cómo funciona, Operación swing) cargan. No se vieron enlaces rotos en ese paseo.
+
+Hallazgos, sin arreglo en esta sesión:
+
+- **Evidencia:** la demo 100k se ve como imagen de marca, sin reproductor. El copy habla de la sesión del vídeo (*Misma sesión del vídeo*).
+- **Cómo funciona:** junto a swing hay dos botones *Próximamente*.
+- **Texto viejo de SML:** la frase *Más margen tras un día positivo · validación en curso* sigue en la micropágina de Evidencia, en la fila SML. La tarjeta de Evidencia de la home, en el código actual, ya no lleva esa frase: dice *No confíes: Comprueba.* y el caso 100.000 €.
+
+### 6) Vídeo de Precisión — Nasdaq apertura
+
+El del bloque 1, ya colgado de antes. En el repaso de hoy:
+
+- Duración del archivo: 106,9 s, unos 1 min 47 s.
+- Póster en el momento del STOP.
+- Arranca en negro con marca. Luego gráfico Nasdaq con panel, día rojo.
+- STOP hacia el segundo 49. Cierre con informe HTML de −1.521 €.
+- Audio sincronizado desde el inicio.
+
+### 7) Local y publicado
+
+- En la sesión, el móvil real sobre `tevsys.io` mostró la pastilla al acabar tapando el play. Esa captura es de antes del aparcado arriba.
+- **Al cerrar esta constancia:** `tevsys.io/features/precision` ya sirve la pastilla con gris `#606060`, segundo 22, reglas de hasta 420 px y el aparcado al pausar. No queda como “solo local”.
+- Lo que sigue sin estar en inglés: tarjeta SML de la home y los tres bloques de Precisión.
+
+### 8) SML — trilogía y tercer vídeo
+
+En `/features/sml` y `/en/features/sml`:
+
+- Mañana: configuración, unos 58 s.
+- Mediodía: activación, unos 58 s, con audio.
+- Tarde: límite de pérdida, corte corto de 63,9 s. Título *Demo · Límite de pérdida · SML*. Subtítulo *Límite de pérdida y evidencia.*
+
+Detalle de cada cuelgue: las secciones SML de este mismo día, más abajo.
+
 ## Precisión — pastilla de cifras en el clip de trazabilidad (30 dic 2026, tarde)
 
 Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.
