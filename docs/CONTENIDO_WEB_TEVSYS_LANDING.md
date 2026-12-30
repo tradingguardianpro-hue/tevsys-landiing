@@ -12,7 +12,7 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 **Precisión, tres bloques, solo español.** Títulos: *Demo · Precisión*. Bloque 1: Nasdaq apertura, stop en pérdidas, alta volatilidad. Bloque 2: clip de la home, ganancia +0,71 %, unos 28 s; *mercado lento*, ya no *mercado quieto*. Bloque 3: clip de trazabilidad de la home; *La prueba que lo sostiene.* Inglés sin tocar.
 
-**Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22 hasta el final. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa o acaba en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
+**Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22. Al terminar, se oculta. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
 
 **Operación 28 dic, cuenta 6301836.** ActivTrades, UsaTec, 17:32, 5 lotes, límite 0,70, disparo 0,7130, fill 27762,98. Cuenta en dólares. Comisión y swap a cero. Marcas al milisegundo, sin volcado tick a tick. El MD de operativas no tiene ficha de este cierre. Última ficha: 22 dic, IC Funded. La 6301836 solo sale el 29, cierre SML −137,40.
 
@@ -26,7 +26,7 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 ## Precisión — pastilla de cifras en trazabilidad (30 dic 2026, tarde, local, solo ES)
 
-En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla pequeña en la esquina inferior derecha, fondo `#606060` (mismo gris que el subtítulo grabado) y texto blanco: *0,71% de 20.000 = 142* y, debajo, *+$0,60 de desviación del broker*. En móvil estrecho la pastilla se reduce más. Si el vídeo se pausa o acaba en móvil, la pastilla sube arriba a la derecha para dejar libre el play. Overlay de la página, no del MP4. Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — pastilla de cifras en el clip de trazabilidad*.
+En el tercer vídeo de `/features/precision`, desde el segundo 22, una pastilla pequeña en la esquina inferior derecha, fondo `#606060` (mismo gris que el subtítulo grabado) y texto blanco: *0,71% de 20.000 = 142* y, debajo, *+$0,60 de desviación del broker*. En móvil estrecho la pastilla se reduce más. Si el vídeo se pausa en móvil, la pastilla sube arriba a la derecha para dejar libre el play. Al terminar, se oculta. Overlay de la página, no del MP4. Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — pastilla de cifras en el clip de trazabilidad*.
 
 ## Precisión — mercado lento y trazabilidad (30 dic 2026, tarde, local, solo ES)
 

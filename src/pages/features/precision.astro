@@ -246,10 +246,10 @@ const seo = {
 	const traceOverlay = document.getElementById('precision-demo-trazabilidad-overlay');
 	const syncTraceOverlay = () => {
 		if (!(traceVideo instanceof HTMLVideoElement) || !(traceOverlay instanceof HTMLElement)) return;
-		const show = traceVideo.currentTime >= 22;
+		const show = !traceVideo.ended && traceVideo.currentTime >= 22;
 		traceOverlay.hidden = !show;
 		traceOverlay.setAttribute('aria-hidden', show ? 'false' : 'true');
-		const parked = show && (traceVideo.paused || traceVideo.ended);
+		const parked = show && traceVideo.paused;
 		traceOverlay.classList.toggle('precision-trace-overlay--parked', parked);
 	};
 	if (traceVideo instanceof HTMLVideoElement) {

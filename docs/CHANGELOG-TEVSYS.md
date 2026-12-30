@@ -35,11 +35,11 @@ Overlay HTML sobre el reproductor. El MP4 no se reexportó. Home e inglés sin p
 
 - **Dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
 - **Cuentas:** 0,71 % de 20.000 = 142 exactos, no 142,60. El cierre real fue 142,60. Los +0,60 son la desviación del broker.
-- **Cuándo:** desde el segundo 22 hasta el final.
+- **Cuándo:** desde el segundo 22. Al terminar el vídeo, la pastilla se oculta y la pantalla queda limpia, como antes del play.
 - **Dónde, mientras corre:** esquina inferior derecha, por encima de los controles.
 - **Aspecto:** fondo `#606060`, el mismo gris 96-96-96 de la frase grabada *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*. Texto blanco. Tamaño pequeño.
 - **Móvil, hasta 420 px:** unos 174 × 31 px, letra 10,4 px, dos líneas sin partirse.
-- **Móvil, pausa o final:** por debajo de 640 px la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Al seguir, vuelve abajo a la derecha. En ordenador, en pausa, sigue abajo.
+- **Móvil, en pausa:** por debajo de 640 px la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Al seguir, vuelve abajo a la derecha. En ordenador, en pausa, sigue abajo. Al acabar, ya no se muestra.
 - **Pendiente:** en pantalla completa nativa el overlay no se ve, porque el navegador agranda solo el vídeo. Queda por resolver.
 
 ### 4) Operación de esa sesión, 28 dic
@@ -96,7 +96,7 @@ Vista previa local. Sin commit y sin push. Solo `/features/precision` en españo
 - **Frase, en dos líneas:** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*.
 - **Sitio:** esquina inferior derecha del vídeo, por encima de los controles. Deja libre la izquierda, donde están los números del informe y el subtítulo grabado *Atribución clara en tus cierres: tevsys manda la orden, MT5 la ejecuta*.
 - **Móvil:** por debajo de 420 px de ancho la pastilla baja de tamaño: letra que escala con la pantalla, padding más corto y un tope de ancho del 68 %. A 375 px queda en unos 174 × 31 px, dos líneas, sin partir el texto.
-- **Móvil en pausa o al acabar:** por debajo de 640 px, si el vídeo se pausa o termina, la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Mientras corre, sigue abajo a la derecha.
+- **Móvil en pausa:** por debajo de 640 px, si el vídeo se pausa, la pastilla sube a la esquina superior derecha para no tapar el botón grande de play. Mientras corre, sigue abajo a la derecha. Al terminar, la pastilla se oculta.
 - **Qué no cambia:** home, página inglesa de Precisión, los otros dos vídeos, el MP4 y el póster.
 - **Dónde:** `src/pages/features/precision.astro`.
 
