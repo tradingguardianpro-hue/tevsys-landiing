@@ -10,7 +10,8 @@ Vista previa local. Sin commit y sin push. Lo público sigue sin este corte.
 
 - **Qué:** el segundo hueco de SML deja de estar vacío. En `/features/sml` y `/en/features/sml` entra el corte de activación, unos 58 s. El límite de pérdida sigue en *Hueco del reproductor. Archivo pendiente.* / *Player slot. File pending.*
 - **Export validado.** `tevsys-sml-activacion-demo-20261230.mov`, 58,3 s, 1080p. Hover y clic en SML. Aviso DISPONIBLE HOY: solo se amplía la pérdida de hoy, −0,50 % → −0,68 %. Activar. Aviso SML ACTIVADO. El panel se ensancha y HOY pasa a −0,50 → −0,68. Hover SML AMPLIADO y SML ACTIVO (25 %). Clic en HOY: *LÍMITE PACTADO + SML*.
-- **Web local.** `tevsys-sml-activacion-demo-20261230.mp4` más póster del segundo 48, con el aviso *LÍMITE PACTADO + SML*. `?v=20261230` en MP4 y póster. Overlays en español, también en la página inglesa. La frase de capa del héroe no cambia en esta pasada.
+- **Audio.** El primer cuelgue iba mudo: el audio estaba bajado para editar. A las 11:48 se sustituye por `tevsys-sml-activacion-demo-20261230 con audio.mov`. Misma imagen, 58,3 s. El MP4 local ya tiene música audible.
+- **Web local.** `tevsys-sml-activacion-demo-20261230.mp4` más póster del segundo 48, con el aviso *LÍMITE PACTADO + SML*. MP4 `?v=20261230b`. Póster `?v=20261230`. Overlays en español, también en la página inglesa. La frase de capa del héroe no cambia en esta pasada.
 - **Dónde:** `src/pages/features/sml.astro`, `src/pages/en/features/sml.astro`, `public/videos/features/`.
 
 ## SML — vídeo de configuración colgado (30 dic 2026, mañana)
