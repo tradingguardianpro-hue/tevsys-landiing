@@ -4,6 +4,17 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Vista previa local — Evidencia: contención más clara y misma familia visual (30 dic 2026, noche)
+
+Sin publicar.
+
+- **Titular.** Se queda *Precisión cuando puede — contención cuando toca — trazabilidad siempre*.
+- **Cifras.** KPI: *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*. EN: *6 open trades, 2.5 lots each*.
+- **Panel antiguo.** Bajo la captura: *Captura del 8 de junio de 2026. El panel es de aquella versión; el caso se documentó entonces.* EN a la par.
+- **Tres pasos, más cortos.** Lectura: *En ~111 ms el mercado saltó de +0,19 % a +0,65 %. tevsys leyó el cruce y cerró las seis operaciones. Ese +0,65 % no es el resultado del día.* Cierre: *Mientras el precio seguía corriendo, las seis órdenes se ejecutaron en el mismo segundo. El día quedó en +1,04 % en panel e informe MT5. Bloqueo hasta rotación.*
+- **Estética.** El bloque deja el lavado ámbar y las cajas internas. Misma cáscara que el resto de micros: carbón, barra ámbar a la izquierda, cuerpo muted, cifras en blanco. El gráfico del barrido sigue pegado al hacer scroll.
+- **No se toca:** capital y riesgo, logs (hablar después), hero home, H1 provisional.
+
 ## Vista previa local — Evidencia: tarjeta corta, H1 provisional y página limpia (30 dic 2026, noche)
 
 Sin publicar.

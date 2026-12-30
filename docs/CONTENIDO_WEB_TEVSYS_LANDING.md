@@ -20,6 +20,8 @@ Si una línea más abajo contradice este bloque, manda este bloque. Detalle: `CH
 
 **Vista previa local, Evidencia limpia (30 dic noche).** Tarjeta: *No confíes: Comprueba.* / *Vídeo en preparación.* / *Casos extremos.* / *Nuestro motor. Exigido al máximo.* Rótulo: *Casos extremos · motor exigido*. H1 provisional: *Evidencia verificable. Contrastable con MT5.* Capa: *La evidencia es una de las capas de tevsys: lo que el motor hizo, contrastable con MT5.* Ocultos: *Qué puedes comprobar*, dos capas, Essential 100 lotes. Se quedan vídeo en preparación, contención 111 ms, capital y logs. Logs: hablar después. Sin publicar.
 
+**Vista previa local, contención Evidencia (30 dic noche).** Titular intacto. KPI: *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*. Bajo el panel: *Captura del 8 de junio de 2026. El panel es de aquella versión; el caso se documentó entonces.* Pasos más cortos; +0,65 % no es el resultado del día. Bloque en la misma familia visual que el resto de micros. Gráfico del barrido sigue pegado al scroll. Capital y logs sin tocar. Sin publicar.
+
 **Pastilla del tercer vídeo.** *0,71% de 20.000 = 142* y *+$0,60 de desviación del broker*. Desde el segundo 22. Al terminar, se oculta. Abajo a la derecha mientras corre. Fondo `#606060`, el gris de la frase de atribución del clip. Texto blanco. En móvil estrecho, unos 174 × 31 px y letra 10,4 px. Si se pausa en móvil, sube arriba a la derecha para dejar libre el play. Overlay HTML, sin reexportar el MP4. 0,71 % de 20.000 = 142, no 142,60; los 0,60 son la desviación del broker. En pantalla completa nativa el overlay no se ve: pendiente.
 
 **Operación 28 dic, cuenta 6301836.** ActivTrades, UsaTec, 17:32, 5 lotes, límite 0,70, disparo 0,7130, fill 27762,98. Cuenta en dólares. Comisión y swap a cero. Marcas al milisegundo, sin volcado tick a tick. El MD de operativas no tiene ficha de este cierre. Última ficha: 22 dic, IC Funded. La 6301836 solo sale el 29, cierre SML −137,40.
@@ -863,7 +865,7 @@ Ver handoff hero.
 - **Estado:** bloque publicado en `/features/evidencia`; forense canónica sin tocar — `docs/HANDOFF_4.89_CONTENCION_WEB_TEVSYS.md` · `PRECISION_*` §4.89 (repo TGP).
 - **Posición:** después de pruebas normales / logs; **antes** del cierre `#evidence-audit` (dos capas MT5/tevsys — **sin** bloque «para quién»; perfiles en `/para-quien`).
 - **Titular:** *Precisión cuando puede — contención cuando toca — trazabilidad siempre* + puente mono *tevsys bajo estrés extremo*.
-- **Copy clave:** límite +0,50 % · lectura disparo +0,65 % (~111 ms) · cierre día +1,04 % · bloqueo automático; KPI 111 ms · +0,46 p.p. · 6×2,5 lotes · GER40 · jun 2026.
+- **Copy clave:** límite +0,50 % · lectura disparo +0,65 % (~111 ms) · cierre día +1,04 % · bloqueo automático. Vista previa local 30 dic noche: KPI *111 ms · +0,46 p.p. en un tick · 6 operaciones abiertas, 2,5 lotes cada una · GER40 · junio 2026*; nota de panel antiguo bajo la captura.
 - **Nota outlier (obligatoria):** *Caso extremo documentado aparte — no entra en el error medio ≈ 0,06 %.*
 - **Sin «4.89» en copy público;** contador operativas **no** inflado con este caso.
 - **Assets:** `public/images/evidence/evidencia-489-panel-stop.png` (+ capturas secundarias según bloque); informe MT5 redactado = opcional v2.
