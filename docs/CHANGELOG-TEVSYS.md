@@ -4,6 +4,28 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Precisión — mercado lento y clip de trazabilidad (30 dic 2026, tarde)
+
+Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.
+
+- **Qué:** el apoyo del segundo vídeo deja *Mercado quieto* y pasa a *Mercado lento*. Debajo entra un tercer bloque con el clip de la home *trazabilidad* (`tevsys-trazabilidad-home.mp4`), el mismo que está en la home bajo las cuatro cartas. Póster: historial de la misma sesión, con el cierre a **142,60**.
+- **Títulos:** los tres bloques siguen diciendo *Demo · Precisión*.
+- **Apoyo del tercer bloque:** *La prueba que lo sostiene.*
+- **Reproductor:** mismo patrón que los otros dos: clic, póster y acabado gris.
+- **Qué no cambia:** home, página inglesa de Precisión, héroe y el resto de la micropágina.
+- **Dónde:** `src/pages/features/precision.astro`. El MP4 y el póster se reutilizan desde `public/videos/home/`.
+
+## Precisión — dos demos: stop en pérdidas y cierre en ganancia (30 dic 2026, tarde)
+
+Vista previa local. Sin commit y sin push. Solo `/features/precision` en español.
+
+- **Qué:** la micropágina de Precisión pasa a dos bloques de vídeo. Los dos títulos dicen *Demo · Precisión*. El escenario va en la línea de apoyo.
+- **Bloque 1, mismo sitio:** el vídeo actual de Nasdaq apertura. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras del cierre y la atribución.
+- **Bloque 2, debajo:** el clip de la home *precisión* (`tevsys-precision-home.mp4`, 28 s), el que cierra en ganancia al +0,71 % con el subtítulo del margen para no cerrar en un solo tick. Póster del STOP +0,71 %. Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado quieto · ganancia diaria +0,71 %.*
+- **Qué no es este bloque:** el clip de la home *trazabilidad* (caja de historial e informe) no se ha colgado aquí.
+- **Qué no cambia:** home, página inglesa de Precisión, héroe y el resto de la micropágina.
+- **Dónde:** `src/pages/features/precision.astro`. El MP4 y el póster se reutilizan desde `public/videos/home/`.
+
 ## Home — tarjeta SML: stop de pérdida, sin el 75 % (30 dic 2026, tarde)
 
 Vista previa local. Sin commit y sin push. Solo la home en español.

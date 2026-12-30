@@ -4,6 +4,14 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Precisión — mercado lento y trazabilidad (30 dic 2026, tarde, local, solo ES)
+
+En `/features/precision` hay tres bloques. Los tres títulos: *Demo · Precisión*. Bloque 1, mismo vídeo de Nasdaq apertura. Apoyo: *Stop en pérdidas · Nasdaq 100 · apertura.* Siguen las cifras y la atribución. Bloque 2, debajo: el clip de la home de precisión, cierre en ganancia +0,71 %. Apoyo: *Cierre en ganancia tick a tick, con trazabilidad. Mercado lento · ganancia diaria +0,71 %.* Bloque 3: el clip de la home *trazabilidad*, historial de esa misma sesión. Apoyo: *La prueba que lo sostiene.* Inglés sin tocar. Detalle: `CHANGELOG-TEVSYS.md` § *Precisión — mercado lento y clip de trazabilidad*.
+
+## Precisión — dos demos (30 dic 2026, tarde, local, solo ES)
+
+Historia de la pasada anterior. El estado actual lo cierra el bloque de arriba.
+
 ## Home y Tu ID — estado local 29 dic 2026, tarde
 
 Si una línea más abajo dice *Mundo swing*, *Medianoche no te desprotege*, caja ámbar, frases blancas en el clip de swing, o *Aquí comienza la fase de auditoría*, manda este bloque. Vista previa local. Sin commit de estas pasadas. Detalle: `CHANGELOG-TEVSYS.md` § *Home y Tu ID — estado local 29 dic 2026, tarde*.
