@@ -4,6 +4,16 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 31 dic 2026, 10:34 — Evidencia: guía de logs en texto · estado para retomar
+
+**Manda este bloque** si choca con el cierre de las 23:13 en lo que toca a logs. Vista previa local; aún no está en `www.tevsys.io`. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 10:34*.
+
+**Evidencia ES.** Rótulo *Guía de logs*. Título *Dónde se guardan en tu MT5*. Cuerpo: *MT5 guarda en tu ordenador los logs de la sesión. Ahí puedes cruzar lo que hizo tevsys con el informe.* Sin vídeo, sin ruta de menú, sin GER40 ni 2 mar 2026.
+
+**Evidencia EN.** *Logs guide*. *Where they are saved in your MT5*. *MT5 saves the session logs on your computer. There you can cross-check what tevsys did against the report.*
+
+H1 y capa de Evidencia: siguen el cierre de las 23:13. Pendiente: títulos de los tres pasos, capital más adelante, Academias cuando llegue el copy.
+
 ## Cierre 30 dic 2026, 23:13 — H1 Precisión y Evidencia · estado para retomar
 
 **Manda este bloque** si choca con el cierre de las 20:00 de abajo. Comprobado en `www.tevsys.io` hacia las 23:13. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 30 dic 2026, 23:13*.

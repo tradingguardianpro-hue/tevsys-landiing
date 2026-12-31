@@ -4,6 +4,43 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 31 dic 2026, 10:34 — Evidencia: guía de logs en texto · estado para retomar
+
+**Manda este bloque** si una línea más abajo habla de la guía de logs de Evidencia. Chat de origen: web. No mezclar con labs EA.
+
+### Qué hay ahora (vista previa local, sin publicar)
+
+`www.tevsys.io/features/evidencia` sigue con el bloque viejo: *Guía visual de logs*, GER40, −1,50 %, 2 mar 2026, ruta *MQL5 → Logs* y enlaces rotos a Precisión. Esta pasada está solo en `http://127.0.0.1:4321/`.
+
+**Evidencia ES** `/features/evidencia#evidencia-logs`:
+
+- Rótulo: *Guía de logs*
+- Título: *Dónde se guardan en tu MT5* — subrayado de familia en *tu MT5*
+- Cuerpo: *MT5 guarda en tu ordenador los logs de la sesión. Ahí puedes cruzar lo que hizo tevsys con el informe.*
+
+**Evidencia EN** `/en/features/evidencia#evidencia-logs`:
+
+- *Logs guide*
+- *Where they are saved in your MT5*
+- *MT5 saves the session logs on your computer. There you can cross-check what tevsys did against the report.*
+
+Sale el vídeo, el still vacío, la sesión de cuenta pequeña, los enlaces a Precisión y la ruta del menú. No se nombra archivo, carpeta interna ni acta. El H1, la capa, el caso 4.89 y capital: sin tocar.
+
+### Cómo se decidió (no reabrir sin pedido)
+
+El vídeo viejo enseñaba un panel anterior y una carpeta que no era el relato útil de esta página. El fundador pidió texto. Luego preguntó si la ruta *Archivo → Abrir carpeta de datos* daba demasiadas pistas. Quien desarrolla ya conoce esa carpeta; aun así se dejó la versión sobria, sin la ruta. Quedó aprobado: *Vale, me parece bien así. Adelante con ello.*
+
+### Pendiente al retomar (web)
+
+1. Títulos de los tres pasos (blanco vs muted).
+2. Recorte de capital y riesgo, más adelante.
+3. Overlay de Precisión en pantalla completa.
+4. Vídeo 100k de Evidencia, cuando se pueda grabar (mercado 4–5 ene).
+5. Miniaturas de swing en Cómo funciona, sin título: pendiente del 29 dic.
+6. Página Academias: el fundador pasará copy; no tocar hasta entonces.
+
+Home EN SML *75 %*: ya publicado a la par del español. Guía de logs: cerrada en local, pendiente de commit y subida del fundador. Vista previa local: `http://127.0.0.1:4321/`. No cerrarla salvo que él lo pida.
+
 ## Cierre 30 dic 2026, 23:13 — H1 Precisión y Evidencia · estado para retomar
 
 **Manda este bloque** si una línea más abajo, o el cierre de las 20:00, dice otra cosa. Chat de origen: web. No mezclar con labs EA.

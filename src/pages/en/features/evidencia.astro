@@ -433,23 +433,16 @@ const seo = {
 		</section>
 		)}
 
-		<section id="evidencia-logs" class="feature-proof-detail">
-			<h3>Visual logs guide</h3>
-			<p class="feature-proof-subtitle">MT5 — Logs folder · trade on Precision</p>
-			<p class="feature-proof-lead">
-				Where to open in MT5 the logs for the <strong>smaller-account</strong> session (GER40, −1.50 % limit, 2 Mar 2026): the same trade with video and step-by-step captures on{' '}
-				<a class="evidence-link" href="/en/features/precision#precision-cuenta-pequena">Precision →</a>
-			</p>
-			<p class="demo-edit-note demo-edit-note--slim">
-				Path: MT5 → File → Open Data Folder → MQL5 → Logs. Video with previous panel — recapture in progress.
-			</p>
-			<div class="demo-video demo-video--compact" id="evidencia-logs-container">
-				<BrandStill tone="teal" orb="br" aria="tevsys brand — evidence logs" />
+		<section id="evidencia-logs" class="feature-proof-detail feature-proof-detail--logs">
+			<div class="evidencia-contencion-head">
+				<p class="evidencia-cashflow-eyebrow">Logs guide</p>
+				<h3 class="evidencia-contencion-title evidencia-cashflow-title">
+					Where they are saved in
+					<span class="evidencia-cashflow-title__accent">your MT5</span>
+				</h3>
 			</div>
-			<p class="demo-edit-note demo-edit-note--slim">
-				<a class="proof-capture-link" href="/en/features/precision#precision-logs">
-					See the logs block on Precision (same session, higher on that page) <span class="proof-link-meta">Precision</span>
-				</a>
+			<p class="feature-proof-lead evidencia-cashflow-body">
+				MT5 saves the session logs on your computer. There you can cross-check what tevsys did against the report.
 			</p>
 		</section>
 
@@ -1356,10 +1349,6 @@ const seo = {
 				0 0 28px rgba(100, 110, 130, 0.14);
 		}
 	}
-	#evidencia-logs .demo-video--compact {
-		margin-top: clamp(1.15rem, 2.8vw, 1.45rem);
-		margin-bottom: 0.65rem;
-	}
 	.demo-edit-note--slim {
 		margin-top: 0.45rem;
 		max-width: 52ch;
@@ -1637,7 +1626,7 @@ const seo = {
 
 <script>
 	function initDemoExpand() {
-		[['evidencia-demo-video', 'evidencia-demo-container'], ['evidencia-logs-video', 'evidencia-logs-container']].forEach(([vidId, ctnId]) => {
+		[['evidencia-demo-video', 'evidencia-demo-container']].forEach(([vidId, ctnId]) => {
 			const video = document.getElementById(vidId);
 			const container = document.getElementById(ctnId);
 			if (video && container) {
