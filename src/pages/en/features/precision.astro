@@ -87,6 +87,14 @@ const seo = {
 					/>
 					Your browser does not support HTML5 video.
 				</video>
+				<div
+					class="precision-trace-overlay"
+					id="precision-demo-perdida-overlay"
+					hidden
+					aria-hidden="true">
+					<p>1.51% of 101,013.73 = 1,521.71</p>
+					<p>the broker brought it closer by €4.20</p>
+				</div>
 			</div>
 			<p class="feature-demo-attrib">
 				Attribution · tevsys decides −1.5106% (≈ −€1,526) · broker fills −1.5064% (−€1,521.71) · 41 ms · fill helped ≈ €4.20
@@ -245,22 +253,27 @@ const seo = {
 		});
 	});
 
-	const traceVideo = document.getElementById('precision-demo-trazabilidad-video');
-	const traceOverlay = document.getElementById('precision-demo-trazabilidad-overlay');
-	const syncTraceOverlay = () => {
-		if (!(traceVideo instanceof HTMLVideoElement) || !(traceOverlay instanceof HTMLElement)) return;
-		const show = !traceVideo.ended && traceVideo.currentTime >= 22;
-		traceOverlay.hidden = !show;
-		traceOverlay.setAttribute('aria-hidden', show ? 'false' : 'true');
-		const parked = show && traceVideo.paused;
-		traceOverlay.classList.toggle('precision-trace-overlay--parked', parked);
+	const bindDemoOverlay = (videoId, overlayId, fromSeconds, untilSeconds) => {
+		const video = document.getElementById(videoId);
+		const overlay = document.getElementById(overlayId);
+		const sync = () => {
+			if (!(video instanceof HTMLVideoElement) || !(overlay instanceof HTMLElement)) return;
+			const beforeEndCard = untilSeconds == null || video.currentTime < untilSeconds;
+			const show = !video.ended && video.currentTime >= fromSeconds && beforeEndCard;
+			overlay.hidden = !show;
+			overlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+			const parked = show && video.paused;
+			overlay.classList.toggle('precision-trace-overlay--parked', parked);
+		};
+		if (video instanceof HTMLVideoElement) {
+			['timeupdate', 'seeked', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((eventName) => {
+				video.addEventListener(eventName, sync);
+			});
+			sync();
+		}
 	};
-	if (traceVideo instanceof HTMLVideoElement) {
-		['timeupdate', 'seeked', 'play', 'pause', 'ended', 'loadedmetadata'].forEach((eventName) => {
-			traceVideo.addEventListener(eventName, syncTraceOverlay);
-		});
-		syncTraceOverlay();
-	}
+	bindDemoOverlay('precision-demo-video', 'precision-demo-perdida-overlay', 95, 101);
+	bindDemoOverlay('precision-demo-trazabilidad-video', 'precision-demo-trazabilidad-overlay', 22);
 </script>
 
 <style>
@@ -813,6 +826,7 @@ const seo = {
 		width: 100%;
 		height: auto;
 	}
+	#precision-demo-container,
 	#precision-demo-trazabilidad-container {
 		position: relative;
 	}

@@ -4,6 +4,20 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 31 dic 2026, 13:13 — Precisión: pastilla en el vídeo de pérdidas
+
+**Manda este bloque.** Vista previa local. El fundador lo da por perfecto.
+
+En el primer vídeo, desde 1:35 y hasta 1:41: *1,51% de 101.013,73 = 1.521,71* / *el broker acercó 4,20 €*. EN: *1.51% of 101,013.73 = 1,521.71* / *the broker brought it closer by €4.20*. El 6,50 € del apoyo sigue siendo el total sobre el límite. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 13:13*.
+
+## Cierre 31 dic 2026, 12:45 — Home: *No es solo un EA*
+
+**Manda este bloque.** El fundador lo da por hecho y pide documentarlo.
+
+Línea gris, título *No es solo un EA*, frase *Un conjunto, no una pieza suelta.* Debajo, con un respiro, los nombres encima del vídeo: *panel 52 s →* · *HyperClose 31 s →* · *precisión 28 s →* · *trazabilidad 29 s →*. Segundos y flecha en ámbar. EN: *It’s not just an EA* · *A set, not a single piece.* · *precision* · *traceability*. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 12:45*.
+
+La pastilla del vídeo de pérdidas se cerró después, a las 13:13. Sigue sin tocar el clip corto de ganancia.
+
 ## Cierre 31 dic 2026, 12:25 — Home: píldora Academias, *bajo vuestras reglas*
 
 **Manda este bloque.** Vista previa local. El fundador lo da por cerrado.
@@ -12,11 +26,11 @@ Tercer punto: *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cu
 
 ## Pasada 31 dic 2026, 12:22 — Home: *Un conjunto, no una pieza suelta* · aún no cerrado
 
-Vista previa local. Debajo de *No es solo un EA*: *Un conjunto, no una pieza suelta.* Nombres de vídeo siguen debajo. Pendiente dónde van esos nombres. Detalle: `CHANGELOG-TEVSYS.md` § *Pasada 31 dic 2026, 12:22*.
+Historia. Si choca con el cierre de las 12:45, manda el de las 12:45.
 
 ## Pasada 31 dic 2026, 12:16 — Home: transición de *No es solo un EA* · aún no cerrado
 
-Historia. Si choca con la pasada de las 12:22, manda la de las 12:22.
+Historia. Si choca con el cierre de las 12:45, manda el de las 12:45.
 
 ## Aparcado 31 dic 2026, 12:16 — Demos de Precisión
 

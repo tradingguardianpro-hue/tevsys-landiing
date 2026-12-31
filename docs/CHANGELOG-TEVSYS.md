@@ -4,6 +4,47 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 31 dic 2026, 13:13 — Precisión: pastilla en el vídeo de pérdidas
+
+**Manda este bloque** si una línea más abajo habla de la pastilla del primer vídeo de `/features/precision`. Vista previa local. El fundador lo da por perfecto.
+
+En el vídeo de *Demo · Precisión en pérdidas*, desde el segundo 95 (1:35) y hasta el 101, antes de la tarjeta negra del final, hay una pastilla abajo a la derecha, mismo gris `#606060` y mismo estilo que la del tercer vídeo.
+
+**ES.** *1,51% de 101.013,73 = 1.521,71* / *el broker acercó 4,20 €*
+
+**EN.** *1.51% of 101,013.73 = 1,521.71* / *the broker brought it closer by €4.20*
+
+El **1,51 %** sale del saldo real de esa sesión, **101 013,73 €**, no de 100 000. El **4,20 €** es lo que el broker acercó el cierre. El **6,50 €** del apoyo de arriba sigue siendo el total sobre el límite **−1,50 %**. En la pastilla no se usa la palabra *fill*. Si se pausa en móvil, la pastilla sube arriba a la derecha. Overlay HTML, sin reexportar el MP4. En pantalla completa nativa el overlay sigue sin verse: pendiente.
+
+La pastilla del tercer vídeo, en escritorio, sí se ve. El fundador lo comprobó.
+
+Retomar: *«pastilla pérdidas precisión»* · *«el broker acercó 4,20»*.
+
+## Cierre 31 dic 2026, 12:45 — Home: *No es solo un EA* · estado para retomar
+
+**Manda este bloque** si una línea más abajo habla de *No es solo un EA*, de la frase del conjunto o de los nombres de vídeo. El fundador lo da por hecho y pide documentarlo antes de seguir con Precisión. El código de esta pasada ya está en el commit `05b16e2`. Esta nota de cierre va después.
+
+Orden del bloque:
+
+1. Línea gris, como en *No es un solo perfil.*
+2. Título *No es solo un EA* / *It’s not just an EA*, mismo tipo, tamaño y peso que *No es un solo perfil.*
+3. Un poco más de aire. Debajo, IBM Plex Mono: *Un conjunto, no una pieza suelta.* EN: *A set, not a single piece.*
+4. Respiro. Luego los cuatro nombres, **encima** del vídeo.
+5. El vídeo. El clic en un nombre cambia ese vídeo.
+
+Nombres, con la duración real redondeada al segundo:
+
+- *panel 52 s →*
+- *HyperClose 31 s →* (el clip dura 30,5 s)
+- *precisión 28 s →* / *precision 28 s →*
+- *trazabilidad 29 s →* / *traceability 29 s →*
+
+Los nombres van en gris; el activo, en blanco, con raya fina. Segundos y flecha, en ámbar. En escritorio los cuatro se separan a lo ancho del vídeo. En móvil, dos filas. No hay línea gris entre la frase y los nombres.
+
+La pastilla del vídeo de pérdidas se cerró después, a las 13:13. Sigue sin tocar el clip corto de ganancia.
+
+Retomar: *«no es solo un EA cerrado»* · *«un conjunto no una pieza suelta»* · *«nombres vídeo con segundos»*.
+
 ## Cierre 31 dic 2026, 12:25 — Home: píldora Academias, *bajo vuestras reglas*
 
 **Manda este bloque** si una línea más abajo habla del tercer punto de la píldora de Academias. Vista previa local. El fundador lo da por cerrado.
@@ -18,11 +59,11 @@ El subrayado sigue en el remate. En escritorio cabe en una línea. En móvil env
 
 ## Pasada 31 dic 2026, 12:22 — Home: *Un conjunto, no una pieza suelta* · aún no cerrado
 
-Vista previa local. Debajo de *No es solo un EA*, en IBM Plex Mono: *Un conjunto, no una pieza suelta.* EN: *A set, not a single piece.* No hay línea gris entre la frase y el vídeo. Los nombres siguen debajo. Aún no cerrado. Pendiente: dónde van *panel · HyperClose · precisión · trazabilidad*.
+Historia. Si choca con el cierre de las 12:45, manda el de las 12:45.
 
 ## Pasada 31 dic 2026, 12:16 — Home: transición de *No es solo un EA* · aún no cerrado
 
-Vista previa local. El fundador pide copiar la transición de *No es un solo perfil.*: línea gris, aire, título con el mismo tipo, tamaño y peso. Debajo, hueco para una frase en IBM Plex Mono; el copy se decide después. Los vídeos siguen. Los nombres *panel · HyperClose · precisión · trazabilidad* se quedan debajo, de momento. Aún no cerrado.
+Historia. Si choca con el cierre de las 12:45, manda el de las 12:45.
 
 ## Aparcado 31 dic 2026, 12:16 — Píldora Academias: *bajo vuestras reglas*
 
