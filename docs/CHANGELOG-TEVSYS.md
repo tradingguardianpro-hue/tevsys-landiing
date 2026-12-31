@@ -4,6 +4,20 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Pendiente 31 dic 2026, 15:53 — Cuatro tarjetas de la home: mismo ancho y mismo alto
+
+**No tocar ahora.** El fundador lo deja en el tintero.
+
+Las dos tarjetas de abajo se ven más estrechas que las de arriba. Las de arriba se hicieron más altas porque el texto de *0,06% error medio* era más largo, y se querían más bajitas para no alargar el scroll. HyperClose ya tiene texto suficiente para igualar las cuatro al tamaño de las de abajo. En *0,06% error medio* el último renglón ya se acortó a *Casos extremos documentados — fuera de esa media.* El igualado de ancho y alto queda para cuando él lo abra.
+
+Retomar: *«cuatro tarjetas iguales»* · *«tarjetas de abajo más estrechas»*.
+
+## Vista previa local 31 dic 2026, 15:53 — Tarjeta 0,06%: último renglón más corto
+
+Vista previa local. Sin publicar.
+
+En la tarjeta *0,06% error medio*, el último renglón pasa de *También hay casos extremos documentados — fuera de esa media.* a *Casos extremos documentados — fuera de esa media.* EN: *Extreme cases are documented — outside that average.* El alto y el ancho de las cuatro tarjetas no se tocan en esta pasada.
+
 ## Pendiente 31 dic 2026, 15:33 — Píldora Academias: mismo hover que las cuatro tarjetas
 
 **No tocar ahora.** El fundador lo deja apuntado para no olvidarlo.

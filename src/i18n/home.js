@@ -160,7 +160,7 @@ export const homeCopy = {
 			opsRest: ' · error medio ≈ 0,06 % en condiciones normales.',
 			measureAccent: 'Medición en tiempo real',
 			measureRest: ': el resultado real de la cuenta — costes incluidos.',
-			extremes: 'También hay casos extremos documentados — fuera de esa media.',
+			extremes: 'Casos extremos documentados — fuera de esa media.',
 			href: '/features/precision',
 		},
 		cardHyperclose: {
@@ -450,7 +450,7 @@ export const homeCopy = {
 			opsRest: ' · mean error ≈ 0.06 % in normal conditions.',
 			measureAccent: 'Real-time measurement',
 			measureRest: ': the account’s real result — costs included.',
-			extremes: 'Extreme cases are documented too — outside that average.',
+			extremes: 'Extreme cases are documented — outside that average.',
 			href: '/features/precision',
 		},
 		cardHyperclose: {
