@@ -859,6 +859,7 @@
 	}
 	.tevsys-home-audience__academy {
 		position: relative;
+		z-index: 21;
 		isolation: isolate;
 		margin: 0;
 		padding: 1.7rem 6.42rem 1.8rem 5.22rem;
@@ -870,7 +871,7 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 	.tevsys-home-audience__academy:focus-visible {
-		outline: 1px solid rgba(176, 186, 200, 0.55);
+		outline: 2px solid rgba(245, 176, 65, 0.85);
 		outline-offset: 3px;
 	}
 	.tevsys-home-audience__academy::before {
@@ -879,7 +880,7 @@
 		inset: 0;
 		z-index: -1;
 		border-radius: 999px;
-		clip-path: inset(0 round 999px);
+		border: 1px solid rgba(255, 255, 255, 0.045);
 		background:
 			radial-gradient(
 				ellipse 72% 88% at 50% 38%,
@@ -895,10 +896,24 @@
 				hsl(222, 18%, 4.4%) 100%
 			);
 		box-shadow:
+			0 22px 56px -34px rgba(0, 0, 0, 0.62),
+			0 0 36px -18px rgba(245, 176, 65, 0.07),
 			inset 0 1px 0 rgba(196, 208, 224, 0.06),
 			inset 0 0 2.2rem rgba(92, 112, 142, 0.08);
 		filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.42));
 		transform-origin: center center;
+		transition:
+			border-color 0.22s ease,
+			box-shadow 0.22s ease;
+	}
+	.tevsys-home-audience__academy:hover::before,
+	.tevsys-home-audience__academy:focus-visible::before {
+		border-color: rgba(245, 176, 65, 0.38);
+		box-shadow:
+			0 0 32px rgba(245, 176, 65, 0.16),
+			0 22px 50px -26px rgba(0, 0, 0, 0.58),
+			inset 0 1px 0 rgba(196, 208, 224, 0.06),
+			inset 0 0 2.2rem rgba(92, 112, 142, 0.08);
 	}
 	.tevsys-home-audience__academy--motion::before {
 		opacity: 0;
@@ -909,19 +924,29 @@
 		transform: scale(1);
 		transition:
 			opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1),
-			transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+			transform 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+			border-color 0.22s ease,
+			box-shadow 0.22s ease;
 	}
 	@media (max-width: 768px) {
 		.tevsys-home-audience__academy--motion.is-revealed::before {
 			transition:
 				opacity 1s cubic-bezier(0.22, 0.61, 0.36, 1),
-				transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+				transform 1s cubic-bezier(0.22, 0.61, 0.36, 1),
+				border-color 0.22s ease,
+				box-shadow 0.22s ease;
 		}
 	}
 	html[data-theme='light'] .tevsys-home-audience__academy::before {
+		border-color: rgba(40, 48, 62, 0.12);
 		background: linear-gradient(168deg, hsl(220, 18%, 97%), hsl(220, 16%, 93%));
 		box-shadow: none;
 		filter: drop-shadow(0 14px 26px rgba(40, 48, 62, 0.16));
+	}
+	html[data-theme='light'] .tevsys-home-audience__academy:hover::before,
+	html[data-theme='light'] .tevsys-home-audience__academy:focus-visible::before {
+		border-color: rgba(245, 176, 65, 0.55);
+		box-shadow: 0 0 28px rgba(245, 176, 65, 0.16);
 	}
 	.tevsys-home-audience__academy-title {
 		display: flex;
@@ -1348,7 +1373,6 @@
 		}
 		.tevsys-home-audience__academy::before {
 			border-radius: 1.7rem;
-			clip-path: inset(0 round 1.7rem);
 		}
 		.tevsys-home-audience__academy {
 			width: calc(100vw - 1.35rem);

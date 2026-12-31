@@ -4,6 +4,24 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Pendiente 31 dic 2026, 15:33 — Píldora Academias: mismo hover que las cuatro tarjetas
+
+**No tocar ahora.** El fundador lo deja apuntado para no olvidarlo.
+
+La píldora de Academias de la home tiene que verse clicable al pasar el ratón, con el mismo sombreado y el mismo acercamiento que Precisión, HyperClose, SML y Evidencia. Hoy no tiene ese hover. Queda abierta la duda del borde: gris en reposo, o ámbar como las tarjetas al pasar.
+
+Criterio dejado, sin aplicar: reposo gris fino; al pasar, ámbar y el mismo lift. Ámbar fijo desde el principio competiría con el título.
+
+Retomar: *«píldora academias hover»* · *«sombreado píldora academias»*.
+
+## Pendiente 31 dic 2026, 15:22 — Intro: *esto no es para ti* suena tajante
+
+**No tocar ahora.** El fundador pide dejarlo en el tintero. Se aborda cuando diga *vamos a abordar esto*.
+
+En un navegador nuevo sale la intro del chevron. Arriba: *No vendemos el sueño de enriquecerse en un clic.* Debajo del chevron: *Si buscas señales y euforia, esto no es para ti.* Ese remate le parece demasiado tajante. Habrá que plantear otra frase, sin perder el filtro. Inglés actual: *If you’re looking for signals and euphoria, this is not for you.*
+
+Retomar: *«vamos a abordar esto»* · *«intro no es para ti»*.
+
 ## Cierre 31 dic 2026, 13:25 — Home: frase del panel, *Se configura. Y se adapta al escenario.*
 
 **Manda este bloque** si una línea más abajo habla del vídeo *panel* de *No es solo un EA*. Vista previa local. El fundador lo da por perfecto.

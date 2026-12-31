@@ -4,6 +4,16 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Pendiente 31 dic 2026, 15:33 — Píldora Academias: hover como las tarjetas
+
+**No tocar ahora.** Queda apuntado. La píldora de Academias debe tener, al pasar el ratón, el mismo sombreado y acercamiento que Precisión, HyperClose, SML y Evidencia. Duda abierta: borde gris o ámbar. Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:33*.
+
+## Pendiente 31 dic 2026, 15:22 — Intro: *esto no es para ti*
+
+**No tocar ahora.** Queda en el tintero. Se aborda cuando el fundador diga *vamos a abordar esto*.
+
+Intro del chevron, navegador nuevo. Arriba: *No vendemos el sueño de enriquecerse en un clic.* Debajo: *Si buscas señales y euforia, esto no es para ti.* Ese *no es para ti* le parece demasiado tajante. Hay que plantear otra salida. Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:22*.
+
 ## Cierre 31 dic 2026, 13:25 — Home: frase del panel
 
 **Manda este bloque.** Vista previa local. El fundador lo da por perfecto.
