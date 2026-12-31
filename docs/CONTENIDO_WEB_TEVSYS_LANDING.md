@@ -4,6 +4,32 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 31 dic 2026, 11:59 — Academias: página de clic · estado para retomar
+
+**Manda este bloque.** Vista previa local; aún no está en `www.tevsys.io`. El fundador lo dio por cerrado.
+
+H1 *Academias · grupos* (ámbar, punto blanco). Frase: *La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.* Escritorio una línea; móvil dos. Tras esas tres líneas, aire. Cuerpo: *tevsys es una herramienta para enseñar a gestionar el riesgo mediante reglas verificables y automatiza la disciplina en tiempo real.* Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 11:59*.
+
+## Retoque 31 dic 2026, 11:52 — Academias: frase en una línea · punto blanco
+
+Historia. Si choca con el cierre de las 11:59, manda el de las 11:59.
+
+## Cierre 31 dic 2026, 11:51 — Academias: página de clic · estado para retomar
+
+Historia. Si choca con el cierre de las 11:59, manda el de las 11:59.
+
+## Aparcado 31 dic 2026, 11:25 — Home: concepto planes y mundos · importancia
+
+**No poner ahora.** Sí merece explicarlo en llano en la home: tres planes y dos mundos, antes de pulsar precios. Home corto; al pulsar un plan, un poco más. Otro frente: Cómo funciona, *Descubre cómo funcionamos*. Detalle: `CHANGELOG-TEVSYS.md` § *Aparcado 31 dic 2026, 11:25*.
+
+## Aparcado 31 dic 2026, 11:14 — Home: concepto planes y mundos · acotado
+
+**No poner ahora.** El fundador quiere que este concepto se vea en la web cuando se aborde *Elige tu cuenta*. Copy público aún no.
+
+*Tres planes y dos formas de operar. Essential vive el día. Advanced y Pro viven la semana. Intradía cierra al límite de hoy. Swing no te suelta solo porque cambió el calendario.*
+
+Acote: Essential puede cruzar la noche; el ciclo sigue siendo el día (STOP hasta hoy 23:59; al día siguiente libre; wrap sin STOP libre). Advanced y Pro aguantan la semana. La última frase no se publica como si Essential aguantara igual. Home intacta. Detalle: `CHANGELOG-TEVSYS.md` § *Aparcado 31 dic 2026, 11:14*.
+
 ## Cierre 31 dic 2026, 10:34 — Evidencia: guía de logs en texto · estado para retomar
 
 **Manda este bloque** si choca con el cierre de las 23:13 en lo que toca a logs. Vista previa local; aún no está en `www.tevsys.io`. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 10:34*.
@@ -12,7 +38,7 @@ Documento de contenido/copy actual para revisión de equipo.
 
 **Evidencia EN.** *Logs guide*. *Where they are saved in your MT5*. *MT5 saves the session logs on your computer. There you can cross-check what tevsys did against the report.*
 
-H1 y capa de Evidencia: siguen el cierre de las 23:13. Pendiente: títulos de los tres pasos, capital más adelante, Academias cuando llegue el copy.
+H1 y capa de Evidencia: siguen el cierre de las 23:13. Pendiente: títulos de los tres pasos, capital más adelante. Academias: cierre local 11:51.
 
 ## Cierre 30 dic 2026, 23:13 — H1 Precisión y Evidencia · estado para retomar
 
@@ -730,9 +756,9 @@ Ver handoff hero.
 
 ## Micro-página Academias (`/company/academias`)
 
-- **Estado:** página viva. Rediseño 27 dic 2026 con formulario. ES `/company/academias` · EN `/en/company/academias`. Commit `6ab33d4`.
-- **Hero:** kicker *Canal academias* · h1 *Academias · grupos · trato a medida* (EN: *Academies · groups · tailored treatment*).
-- **Tres frases:** seguimiento del recorrido de cada alumno · el panel en la operativa, trazabilidad completa y contrastable con MT5 · trato a medida para grupos y salas; no juzgamos vuestra estrategia. EN alineado.
+- **Estado:** página viva. Cierre local 31 dic 2026, 11:59. Aún no publicado. ES `/company/academias` · EN `/en/company/academias`. Detalle: § *Cierre 31 dic 2026, 11:59*.
+- **Hero:** kicker *Canal academias* · h1 *Academias · grupos* (EN: *Academies · groups*). Frase: *La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.*
+- **Cuerpo:** herramienta para enseñar riesgo con reglas verificables y automatiza la disciplina en tiempo real. Dos fases: *Acompaña la formación práctica.* / *No enseña a entrar.* Tres bloques: Alumno · En la cuenta · Formador. EN alineado.
 - **Formulario:** nombre, nombre de la academia, qué buscáis. Empresas sigue aparte, con enlace *Empresas →*.
 - **Home:** píldora Academias y chip Academias → esta URL. Chip Empresas sigue a `/company/empresas`. V12 **(academiasFormularioTresFrases)**.
 - **Home, remate de la píldora (28 dic 2026):** debajo de los tres puntos, *Para vuestra academia: versión demo y acompañamiento en todo el proceso. Contadnos qué buscáis.* EN: *For your academy: demo version and support throughout the process. Tell us what you are looking for.* Al cierre de la sesión el remate va un peldaño más pequeño que los tres puntos. El commit `aa7f531` dejó el texto; el tamaño menor y el tercer punto restaurado pueden seguir sin commit. V12 **(homeAcademiaOferta)**. Estado vivo: § *Sesión web 28 dic 2026 noche*.

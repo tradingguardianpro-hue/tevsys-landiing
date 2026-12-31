@@ -4,6 +4,113 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 31 dic 2026, 11:59 — Academias: página de clic · estado para retomar
+
+**Manda este bloque** si una línea más abajo habla de `/company/academias`. Vista previa local; aún no está en `www.tevsys.io`. El fundador lo dio por cerrado: *Vale, está perfecto.*
+
+No es quinta micro. Home del bloque Academias intacta. Formulario igual, a la derecha en escritorio.
+
+**ES** `/company/academias`:
+
+- Kicker: *Canal academias*
+- H1: *Academias · grupos* — las dos palabras en ámbar. El punto, blanco.
+- Debajo, letra normal, sin mono, sin cursiva ni comillas: *La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.* En escritorio, una línea. En móvil, dos líneas, sin ensanchar la página.
+- Tras esas tres líneas, aire. Luego el cuerpo: *tevsys es una herramienta para enseñar a gestionar el riesgo mediante reglas verificables y automatiza la disciplina en tiempo real.*
+- Dos fases, cada una con punto: *Acompaña la formación práctica.* / *No enseña a entrar.*
+- Títulos en blanco: *Alumno* · *En la cuenta* · *Formador*
+
+**EN** `/en/company/academias`: *Academies · groups* · *Discipline and risk are taught. And from now on, they can be checked.* Cuerpo: *tevsys is a tool for teaching risk management through verifiable rules and automates discipline in real time.* Fases y títulos a la par.
+
+IBM Plex Mono no entra: esta página no es micro.
+
+Retomar: *página academias cerrada* · *academias grupos punto blanco* · *disciplina y riesgo se enseñan* · *automatiza la disciplina en tiempo real*. Hub V12 **(academiasPaginaCierre31dic)**.
+
+## Retoque 31 dic 2026, 11:56 — Academias: dos líneas en móvil · aire · disciplina en el cuerpo
+
+Historia. Si choca con el cierre de las 11:59, manda el de las 11:59. El fundador pidió partir la frase del móvil, dar aire después del rótulo, el H1 y esa frase, y meter la disciplina en la frase de abajo.
+
+## Retoque 31 dic 2026, 11:52 — Academias: frase en una línea · punto blanco
+
+Historia. Si choca con el cierre de las 11:59, manda el de las 11:59.
+
+- H1: *Academias · grupos* / *Academies · groups*. Las dos palabras en ámbar. El punto, blanco.
+- La frase de debajo va en **una sola línea**, aunque llegue lejos: *La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.* EN a la par.
+- En móvil esa línea no cabe: la página se ensancha. Pendiente de que el fundador lo vea.
+
+## Cierre 31 dic 2026, 11:51 — Academias: página de clic · estado para retomar
+
+Historia. Si choca con el retoque de las 11:52, manda el de las 11:52. El fundador aún no ha dado por cerrado este retoque.
+
+No es quinta micro. Home del bloque Academias intacta. Formulario igual, a la derecha en escritorio.
+
+**ES** `/company/academias`:
+
+- Kicker: *Canal academias*
+- H1: *Academias y grupos* — las dos en ámbar. Sale *trato a medida*.
+- Debajo, letra normal, sin mono, sin cursiva ni comillas: *La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.*
+- Cuerpo: *tevsys es una herramienta para enseñar a gestionar el riesgo mediante reglas verificables.*
+- Dos fases, cada una con punto: *Acompaña la formación práctica.* / *No enseña a entrar.*
+- Títulos en blanco: *Alumno* · *En la cuenta* · *Formador*
+- Cuerpos de esos tres bloques: el copy ya validado del brief.
+
+**EN** `/en/company/academias`: *Academies and groups* · *Discipline and risk are taught. And from now on, they can be checked.* Fases y títulos a la par.
+
+IBM Plex Mono no entra: esta página no es micro.
+
+Retomar: *página academias cerrada* · *academias y grupos* · *disciplina y riesgo se enseñan*. Hub V12 **(academiasPaginaCierre31dic)**.
+
+## Aparcado 31 dic 2026, 11:25 — Home: concepto planes y mundos · importancia y capas
+
+**No poner ahora.** El fundador pregunta si merece explicarlo en llano en la home. Criterio guardado, copy público aún no.
+
+Sí tiene importancia. La gente tiene que entender tres planes y dos mundos **en la home**, antes de pulsar precios o un plan. Mismo patrón que Academias: en la home el concepto corto; al pulsar Essential u otro plan, se vuelve a contar con un poco más, insultantemente fácil.
+
+Capas, cuando se aborde:
+1. Home, antes de *Elige tu cuenta*: el concepto acotado. No antes de las cuatro cartas de capas.
+2. Clic en un plan: repetir el reloj de ese plan, con un poco más.
+3. Otro frente, apuntado: en Cómo funciona, *Descubre cómo funcionamos* / *Mismo motor · tres planes*. Hoy las puertas ya dicen día vs semana; el carril Essential sigue en esqueleto. Cablear y alinear cuando se mire esa página. No solo que vaya a precios.
+
+Home intacta hoy. Cómo funciona intacta hoy.
+
+## Aparcado 31 dic 2026, 11:14 — Home: concepto planes y mundos · acotado
+
+**No poner ahora.** El fundador quiere que este concepto se vea en la web cuando se aborde el bloque de planes. Copy público aún no. Sitio previsto: antes de *Elige tu cuenta*, no antes de las cuatro cartas de capas. Home intacta hoy.
+
+Origen: chat de labs. Complicación necesaria, no mezcla. Merece la pena si Essential sigue puerta simple y Advanced/Pro el trato de semana, y si cada celda que se enseña está comprobada.
+
+Concepto necesario:
+
+*Tres planes y dos formas de operar. Essential vive el día. Advanced y Pro viven la semana. Intradía cierra al límite de hoy. Swing no te suelta solo porque cambió el calendario.*
+
+Acote para la web, cuando se ponga. El usuario no tiene que saber el capó. Una frase por plan basta:
+
+- **Essential:** ciclo de día. Puede cruzar la noche. Si hay STOP, aguanta hasta hoy 23:59. Al día siguiente, libre. Si cruzó plana y sin STOP, libre. El calendario sí puede soltar Essential al día siguiente.
+- **Advanced y Pro:** ciclo de semana. STOP overnight no reabre al día nuevo. Desbloqueo del finde.
+- **Intradía:** cierra al límite de hoy.
+- **Swing:** no se pinta como un día normal. En Advanced y Pro, cambiar el calendario no suelta.
+
+No publicar *Swing no te suelta solo porque cambió el calendario* como si valiera igual en Essential. Eso mezclaría relojes. El conjunto: límites que se cumplen, panel que se explica, trato distinto según el plan. Cada trato tiene que cumplirse.
+
+La frase de las 11:09 queda dentro de este acote. La corta de las 11:08 queda atrás.
+
+Retomar: *tres planes dos formas* · *concepto planes swing* · *antes de las cards de planes* · *Essential vive el día*. Hub V12 **(tresPlanesDosFormasAparcado)**.
+
+## Aparcado 31 dic 2026, 11:08 — Home: *Tres planes y dos formas de operar* · frase corta
+
+Historia. Si choca con el concepto de las 11:09, manda el de las 11:09.
+
+Frase extraída entonces: *Tres planes y dos formas de operar.* Se podía quitar la *y*. Los tres planes son Essential, Advanced y Pro. Las dos formas son intradía y swing.
+
+## Aparcado 31 dic 2026, 10:40 — Home: punch de *No es solo un EA*
+
+**No tocar ahora.** El fundador lo deja para después de Academias, o cuando reabra el bloque de vídeos cortos.
+
+En la home, *No es un solo perfil.* tiene más peso visual. Debajo, *No es solo un EA* es más pequeño y más fino; el vídeo sí se ve, el título casi no. Los nombres *panel · HyperClose · precisión · trazabilidad* están debajo del vídeo.
+
+Idea guardada, no decidida: dar a *No es solo un EA* el mismo estilo visual que el título de perfiles, no el mismo texto. El fundador nota floja la transición tras las cuatro cartas. Los clics de los vídeos, si suben, se miran primero en escritorio. En móvil, de momento se deja como está; se valida aparte. No mover nada hasta hablarlo. Home intacta.
+
+Retomar: *punch no es solo un EA* · *nombres junto al título EA*. Hub V12 **(homeNoSoloEaPunchAparcado)**.
+
 ## Cierre 31 dic 2026, 10:34 — Evidencia: guía de logs en texto · estado para retomar
 
 **Manda este bloque** si una línea más abajo habla de la guía de logs de Evidencia. Chat de origen: web. No mezclar con labs EA.
@@ -37,7 +144,7 @@ El vídeo viejo enseñaba un panel anterior y una carpeta que no era el relato �
 3. Overlay de Precisión en pantalla completa.
 4. Vídeo 100k de Evidencia, cuando se pueda grabar (mercado 4–5 ene).
 5. Miniaturas de swing en Cómo funciona, sin título: pendiente del 29 dic.
-6. Página Academias: el fundador pasará copy; no tocar hasta entonces.
+6. Página Academias: cerrada en local a las 11:51. Ver § *Cierre 31 dic 2026, 11:51*.
 
 Home EN SML *75 %*: ya publicado a la par del español. Guía de logs: cerrada en local, pendiente de commit y subida del fundador. Vista previa local: `http://127.0.0.1:4321/`. No cerrarla salvo que él lo pida.
 

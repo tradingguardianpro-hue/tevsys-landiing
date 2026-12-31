@@ -6,7 +6,7 @@ import { FormInput } from '@components/odyssey-theme';
 const seo = {
 	title: 'Academias | tevsys',
 	description:
-		'tevsys para academias, grupos y salas de formación: seguimiento del recorrido del alumno y trato a medida. Empresas B2B queda en su canal aparte.',
+		'tevsys para academias: enseñar a gestionar el riesgo con reglas verificables. Acompaña la formación práctica. No enseña a entrar.',
 };
 
 const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xzdjbenk';
@@ -16,29 +16,54 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://
 	<Container>
 		<section class="feature-hero academias-hero">
 			<p class="feature-kicker">Canal academias</p>
-			<h1>Academias · grupos · trato a medida</h1>
-			<p class="feature-lead">
-				Seguimiento del recorrido de cada alumno.
-			</p>
-			<p class="feature-lead">
-				El panel en la operativa, trazabilidad completa y contrastable con MT5.
-			</p>
-			<p class="feature-lead">
-				Trato a medida para grupos y salas. No juzgamos vuestra estrategia.
-			</p>
-			<form id="academiasForm" class="academias-form" data-formspree-endpoint={formspreeEndpoint}>
-				<input type="hidden" name="_subject" value="[tevsys Academias] Nueva solicitud" />
-				<input type="hidden" name="Source" value="academias" />
-				<FormInput type="text" label="Nombre" name="Nombre" placeholder="Tu nombre" required />
-				<FormInput type="text" label="Nombre de la academia" name="Academia" placeholder="Nombre de la academia" required />
-				<FormInput type="text" label="Qué buscáis" name="Busqueda" placeholder="Cuéntanos sobre tu academia" required />
-				<p id="academiasFormMessage" class="academias-form__message" hidden></p>
-				<button type="submit" class="academias-write">Enviar</button>
-			</form>
-			<p class="academias-empresas">
-				Capital corporativo:
-				<a href="/company/empresas">Empresas →</a>
-			</p>
+			<h1><span class="feature-title__accent">Academias</span><span class="academias-hero-dot"> · </span><span class="feature-title__accent">grupos</span></h1>
+			<p class="academias-hero-lead">La disciplina y el riesgo se enseñan. Y a partir de ahora, se comprueban.</p>
+			<div class="academias-layout">
+				<div class="academias-main">
+					<p class="academias-copy">
+						tevsys es una herramienta para enseñar a gestionar el riesgo mediante reglas verificables y automatiza la disciplina en tiempo real.
+					</p>
+					<p class="academias-copy academias-copy--phase">
+						<span class="academias-phase-dot" aria-hidden="true"></span>Acompaña la formación práctica.
+					</p>
+					<p class="academias-copy academias-copy--phase">
+						<span class="academias-phase-dot" aria-hidden="true"></span>No enseña a entrar.
+					</p>
+					<div class="academias-beat">
+						<p class="academias-beat__label">Alumno</p>
+						<p class="academias-copy">
+							El alumno aprende a definir sus límites de riesgo.
+						</p>
+					</div>
+					<div class="academias-beat">
+						<p class="academias-beat__label">En la cuenta</p>
+						<p class="academias-copy">
+							Esas reglas se aplican en su cuenta MT5. Puede ver qué ocurre cuando se alcanza un límite. Puede consultar los registros y contrastar lo ocurrido.
+						</p>
+					</div>
+					<div class="academias-beat">
+						<p class="academias-beat__label">Formador</p>
+						<p class="academias-copy">
+							El formador puede incorporar la disciplina y la gobernanza en su metodología.
+						</p>
+					</div>
+				</div>
+				<div class="academias-aside">
+					<form id="academiasForm" class="academias-form" data-formspree-endpoint={formspreeEndpoint}>
+						<input type="hidden" name="_subject" value="[tevsys Academias] Nueva solicitud" />
+						<input type="hidden" name="Source" value="academias" />
+						<FormInput type="text" label="Nombre" name="Nombre" placeholder="Tu nombre" required />
+						<FormInput type="text" label="Nombre de la academia" name="Academia" placeholder="Nombre de la academia" required />
+						<FormInput type="text" label="Qué buscáis" name="Busqueda" placeholder="Cuéntanos sobre tu academia" required />
+						<p id="academiasFormMessage" class="academias-form__message" hidden></p>
+						<button type="submit" class="academias-write">Enviar</button>
+					</form>
+					<p class="academias-empresas">
+						Capital corporativo:
+						<a href="/company/empresas">Empresas →</a>
+					</p>
+				</div>
+			</div>
 		</section>
 	</Container>
 </Layout>
@@ -114,28 +139,73 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://
 	}
 	.academias-hero h1 {
 		color: #ffffff;
-		margin: 0 0 1rem;
+		margin: 0 0 0.7rem;
 	}
-	.feature-lead {
-		position: relative;
-		max-width: 42rem;
-		padding-left: 1.15rem;
-		line-height: 1.8;
-		color: var(--tevsys-copy-muted);
-		opacity: 1;
-		margin: 0.95rem 0 0;
+	.academias-hero-dot {
+		color: #ffffff;
 	}
-	.feature-lead::before {
-		content: "–";
-		position: absolute;
-		left: 0;
+	.academias-hero-lead {
+		max-width: none;
+		margin: 0 0 2rem;
+		font-size: 1.12rem;
+		line-height: 1.45;
+		color: #ffffff;
+		white-space: nowrap;
+	}
+	.academias-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 22.5rem);
+		gap: 2.4rem 3.2rem;
+		align-items: start;
+		margin-top: 0;
+	}
+	.academias-copy {
+		max-width: 38rem;
+		margin: 0.85rem 0 0;
+		line-height: 1.7;
 		color: var(--tevsys-copy-muted);
+	}
+	.academias-copy--phase {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin-top: 0.4rem;
+	}
+	.academias-copy + .academias-copy--phase {
+		margin-top: 0.85rem;
+	}
+	.academias-phase-dot {
+		width: 0.38rem;
+		height: 0.38rem;
+		margin-top: 0.58rem;
+		border-radius: 50%;
+		background: var(--tevsys-copy-muted);
+		flex-shrink: 0;
+	}
+	.academias-beat {
+		margin-top: 1.35rem;
+		padding-top: 1.05rem;
+		border-top: 1px solid rgba(156, 172, 196, 0.18);
+	}
+	.academias-beat__label {
+		margin: 0;
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: #ffffff;
+	}
+	.academias-beat .academias-copy {
+		margin-top: 0.4rem;
+	}
+	.feature-title__accent {
+		color: #f5b041;
+		white-space: nowrap;
 	}
 	.academias-form {
 		display: grid;
 		gap: 0.9rem;
 		max-width: 28rem;
-		margin: 1.45rem 0 0;
+		margin: 0.85rem 0 0;
 	}
 	.academias-form :global(.form-field__container label) {
 		color: #ffffff;
@@ -197,7 +267,27 @@ const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://
 		color: #f5b041;
 	}
 	html[data-theme='light'] .academias-hero h1,
+	html[data-theme='light'] .academias-hero-dot,
+	html[data-theme='light'] .academias-hero-lead,
+	html[data-theme='light'] .academias-beat__label,
 	html[data-theme='light'] .academias-form :global(.form-field__container label) {
 		color: rgba(28, 34, 45, 0.96);
+	}
+	html[data-theme='light'] .academias-beat {
+		border-top-color: rgba(55, 65, 80, 0.16);
+	}
+	@media (max-width: 860px) {
+		.academias-layout {
+			grid-template-columns: 1fr;
+			gap: 1.7rem;
+		}
+		.academias-form {
+			margin-top: 0;
+		}
+		.academias-hero-lead {
+			font-size: 0.98rem;
+			white-space: normal;
+			max-width: 22rem;
+		}
 	}
 </style>
