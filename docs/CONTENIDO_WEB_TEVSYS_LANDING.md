@@ -4,6 +4,24 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 31 dic 2026, 12:25 — Home: píldora Academias, *bajo vuestras reglas*
+
+**Manda este bloque.** Vista previa local. El fundador lo da por cerrado.
+
+Tercer punto: *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo vuestras reglas.* EN: *We don’t judge the strategy. We see what they do under your rules.* Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 12:25*.
+
+## Pasada 31 dic 2026, 12:22 — Home: *Un conjunto, no una pieza suelta* · aún no cerrado
+
+Vista previa local. Debajo de *No es solo un EA*: *Un conjunto, no una pieza suelta.* Nombres de vídeo siguen debajo. Pendiente dónde van esos nombres. Detalle: `CHANGELOG-TEVSYS.md` § *Pasada 31 dic 2026, 12:22*.
+
+## Pasada 31 dic 2026, 12:16 — Home: transición de *No es solo un EA* · aún no cerrado
+
+Historia. Si choca con la pasada de las 12:22, manda la de las 12:22.
+
+## Aparcado 31 dic 2026, 12:16 — Demos de Precisión
+
+**No poner ahora.** Precisión: hablar de las demos de pérdidas y de ganancias. Detalle: CHANGELOG § *Aparcado 31 dic 2026, 12:16*.
+
 ## Cierre 31 dic 2026, 11:59 — Academias: página de clic · estado para retomar
 
 **Manda este bloque.** Vista previa local; aún no está en `www.tevsys.io`. El fundador lo dio por cerrado.

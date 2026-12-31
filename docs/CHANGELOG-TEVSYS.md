@@ -4,6 +4,34 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 31 dic 2026, 12:25 — Home: píldora Academias, *bajo vuestras reglas*
+
+**Manda este bloque** si una línea más abajo habla del tercer punto de la píldora de Academias. Vista previa local. El fundador lo da por cerrado.
+
+Solo cambia el remate. El *no juzgamos* se queda.
+
+**ES.** *No juzgamos vuestra estrategia: te mostramos qué ocurre en la cuenta bajo vuestras reglas.*
+
+**EN.** *We don’t judge the strategy. We see what they do under your rules.*
+
+El subrayado sigue en el remate. En escritorio cabe en una línea. En móvil envuelve.
+
+## Pasada 31 dic 2026, 12:22 — Home: *Un conjunto, no una pieza suelta* · aún no cerrado
+
+Vista previa local. Debajo de *No es solo un EA*, en IBM Plex Mono: *Un conjunto, no una pieza suelta.* EN: *A set, not a single piece.* No hay línea gris entre la frase y el vídeo. Los nombres siguen debajo. Aún no cerrado. Pendiente: dónde van *panel · HyperClose · precisión · trazabilidad*.
+
+## Pasada 31 dic 2026, 12:16 — Home: transición de *No es solo un EA* · aún no cerrado
+
+Vista previa local. El fundador pide copiar la transición de *No es un solo perfil.*: línea gris, aire, título con el mismo tipo, tamaño y peso. Debajo, hueco para una frase en IBM Plex Mono; el copy se decide después. Los vídeos siguen. Los nombres *panel · HyperClose · precisión · trazabilidad* se quedan debajo, de momento. Aún no cerrado.
+
+## Aparcado 31 dic 2026, 12:16 — Píldora Academias: *bajo vuestras reglas*
+
+Historia. Si choca con el cierre de las 12:25, manda el de las 12:25.
+
+## Aparcado 31 dic 2026, 12:16 — Precisión: demos de pérdidas y ganancias
+
+**No tocar ahora.** En `/features/precision`, el fundador ha visto visitas por Vercel Analytics y ha leído la micropágina como las ve quien entra. Quiere hablar de dos demos: *Demo · Precisión en pérdidas* y *Demo · Precisión en ganancias*. El detalle lo cuenta después.
+
 ## Cierre 31 dic 2026, 11:59 — Academias: página de clic · estado para retomar
 
 **Manda este bloque** si una línea más abajo habla de `/company/academias`. Vista previa local; aún no está en `www.tevsys.io`. El fundador lo dio por cerrado: *Vale, está perfecto.*

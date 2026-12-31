@@ -353,11 +353,70 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			<source src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s" type="video/mp4" />
 		</video>
 	</dialog>
-	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--swing" aria-hidden="true">
+	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--ea" aria-hidden="true">
 		<span class="tevsys-home-hero-bridge__hairline" aria-hidden="true"></span>
 	</p>
 	<section class="tevsys-home-deck is-solo" data-home-deck data-deck-mode="0" aria-labelledby="home-panel-loop-title">
 		<h2 id="home-panel-loop-title" class="tevsys-home-panel-loop__title">{t.panelLoopTitle}</h2>
+		<p class="tevsys-home-panel-loop__note">{t.panelLoopNote}</p>
+		<div class="tevsys-home-video-names" data-home-video-names role="tablist" aria-label={t.homeVideoNamesAria}>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn is-active"
+				role="tab"
+				data-home-video="panel"
+				data-video-src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s"
+				data-video-poster="/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s"
+				aria-selected="true"
+				aria-label={t.homeVideoPanelAria}
+			>
+				<span class="tevsys-home-video-names__label">{t.homeVideoPanel}</span>
+				<span class="tevsys-home-video-names__dur">{t.homeVideoPanelDur}</span>
+				<span class="tevsys-home-video-names__arrow" aria-hidden="true">→</span>
+			</button>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn"
+				role="tab"
+				data-home-video="hyperclose"
+				data-video-src="/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s"
+				data-video-poster="/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s"
+				aria-selected="false"
+				aria-label={t.homeVideoHyperCloseAria}
+			>
+				<span class="tevsys-home-video-names__label">{t.homeVideoHyperClose}</span>
+				<span class="tevsys-home-video-names__dur">{t.homeVideoHyperCloseDur}</span>
+				<span class="tevsys-home-video-names__arrow" aria-hidden="true">→</span>
+			</button>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn"
+				role="tab"
+				data-home-video="precision"
+				data-video-src="/videos/home/tevsys-precision-home.mp4?v=20261229e"
+				data-video-poster="/videos/home/tevsys-precision-home-poster.jpg?v=20261229e"
+				aria-selected="false"
+				aria-label={t.homeVideoPrecisionAria}
+			>
+				<span class="tevsys-home-video-names__label">{t.homeVideoPrecision}</span>
+				<span class="tevsys-home-video-names__dur">{t.homeVideoPrecisionDur}</span>
+				<span class="tevsys-home-video-names__arrow" aria-hidden="true">→</span>
+			</button>
+			<button
+				type="button"
+				class="tevsys-home-video-names__btn"
+				role="tab"
+				data-home-video="trace"
+				data-video-src="/videos/home/tevsys-trazabilidad-home.mp4?v=20261229e"
+				data-video-poster="/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261229e"
+				aria-selected="false"
+				aria-label={t.homeVideoTraceAria}
+			>
+				<span class="tevsys-home-video-names__label">{t.homeVideoTrace}</span>
+				<span class="tevsys-home-video-names__dur">{t.homeVideoTraceDur}</span>
+				<span class="tevsys-home-video-names__arrow" aria-hidden="true">→</span>
+			</button>
+		</div>
 		<div class="tevsys-home-deck__stage" data-deck-stage>
 			<button type="button" class="tevsys-home-deck__rim tevsys-home-deck__rim--right" data-deck-next aria-label={t.deckNextAria}></button>
 			<button type="button" class="tevsys-home-deck__rim tevsys-home-deck__rim--bottom" data-deck-next aria-label={t.deckNextAria}></button>
@@ -391,56 +450,6 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			}
 		</div>
 		<p class="tevsys-home-deck__caption" data-deck-caption>{t.deckCards[0].label}</p>
-		<div class="tevsys-home-video-names" data-home-video-names role="tablist" aria-label={t.homeVideoNamesAria}>
-			<button
-				type="button"
-				class="tevsys-home-video-names__btn is-active"
-				role="tab"
-				data-home-video="panel"
-				data-video-src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s"
-				data-video-poster="/videos/home/tevsys-panel-loop-home-sub-poster.jpg?v=20261228s"
-				aria-selected="true"
-				aria-label={t.homeVideoPanelAria}
-			>
-				{t.homeVideoPanel}
-			</button>
-			<button
-				type="button"
-				class="tevsys-home-video-names__btn"
-				role="tab"
-				data-home-video="hyperclose"
-				data-video-src="/videos/home/tevsys-hyperclose-home-sub.mp4?v=20261228s"
-				data-video-poster="/videos/home/tevsys-hyperclose-home-sub-poster.jpg?v=20261228s"
-				aria-selected="false"
-				aria-label={t.homeVideoHyperCloseAria}
-			>
-				{t.homeVideoHyperClose}
-			</button>
-			<button
-				type="button"
-				class="tevsys-home-video-names__btn"
-				role="tab"
-				data-home-video="precision"
-				data-video-src="/videos/home/tevsys-precision-home.mp4?v=20261229e"
-				data-video-poster="/videos/home/tevsys-precision-home-poster.jpg?v=20261229e"
-				aria-selected="false"
-				aria-label={t.homeVideoPrecisionAria}
-			>
-				{t.homeVideoPrecision}
-			</button>
-			<button
-				type="button"
-				class="tevsys-home-video-names__btn"
-				role="tab"
-				data-home-video="trace"
-				data-video-src="/videos/home/tevsys-trazabilidad-home.mp4?v=20261229e"
-				data-video-poster="/videos/home/tevsys-trazabilidad-home-poster.jpg?v=20261229e"
-				aria-selected="false"
-				aria-label={t.homeVideoTraceAria}
-			>
-				{t.homeVideoTrace}
-			</button>
-		</div>
 	</section>
 	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--swing" aria-hidden="true">
 		<span class="tevsys-home-hero-bridge__hairline" aria-hidden="true"></span>
@@ -890,6 +899,11 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				if (modalSource instanceof HTMLSourceElement) modalSource.src = src;
 				loopModalVideo.poster = poster || '';
 				loopModalVideo.load();
+			}
+			const rect = soloVideo.getBoundingClientRect();
+			const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+			if (!fullyVisible) {
+				soloVideo.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
 			}
 		};
 		buttons.forEach((button) => {
