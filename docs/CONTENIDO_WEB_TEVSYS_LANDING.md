@@ -4,6 +4,12 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 31 dic 2026, 13:25 — Home: frase del panel
+
+**Manda este bloque.** Vista previa local. El fundador lo da por perfecto.
+
+En el vídeo *panel* de *No es solo un EA*: *Se configura. Y se adapta al escenario.* EN: *It configures. And it adapts to the scenario.* Escritorio, dentro del vídeo, abajo a la derecha. Móvil, debajo del vídeo. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 31 dic 2026, 13:25*.
+
 ## Cierre 31 dic 2026, 13:13 — Precisión: pastilla en el vídeo de pérdidas
 
 **Manda este bloque.** Vista previa local. El fundador lo da por perfecto.

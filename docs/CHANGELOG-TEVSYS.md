@@ -4,6 +4,18 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 31 dic 2026, 13:25 — Home: frase del panel, *Se configura. Y se adapta al escenario.*
+
+**Manda este bloque** si una línea más abajo habla del vídeo *panel* de *No es solo un EA*. Vista previa local. El fundador lo da por perfecto.
+
+Solo en el vídeo **panel**. La frase grabada *La interfaz de control del sistema* se queda. En escritorio, la nueva va dentro del vídeo, abajo a la derecha, blanca y pequeña. En móvil, debajo del vídeo, alineada a la derecha, para no chocar con la frase grabada. Si se elige HyperClose, precisión o trazabilidad, se oculta. También va en el vídeo ampliado.
+
+**ES.** *Se configura. Y se adapta al escenario.*
+
+**EN.** *It configures. And it adapts to the scenario.*
+
+Retomar: *«frase panel home»* · *«se configura y se adapta al escenario»*.
+
 ## Cierre 31 dic 2026, 13:13 — Precisión: pastilla en el vídeo de pérdidas
 
 **Manda este bloque** si una línea más abajo habla de la pastilla del primer vídeo de `/features/precision`. Vista previa local. El fundador lo da por perfecto.

@@ -352,6 +352,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		>
 			<source src="/videos/home/tevsys-panel-loop-home-sub.mp4?v=20261228s" type="video/mp4" />
 		</video>
+		<p class="tevsys-home-panel-adapt" data-panel-adapt-phrase>{t.panelAdaptPhrase}</p>
 	</dialog>
 	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--ea" aria-hidden="true">
 		<span class="tevsys-home-hero-bridge__hairline" aria-hidden="true"></span>
@@ -442,6 +443,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 							>
 								<source src={card.videoSrc} type="video/mp4" />
 							</video>
+							<p class="tevsys-home-panel-adapt" data-panel-adapt-phrase>{t.panelAdaptPhrase}</p>
 						) : (
 							<div class="tevsys-home-deck__placeholder">{card.label}</div>
 						)}
@@ -900,6 +902,10 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				loopModalVideo.poster = poster || '';
 				loopModalVideo.load();
 			}
+			const showAdapt = button.getAttribute('data-home-video') === 'panel';
+			document.querySelectorAll('[data-panel-adapt-phrase]').forEach((node) => {
+				if (node instanceof HTMLElement) node.hidden = !showAdapt;
+			});
 			const rect = soloVideo.getBoundingClientRect();
 			const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
 			if (!fullyVisible) {

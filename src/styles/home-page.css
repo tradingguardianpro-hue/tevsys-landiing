@@ -1784,6 +1784,7 @@
 		opacity: 0.9;
 	}
 	.tevsys-home-panel-loop__dialog {
+		position: relative;
 		width: min(72rem, 94vw);
 		max-height: 92vh;
 		padding: 0.7rem 0.7rem 0.85rem;
@@ -1791,6 +1792,31 @@
 		border-radius: 0.9rem;
 		background: #07090d;
 		color: rgba(236, 240, 246, 0.94);
+	}
+	.tevsys-home-panel-adapt {
+		position: absolute;
+		right: 0.85rem;
+		bottom: 0.7rem;
+		left: auto;
+		z-index: 2;
+		margin: 0;
+		max-width: min(58%, 22rem);
+		pointer-events: none;
+		color: rgba(236, 240, 246, 0.88);
+		font-family: 'DM Sans', system-ui, sans-serif;
+		font-size: clamp(0.68rem, 1.15vw, 0.86rem);
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		line-height: 1.25;
+		text-align: right;
+		text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+	}
+	.tevsys-home-panel-adapt[hidden] {
+		display: none;
+	}
+	.tevsys-home-panel-loop__dialog .tevsys-home-panel-adapt {
+		right: 1.35rem;
+		bottom: 1.45rem;
 	}
 	.tevsys-home-panel-loop__dialog::backdrop {
 		background: rgba(2, 4, 8, 0.78);
@@ -2064,6 +2090,20 @@
 		}
 		.tevsys-home-deck.is-solo .tevsys-home-panel-loop__note {
 			margin-bottom: 1.4rem;
+		}
+		.tevsys-home-deck.is-solo .tevsys-home-panel-adapt {
+			position: static;
+			display: block;
+			max-width: none;
+			margin: 0.45rem 0.1rem 0 auto;
+			font-size: 0.72rem;
+			line-height: 1.3;
+			text-align: right;
+			text-shadow: none;
+			color: rgba(190, 200, 214, 0.88);
+		}
+		.tevsys-home-deck.is-solo .tevsys-home-panel-adapt[hidden] {
+			display: none;
 		}
 		.tevsys-home-video-names__btn {
 			width: auto;
