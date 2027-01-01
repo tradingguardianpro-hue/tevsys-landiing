@@ -453,7 +453,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		</div>
 		<p class="tevsys-home-deck__caption" data-deck-caption>{t.deckCards[0].label}</p>
 	</section>
-	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--swing" aria-hidden="true">
+	<p class="tevsys-home-hero-bridge tevsys-home-section-bridge tevsys-home-bridge--swing tevsys-home-bridge--swing-lead" aria-hidden="true">
 		<span class="tevsys-home-hero-bridge__hairline" aria-hidden="true"></span>
 	</p>
 	<script is:inline>
@@ -590,7 +590,11 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 		<Container>
 			<section class="plans-section">
 				<h2 class="plans-section__title">{t.plansTitle}</h2>
-				<p class="plans-section__subtitle">{t.plansSubtitle}</p>
+				<div class="plans-section__worlds">
+					{t.plansWorlds.map((line) => (
+						<p>{line}</p>
+					))}
+				</div>
 				<div class="plans-grid">
 					<article class="plan-card">
 						<div class="plan-card__image">

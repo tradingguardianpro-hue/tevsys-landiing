@@ -257,7 +257,11 @@ export const homeCopy = {
 		bridgePlans: 'Essential · Advanced · Pro',
 		bridgePlansAria: 'Planes tevsys: Essential, Advanced y Pro',
 		plansTitle: 'Elige tu cuenta',
-		plansSubtitle: 'No vendemos señales. Vendemos reglas que se ejecutan y se pueden contrastar en MT5.',
+		plansWorlds: [
+			'Los tres planes pueden operar en intradía y en swing.',
+			'Essential vive el día. Advanced y Pro viven la semana.',
+			'Intradía, en los tres, cierra al límite de hoy. Si la operación cruza la noche, sigues protegido.',
+		],
 		essentialStatus: 'Demo activa',
 		essentialBulletsAria: 'Resumen Essential',
 		essentialLi1Before: '',
@@ -544,7 +548,11 @@ export const homeCopy = {
 		bridgePlans: 'Essential · Advanced · Pro',
 		bridgePlansAria: 'tevsys plans: Essential, Advanced and Pro',
 		plansTitle: 'Choose your account',
-		plansSubtitle: 'We do not sell signals. We sell rules that execute and can be verified in MT5.',
+		plansWorlds: [
+			'All three plans can trade intraday and swing.',
+			'Essential lives the day. Advanced and Pro live the week.',
+			'Intraday, on all three, closes at today’s limit. If the trade crosses midnight, you stay protected.',
+		],
 		essentialStatus: 'Demo live',
 		essentialBulletsAria: 'Essential summary',
 		essentialLi1Html:
