@@ -1,6 +1,8 @@
 # Handoff — Hero home · esquemas de jerarquía (jun–jul 2026)
 
-**Última actualización:** 27 dic 2026 — más aire vertical bajo el disclaimer del hero y el bloque de definición. Copy y motion intactos. CHANGELOG web § *más aire vertical* · V12 **(homeHeroAireDefinicion)**.
+**Última actualización:** 1 ene 2027, 19:33 — la mano del hero sale; entra la lámina del muro. Copy y motion del titular intactos. CHANGELOG § *Cierre 1 ene 2027, 19:33* · V12 **(heroLaminaMuro1933)**.
+
+**Actualización anterior:** 27 dic 2026 — más aire vertical bajo el disclaimer del hero y el bloque de definición. Copy y motion intactos. CHANGELOG web § *más aire vertical* · V12 **(homeHeroAireDefinicion)**.
 
 **Actualización anterior:** 11 ago 2026 — CTA «Descargar demo» más contenido en móvil (≤768px)  
 **Archivo vivo:** `src/components/sections/heros\HomeHeroSection.astro`  
@@ -8,6 +10,12 @@
 **Activo en web:** **esquema 2m-E-column** + marca chevron + reinicio suave.
 
 ---
+
+## Checkpoint 1 ene 2027, 19:33 — lámina del muro
+
+**Qué:** la mano sale. Lámina 16:9: líneas ámbar, raya blanca, punto de parada centrado, chevron gris y nombre completo. En móvil el nombre se queda a la derecha y puede partirse. El fundador lo da por bueno.  
+**No entra:** preload e imagen al compartir, aún con la mano.  
+**Docs:** CHANGELOG § *Cierre 1 ene 2027, 19:33* · V12 **(heroLaminaMuro1933)**.
 
 ## Checkpoint 11 ago 2026 — CTA demo móvil
 

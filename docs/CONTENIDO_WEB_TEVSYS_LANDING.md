@@ -4,6 +4,12 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 1 ene 2027, 19:33 — Home: lámina del muro en el hero
+
+El fundador lo da por bueno.
+
+La mano sale. Entra una lámina: líneas ámbar, raya blanca, punto de parada centrado, chevron gris y *Trading Edge Verification System*. En móvil el nombre se queda a la derecha y puede partirse. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 19:33*.
+
 ## Cierre 1 ene 2027, 17:45 — Home: *Operación swing*
 
 Vista previa local. El fundador lo da por bueno.
@@ -493,7 +499,7 @@ No es un encargo de rediseño. Es la impresión de un primer vistazo, para no di
 
 ## Hero
 - **H1 (actual, jun 2026):** `Tú pones los límites.` / `TEVSYS los blinda.` — `TEVSYS` en ámbar (`hero-title__brand`).
-- **Hero vigente 13 dic 2026:** audience *Traders · academias · equipos* (**17 dic:** brokers → equipos; alinea audit) (aire bajo H1) · 4 capas en X asimétrica — *Gobernamos tu cuenta bajo tus reglas* · *Automatizamos la disciplina…* (arriba-der) · *Todo lo que pasa, contrastable con MT5* · *Protección activa…* · motion: gris → **puntos plenitud** (ámbar ~7 px, destellos lentos irregulares, arriba-der primero) → surge blanco → **salida limpia** frase entera (*Protección* ↑) · mano ~15 % más contenida · CTAs Demo + Nasdaq. V12 **(homeHeroPlenitudeDots)** · **(homeHeroExitClean)** · **(homeHeroActa12dic)**. Backup: `docs/_backup_hero_2026-12-11/`.
+- **Hero vigente 13 dic 2026:** audience *Traders · academias · equipos* (**17 dic:** brokers → equipos; alinea audit) (aire bajo H1) · 4 capas en X asimétrica — *Gobernamos tu cuenta bajo tus reglas* · *Automatizamos la disciplina…* (arriba-der) · *Todo lo que pasa, contrastable con MT5* · *Protección activa…* · motion: gris → **puntos plenitud** (ámbar ~7 px, destellos lentos irregulares, arriba-der primero) → surge blanco → **salida limpia** frase entera (*Protección* ↑) · CTAs Demo + Nasdaq. La mano de entonces queda en historia: desde el 1 ene 2027, 19:33, manda la lámina del muro. V12 **(homeHeroPlenitudeDots)** · **(homeHeroExitClean)** · **(homeHeroActa12dic)** · **(heroLaminaMuro1933)**. Backup: `docs/_backup_hero_2026-12-11/`.
 - **+ Acto 3 postura (17 dic 2026):** tras salida + chevron hundido → **IBM Plex Mono** · frase entera en un fade (*…guerra.* + *Ganas tramos…* un pelín más firme) → pausa → reinicio. Sin ritmo 2 tiempos. H1 no rota. V12 **(homeHeroPostureBillones)**.
 - **Hero 11 dic (histórico prueba):** claim *Tus reglas…* · 3 capas quietas · pastilla academia. V12 **(homeHeroMarcoPastilla)**.
 - **Marca hero:** `hero-tevsys-chevrons.png` — chevron estático en el cierre en X (12 dic).
@@ -553,9 +559,10 @@ No es un encargo de rediseño. Es la impresión de un primer vistazo, para no di
 - **Medición Vercel free (22 abr 2026):** visitas a `/go/evidencia-5min` como proxy; el CTA home actual a Nasdaq se mide por pageviews `/como-funciona` + ancla.
 - **Disponibilidad:** `· Disponible en MT5 ·` (sin “más plataformas” — 24 jul 2026)
 - **Stack home (tema oscuro):** fondo **`#000`** en `.tevsys-home-hero-stack` (coherencia con zona imagen cards); capas KITT sin cambio de filosofía.
-- **Imagen:** mano robótica + candado (`mano robotica central web.png`; hero con `?v=2` tras arte velas neutras). Tratamiento CSS: filtros/viñeta/radio imagen; stack home con viñeta y un solo redondeo exterior (`CHANGELOG` + `HOME_HERO_CARDS_ITERACION_ABR2026.md`).
+- **Imagen (vigente 1 ene 2027, 19:33):** lámina del muro. Líneas ámbar a la izquierda, raya blanca, punto de parada centrado, chevron gris y *Trading Edge Verification System*. La mano robótica queda en historia. Preload e imagen al compartir: aún la mano, fuera de este cierre. Detalle: CHANGELOG § *Cierre 1 ene 2027, 19:33*.
+- **Imagen histórica:** mano robótica + candado (`mano robotica central web.png`; hero con `?v=2`). Tratamiento CSS de entonces: filtros/viñeta/radio; stack home con viñeta y un solo redondeo exterior.
 - **Reflexión diseño histórica:** `REFLEXION_DISENO_HERO_FOOTER_MAR2026.md` (copy anterior); iteración actual: `HOME_HERO_CARDS_ITERACION_ABR2026.md`.
-- **Texto bajo imagen:** `Trading Edge Verification System`
+- **Texto bajo imagen:** `· Disponible en MT5 ·`. El nombre completo va dentro de la lámina.
 
 ### Marco de copy del hero (referencia jul 2026)
 - **Titular:** ver H1 arriba.

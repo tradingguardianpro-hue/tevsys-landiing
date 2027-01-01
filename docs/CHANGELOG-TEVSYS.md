@@ -4,6 +4,20 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 1 ene 2027, 19:33 — Home: la mano del hero sale; entra la lámina del muro
+
+**Manda este bloque** si una línea más abajo habla de la mano robótica del hero o de la lámina nueva. El fundador lo da por bueno. Commits `f90cd97` y `c74054c`.
+
+La mano contradecía el titular: tevsys no opera por ti. En su sitio, una lámina negra 16:9. A la izquierda, quince líneas ámbar finas, como la primera captura que gustó. En el centro, una raya blanca. El punto ámbar de parada queda centrado en esa raya, en horizontal y en vertical, en móvil y en escritorio. A la derecha, chevron gris pequeño y *Trading Edge Verification System* en IBM Plex Mono.
+
+Escritorio: el nombre va en una línea. Móvil estrecho, Galaxy incluido: el nombre se queda a la derecha y se parte; en el Galaxy, en tres líneas. El nombre sigue entero. No se baja debajo: esa prueba dejaba la mitad derecha en negro y se descartó.
+
+No se compraron los tres ajustes de Gemini: agrandar el nombre, hacer las líneas más de gráfico, recortar el aire de la lámina. El chevron grande no se repite: ya está en el motion y en la cabecera. Las líneas pueden leerse como trading; no son velas.
+
+Queda fuera de este cierre: `BaseHead.astro` sigue precargando la mano y la usa como imagen por defecto al compartir.
+
+Retomar: *«lámina muro hero»* · *«mano fuera del hero»* · *«punto centrado en la raya»*.
+
 ## Cierre 1 ene 2027, 17:45 — Home: *Operación swing* al molde de perfiles
 
 **Manda este bloque** si una línea más abajo habla del título o de la raya de *Operación swing*. Vista previa local. El fundador lo da por bueno.
