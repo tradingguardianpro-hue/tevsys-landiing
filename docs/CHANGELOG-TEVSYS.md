@@ -4,6 +4,22 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 1 ene 2027, 17:25 — Precisión: enlace al caso del barrido
+
+**Manda este bloque** si una línea más abajo habla del enlace de Precisión al caso +1,04 %. Vista previa local. El fundador lo da por bueno.
+
+La frase del −0,39 % no cambia. Debajo, línea aparte: *Límite +0,50 %. Barrido. El día cerró en +1,04 %. Ver el caso →*. EN: *Limit +0.50%. Sweep. The day closed at +1.04%. See the case →*. El enlace abre Evidencia en el bloque del barrido.
+
+Retomar: *«precisión enlace barrido»* · *«ver el caso 1,04»*.
+
+## Cierre 1 ene 2027, 17:15 — Evidencia: títulos de los tres pasos en blanco
+
+**Manda este bloque** si una línea más abajo deja pendientes los títulos de los tres pasos. Vista previa local. El fundador pidió ponerlos en blanco.
+
+*Límite pactado*, *Lectura al disparar* y *Cierre del día* pasan a blanco. EN: *Agreed limit*, *Reading at trigger*, *Day close*. El texto de debajo sigue en gris.
+
+Retomar: *«títulos tres pasos evidencia»*.
+
 ## Cierre 1 ene 2027, 16:56 — Intro: reglas y evidencia, sin el *no es para ti*
 
 **Manda este bloque** si una línea más abajo habla del filtro de la intro. Vista previa local. El fundador lo da por perfecto.
@@ -270,7 +286,7 @@ El vídeo viejo enseñaba un panel anterior y una carpeta que no era el relato �
 
 ### Pendiente al retomar (web)
 
-1. Títulos de los tres pasos (blanco vs muted).
+1. Títulos de los tres pasos: cerrados el 1 ene 2027, 17:15. Ver § *Cierre 1 ene 2027, 17:15*.
 2. Recorte de capital y riesgo, más adelante.
 3. Overlay de Precisión en pantalla completa.
 4. Vídeo 100k de Evidencia, cuando se pueda grabar (mercado 4–5 ene).

@@ -4,6 +4,18 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 1 ene 2027, 17:25 — Precisión: enlace al caso del barrido
+
+**Manda este bloque.** Vista previa local. El fundador lo da por bueno.
+
+La frase del −0,39 % sigue. Debajo: *Límite +0,50 %. Barrido. El día cerró en +1,04 %. Ver el caso →*. EN a la par. El enlace abre Evidencia en el caso del barrido. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 17:25*.
+
+## Cierre 1 ene 2027, 17:15 — Evidencia: títulos de los tres pasos en blanco
+
+**Manda este bloque.** El fundador pidió ponerlos en blanco.
+
+*Límite pactado*, *Lectura al disparar* y *Cierre del día* en blanco. EN a la par. El texto de debajo sigue en gris. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 17:15*.
+
 ## Cierre 1 ene 2027, 16:56 — Intro: reglas y evidencia
 
 **Manda este bloque.** Vista previa local. El fundador lo da por perfecto.
