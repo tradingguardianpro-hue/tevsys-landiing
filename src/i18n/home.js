@@ -78,7 +78,7 @@ export const homeCopy = {
 		stanceHook: 'No vendemos el sueño de enriquecerse en un clic.',
 		stanceTrustAccent: 'Construimos la confianza',
 		stanceTrustRest: ' que el trading retail no tiene.',
-		stanceFilter: 'Si buscas señales y euforia, esto no es para ti.',
+		stanceFilter: 'Aquí no hay señales ni euforia. Hay reglas que se aplican, y evidencia de lo que pasa en la cuenta.',
 		/* Lead A (18 oct): 3 frases + puertas ámbar intradía/swing. */
 		/* Lead 15 dic: gobernanza (un software), no solo «utilidad». */
 		definitionLeadBefore:
@@ -374,7 +374,7 @@ export const homeCopy = {
 		stanceHook: 'We don’t sell the dream of getting rich in one click.',
 		stanceTrustAccent: 'We build the trust',
 		stanceTrustRest: ' retail trading doesn’t have.',
-		stanceFilter: 'If you’re looking for signals and euphoria, this is not for you.',
+		stanceFilter: 'There are no signals here, and no euphoria. There are rules that get applied, and evidence of what happens on the account.',
 		definitionLeadBefore:
 			'tevsys is governance software for the trader’s account on MetaTrader 5. You set the rules — loss and profit limits (day and week) and your OFF days. They apply across the whole account from a single chart, in ',
 		definitionLeadIntraday: 'intraday',

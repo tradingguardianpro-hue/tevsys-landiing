@@ -4,9 +4,25 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 1 ene 2027, 16:56 — Intro: reglas y evidencia, sin el *no es para ti*
+
+**Manda este bloque** si una línea más abajo habla del filtro de la intro. Vista previa local. El fundador lo da por perfecto.
+
+En un navegador nuevo, debajo del chevron: *Aquí no hay señales ni euforia. Hay reglas que se aplican, y evidencia de lo que pasa en la cuenta.* EN: *There are no signals here, and no euphoria. There are rules that get applied, and evidence of what happens on the account.* El gancho de arriba no cambia. El *esto no es para ti* sale de esta pantalla.
+
+Retomar: *«intro reglas y evidencia»* · *«aquí no hay señales ni euforia»*.
+
+## Cierre 1 ene 2027, 16:56 — Píldora Academias: hover dado por bueno
+
+**Manda este bloque** si una línea más abajo dice que el hover de la píldora sigue pendiente. El fundador lo da por acabado.
+
+Reposo con borde gris fino. Al pasar el ratón, borde ámbar y el mismo halo que las cuatro tarjetas. El texto no se mueve. El código ya estaba en el commit `lalo`.
+
+Retomar: *«píldora academias hover»* · *«sombreado píldora academias»*.
+
 ## Pendiente 31 dic 2026, 15:53 — Cuatro tarjetas de la home: mismo ancho y mismo alto
 
-**No tocar ahora.** El fundador lo deja en el tintero.
+**Sigue en el cajón, para el pack.** El fundador cuenta con hacerlo. No igualar hasta abrirlo.
 
 Las dos tarjetas de abajo se ven más estrechas que las de arriba. Las de arriba se hicieron más altas porque el texto de *0,06% error medio* era más largo, y se querían más bajitas para no alargar el scroll. HyperClose ya tiene texto suficiente para igualar las cuatro al tamaño de las de abajo. En *0,06% error medio* el último renglón ya se acortó a *Casos extremos documentados — fuera de esa media.* El igualado de ancho y alto queda para cuando él lo abra.
 
@@ -18,23 +34,13 @@ Vista previa local. Sin publicar.
 
 En la tarjeta *0,06% error medio*, el último renglón pasa de *También hay casos extremos documentados — fuera de esa media.* a *Casos extremos documentados — fuera de esa media.* EN: *Extreme cases are documented — outside that average.* El alto y el ancho de las cuatro tarjetas no se tocan en esta pasada.
 
-## Pendiente 31 dic 2026, 15:33 — Píldora Academias: mismo hover que las cuatro tarjetas
+## Nota 31 dic 2026, 15:33 — Píldora Academias: hover, luego cerrado
 
-**No tocar ahora.** El fundador lo deja apuntado para no olvidarlo.
+Quedó apuntado el 31 dic. El cierre del 1 ene 2027, 16:56, manda.
 
-La píldora de Academias de la home tiene que verse clicable al pasar el ratón, con el mismo sombreado y el mismo acercamiento que Precisión, HyperClose, SML y Evidencia. Hoy no tiene ese hover. Queda abierta la duda del borde: gris en reposo, o ámbar como las tarjetas al pasar.
+## Nota 31 dic 2026, 15:22 — Intro: *esto no es para ti*, luego cerrado
 
-Criterio dejado, sin aplicar: reposo gris fino; al pasar, ámbar y el mismo lift. Ámbar fijo desde el principio competiría con el título.
-
-Retomar: *«píldora academias hover»* · *«sombreado píldora academias»*.
-
-## Pendiente 31 dic 2026, 15:22 — Intro: *esto no es para ti* suena tajante
-
-**No tocar ahora.** El fundador pide dejarlo en el tintero. Se aborda cuando diga *vamos a abordar esto*.
-
-En un navegador nuevo sale la intro del chevron. Arriba: *No vendemos el sueño de enriquecerse en un clic.* Debajo del chevron: *Si buscas señales y euforia, esto no es para ti.* Ese remate le parece demasiado tajante. Habrá que plantear otra frase, sin perder el filtro. Inglés actual: *If you’re looking for signals and euphoria, this is not for you.*
-
-Retomar: *«vamos a abordar esto»* · *«intro no es para ti»*.
+Quedó en el tintero el 31 dic. El cierre del 1 ene 2027, 16:56, manda.
 
 ## Cierre 31 dic 2026, 13:25 — Home: frase del panel, *Se configura. Y se adapta al escenario.*
 

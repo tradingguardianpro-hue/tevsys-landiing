@@ -4,19 +4,21 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 1 ene 2027, 16:56 — Intro: reglas y evidencia
+
+**Manda este bloque.** Vista previa local. El fundador lo da por perfecto.
+
+Debajo del chevron: *Aquí no hay señales ni euforia. Hay reglas que se aplican, y evidencia de lo que pasa en la cuenta.* EN: *There are no signals here, and no euphoria. There are rules that get applied, and evidence of what happens on the account.* El gancho de arriba no cambia. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 16:56 — Intro*.
+
+## Cierre 1 ene 2027, 16:56 — Píldora Academias: hover
+
+**Manda este bloque.** El fundador lo da por acabado.
+
+Reposo gris. Al pasar el ratón, borde ámbar y el halo de las tarjetas. El texto no se mueve. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 16:56 — Píldora Academias*.
+
 ## Pendiente 31 dic 2026, 15:53 — Cuatro tarjetas de la home: mismo tamaño
 
-**No tocar ahora.** Las dos de abajo se ven más estrechas que las de arriba. Igualar ancho y alto queda en el tintero. El último renglón de Precisión ya dice *Casos extremos documentados — fuera de esa media.* Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:53*.
-
-## Pendiente 31 dic 2026, 15:33 — Píldora Academias: hover como las tarjetas
-
-**No tocar ahora.** Queda apuntado. La píldora de Academias debe tener, al pasar el ratón, el mismo sombreado y acercamiento que Precisión, HyperClose, SML y Evidencia. Duda abierta: borde gris o ámbar. Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:33*.
-
-## Pendiente 31 dic 2026, 15:22 — Intro: *esto no es para ti*
-
-**No tocar ahora.** Queda en el tintero. Se aborda cuando el fundador diga *vamos a abordar esto*.
-
-Intro del chevron, navegador nuevo. Arriba: *No vendemos el sueño de enriquecerse en un clic.* Debajo: *Si buscas señales y euforia, esto no es para ti.* Ese *no es para ti* le parece demasiado tajante. Hay que plantear otra salida. Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:22*.
+**Sigue en el cajón, para el pack.** Las dos de abajo se ven más estrechas que las de arriba. Igualar ancho y alto cuando se abra. El último renglón de Precisión ya dice *Casos extremos documentados — fuera de esa media.* Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:53*.
 
 ## Cierre 31 dic 2026, 13:25 — Home: frase del panel
 
