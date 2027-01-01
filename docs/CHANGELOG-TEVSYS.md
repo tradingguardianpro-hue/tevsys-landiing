@@ -4,6 +4,20 @@ Registro completo de cambios aplicados en la landing de tevsys (base Odyssey The
 
 **Norma (jun 2026):** todo cambio web relevante se registra **aquí** (detalle) **y** en `docs/QUE_CONTIENE_TGP_Modular_Skeleton_V12.md` → *Ampliaciones* (viñeta + puntero). Espejo de criterio visual: `docs/SISTEMA_VISUAL_CUATRO_FAMILIAS_TEVSYS.md`.
 
+## Cierre 1 ene 2027, 17:45 — Home: *Operación swing* al molde de perfiles
+
+**Manda este bloque** si una línea más abajo habla del título o de la raya de *Operación swing*. Vista previa local. El fundador lo da por bueno.
+
+*No es solo un EA* no se toca.
+
+*Operación swing* / *Swing trade*: mismo tamaño y peso que *No es un solo perfil.* Sin raya. Debajo, IBM Plex Mono: *A medianoche, el panel se adapta solo.* EN: *At midnight the panel adapts on its own.* El ámbar del bloque queda en *Ver el mundo swing →*. El vídeo no cambia.
+
+Retomar: *«swing título como perfiles»* · *«a medianoche el panel se adapta solo»* · *«swing sin raya»*.
+
+## Vista previa local 1 ene 2027, 17:35 — Home: *Operación swing* al molde de perfiles
+
+Historia. Si choca con el cierre de las 17:45, manda el de las 17:45.
+
 ## Cierre 1 ene 2027, 17:25 — Precisión: enlace al caso del barrido
 
 **Manda este bloque** si una línea más abajo habla del enlace de Precisión al caso +1,04 %. Vista previa local. El fundador lo da por bueno.

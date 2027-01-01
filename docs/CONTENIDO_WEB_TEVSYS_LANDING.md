@@ -4,6 +4,12 @@ Documento de contenido/copy actual para revisión de equipo.
 
 ---
 
+## Cierre 1 ene 2027, 17:45 — Home: *Operación swing*
+
+Vista previa local. El fundador lo da por bueno.
+
+Título al molde de *No es un solo perfil.*, sin raya. Frase: *A medianoche, el panel se adapta solo.* EN: *At midnight the panel adapts on its own.* Ámbar del bloque: *Ver el mundo swing →*. *No es solo un EA* intacto. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 17:45*.
+
 ## Cierre 1 ene 2027, 17:25 — Precisión: enlace al caso del barrido
 
 **Manda este bloque.** Vista previa local. El fundador lo da por bueno.

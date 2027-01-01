@@ -484,11 +484,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 	</dialog>
 	<section class="tevsys-home-swing-world" id="mundo-swing" aria-label={t.swingWorldAria} aria-labelledby="home-swing-world-title">
 		<div class="tevsys-home-swing-world__panel">
-			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">
-				{t.swingWorldTitleBefore ? <>{t.swingWorldTitleBefore}{' '}</> : null}
-				<span class="tevsys-brand-accent-underline">{t.swingWorldTitleAccent}</span>
-				{t.swingWorldTitleAfter ? <>{' '}{t.swingWorldTitleAfter}</> : null}
-			</h2>
+			<h2 id="home-swing-world-title" class="tevsys-home-swing-world__title">{t.swingWorldTitle}</h2>
 			<p class="tevsys-home-swing-world__lead">{t.swingWorldLead}</p>
 			<video
 				class="tevsys-home-swing-world__video"

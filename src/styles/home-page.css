@@ -2192,28 +2192,24 @@
 		cursor: pointer;
 	}
 	.tevsys-home-swing-world__title {
-		margin: 0 0 0.55rem;
-		font-family: 'DM Sans', system-ui, sans-serif;
-		font-size: clamp(1.05rem, 2.1vw, 1.28rem);
-		font-weight: 600;
-		line-height: 1.2;
-		letter-spacing: -0.015em;
-		color: rgba(236, 240, 246, 0.94);
-	}
-	.tevsys-home-swing-world__title .tevsys-brand-accent-underline {
-		font-weight: 600;
-	}
-	.tevsys-home-swing-world__title .tevsys-brand-accent-underline::after {
-		margin-left: auto;
-		margin-right: auto;
+		margin: 0 0 0.45rem;
+		font-family: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		font-size: clamp(1.35rem, 1.6vw + 0.45rem, 1.7rem);
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		color: rgba(246, 248, 252, 0.98);
 	}
 	.tevsys-home-swing-world__lead {
 		margin: 0 auto 1.05rem;
-		max-width: 36rem;
-		font-family: 'DM Sans', system-ui, sans-serif;
-		font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-		line-height: 1.45;
+		max-width: min(62rem, 100%);
+		font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+		font-size: clamp(0.92rem, 1.45vw, 1.18rem);
+		font-weight: 400;
+		letter-spacing: 0.028em;
+		line-height: 1.35;
 		color: var(--tevsys-copy-muted);
+		opacity: 0.9;
 	}
 	/* Mismo ámbar, peso y raya que el puente de tu ID. */
 	.tevsys-home-swing-world__bridge {
@@ -2341,8 +2337,9 @@
 			width: min(52rem, 100%);
 			margin-top: 0;
 		}
-		.tevsys-home-swing-world__title {
-			font-size: 1.12rem;
+		.tevsys-home-swing-world__lead {
+			font-size: clamp(0.66rem, 2.4vw, 0.84rem);
+			letter-spacing: 0.02em;
 		}
 		.tevsys-home-swing-world__bridge {
 			font-size: clamp(0.875rem, 2.6vw, 0.9375rem);
