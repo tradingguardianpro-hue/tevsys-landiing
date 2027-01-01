@@ -20,13 +20,25 @@ Reposo con borde gris fino. Al pasar el ratón, borde ámbar y el mismo halo que
 
 Retomar: *«píldora academias hover»* · *«sombreado píldora academias»*.
 
-## Pendiente 31 dic 2026, 15:53 — Cuatro tarjetas de la home: mismo ancho y mismo alto
+## Cierre 1 ene 2027, 17:06 — Home: las cuatro tarjetas, mismo alto
 
-**Sigue en el cajón, para el pack.** El fundador cuenta con hacerlo. No igualar hasta abrirlo.
+**Manda este bloque** si una línea más abajo habla del alto de las cuatro tarjetas. Vista previa local. El fundador lo da por bueno.
 
-Las dos tarjetas de abajo se ven más estrechas que las de arriba. Las de arriba se hicieron más altas porque el texto de *0,06% error medio* era más largo, y se querían más bajitas para no alargar el scroll. HyperClose ya tiene texto suficiente para igualar las cuatro al tamaño de las de abajo. En *0,06% error medio* el último renglón ya se acortó a *Casos extremos documentados — fuera de esa media.* El igualado de ancho y alto queda para cuando él lo abra.
+En escritorio las cuatro quedan a la misma altura. Las de arriba bajan al alto de las de abajo. El ancho ya coincidía.
 
-Retomar: *«cuatro tarjetas iguales»* · *«tarjetas de abajo más estrechas»*.
+Para que Precisión cupiera, el texto de esa tarjeta queda así:
+
+**ES.** *¿Tu Stop Loss cerró en otro planeta? — tevsys te lo cuenta.* / *113 operativas · error medio ≈ 0,06 % en condiciones normales.* / *Medición en tiempo real: resultado real, costes incluidos.* / *Casos extremos documentados — fuera de esa media.*
+
+**EN.** *Stop Loss on another planet? — tevsys shows you everything.* / *113 trades · mean error ≈ 0.06% in normal conditions.* / *Real-time measurement: the account result, costs included.* / *Extreme cases are documented — outside that average.*
+
+HyperClose, SML y Evidencia no cambian de texto. En móvil las tarjetas siguen una debajo de otra.
+
+Retomar: *«cuatro tarjetas iguales»* · *«mismo alto tarjetas home»*.
+
+## Nota 31 dic 2026, 15:53 — Cuatro tarjetas, luego cerrado
+
+Quedó en el cajón el 31 dic. El cierre del 1 ene 2027, 17:06, manda.
 
 ## Vista previa local 31 dic 2026, 15:53 — Tarjeta 0,06%: último renglón más corto
 

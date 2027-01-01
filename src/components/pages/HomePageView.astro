@@ -250,7 +250,7 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 				</div>
 				<p class="feature-card__intro-ellos"><span class="feature-hook__dot" aria-hidden="true"></span>{t.ellos}</p>
 				<div class="feature-card__grid">
-					<a href={L(t.cardPrecision.href)} class="tevsys-card">
+					<a href={L(t.cardPrecision.href)} class="tevsys-card tevsys-card--precision">
 						<span class="tevsys-card__arrow" aria-hidden="true">→</span>
 						<div class="tevsys-card__image">
 							<img src="/assets/images/home/cards/card-1-input.png?v=8" alt={t.cardPrecision.alt} width="640" height="400" loading="lazy" decoding="async" />
@@ -974,5 +974,28 @@ const academyTitleAccent = academyTitleBreak >= 0 ? t.academyBlockTitle.slice(ac
 			next();
 		});
 		paint();
+	}
+</script>
+
+<script>
+	const grid = document.querySelector('.feature-card__grid');
+	if (grid instanceof HTMLElement) {
+		const cards = [...grid.querySelectorAll('.tevsys-card')];
+		const syncCardHeights = () => {
+			cards.forEach((card) => {
+				if (card instanceof HTMLElement) card.style.minHeight = '';
+			});
+			if (window.matchMedia('(max-width: 768px)').matches) return;
+			const max = Math.max(...cards.map((card) => card.getBoundingClientRect().height));
+			cards.forEach((card) => {
+				if (card instanceof HTMLElement) card.style.minHeight = `${Math.ceil(max)}px`;
+			});
+		};
+		syncCardHeights();
+		window.addEventListener('resize', syncCardHeights);
+		window.addEventListener('load', syncCardHeights);
+		grid.querySelectorAll('img').forEach((img) => {
+			img.addEventListener('load', syncCardHeights);
+		});
 	}
 </script>

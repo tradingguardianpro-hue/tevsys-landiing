@@ -16,9 +16,11 @@ Debajo del chevron: *Aquí no hay señales ni euforia. Hay reglas que se aplican
 
 Reposo gris. Al pasar el ratón, borde ámbar y el halo de las tarjetas. El texto no se mueve. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 16:56 — Píldora Academias*.
 
-## Pendiente 31 dic 2026, 15:53 — Cuatro tarjetas de la home: mismo tamaño
+## Cierre 1 ene 2027, 17:06 — Home: cuatro tarjetas, mismo alto
 
-**Sigue en el cajón, para el pack.** Las dos de abajo se ven más estrechas que las de arriba. Igualar ancho y alto cuando se abra. El último renglón de Precisión ya dice *Casos extremos documentados — fuera de esa media.* Detalle: `CHANGELOG-TEVSYS.md` § *Pendiente 31 dic 2026, 15:53*.
+**Manda este bloque.** Vista previa local. El fundador lo da por bueno.
+
+En escritorio las cuatro tarjetas quedan a la misma altura. Precisión: *¿Tu Stop Loss cerró en otro planeta? — tevsys te lo cuenta.* / *113 operativas · error medio ≈ 0,06 % en condiciones normales.* / *Medición en tiempo real: resultado real, costes incluidos.* / *Casos extremos documentados — fuera de esa media.* EN a la par. Detalle: `CHANGELOG-TEVSYS.md` § *Cierre 1 ene 2027, 17:06*.
 
 ## Cierre 31 dic 2026, 13:25 — Home: frase del panel
 

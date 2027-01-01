@@ -2737,6 +2737,10 @@
 	.tevsys-card__content p:last-child {
 		margin-bottom: 0;
 	}
+	/* Precisión: cuatro frases de una línea. El aire baja un poco para igualar el alto de las de abajo. */
+	.tevsys-card--precision .tevsys-card__content p:not(.feature-card__hook):not(:last-child) {
+		margin-bottom: 9px;
+	}
 	.tevsys-card__content p.feature-card__hook {
 		margin-bottom: 1rem;
 		font-style: italic;
